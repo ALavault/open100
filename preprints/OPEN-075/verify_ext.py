@@ -57,7 +57,9 @@ Verifies:
    - Exhaustive independent Boolean comparison of (D), (MIS <= 1), and left peeling
      for ALL canonical non-trivial binary words of lengths L = 3..12.
 
-Usage: python3 -I problems/OPEN-075/verify_ext.py
+Usage:
+  python3 -I problems/OPEN-075/verify_ext.py   (from the Zenodo source archive)
+  python3 -I preprints/OPEN-075/verify_ext.py  (from ALavault/open100)
 """
 
 from fractions import Fraction

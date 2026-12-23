@@ -38,11 +38,11 @@
 \begin{abstract}
 Let $A \in \R^{n \times n}$ be invertible, let $x \in \R^n$ be unknown, and let $b = Ax$ be given.
 For $0 < \varepsilon < 1$, Steinerberger proved via a probabilistic analysis of the randomized Kaczmarz method that a sequence of at most $\lceil 2 \log(1/\varepsilon)\, n/\varepsilon^2 \rceil$ (explicitly stated as $2 \log(1/\varepsilon)\, n/\varepsilon^2$, understood with integer rounding) orthogonal projections onto the row hyperplanes $\{z \in \R^n : \inner{a_i}{z} = b_i\}$ maps the origin to a vector $y \in \R^n$ satisfying $\norm{Ay - Ax} \le \varepsilon \norm{A} \norm{x}$, independent of the condition number of $A$, and asked in Section~52 (p.~50) of \emph{Some Open Problems} whether the logarithmic factor can be removed.
-We answer that question affirmatively and establish matching bounds up to absolute constants.
+We establish matching deterministic upper and adversarial lower bounds up to absolute constants, complementing recent optimal-order last-iterate guarantees for randomized Kaczmarz (Derezi\'nski--Dong, June~2026; Schliserman--Koren, October~2026) which already imply existential $O(n/\varepsilon^2)$ projection sequences without the logarithmic factor.
 Define $K(n,\varepsilon)$ as the worst-case minimum number of row-hyperplane projections starting from $y_0 = 0$ required to achieve $\norm{Ay - Ax} \le \varepsilon \norm{A} \norm{x}$.
 For every $n \ge 1$ and every $0 < \varepsilon < 1$, a deterministic greedy projection rule yields $K(n,\varepsilon) < n/\varepsilon^2$ (and in fact fewer than $\normF{A}^2 / (\varepsilon^2 \norm{A}^2)$ steps for each matrix $A$), while maintaining $\norm{y} \le 2\norm{x}$.
 Conversely, for every $n \ge 2$ and every $0 < \varepsilon \le 1/4$, an explicit block-diagonal instance satisfies that every sequence of projections reaching $\norm{Ay - Ax} \le \varepsilon \norm{A} \norm{x}$ has length at least $(\log 4 / 96)\, n/\varepsilon^2$.
-We formalize the combined upper and lower bounds in Lean~4 (v4.36.0) with Mathlib (v4.36.0) using zero \texttt{sorry}s and only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+We formalize the existential upper and adversarial lower projection-count bounds (and the sharper Frobenius upper bound) in Lean~4 (v4.36.0) with Mathlib (v4.36.0) using zero \texttt{sorry}s and only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
 \end{abstract}
 
 \section{Introduction}
@@ -69,6 +69,8 @@ Using a probabilistic analysis of the randomized Kaczmarz method, Steinerberger 
 \]
 projections (explicit bound in~\cite{steinerberger2023universal}, understood with integer rounding) mapping $0$ to a vector $y$ satisfying~\eqref{eq:criterion} and the stability bound $\norm{y} \le 2\norm{x}$.
 In the section \emph{Approximate Solutions of linear systems} of \emph{Some Open Problems}~\cite{steinerberger_open} (Section~52, p.~50), Steinerberger asked directly whether this logarithmic factor is necessary.
+In the randomized Kaczmarz setting, optimal-order last-iterate guarantees without the $\log(1/\varepsilon)$ factor were recently established by Derezi\'nski and Dong~\cite{derezinski2026kaczmarz} (June~2026) and by Schliserman and Koren~\cite{schliserman2026last} (October~2026, Corollary~2), already implying the existence of $O(n/\varepsilon^2)$ projection sequences.
+The contributions of the present note are: (i)~an elementary \emph{deterministic} greedy construction achieving leading constant $1$ and the sharper Frobenius bound $j < \normF{A}^2 / (\varepsilon^2 \norm{A}^2) \le n/\varepsilon^2$, (ii)~a matching adversarial lower bound $\Omega(n/\varepsilon^2)$ against \emph{every} projection strategy (adaptive or non-adaptive, even with full knowledge of $A$ and $x$), and (iii)~a Lean~4 formalization of the existential upper, Frobenius, and adversarial lower bounds.
 
 \subsection{Main result}
 
@@ -99,7 +101,7 @@ Numerically, $\log 4 / 96 \approx 0.01444$, leaving a multiplicative gap of $96/
 
 The upper bound does not rely on randomness or on knowledge of $x$.
 It replaces the logarithmic decay argument with a single telescoping sum of squared distances to $x$, selecting the iterate with the smallest observed residual $\norm{Ay_j - b}$.
-The lower bound shows that this $\Theta(n/\varepsilon^2)$ scaling cannot be improved by any adaptive or non-adaptive choice of projection order, even when the strategy knows both $A$ and $x$.
+The lower bound shows that this $\Theta(n/\varepsilon^2)$ scaling cannot be improved for $n \ge 2$ and $0 < \varepsilon \le 1/4$ by any adaptive or non-adaptive choice of projection order, even when the strategy knows both $A$ and $x$.
 
 \section{Deterministic Greedy Upper Bound}\label{sec:upper}
 
@@ -339,7 +341,9 @@ The two error lines are separated by angle $\arccos(c) = \Theta(\varepsilon)$, s
 
 \section{Formal Verification and Reproducibility}
 
-We formalized Theorem~\ref{thm:main} in Lean~4 (\texttt{v4.36.0}) with Mathlib (\texttt{v4.36.0}) as a standalone Palomar package (\nolinkurl{Challenge.lean}, \nolinkurl{Solution.lean}, \nolinkurl{comparator.json}, and \nolinkurl{formalization.yaml}), archived permanently together with the companion LaTeX sources on Zenodo at \href{https://doi.org/10.5281/zenodo.25440142}{doi:10.5281/zenodo.25440142} and mirrored in the minimal public repository \url{https://github.com/ALavault/open100}.
+We formalized the projection-count bounds of Theorem~\ref{thm:main} in Lean~4 (\texttt{v4.36.0}) with Mathlib (\texttt{v4.36.0}).
+{\sloppy The standalone Palomar package (\nolinkurl{OPEN-076_palomar.zip}: \nolinkurl{Challenge.lean}, \nolinkurl{Solution.lean}, \nolinkurl{comparator.json}, and \nolinkurl{formalization.yaml}), a self-contained \texttt{Open100.Open076} Lean~4 archive with its kernel-extracted manifest (\nolinkurl{OPEN-076_lean_manifests.zip}), and the companion LaTeX sources are archived permanently on Zenodo at \href{https://doi.org/10.5281/zenodo.25440142}{\texttt{doi:10.5281/zenodo.25440142}}.
+The corresponding \texttt{Open100.Open076} formalization, kernel-extracted manifest, and manuscript sources are also distributed in the minimal public repository \url{https://github.com/ALavault/open100} (and the standalone Palomar package is separately available at \url{https://github.com/ALavault/palomar-open076-optimal-projections}).\par}
 
 The verified headline theorem is \texttt{Open076.optimal\_projection\_bounds}.
 Its six core definitions (\texttt{dot}, \texttt{normSq}, \texttt{matVec}, \texttt{IsOpNormBound}, \texttt{projStep}, and \texttt{applySeq} in namespace \texttt{Open076}) contain no \texttt{sorry}, and \texttt{comparator.json} (\texttt{enable\_nanoda: true}) is configured for kernel equivalence checking between \texttt{Challenge.lean} and \texttt{Solution.lean}.
@@ -354,12 +358,13 @@ The elementary corollary $\norm{y_j} \le 2\norm{x}$ noted in the proof of Theore
 \paragraph{Provenance and changes in version 2.}
 This preprint belongs to an experimental batch on robust formal-to-prose (\texttt{lean2tex}) mathematical alignment.
 The proof draft and Lean~4 formalization were directed by the author using AI-assisted proof engineering and drafting (\emph{Gemini Neon} and \emph{Opus~5.5}) together with adversarial read-only AI review (\emph{Codex Astra~6.3}).
-No human subject-matter specialist has refereed the prose exposition; Theorem~\ref{thm:main} rests on the end-to-end Lean~4 kernel verification of \texttt{Open076.optimal\_projection\_bounds}.
-Version~2 (all theorems and Lean~4 files unchanged from version~1, 20~December~2026) adds this formal-to-prose provenance and human-review disclosure and links the Zenodo concept DOI alongside the minimal public repository.
+No human subject-matter specialist has refereed the prose exposition.
+Lean~4 verifies the existential projection-count bounds in \texttt{Open076.optimal\_projection\_bounds} (for $n \ge 2$ and $0 < \varepsilon \le 1/4$), including the adversarial lower bound, as well as the separate Frobenius upper bound \texttt{Open076.greedy\_upper\_bound\_frob} (for all $n \ge 1$ and $\varepsilon > 0$); the proof constructs suitable rows through a greedy selection argument, while the explicit greedy-prefix interpretation and stability corollary $\norm{y_j} \le 2\norm{x}$ are supplied in prose.
+Version~2 (all theorems and Lean~4 files unchanged from version~1, 20~December~2026) adds this formal-to-prose provenance and human-review disclosure, adds the randomized last-iterate citation~\cite{derezinski2026kaczmarz} alongside~\cite{schliserman2026last}, clarifies the exact scope of Lean verification, and distinguishes the Zenodo archives from the minimal public repository.
 
 \section{Discussion}
 
-This result settles the asymptotic projection complexity of the universal residual criterion~\eqref{eq:criterion}: the optimal number of projections is $\Theta(n/\varepsilon^2)$ for $n \ge 2$ and $0 < \varepsilon \le 1/4$, removing the logarithmic factor in~\cite{steinerberger2023universal,steinerberger_open}.
+This result settles the asymptotic projection complexity of the universal residual criterion~\eqref{eq:criterion}: the optimal number of projections is $\Theta(n/\varepsilon^2)$ for $n \ge 2$ and $0 < \varepsilon \le 1/4$, complementing optimal-order randomized last-iterate guarantees~\cite{derezinski2026kaczmarz,schliserman2026last} with a deterministic greedy construction and matching adversarial lower bound.
 
 Two natural questions remain.
 First, the numerical constants differ by a factor of $96/\log 4 \approx 69.25$.
@@ -367,7 +372,7 @@ Tightening the block-diagonal lower bound or analyzing higher-dimensional constr
 Second, regarding computational cost per projection, our deterministic greedy rule inspects all $n$ row residuals at every step ($O(n^2)$ arithmetic operations for a dense matrix).
 For randomized Kaczmarz~\cite{strohmer2009randomized} (which samples row $i$ with probability $\norm{a_i}^2/\normF{A}^2$), taking expectations in Lemma~\ref{lem:pythagoras} gives $\mathbb{E}[\norm{Ay_j - b}^2] = \normF{A}^2(\mathbb{E}[\norm{y_j - x}^2] - \mathbb{E}[\norm{y_{j+1} - x}^2])$; telescoping over $T = \lceil 2n/\varepsilon^2 \rceil$ steps and picking a stopping index $J \in \{0, \dots, T-1\}$ uniformly at random and independently of the row draws yields $\mathbb{E}[\norm{Ay_J - b}^2] \le \frac{1}{2}\varepsilon^2\norm{A}^2\norm{x}^2$, hence~\eqref{eq:criterion} with probability at least $1/2$ by Markov's inequality (and with probability $1$ when $x = 0$).
 Furthermore, for a fixed confidence level $\delta \in (0, 1)$, let $L = \lceil 2n/\varepsilon^2 \rceil$, $s = \lceil \log_2(1/\delta) \rceil$, and $N = sL$. Running a single uninterrupted trajectory of $N$ steps in $s$ blocks of length $L$ and keeping the best-residual candidate among $y_0, \dots, y_N$ (inclusive of the endpoint) achieves failure probability at most $2^{-s} \le \delta$ in $N = O((n/\varepsilon^2)\log(2/\delta))$ steps (this dependence on $\delta$ is tight as $n \to \infty$ for $A = \operatorname{diag}(2\varepsilon, 1, \dots, 1)$, $x = e_1$, where $\Pr(\text{failure}) = (1 - 4\varepsilon^2/(n - 1 + 4\varepsilon^2))^N$).
-For the \emph{last iterate} $y_T$ itself, Schliserman and Koren~\cite{schliserman2026last} (Corollary~2) recently established $\mathbb{E}[\norm{Ay_T - b}^2] \le 9\normF{A}^2\norm{x}^2/(T+1)$, which yields~\eqref{eq:criterion} with constant probability at $T = \lceil 18n/\varepsilon^2 \rceil$ without any logarithmic factor in $1/\varepsilon$ (our greedy construction gives a deterministic guarantee with leading constant one, and our adversarial construction establishes the matching order of growth).
+For the \emph{last iterate} $y_T$ itself, Derezi\'nski and Dong~\cite{derezinski2026kaczmarz} (June~2026) settled the optimal $O(1/\varepsilon_{\mathrm{sq}})$ worst-case last-iterate rate for randomized Kaczmarz, and Schliserman and Koren~\cite{schliserman2026last} (October~2026, Corollary~2) established $\mathbb{E}[\norm{Ay_T - b}^2] \le 9\normF{A}^2\norm{x}^2/(T+1)$, which yields~\eqref{eq:criterion} with constant probability at $T = \lceil 18n/\varepsilon^2 \rceil$ without any logarithmic factor in $1/\varepsilon$ (our greedy construction gives a deterministic guarantee with leading constant one, and our adversarial construction establishes the matching order of growth).
 It remains open whether a \emph{deterministic} projection rule using $o(n)$ row-residual evaluations and $o(n^2)$ arithmetic operations per step as $n \to \infty$, after $O(\operatorname{nnz}(A))$ preprocessing of $A$ independent of $b$ and $\varepsilon$, can achieve $O(n/\varepsilon^2)$ projections without the $\log(1/\varepsilon)$ factor.
 
 \bibliographystyle{plain}

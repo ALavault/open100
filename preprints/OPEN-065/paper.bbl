@@ -92,8 +92,9 @@ Michel Ledoux and Michel Talagrand.
 \bibitem{malek2026}
 Aafi~Khan Malek.
 \newblock A sharp bound for the largest of four to eight normalized sign tests.
-\newblock Hexagon preprint \texttt{hexagon:2612.02339v1},
-  \url{https://hexagonmath.org/}, 2026.
+\newblock Hexagon preprint
+  \href{https://hexagonmath.org/2612.02339v1}{\texttt{hexagon:2612.02339v1}},
+  2026.
 \newblock December 2026; exact optimality for all row counts and dimensions in
   $\{4,\dots,8\}$ with Lean~4 kernel check.
 

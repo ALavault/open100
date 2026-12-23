@@ -27,7 +27,9 @@
  * Build:
  *   gcc -O3 -Wall -Wextra -fopenmp sweep_connected_19.c -lgmp -o sweep_connected_19
  * Run:
- *   ./sweep_connected_19 [max_n]     (default max_n = 19)
+ *   ./sweep_connected_19 [max_n] [--check]   (default max_n = 19)
+ *   Pass --check to assert all Table 1 counts (total, canonical, non_sqfree=0,
+ *   and counterexample orbit counts) and exit nonzero on any discrepancy.
  */
 
 #include <gmp.h>
@@ -340,11 +342,10 @@ static void mpz_set_i128(mpz_t z, __int128 v) {
     } else {
         u = (__uint128_t)v;
     }
-    uint64_t hi = (uint64_t)(u >> 64);
-    uint64_t lo = (uint64_t)(u & 0xFFFFFFFFFFFFFFFFULL);
-    mpz_set_ui(z, hi);
-    mpz_mul_2exp(z, z, 64);
-    mpz_add_ui(z, z, lo);
+    uint64_t words[2];
+    words[0] = (uint64_t)(u & 0xFFFFFFFFFFFFFFFFULL);
+    words[1] = (uint64_t)(u >> 64);
+    mpz_import(z, 2, -1, sizeof(uint64_t), 0, 0, words);
     if (neg) mpz_neg(z, z);
 }
 
@@ -375,7 +376,9 @@ static void sturm_ws_clear(SturmWorkspace *ws) {
 
 /*
  * Tests exact squarefreeness and counts distinct real roots of p (of degree d)
- * over (-infty, +infty) (and checks all real roots are in (-infty, 0) when p[0] > 0).
+ * over (-infty, +infty). Nonpositivity of all real roots (and strict negativity
+ * of roots of W_hat) follows from the caller's check that all coefficients are
+ * nonnegative with W_hat[0] > 0.
  * Sets *is_sqfree and returns distinct real root count (valid when *is_sqfree == 1).
  */
 static int sturm_analyze(SturmWorkspace *ws, const __int128 coeffs[], int d, int *is_sqfree) {
@@ -521,8 +524,14 @@ typedef struct {
 static void gen_comps_rec(int rem, int depth, int cur[MAXN], Comp **list, size_t *cnt, size_t *cap) {
     if (rem == 0) {
         if (*cnt == *cap) {
-            *cap = (*cap == 0) ? 1024 : (*cap * 2);
-            *list = (Comp *)realloc(*list, (*cap) * sizeof(Comp));
+            size_t new_cap = (*cap == 0) ? 1024 : (*cap * 2);
+            Comp *tmp = (Comp *)realloc(*list, new_cap * sizeof(Comp));
+            if (!tmp) {
+                fprintf(stderr, "FATAL: out of memory allocating compositions\n");
+                exit(1);
+            }
+            *list = tmp;
+            *cap = new_cap;
         }
         (*list)[*cnt].l = depth;
         memcpy((*list)[*cnt].w, cur, depth * sizeof(int));
@@ -536,13 +545,43 @@ static void gen_comps_rec(int rem, int depth, int cur[MAXN], Comp **list, size_t
 }
 
 typedef struct {
+    uint64_t total_conn;
+    uint64_t canon_orbits;
+    uint64_t ce_count;
+} ExpectedRow;
+
+/* Expected exact Table 1 counts for 1 <= n <= 19 (all non_sqfree == 0). */
+static const ExpectedRow EXPECTED[MAXN + 1] = {
+    {0, 0, 0},
+    {1, 1, 0},
+    {2, 1, 0},
+    {4, 2, 0},
+    {9, 4, 0},
+    {20, 7, 0},
+    {46, 15, 0},
+    {105, 31, 0},
+    {242, 69, 0},
+    {557, 150, 0},
+    {1285, 341, 0},
+    {2964, 765, 0},
+    {6842, 1757, 0},
+    {15793, 4004, 0},
+    {36463, 9222, 0},
+    {84187, 21176, 0},
+    {194388, 48844, 0},
+    {448847, 112509, 1},
+    {1036426, 259677, 5},
+    {2393208, 598988, 8}
+};
+
+typedef struct {
     Shape s;
     int nu;
     int deg;
     int nreal;
 } Counterexample;
 
-static void sweep_size(int n) {
+static void sweep_size(int n, int check_mode) {
     Comp *comps = NULL;
     size_t ncomps = 0, cap = 0;
     int cur[MAXN];
@@ -669,17 +708,40 @@ static void sweep_size(int n) {
         printf("  nu=%d  deg(W_hat)=%d  real_roots=%d\n",
                ces[i].nu, ces[i].deg, ces[i].nreal);
     }
+    if (ce_count > 256) {
+        printf("     (truncated display at 256 of %llu counterexamples)\n",
+               (unsigned long long)ce_count);
+    }
+    if (check_mode) {
+        if (nonsqfree != 0 ||
+            total_conn != EXPECTED[n].total_conn ||
+            canon_orbits != EXPECTED[n].canon_orbits ||
+            ce_count != EXPECTED[n].ce_count) {
+            fprintf(stderr, "CHECK FAIL at n=%d: got total=%llu canon=%llu nonsqf=%llu ce=%llu\n",
+                    n,
+                    (unsigned long long)total_conn,
+                    (unsigned long long)canon_orbits,
+                    (unsigned long long)nonsqfree,
+                    (unsigned long long)ce_count);
+            exit(1);
+        }
+    }
     fflush(stdout);
     free(comps);
 }
 
 int main(int argc, char **argv) {
     int max_n = MAXN;
-    if (argc >= 2) {
-        max_n = atoi(argv[1]);
-        if (max_n < 1 || max_n > MAXN) {
-            fprintf(stderr, "Usage: %s [1..%d]\n", argv[0], MAXN);
-            return 1;
+    int check_mode = 0;
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "--check") == 0) {
+            check_mode = 1;
+        } else {
+            max_n = atoi(argv[i]);
+            if (max_n < 1 || max_n > MAXN) {
+                fprintf(stderr, "Usage: %s [1..%d] [--check]\n", argv[0], MAXN);
+                return 1;
+            }
         }
     }
 
@@ -687,12 +749,12 @@ int main(int argc, char **argv) {
     run_selftests();
 
     double t0 = omp_get_wtime();
-    printf("Running exact CRT + GMP Sturm sweep for 1 <= n <= %d (%d OpenMP threads)...\n",
-           max_n, omp_get_max_threads());
+    printf("Running exact CRT + GMP Sturm sweep for 1 <= n <= %d (%d OpenMP threads%s)...\n",
+           max_n, omp_get_max_threads(), check_mode ? ", --check" : "");
     for (int n = 1; n <= max_n; n++) {
-        sweep_size(n);
+        sweep_size(n, check_mode);
     }
     double t1 = omp_get_wtime();
-    printf("Done in %.2f s.\n", t1 - t0);
+    printf("Done in %.2f s.%s\n", t1 - t0, check_mode ? " [ALL TABLE 1 COUNTS VERIFIED]" : "");
     return 0;
 }

@@ -1,5 +1,13 @@
 \begin{thebibliography}{1}
 
+\bibitem{derezinski2026kaczmarz}
+Micha{\l} Derezi\'nski and Xiaoyu Dong.
+\newblock How {AI} settled the complexity of the oldest {SGD} algorithm.
+\newblock Preprint, June 2026,
+  \href{https://arxiv.org/abs/2606.29593}{arXiv:2606.29593}, 2026.
+\newblock Theorem~1.1 (optimal last-iterate convergence rate for randomized
+  Kaczmarz).
+
 \bibitem{schliserman2026last}
 Matan Schliserman and Tomer Koren.
 \newblock Near-optimal last-iterate convergence of {SGD} in the smooth

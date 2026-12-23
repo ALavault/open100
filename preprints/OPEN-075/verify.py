@@ -14,12 +14,16 @@ Ce script vérifie :
    - ||w(A, B) v||^2 > c^2 ||v||^2 pour un vecteur rationnel explicite v,
    - c^2 I_3 - (A^p B^q)^T (A^p B^q) > 0 par le critère de Sylvester,
    prouvant rigoureusement ||A^p B^q|| < c < ||w(A, B)||.
-3. Les bornes analytiques explicites de divergence (non-bornitude) et un contrôle
-   numérique haute précision (Fraction sur les matrices) sur le mot de Steinerberger
-   AABABA <= AAAABB ainsi que les comptes exacts de mots vrais/faux pour L = 3..16.
+3. Les bornes analytiques explicites de divergence (non-bornitude), un contrôle
+   numérique sur une paire SPD 3x3 fixée (matrices construites exactement en Fraction,
+   comparaison des normes par itération de puissance en virgule flottante) pour le mot
+   de Steinerberger AABABA <= AAAABB, ainsi que les comptes exacts de mots vrais/faux
+   pour L = 3..16.
 4. La validité numérique de la borne binomiale centrale et des constantes du Théorème 2.
 
-Usage : python3 -I verify.py
+Usage :
+  python3 -I problems/OPEN-075/verify.py   (archive Zenodo)
+  python3 -I preprints/OPEN-075/verify.py  (dépôt ALavault/open100)
 """
 
 from fractions import Fraction
@@ -490,7 +494,8 @@ def check_steinerberger_and_counts():
     steps = verify_left_peeling_proof(aababa)
     print(f"  AABABA <= AAAABB : vérifie (D), MIS = {mis_w}, réduit en {steps} épluchage(s) vers 3 blocs  [OK]")
 
-    # Test exact sur une paire SPD 3x3 aléatoire (vérification de la borne ||AABABA|| <= ||AAAABB||)
+    # Contrôle numérique sur une paire SPD 3x3 fixée (matrices exactes en Fraction,
+    # normes approchées par itération de puissance en virgule flottante)
     A = diag_3x3(Fraction(1), Fraction(1, 7), Fraction(1, 100))
     B = outer_plus_diag_3x3(Fraction(1, 50), Fraction(1, 1000))
     assert is_spd_3x3(A) and is_spd_3x3(B)
@@ -498,8 +503,7 @@ def check_steinerberger_and_counts():
     O = mat_mul(mat_pow(A, 4), mat_pow(B, 2))
     WtW = mat_mul(mat_transpose(W), W)
     OtO = mat_mul(mat_transpose(O), O)
-    # Vérifie que tr(WtW) < tr(OtO) et même ||O||^2 > ||W||^2 via Sylvester
-    # Trouve un c2 rationnel certifiant WtW < c2 I < OtO ? (plutôt ||W||^2 <= ||O||^2)
+    # Évaluation approchée de ||W|| et ||O|| par itération de puissance flottante
     WtW_fl = [[float(WtW[i][j]) for j in range(3)] for i in range(3)]
     OtO_fl = [[float(OtO[i][j]) for j in range(3)] for i in range(3)]
     def max_eig_approx(M):

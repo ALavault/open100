@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Verification deterministe et autonome pour OPEN-064 (Variance des distances).
 
-Usage:
-    python3 -I /home/alavault/open100/problems/OPEN-064/verify.py
+Usage (requires Python 3 and SciPy):
+    python3 -I problems/OPEN-064/verify.py   (from the Zenodo source archive)
+    python3 -I preprints/OPEN-064/verify.py  (from ALavault/open100)
 
 Utilise fractions.Fraction pour toutes les identites rationnelles et polynomiales,
 decimal.Decimal (precision 60) pour les constantes transcendantes et le temoin d=5,
@@ -407,11 +408,11 @@ def verify_theorem_2() -> None:
     e1_quad, _ = spi.quad(lambda s: 2.0 * 5.0 * s ** 4 * inner_5(s), rf, Rf, epsabs=1e-13, epsrel=1e-13)
     assert abs(e1_quad - float(E1_A5)) < 1e-12
 
-    print(f"  OK: Var(A_5(1/4, R)) - Var(B_5) = {diff_A5:.12e} < 0 (certifie 55+ chiffres)")
+    print(f"  OK: Var(A_5(1/4, R)) - Var(B_5) = {diff_A5:.12e} < 0 (60-digit working precision; strict sign certified in Lean 4)")
 
 
 # ---------------------------------------------------------------------------
-# Verification du Theoreme 3 (identite (13), Q <= 0, Rodrigues, hessienne)
+# Verification group 3: Theorems 3-4 (identity (13), Q <= 0, Rodrigues, Hessian)
 # ---------------------------------------------------------------------------
 
 def contra_norm(d: int, ell: int, t: float) -> float:
@@ -431,7 +432,7 @@ def contra_norm(d: int, ell: int, t: float) -> float:
 
 
 def verify_theorem_3() -> None:
-    print("[3/4] Verification du Theoreme 3 (identite, Schoenberg, hessienne)...")
+    print("[3/4] Verification des Theoremes 3-4 (stabilite locale, Schoenberg, hessienne)...")
     PI = pi_decimal()
 
     # 1. Verification exacte de l'identite (13) et de Q(nu) <= 0 sur une couronne en d = 3
@@ -545,11 +546,11 @@ def verify_theorem_3() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Verification du Theoreme 4 (asymptotique d -> inf et optimalite de L*)
+# Verification group 4: Theorem 5 (asymptotics d -> inf and optimality of L*)
 # ---------------------------------------------------------------------------
 
 def verify_theorem_4() -> None:
-    print("[4/4] Verification du Theoreme 4 (asymptotique d -> inf et couronne optimale)...")
+    print("[4/4] Verification du Theoreme 5 (asymptotique d -> inf et couronne optimale)...")
 
     # 1. Coefficients rationnels exacts de Stirling pour B_d
     def gamma_ratio_c1_c2(a: Fraction, b: Fraction) -> tuple[Fraction, Fraction]:
