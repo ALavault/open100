@@ -79,7 +79,7 @@ Lim and McCann \cite{lim2021} analyze power-law interactions connecting isodiame
 The distance variance functional exhibits an analogous mechanism: for $d \ge 5$, removing a small ball around the origin lowers the variance because the gain in $(\E\|X - Y\|_2)^2$ outweighs the increase in $\E\|X - Y\|_2^2$, while every spherical harmonic boundary mode of degree $\ell \ge 2$ has strictly positive second variation in every dimension $d \ge 2$.
 
 \paragraph{Priority and relation to prior work.}
-Eight days before version~1 of this preprint appeared on Zenodo (20~December~2026), ChatGPT and Ruoshui Liu \cite{liu2026} (deposited 12~December~2026, Zenodo publication date 13~December~2026, \texttt{doi:10.5281/zenodo.25130955}) published a prose solution to the full global minimization problem in every dimension $d \ge 1$: for $d \ge 3$ they reduce general measurable regions to concentric spherical shells by proving concavity of the radial distance potential in the \emph{squared radius} $u \mapsto p_{\mu_A}(\sqrt{u}\,e_1)$ \cite[Lemma~3.1, Proposition~3.2]{liu2026} together with a signed distance-energy comparison and endpoint potential matching, prove global optimality of the ball for $1 \le d \le 4$, show that the ball loses optimality for every $d \ge 5$, and prove uniqueness (up to translation and changes on null sets) of the minimizing spherical shell for all $d \ge 5$ via dimension-uniform derivative estimates ($d \ge 11$) and exact polynomial certificates ($5 \le d \le 10$) \cite[Theorem~1.1]{liu2026}.
+Deposited eight days before version~1 of this preprint appeared on Zenodo (20~December~2026), ChatGPT and Ruoshui Liu \cite{liu2026} (deposited 12~December~2026, Zenodo publication date 13~December~2026, \texttt{doi:10.5281/zenodo.25130955}) published a prose solution to the full global minimization problem in every dimension $d \ge 1$: for $d \ge 3$ they reduce general measurable regions to concentric spherical shells by proving concavity of the radial distance potential in the \emph{squared radius} $u \mapsto p_{\mu_A}(\sqrt{u}\,e_1)$ \cite[Lemma~3.1, Proposition~3.2]{liu2026} together with a signed distance-energy comparison and endpoint potential matching, prove global optimality of the ball for $1 \le d \le 4$, show that the ball loses optimality for every $d \ge 5$, and prove uniqueness (up to translation and changes on null sets) of the minimizing spherical shell for all $d \ge 5$ via dimension-uniform derivative estimates ($d \ge 11$) and exact polynomial certificates ($5 \le d \le 10$) \cite[Theorem~1.1]{liu2026}.
 Version~1 of the present work was carried out independently without knowledge of \cite{liu2026} (we have not independently refereed \cite{liu2026}, and we fully acknowledge its priority on the $d = 4 \leftrightarrow 5$ transition and global shell classification).
 Our paper complements \cite{liu2026} in four specific respects not treated there:
 (i)~machine-checked Lean~4 formalizations (\texttt{Open100.Open064} and the direct 5D Lebesgue-integral witness \texttt{Open100.Open064Bridge.annulus5\_beats\_unit\_ball}, packaged as \texttt{Open064.annulus5\_beats\_unit\_ball} in the standalone Palomar archive);
@@ -583,7 +583,7 @@ Since $\int \dd\nu = 0$, the constant $1$ integrates to $0$ and writing $\cos\ip
 where $\widehat{\nu}(\xi) := \int_{\R^d} e^{i\ip{\xi}{x}}\dd\nu(x)$.
 \end{proof}
 
-\subsection{Strict local \texorpdfstring{$L^1$}{L1} optimality for \texorpdfstring{$d \in \{2, 3, 4\}$}{d in \{2, 3, 4\}}}
+\subsection{Strict local \texorpdfstring{$L^1$}{L1} optimality modulo translations for \texorpdfstring{$d \in \{2, 3, 4\}$}{d in \{2, 3, 4\}}}
 
 For $d \in \{2, 3, 4\}$, we extend $D$ to measurable competitors with finite first moment by
 \[
@@ -868,6 +868,7 @@ All results in Sections~\ref{sec:d1}--\ref{sec:asymp} are proved in full mathema
   \item \textbf{Lean~4 formalization (\texttt{Open100.Open064}, Lean \texttt{v4.36.0} with Mathlib).}
   The module contains $83$ declarations ($59$ public theorems, $1$ private helper lemma, $23$ definitions), compiles with zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{axiom} declarations, and zero \texttt{native\_decide}, and depends solely on the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
   Table~\ref{tab:lean} summarizes the exact scope of the formal proofs relative to the prose proofs.
+  (Historical header comments inside \path{Open064.lean} at lines~32, 37, 1185, and~1229 retain an earlier four-theorem numbering---identifying the shape Hessian as Theorem~3 and the asymptotics as Theorem~4 rather than Theorems~\ref{thm:hessian} and~\ref{thm:asymp}---and are left unmodified so the file's SHA-256 stays locked to \texttt{Open064\_manifest.json}.)
   \item \textbf{Palomar 5D integral-bridge bundle (\texttt{Open064.annulus5\_beats\_unit\_ball}).}
   A standalone companion module (\texttt{Open100.Open064Bridge}, packaged as \texttt{Challenge.lean} and \texttt{Solution.lean} under Lean \texttt{v4.36.0} with Mathlib) proves directly from the 5D Lebesgue integral definition of $\Var(\Omega)$ on \texttt{EuclideanSpace} $\R$ (\texttt{Fin 5}) that $A_5(1/4, R)$ with $R = (1 + 4^{-5})^{1/5}$ satisfies $\mathrm{vol}(A_5(1/4, R)) = \mathrm{vol}(B_5(1))$ and $\Var(A_5(1/4, R)) < \Var(B_5(1))$.
   The proof uses volume-preserving slicing $\R^5 \simeq \R \times \R^4$, explicit Householder reflections, radial integration on $\R^4$, and the polynomial witness \texttt{witness\_A5\_lt\_B5}; \texttt{Solution.lean} compiles with zero \texttt{sorry}, zero \texttt{native\_decide}, and only the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The package includes \texttt{comparator.json} (\texttt{enable\_nanoda: true}), configured for kernel equivalence checking against \texttt{Challenge.lean}.
@@ -903,7 +904,7 @@ Lemma~\ref{lem:hypergeom}, integral formulas \eqref{eq:exact-1}--\eqref{eq:exact
 \addlinespace[3pt]
 Thms.~\ref{thm:local}--\ref{thm:hessian} &
 \texttt{translation\_mode\_identity} ($\ell = 1$, all $d \ge 2$), \texttt{ellipse\_hessian\_d2} ($d = 2, \ell = 2$) &
-Lemma~\ref{lem:schoenberg}, strict local $L^1$ optimality ($d \in \{2,3,4\}$), Funk--Hecke and Rodrigues derivation of \eqref{eq:hessian}--\eqref{eq:kappa} \\
+Lemma~\ref{lem:schoenberg}, strict local $L^1$ optimality among centered equal-volume sets ($d \in \{2,3,4\}$), Funk--Hecke and Rodrigues derivation of \eqref{eq:hessian}--\eqref{eq:kappa} \\
 \addlinespace[3pt]
 Thm.~\ref{thm:asymp} ($d \to \infty$) &
 \texttt{stirling\_coeffs\_exact}, \texttt{radial\_asymptotic\_algebra}, \texttt{Ffunc\_Icc\_eq\_}$\Psi$, \texttt{Ffunc\_translate}, \texttt{bathtub\_inequality} (inequality only), \texttt{hasDerivAt\_}$\Psi$, \texttt{exists\_unique\_L\_star} (bracketed in $[2, 3]$), $\Psi$\texttt{\_strict\_min\_at\_L\_star}, $\Psi$\texttt{\_at\_L\_star\_simplified} &
@@ -914,7 +915,7 @@ Full Stirling and spherical-moment $O(d^{-3})$ error bounds, bathtub equality ch
 
 \section{Open Questions}\label{sec:open}
 
-Following \cite{liu2026} (whose prose proof resolves the finite-dimensional global optimality of $B_d$ for $1 \le d \le 4$ and of a unique spherical shell $A_d(r_*(d), R_*(d))$ for every $d \ge 5$), two concrete directions remain open from the perspective of this work:
+Following \cite{liu2026} (whose prose proof resolves the finite-dimensional global optimality of $B_d$ for $1 \le d \le 4$ and of a unique spherical shell $A_d(r_*(d), R_*(d))$, up to translation and null sets, for every $d \ge 5$), two concrete directions remain open from the perspective of this work:
 \begin{enumerate}
   \item \textbf{High-dimensional convergence of finite-$d$ optimal shell radii.}
   Theorem~\ref{thm:asymp} identifies the optimal radial profile among fixed bounded measurable profiles in the limit $d \to \infty$ at order $d^{-2}$: the constructed annuli with radii $R_d^{\mathrm{prof}} = (1 - e^{-L^*})^{-1/d}$ and $r_d^{\mathrm{prof}} = R_d^{\mathrm{prof}} e^{-L^*/d}$ satisfy $-d\log(r_d^{\mathrm{prof}}/R_d^{\mathrm{prof}}) = L^*$ identically (so $\rho_d^{\mathrm{prof}} := r_d^{\mathrm{prof}}/R_d^{\mathrm{prof}}$ obeys $d(1 - \rho_d^{\mathrm{prof}}) \to L^*$ and $(\rho_d^{\mathrm{prof}})^d \to \alpha^* = e^{-L^*}$).
