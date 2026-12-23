@@ -1,5 +1,8 @@
 import Open100.Open012
 import Open100.Open012Ext
+import Open100.Open012ULC
+import Open100.Open012Natural
+import Open100.Open012Extensions
 import Open100.Open059
 import Open100.Open064
 import Open100.Open064Bridge

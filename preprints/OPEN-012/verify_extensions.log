@@ -1,0 +1,413 @@
+=== Open100.Open012Extensions Clean Verification Transcript ===
+mer. 23 déc 2026 11:35:25 UTC
+=== SHA256SUMS ===
+afc9ef7e157696f3c8813e6a231f084e86c34cb2a7dac720fbd658399673d435  Open100/Open012Extensions.lean
+83e91e786fc5552a943997dc5bfd526ae6acc6227f91624fb4a199e1649e0da5  Open100/Open012Extensions/Bridge3Row.lean
+0f8b21ab7c631fb6d0276c37489eecba3a453332809b4419d6de5fbc0861e974  Open100/Open012Extensions/CornerA1.lean
+03fb37b7476fe86ba3ab04146f2892e03c7fbbad0f3b97ab0442d05d6c09d84b  Open100/Open012Extensions/DrULC.lean
+a23aabd597857c7ef79ad478e617558e839e34c53bb67491665fd11de2923a99  Open100/Open012Extensions/RibbonWSULC.lean
+=== lake build Open100.Open012Extensions ===
+⚠ [6370/6547] Replayed Open100.Open012
+warning: Open100/Open012.lean: imports `Mathlib.Algebra.Polynomial.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012.lean: imports `Mathlib.Algebra.Polynomial.Splits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012.lean: imports `Mathlib.Algebra.Polynomial.Eval.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012.lean: imports `Mathlib.Data.Fintype.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012.lean:410:30: This simp argument is unused:
+  Nat.choose_zero_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [words, Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte, Nat.add_sub_cancel,
+    Nat.choose_zero_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:410:53: This simp argument is unused:
+  Nat.choose_zero_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [words, Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte, Nat.add_sub_cancel,
+    Nat.choose_zero_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:528:22: This simp argument is unused:
+  Nat.choose_one_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.choose_zero_succ, hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:709:38: This simp argument is unused:
+  List.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:715:38: This simp argument is unused:
+  List.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:735:72: This simp argument is unused:
+  add_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reflectFirstAux, count_false_map_not, count_true_map_not]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:936:24: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Open100/Open012.lean:974:24: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Open100/Open012.lean:1074:12: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Open100/Open012.lean:1028:37: This simp argument is unused:
+  j.isLt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f, hjp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1050:37: This simp argument is unused:
+  j.isLt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f, hjp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1121:38: This simp argument is unused:
+  List.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1164:23: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1184:27: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hi, hj, Prod.mk.injEq, true_and] at heq
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1184:38: This simp argument is unused:
+  Prod.mk.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hi, hj, ite_false, true_and] at heq
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1184:53: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hi, hj, ite_false, Prod.mk.injEq] at heq
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1203:27: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hi, hj] at hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1212:37: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hi, hj, ite_true] at hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1260:33: This simp argument is unused:
+  decide_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hr0, ite_true, ← hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1260:47: This simp argument is unused:
+  ite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hr0, decide_false, ← hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1312:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Open100/Open012.lean:1370:96: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hc, zero_mul, Nat.cast_zero, sub_zero, Nat.cast_mul, map_mul, pow_succ', pow_zero, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1401:50: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [show 2 - 1 = 1 by rfl, hc, zero_mul, Nat.cast_zero, sub_zero, Nat.cast_mul, map_mul, pow_succ',
+    pow_zero, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1422:15: This simp argument is unused:
+  Polynomial.coeff_X_mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1423:39: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_X_mul, Polynomial.coeff_X_pow, Polynomial.coeff_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1424:39: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_X_mul, Polynomial.coeff_X_pow, Polynomial.coeff_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1425:39: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_X_mul, Polynomial.coeff_X_pow, Polynomial.coeff_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1426:39: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_X_mul, Polynomial.coeff_X_pow, Polynomial.coeff_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1427:39: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_X_mul, Polynomial.coeff_X_pow, Polynomial.coeff_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1428:39: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_X_mul, Polynomial.coeff_X_pow, Polynomial.coeff_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1429:39: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_X_mul, Polynomial.coeff_X_pow, Polynomial.coeff_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1430:39: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_X_mul, Polynomial.coeff_X_pow, Polynomial.coeff_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1434:44: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hc1, hc2, Polynomial.coeff_X_mul, Polynomial.coeff_X_pow, Polynomial.coeff_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1449:66: This simp argument is unused:
+  eval_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_C, Polynomial.map_X,
+    derivative_add, derivative_mul, derivative_C, derivative_X, derivative_pow, eval_add, eval_mul, eval_pow, eval_C,
+    eval_X, eval_zero, zero_mul, zero_add, mul_one, Int.coe_castRingHom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1449:76: This simp argument is unused:
+  eval_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_C, Polynomial.map_X,
+    derivative_add, derivative_mul, derivative_C, derivative_X, derivative_pow, eval_add, eval_mul, eval_pow, eval_C,
+    eval_X, eval_one, zero_mul, zero_add, mul_one, Int.coe_castRingHom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1458:66: This simp argument is unused:
+  eval_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_C, Polynomial.map_X,
+    derivative_add, derivative_mul, derivative_C, derivative_X, derivative_pow, eval_add, eval_mul, eval_pow, eval_C,
+    eval_X, eval_zero, zero_mul, zero_add, mul_one, derivative_one, derivative_zero, Int.coe_castRingHom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1458:76: This simp argument is unused:
+  eval_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_C, Polynomial.map_X,
+    derivative_add, derivative_mul, derivative_C, derivative_X, derivative_pow, eval_add, eval_mul, eval_pow, eval_C,
+    eval_X, eval_one, zero_mul, zero_add, mul_one, derivative_one, derivative_zero, Int.coe_castRingHom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1459:33: This simp argument is unused:
+  derivative_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_C, Polynomial.map_X,
+    derivative_add, derivative_mul, derivative_C, derivative_X, derivative_pow, eval_add, eval_mul, eval_pow, eval_C,
+    eval_X, eval_one, eval_zero, zero_mul, zero_add, mul_one, derivative_zero, Int.coe_castRingHom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1459:49: This simp argument is unused:
+  derivative_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_C, Polynomial.map_X,
+    derivative_add, derivative_mul, derivative_C, derivative_X, derivative_pow, eval_add, eval_mul, eval_pow, eval_C,
+    eval_X, eval_one, eval_zero, zero_mul, zero_add, mul_one, derivative_one, Int.coe_castRingHom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1505:42: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [derivative_mul, derivative_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:1616:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Open100/Open012.lean:1667:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Open100/Open012.lean:1944:51: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Open100/Open012.lean:2003:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Open100/Open012.lean:2081:82: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fallFac, Nat.cast_one, Nat.sub_zero, Int.cast_pow, Int.cast_natCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:2423:37: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:2423:79: This simp argument is unused:
+  ← Finset.sum_sub_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mul_sum, Finset.sum_mul, ← Finset.sum_add_distrib]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Open100/Open012.lean:2668:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+info: Open100/Open012.lean:2973:0: 'Open100.Open012.turan_nonneg_of_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Open100/Open012.lean:2974:0: 'Open100.Open012.coeff_descentPoly_skew2Row' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Open100/Open012.lean:2975:0: 'Open100.Open012.descentPoly_15_9_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Open100/Open012.lean:2976:0: 'Open100.Open012.turan_15_9_7_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Open100/Open012.lean:2977:0: 'Open100.Open012.not_realRooted_15_9_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Open100/Open012.lean:2978:0: 'Open100.Open012.not_realRooted_ribbon' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Open100/Open012.lean:2979:0: 'Open100.Open012.not_realRooted_b2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Open100/Open012.lean:2980:0: 'Open100.Open012.not_realRooted_fixed_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6371/6547] Ran Open100.Open012:irArts
+warning: Open100/Open012.lean: imports `Mathlib.Algebra.Polynomial.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012.lean: imports `Mathlib.Algebra.Polynomial.Splits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012.lean: imports `Mathlib.Algebra.Polynomial.Eval.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012.lean: imports `Mathlib.Data.Fintype.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [6382/6547] Replayed Open100.Open012Natural.Formula
+info: Open100/Open012Natural/Formula.lean:66:0: 'Open100.Natural012.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6536/6547] Replayed Open100.Open012ULC
+info: Open100/Open012ULC.lean:265:0: 'Open100.ULC.strictULC_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Open100/Open012ULC.lean:266:0: 'Open100.ULC.strictULC_twoRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Open100/Open012ULC.lean:310:0: 'Open100.ULC.strictULC_intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6540/6547] Built Open100.Open012Extensions.CornerA1 (4.7s)
+warning: Open100/Open012Extensions/CornerA1.lean: imports `Mathlib.Analysis.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012Extensions/CornerA1.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Rolle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012Extensions/CornerA1.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6541/6547] Ran Open100.Open012Extensions.CornerA1:irArts
+warning: Open100/Open012Extensions/CornerA1.lean: imports `Mathlib.Analysis.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012Extensions/CornerA1.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Rolle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Open100/Open012Extensions/CornerA1.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [6542/6547] Built Open100.Open012Extensions.DrULC (5.3s)
+✔ [6544/6547] Built Open100.Open012Extensions.RibbonWSULC (14s)
+Build completed successfully (6547 jobs).
+=== Independent #print axioms check (12 headline theorems) ===
+'Open100.Open012Extensions.prop_corner_a1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open100.Open012Extensions.ordinary_corner_a1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open100.Open012Extensions.natural_corner_a1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open100.Open012Extensions.DrULC.drPoly_one_eq_W3Formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open100.Open012Extensions.DrULC.strictULC_drReduced_intrinsic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Open100.Open012Extensions.descentPoly_ribbonS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open100.Open012Extensions.strictULC_ribbonS_quot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open100.Open012Extensions.strictULC_wsQuot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open100.Open012Extensions.descentPoly_skew3Row_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open100.Open012Extensions.not_realRooted_skew3Row_17_17_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open100.Open012Extensions.not_realRooted_skew3Row_7_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open100.Open012Extensions.not_realRooted_skew3Row_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1415 @@
+{
+  "total_declarations": 14,
+  "num_theorems": 12,
+  "num_structures": 0,
+  "num_public_theorems": 12,
+  "num_private_theorems": 0,
+  "num_inductives": 0,
+  "num_defs": 2,
+  "num_axioms_decl": 0,
+  "nonstandard_axioms": [],
+  "module": "Open100.Open012ULC",
+  "manifest_schema": 2,
+  "lean_version": "4.36.0",
+  "extractor_version": "lean2tex_extract-v2",
+  "declarations": [
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "\u2200 (A x y z u : \u2124),\n  0 < A \u2192\n    0 < x \u2192\n      1 \u2264 y \u2192\n        0 \u2264 z \u2192\n          0 < u \u2192 A - x * y \u2264 2 * x \u2192 (u * A - z) * (u * (x * y) + z) \u2264 u ^ 2 * A * x * (y + 1)",
+      "start_line": 3,
+      "short_name": "Open100.ULC.gap",
+      "prop_hypotheses": [
+        "0 < A",
+        "0 < x",
+        "1 \u2264 y",
+        "0 \u2264 z",
+        "0 < u",
+        "A - x * y \u2264 2 * x"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.ULC.gap",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 27,
+      "decl_line": 3,
+      "conclusion_head": "LE.le",
+      "conclusion_consts": [
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "Int",
+        "Int.instAdd",
+        "Int.instLEInt",
+        "Int.instMonoid",
+        "Int.instMul",
+        "Int.instSub",
+        "LE.le",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "OfNat.ofNat",
+        "instHAdd",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "(u * A - z) * (u * (x * y) + z) \u2264 u ^ 2 * A * x * (y + 1)",
+      "binders": [
+        {
+          "type": "\u2124",
+          "name": "A",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2124",
+          "name": "x",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2124",
+          "name": "y",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2124",
+          "name": "z",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2124",
+          "name": "u",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 < A",
+          "name": "ha",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 < x",
+          "name": "hx",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 \u2264 y",
+          "name": "hy",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 \u2264 z",
+          "name": "hz",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 < u",
+          "name": "hu",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "A - x * y \u2264 2 * x",
+          "name": "hs",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (p q k : \u2115) \u21a6 \u2191(p.choose k) * \u2191(q.choose k)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "\u2115 \u2192 \u2115 \u2192 \u2115 \u2192 \u2124",
+      "start_line": 31,
+      "short_name": "Open100.ULC.pair",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.ULC.pair",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 31,
+      "decl_line": 31,
+      "conclusion_head": "Int",
+      "conclusion_consts": [
+        "Int"
+      ],
+      "conclusion": "\u2124",
+      "binders": [
+        {
+          "type": "\u2115",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": []
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "Open100.ULC.pair"
+      ],
+      "type": "\u2200 (p q k : \u2115),\n  Open100.ULC.pair p q (k + 1) * (\u2191k + 1) ^ 2 = Open100.ULC.pair p q k * (\u2191p - \u2191k) * (\u2191q - \u2191k)",
+      "start_line": 32,
+      "short_name": "Open100.ULC.pair_next",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "Open100.ULC.pair"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.ULC.pair_next",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 46,
+      "decl_line": 32,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "Int",
+        "Int.instAdd",
+        "Int.instMonoid",
+        "Int.instMul",
+        "Int.instSub",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.cast",
+        "OfNat.ofNat",
+        "Open100.ULC.pair",
+        "instAddNat",
+        "instHAdd",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instNatCastInt",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.ULC.pair p q (k + 1) * (\u2191k + 1) ^ 2 = Open100.ULC.pair p q k * (\u2191p - \u2191k) * (\u2191q - \u2191k)",
+      "binders": [
+        {
+          "type": "\u2115",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "Open100.ULC.pair"
+      ],
+      "type": "\u2200 (p q h s k : \u2115),\n  h < p \u2192 p \u2264 q \u2192 h + s = p + q \u2192 1 \u2264 k \u2192 k \u2264 p \u2192 Open100.ULC.pair h s k < Open100.ULC.pair p q k",
+      "start_line": 47,
+      "short_name": "Open100.ULC.pair_gt",
+      "prop_hypotheses": [
+        "h < p",
+        "p \u2264 q",
+        "h + s = p + q",
+        "1 \u2264 k",
+        "k \u2264 p"
+      ],
+      "proof_deps": [
+        "Open100.ULC.pair",
+        "Open100.ULC.pair_next"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.ULC.pair_gt",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 95,
+      "decl_line": 47,
+      "conclusion_head": "LT.lt",
+      "conclusion_consts": [
+        "Int",
+        "Int.instLTInt",
+        "LT.lt",
+        "Open100.ULC.pair"
+      ],
+      "conclusion": "Open100.ULC.pair h s k < Open100.ULC.pair p q k",
+      "binders": [
+        {
+          "type": "\u2115",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "h",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "s",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "h < p",
+          "name": "hp",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "p \u2264 q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "h + s = p + q",
+          "name": "hs",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 \u2264 k",
+          "name": "hk",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "k \u2264 p",
+          "name": "hle",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "\u2200 (A x y z u l r k : \u2124),\n  0 < A \u2192\n    0 < x \u2192\n      1 \u2264 y \u2192\n        0 \u2264 z \u2192\n          0 < u \u2192\n            A - x * y \u2264 2 * x \u2192\n              l * (x + 1) * (y + 1) * A \u2264 k ^ 2 * (u * A - z) \u2192\n                r * (k + 1) ^ 2 = u * (x * y) + z \u2192\n                  l * r * (x + 1) * (k + 1) ^ 2 \u2264 k ^ 2 * u ^ 2 * x",
+      "start_line": 100,
+      "short_name": "Open100.ULC.transfer",
+      "prop_hypotheses": [
+        "0 < A",
+        "0 < x",
+        "1 \u2264 y",
+        "0 \u2264 z",
+        "0 < u",
+        "A - x * y \u2264 2 * x",
+        "l * (x + 1) * (y + 1) * A \u2264 k ^ 2 * (u * A - z)",
+        "r * (k + 1) ^ 2 = u * (x * y) + z"
+      ],
+      "proof_deps": [
+        "Open100.ULC.gap"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.ULC.transfer",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 115,
+      "doc": "Eliminate the auxiliary variables in the adjacent-coefficient bound.",
+      "decl_line": 101,
+      "conclusion_head": "LE.le",
+      "conclusion_consts": [
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HPow.hPow",
+        "Int",
+        "Int.instAdd",
+        "Int.instLEInt",
+        "Int.instMonoid",
+        "Int.instMul",
+        "LE.le",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "OfNat.ofNat",
+        "instHAdd",
+        "instHMul",
+        "instHPow",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "l * r * (x + 1) * (k + 1) ^ 2 \u2264 k ^ 2 * u ^ 2 * x",
+      "binders": [
+        {
+          "type": "\u2124",
+          "name": "A",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2124",
+          "name": "x",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2124",
+          "name": "y",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2124",
+          "name": "z",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2124",
+          "name": "u",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2124",
+          "name": "l",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2124",
+          "name": "r",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2124",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 < A",
+          "name": "ha",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 < x",
+          "name": "hx",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 \u2264 y",
+          "name": "hy",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 \u2264 z",
+          "name": "hz",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 < u",
+          "name": "hu",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "A - x * y \u2264 2 * x",
+          "name": "hs",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "l * (x + 1) * (y + 1) * A \u2264 k ^ 2 * (u * A - z)",
+          "name": "hl",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "r * (k + 1) ^ 2 = u * (x * y) + z",
+          "name": "hr",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "\u2200 (x u l r k : \u2124),\n  0 < x \u2192\n    0 < u \u2192\n      2 \u2264 k \u2192\n        l * r * (x + 1) * (k + 1) ^ 2 \u2264 k ^ 2 * u ^ 2 * x \u2192\n          u ^ 2 * k * x > l * r * (k + 1) * (x + 1) \u2227 u ^ 2 * (k - 1) * x > l * r * k * (x + 1)",
+      "start_line": 117,
+      "short_name": "Open100.ULC.both",
+      "prop_hypotheses": [
+        "0 < x",
+        "0 < u",
+        "2 \u2264 k",
+        "l * r * (x + 1) * (k + 1) ^ 2 \u2264 k ^ 2 * u ^ 2 * x"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.ULC.both",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 134,
+      "doc": "The same coefficient bound implies both normalizations.",
+      "decl_line": 118,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "GT.gt",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "Int",
+        "Int.instAdd",
+        "Int.instLTInt",
+        "Int.instMonoid",
+        "Int.instMul",
+        "Int.instSub",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "OfNat.ofNat",
+        "instHAdd",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "u ^ 2 * k * x > l * r * (k + 1) * (x + 1) \u2227 u ^ 2 * (k - 1) * x > l * r * k * (x + 1)",
+      "binders": [
+        {
+          "type": "\u2124",
+          "name": "x",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2124",
+          "name": "u",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2124",
+          "name": "l",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2124",
+          "name": "r",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2124",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 < x",
+          "name": "hx",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 < u",
+          "name": "hu",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "2 \u2264 k",
+          "name": "hk",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "l * r * (x + 1) * (k + 1) ^ 2 \u2264 k ^ 2 * u ^ 2 * x",
+          "name": "h",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (p q h s k : \u2115) \u21a6 Open100.ULC.pair p q k - Open100.ULC.pair h s k",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "\u2115 \u2192 \u2115 \u2192 \u2115 \u2192 \u2115 \u2192 \u2115 \u2192 \u2124",
+      "start_line": 139,
+      "short_name": "Open100.ULC.w",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "Open100.ULC.pair"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.ULC.w",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 139,
+      "decl_line": 139,
+      "conclusion_head": "Int",
+      "conclusion_consts": [
+        "Int"
+      ],
+      "conclusion": "\u2124",
+      "binders": [
+        {
+          "type": "\u2115",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "h",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "s",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": []
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "Open100.ULC.pair"
+      ],
+      "type": "\u2200 (p q k : \u2115),\n  1 \u2264 k \u2192\n    Open100.ULC.pair p q (k - 1) * (\u2191p - \u2191k + 1) * (\u2191q - \u2191k + 1) = Open100.ULC.pair p q k * \u2191k ^ 2",
+      "start_line": 141,
+      "short_name": "Open100.ULC.prev",
+      "prop_hypotheses": [
+        "1 \u2264 k"
+      ],
+      "proof_deps": [
+        "Open100.ULC.pair",
+        "Open100.ULC.pair_next"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.ULC.prev",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 147,
+      "decl_line": 141,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "Int",
+        "Int.instAdd",
+        "Int.instMonoid",
+        "Int.instMul",
+        "Int.instSub",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.cast",
+        "OfNat.ofNat",
+        "Open100.ULC.pair",
+        "instHAdd",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instNatCastInt",
+        "instOfNat",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.ULC.pair p q (k - 1) * (\u2191p - \u2191k + 1) * (\u2191q - \u2191k + 1) = Open100.ULC.pair p q k * \u2191k ^ 2",
+      "binders": [
+        {
+          "type": "\u2115",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 \u2264 k",
+          "name": "hk",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "Open100.ULC.w"
+      ],
+      "type": "\u2200 (p q h s k : \u2115),\n  h < p \u2192\n    p \u2264 q \u2192\n      h + s = p + q \u2192\n        2 \u2264 k \u2192\n          k < p \u2192\n            Open100.ULC.w p q h s k ^ 2 * \u2191k * (\u2191p - \u2191k) >\n                Open100.ULC.w p q h s (k - 1) * Open100.ULC.w p q h s (k + 1) * (\u2191k + 1) *\n                  (\u2191p - \u2191k + 1) \u2227\n              Open100.ULC.w p q h s k ^ 2 * (\u2191k - 1) * (\u2191p - \u2191k) >\n                Open100.ULC.w p q h s (k - 1) * Open100.ULC.w p q h s (k + 1) * \u2191k * (\u2191p - \u2191k + 1)",
+      "start_line": 150,
+      "short_name": "Open100.ULC.interior",
+      "prop_hypotheses": [
+        "h < p",
+        "p \u2264 q",
+        "h + s = p + q",
+        "2 \u2264 k",
+        "k < p"
+      ],
+      "proof_deps": [
+        "Open100.ULC.both",
+        "Open100.ULC.pair",
+        "Open100.ULC.pair_gt",
+        "Open100.ULC.pair_next",
+        "Open100.ULC.prev",
+        "Open100.ULC.transfer",
+        "Open100.ULC.w"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.ULC.interior",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 207,
+      "decl_line": 150,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "GT.gt",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "Int",
+        "Int.instAdd",
+        "Int.instLTInt",
+        "Int.instMonoid",
+        "Int.instMul",
+        "Int.instSub",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.cast",
+        "OfNat.ofNat",
+        "Open100.ULC.w",
+        "instAddNat",
+        "instHAdd",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instNatCastInt",
+        "instOfNat",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.ULC.w p q h s k ^ 2 * \u2191k * (\u2191p - \u2191k) >\n    Open100.ULC.w p q h s (k - 1) * Open100.ULC.w p q h s (k + 1) * (\u2191k + 1) * (\u2191p - \u2191k + 1) \u2227\n  Open100.ULC.w p q h s k ^ 2 * (\u2191k - 1) * (\u2191p - \u2191k) >\n    Open100.ULC.w p q h s (k - 1) * Open100.ULC.w p q h s (k + 1) * \u2191k * (\u2191p - \u2191k + 1)",
+      "binders": [
+        {
+          "type": "\u2115",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "h",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "s",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "h < p",
+          "name": "hp",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "p \u2264 q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "h + s = p + q",
+          "name": "hs",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "2 \u2264 k",
+          "name": "hk",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "k < p",
+          "name": "hle",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "Open100.ULC.w"
+      ],
+      "type": "\u2200 (p q h s : \u2115),\n  h < p \u2192\n    p \u2264 q \u2192\n      h + s = p + q \u2192\n        \u2200 (F G : Polynomial \u2124),\n          (\u2200 (k : \u2115), F.coeff k = Open100.ULC.w p q h s k) \u2192\n            F = Polynomial.X * G \u2192\n              Open100.Open012Ext.StrictULC F p \u2227 Open100.Open012Ext.StrictULC G (p - 1)",
+      "start_line": 216,
+      "short_name": "Open100.ULC.ordered",
+      "prop_hypotheses": [
+        "h < p",
+        "p \u2264 q",
+        "h + s = p + q",
+        "\u2200 (k : \u2115), F.coeff k = Open100.ULC.w p q h s k",
+        "F = Polynomial.X * G"
+      ],
+      "proof_deps": [
+        "Open100.ULC.interior",
+        "Open100.ULC.pair",
+        "Open100.ULC.pair_gt",
+        "Open100.ULC.w"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.ULC.ordered",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 240,
+      "decl_line": 216,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "HSub.hSub",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open012Ext.StrictULC",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open012Ext.StrictULC F p \u2227 Open100.Open012Ext.StrictULC G (p - 1)",
+      "binders": [
+        {
+          "type": "\u2115",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "h",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "s",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "h < p",
+          "name": "hp",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "p \u2264 q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "h + s = p + q",
+          "name": "hs",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Polynomial \u2124",
+          "name": "F",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "Polynomial \u2124",
+          "name": "G",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2200 (k : \u2115), F.coeff k = Open100.ULC.w p q h s k",
+          "name": "hf",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "F = Polynomial.X * G",
+          "name": "hg",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "\u2200 (a b c : \u2115),\n  1 \u2264 b \u2192\n    \u2200 (P : Polynomial \u2124),\n      Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c) = Polynomial.X * P \u2192\n        Open100.Open012Ext.StrictULC (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c))\n            (min (a + b) (b + c)) \u2227\n          Open100.Open012Ext.StrictULC P (min (a + b) (b + c) - 1)",
+      "start_line": 242,
+      "short_name": "Open100.ULC.strictULC_twoRow",
+      "prop_hypotheses": [
+        "1 \u2264 b",
+        "Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c) = Polynomial.X * P"
+      ],
+      "proof_deps": [
+        "Open100.ULC.ordered",
+        "Open100.ULC.pair",
+        "Open100.ULC.w"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.ULC.strictULC_twoRow",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 257,
+      "doc": "All positive overlaps, including the reduced polynomial for any exact quotient.",
+      "decl_line": 243,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "HAdd.hAdd",
+        "HSub.hSub",
+        "Min.min",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "Open100.Open012Ext.StrictULC",
+        "instAddNat",
+        "instHAdd",
+        "instHSub",
+        "instMinNat",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open012Ext.StrictULC (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c))\n    (min (a + b) (b + c)) \u2227\n  Open100.Open012Ext.StrictULC P (min (a + b) (b + c) - 1)",
+      "binders": [
+        {
+          "type": "\u2115",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 \u2264 b",
+          "name": "hb",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Polynomial \u2124",
+          "name": "P",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c) = Polynomial.X * P",
+          "name": "hP",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "\u2200 (a b c : \u2115),\n  1 \u2264 b \u2192\n    Open100.Open012Ext.StrictULC (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c))\n        (min (a + b) (b + c)) \u2227\n      Open100.Open012Ext.StrictULC (Open100.Open012Ext.skew2RowQuot a b c) (min (a + b) (b + c) - 1)",
+      "start_line": 259,
+      "short_name": "Open100.ULC.strictULC_all",
+      "prop_hypotheses": [
+        "1 \u2264 b"
+      ],
+      "proof_deps": [
+        "Open100.ULC.strictULC_twoRow"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.ULC.strictULC_all",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 263,
+      "doc": "Strict ULC at both normalizations directly from the shape parameters.",
+      "decl_line": 260,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "HAdd.hAdd",
+        "HSub.hSub",
+        "Min.min",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "Open100.Open012Ext.StrictULC",
+        "Open100.Open012Ext.skew2RowQuot",
+        "instAddNat",
+        "instHAdd",
+        "instHSub",
+        "instMinNat",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open012Ext.StrictULC (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c))\n    (min (a + b) (b + c)) \u2227\n  Open100.Open012Ext.StrictULC (Open100.Open012Ext.skew2RowQuot a b c) (min (a + b) (b + c) - 1)",
+      "binders": [
+        {
+          "type": "\u2115",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 \u2264 b",
+          "name": "hb",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "\u2200 (a b c : \u2115),\n  1 \u2264 b \u2192\n    (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c)).natDegree = min (a + b) (b + c) \u2227\n      (Open100.Open012Ext.skew2RowQuot a b c).natDegree = min (a + b) (b + c) - 1",
+      "start_line": 272,
+      "short_name": "Open100.ULC.degrees",
+      "prop_hypotheses": [
+        "1 \u2264 b"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.ULC.degrees",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 301,
+      "doc": "Both degrees in the two-row strict ULC theorem are exact.",
+      "decl_line": 273,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "Eq",
+        "HAdd.hAdd",
+        "HSub.hSub",
+        "Int",
+        "Int.instSemiring",
+        "Min.min",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "Open100.Open012Ext.skew2RowQuot",
+        "Polynomial.natDegree",
+        "instAddNat",
+        "instHAdd",
+        "instHSub",
+        "instMinNat",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "(Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c)).natDegree = min (a + b) (b + c) \u2227\n  (Open100.Open012Ext.skew2RowQuot a b c).natDegree = min (a + b) (b + c) - 1",
+      "binders": [
+        {
+          "type": "\u2115",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 \u2264 b",
+          "name": "hb",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "\u2200 (a b c : \u2115),\n  1 \u2264 b \u2192\n    Open100.Open012Ext.StrictULC (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c))\n        (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c)).natDegree \u2227\n      Open100.Open012Ext.StrictULC (Open100.Open012Ext.skew2RowQuot a b c)\n        (Open100.Open012Ext.skew2RowQuot a b c).natDegree",
+      "start_line": 303,
+      "short_name": "Open100.ULC.strictULC_intrinsic",
+      "prop_hypotheses": [
+        "1 \u2264 b"
+      ],
+      "proof_deps": [
+        "Open100.ULC.degrees",
+        "Open100.ULC.strictULC_all"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.ULC.strictULC_intrinsic",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 308,
+      "doc": "Strict ultra-log-concavity with the intrinsic degrees, for every positive overlap.",
+      "decl_line": 304,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "Int",
+        "Int.instSemiring",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "Open100.Open012Ext.StrictULC",
+        "Open100.Open012Ext.skew2RowQuot",
+        "Polynomial.natDegree"
+      ],
+      "conclusion": "Open100.Open012Ext.StrictULC (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c))\n    (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c)).natDegree \u2227\n  Open100.Open012Ext.StrictULC (Open100.Open012Ext.skew2RowQuot a b c)\n    (Open100.Open012Ext.skew2RowQuot a b c).natDegree",
+      "binders": [
+        {
+          "type": "\u2115",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "\u2115",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 \u2264 b",
+          "name": "hb",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "any_sorry": false,
+  "all_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_sha256": "822812d55d7476ba53da59e2d264f74e97c4a50da3f45367cb39274b7b6c59b6",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+}

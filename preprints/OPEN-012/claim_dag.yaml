@@ -1,0 +1,723 @@
+# Claim-Evidence DAG (V2 Refactored — Kernel-First) for OPEN-012
+# Verified by: python3 -I lean/tools/lean2tex.py --verify-dag submissions/OPEN-012/claim_dag.yaml
+problem_id: OPEN-012
+paper: submissions/OPEN-012/paper/paper.tex
+bib: submissions/OPEN-012/paper/references.bib
+verification_map_label: tab:lean
+manifests:
+  - path: lean/generated/Open012/Open012_manifest.json
+    sha256: f97858e79545a453bc8002ddbe4266c9d85b39dabf3c372212f206b69dd77316
+  - path: lean/generated/Open012Ext/Open012Ext_manifest.json
+    sha256: 05a02ee148d0223ce42ed6d8a90339a89de883039eb13d73cb2c853df09a0efe
+  - path: lean/generated/Open012ULC/Open012ULC_manifest.json
+    sha256: aab5d212a19c58f4fa7a03f2063f9aad332cb03e09df87c1a115d92612e44503
+
+external_lean_allowlist:
+  - module: Open100.Open012Natural
+    reason: "Refactored 69-file Jacobi/GraeffeKurtz hierarchy verified by verify.sh (64 theorem axiom checks + frozen/sources SHA-256) and conservatively classified EXTERNAL in claim_dag"
+    verify_log: submissions/OPEN-012/verify_lst52.log
+    verify_log_sha256: f0c1793e68263e776c3bce7ce16eb51794415e8bbda6e55e4c77b1362720addf
+  - module: Open100.Open012Extensions
+    reason: "4 SYT-linked algebraic & bridge Lean 4 modules (CornerA1, DrULC, RibbonWSULC, Bridge3Row) verified by lake build + 12-theorem axiom check"
+    verify_log: submissions/OPEN-012/verify_extensions.log
+    verify_log_sha256: 16143302615b19d0c15265df59a5865efb0b20847a237e9df11665aa5a74a9b7
+
+narrative_contracts:
+  - id: NC_nat_not_global_min
+    zones: [abstract, intro, conclusion]
+    invariance_qualifiers:
+      - ["25.*89"]
+      - ["remains open"]
+    forbidden_stronger_terms:
+      - "89 is (?:the )?(?:globally )?minimal (?:across|over) all"
+      - "n_\\*\\s*=\\s*89\\s*(?:is|has been) (?:proved|established)"
+      - "natural descents first fail at 89 cells"
+      - "N_\\{\\(p\\+c-a"
+  - id: NC_nat_spectrum_qualifiers
+    zones: [abstract]
+    invariance_qualifiers:
+      - ["translation"]
+      - ["half-turn", "rotation"]
+      - ["natural", "ordinary"]
+      - ["Podoliako"]
+      - ["Alexandersson"]
+  - id: NC_natural_theorem_statements
+    zones: [all]
+    invariance_qualifiers:
+      - 'degree \$b - 1\$ when \$a = c = 0\$ \(Narayana numbers\) and degree \$b\$ when \$\\max\(a, c\) > 0\$'
+      - 'Among integers \$0 \\le c \\le 17\$, there exists an overlap \$b \\ge 1\$ for which \$N_\{\(3\+b\+c,\\, 3\+b\)/\(3\)\}\$ is not real-rooted if and only if \$c = 17\$'
+      - 'every integer \$p \\ge t\$, the shape \$\(p \+ c,\\, p\)/\(a\)\$ \(with overlap \$b = p - a\$ and size \$2p \+ c - a\$\)'
+      - 'There exists a skew shape \(connected or disconnected\) with at most three nonempty rows and \$n\$ cells whose natural descent polynomial \$N_D\$ is not real-rooted if and only if \$n = 89\$ or \$n \\ge 91\$'
+
+prior_art:
+  - bib_key: podoliako2026
+  - bib_key: alexandersson2026
+  - bib_key: alexandersson_jal2024
+  - bib_key: chan_pak2024
+  - bib_key: branden2004
+  - bib_key: cyz2018
+  - bib_key: ferroni_morales_panova2026
+  - bib_key: krattenthaler2015
+  - bib_key: kurtz1992
+  - bib_key: stanley1986
+
+nodes:
+  # ---------- Literature nodes ----------
+  - id: lit_wagner1992
+    kind: literature
+    bib_key: wagner1992
+    relation: foundation
+    summary: "Wagner (1992, Thm. 0.2): Hadamard-product preservation of real-rootedness"
+
+  - id: lit_brenti1989
+    kind: literature
+    bib_key: brenti1989
+    relation: foundation
+    summary: "Brenti (1989, Thm. 5.3.2 & Conj. 1.1): straight-shape real-rootedness and poset log-concavity"
+
+  - id: lit_stanley1986
+    kind: literature
+    bib_key: stanley1986
+    relation: foundation
+    summary: "Stanley (1986): order polytopes O(P) and their h*-polynomials"
+
+  - id: lit_shohat1937
+    kind: literature
+    bib_key: shohat1937
+    relation: foundation
+    summary: "Shohat (1937): quasi-orthogonality sign-change bound"
+
+  - id: lit_bdz2004
+    kind: literature
+    bib_key: bdz2004
+    relation: foundation
+    summary: "Brezinski-Driver-Redivo-Zaglia (2004): quasi-orthogonal polynomials"
+
+  - id: lit_joulak2005
+    kind: literature
+    bib_key: joulak2005
+    relation: foundation
+    summary: "Joulak (2005): quasi-orthogonal and associated polynomials"
+
+  - id: lit_driver2016
+    kind: literature
+    bib_key: driver2016
+    relation: foundation
+    summary: "Driver-Jordaan (2016): zeros of quasi-orthogonal Jacobi polynomials"
+
+  - id: lit_cyz2018
+    kind: literature
+    bib_key: cyz2018
+    relation: prior_art
+    summary: "Chen-Yang-Zhang (2018, Thm. 4.4 & Cor. 4.5): prior proof of real-rootedness for a=1 natural N_{(q+1,p)/(1)}"
+
+  - id: lit_branden2004
+    kind: literature
+    bib_key: branden2004
+    relation: prior_art
+    summary: "Branden (2004, Thm. 1): P_{m,n} (= 2-row ribbons) and Bessel J_0 scaling limit"
+
+  - id: lit_podoliako2026
+    kind: literature
+    bib_key: podoliako2026
+    relation: prior_art
+    summary: "Podoliako (19 Dec 2026 v1-v2, 22 Dec v3): priority on 17-cell ordinary CE (15,8)/(6), n<=17 connected minimality, 2/3-row and natural scans"
+
+  - id: lit_alexandersson2026
+    kind: literature
+    bib_key: alexandersson2026
+    relation: prior_art
+    summary: "Alexandersson (21 Dec 2026, arXiv:2612.34774v1): 89-cell natural CE (51,44)/(6) (Thm. 1.1) and classical 2-row formulas (Prop. 2.1)"
+
+  - id: lit_alexandersson_jal2024
+    kind: literature
+    bib_key: alexandersson_jal2024
+    relation: prior_art
+    summary: "Alexandersson-Jal (arXiv:2410.00127v3, Cor. 4.1 & 5.8): weak intrinsic ULC for width-2 natural P-Eulerian polynomials (subsumes weak 2-row N_D ULC)"
+
+  - id: lit_chan_pak2024
+    kind: literature
+    bib_key: chan_pak2024
+    relation: prior_art
+    summary: "Chan-Pak (arXiv:2407.19608v2, Thm. 1.3): equality cases of Stanley-Yan matroid inequality (with AJ24 implies strict 2-row N_D ULC)"
+
+  - id: lit_braun_jal2026
+    kind: literature
+    bib_key: braun_jal2026
+    relation: foundation
+    summary: "Braun-Jal (arXiv:2607.00922): h*-real-rootedness for width-2 generalized snake posets"
+
+  - id: lit_ferroni2022
+    kind: literature
+    bib_key: ferroni2022
+    relation: foundation
+    summary: "Ferroni (2022, Cor. 4.1): h*-real-rootedness of straight hooks"
+
+  - id: lit_fmp2026
+    kind: literature
+    bib_key: ferroni_morales_panova2026
+    relation: foundation
+    summary: "Ferroni-Morales-Panova (2026): Question 8.1 and Kreweras determinant Eq. (2.4)"
+
+  - id: lit_krattenthaler2015
+    kind: literature
+    bib_key: krattenthaler2015
+    relation: foundation
+    summary: "Krattenthaler (2015, Thm. 10.14.1) & Krattenthaler-Mohanty (1993): classical 2-row lattice path formulas"
+
+  - id: lit_kurtz1992
+    kind: literature
+    bib_key: kurtz1992
+    relation: foundation
+    summary: "Kurtz (1992): sufficient coefficient inequality a_i^2 > 4 a_{i-1} a_{i+1} for real distinct roots"
+
+  - id: lit_dlmf
+    kind: literature
+    bib_key: dlmf
+    relation: foundation
+    summary: "NIST DLMF Sec. 10.17: large-argument Bessel asymptotics"
+
+  - id: lit_bfj2024
+    kind: literature
+    bib_key: branden_ferroni_jochemko2024
+    relation: foundation
+    summary: "Branden-Ferroni-Jochemko (Trans. AMS 2026, arXiv:2408.12386v2): Thm. 1.2 ambient ULC, Lemmas 2.4-2.5 trivariate Lorentzian lift"
+
+  - id: lit_branden_huh2020
+    kind: literature
+    bib_key: branden_huh2020
+    relation: foundation
+    summary: "Branden-Huh (2020, Def. 2.6, Thm. 2.10, Thm. 2.25): Lorentzian polynomials"
+
+  # ---------- Lean 4 kernel nodes (Open012) ----------
+  - id: lean_turan_nonneg
+    kind: lean
+    decl: Open012.turan_nonneg_of_splits
+    expected_hypotheses:
+      - name: splits
+        role: domain
+        match_any: ["p.Splits"]
+
+  - id: lean_not_rr_turan
+    kind: lean
+    decl: Open012.not_realRooted_of_X_mul_turan_neg
+    expected_hypotheses:
+      - name: x_factor
+        role: domain
+        match_any: ["Polynomial.X * P"]
+      - name: neg_turan
+        role: domain
+        match_any: ["turan", "< 0"]
+
+  - id: lean_descent_2row
+    kind: lean
+    decl: Open012.descentPoly_skew2Row_eq
+    expected_hypotheses:
+      - name: b_ge_1
+        role: domain
+        match_any: ["1 ≤ b"]
+
+  - id: lean_not_rr_15_9_7
+    kind: lean
+    decl: Open012.not_realRooted_15_9_7
+
+  - id: lean_not_rr_ribbon
+    kind: lean
+    decl: Open012.not_realRooted_ribbon
+    expected_hypotheses:
+      - name: m_ge_11
+        role: domain
+        match_any: ["11 ≤ m"]
+
+  - id: lean_not_rr_b2
+    kind: lean
+    decl: Open012.not_realRooted_b2
+    expected_hypotheses:
+      - name: m_ge_9
+        role: domain
+        match_any: ["9 ≤ m"]
+
+  - id: lean_not_rr_fixed_b
+    kind: lean
+    decl: Open012.not_realRooted_fixed_b
+    expected_hypotheses:
+      - name: b_ge_1
+        role: domain
+        match_any: ["1 ≤ b"]
+
+  # ---------- Lean 4 kernel nodes (Open012Ext) ----------
+  - id: lean_rr_ribbon_le_5
+    kind: lean
+    decl: Open012Ext.realRooted_ribbon_le_5
+    expected_hypotheses:
+      - name: p_ge_1
+        role: domain
+        match_any: ["1 ≤ p"]
+      - name: p_le_5
+        role: domain
+        match_any: ["p ≤ 5"]
+      - name: p_le_q
+        role: domain
+        match_any: ["p ≤ q"]
+
+  - id: lean_not_rr_ribbon_6
+    kind: lean
+    decl: Open012Ext.not_realRooted_ribbon_6
+    expected_hypotheses:
+      - name: q_ge_36
+        role: domain
+        match_any: ["36 ≤ q"]
+  - id: lean_not_rr_ribbon_7
+    kind: lean
+    decl: Open012Ext.not_realRooted_ribbon_7
+    expected_hypotheses:
+      - name: q_ge_20
+        role: domain
+        match_any: ["20 ≤ q"]
+  - id: lean_not_rr_ribbon_8
+    kind: lean
+    decl: Open012Ext.not_realRooted_ribbon_8
+    expected_hypotheses:
+      - name: q_ge_15
+        role: domain
+        match_any: ["15 ≤ q"]
+  - id: lean_not_rr_ribbon_9
+    kind: lean
+    decl: Open012Ext.not_realRooted_ribbon_9
+    expected_hypotheses:
+      - name: q_ge_12
+        role: domain
+        match_any: ["12 ≤ q"]
+  - id: lean_not_rr_ribbon_10
+    kind: lean
+    decl: Open012Ext.not_realRooted_ribbon_10
+    expected_hypotheses:
+      - name: q_ge_11
+        role: domain
+        match_any: ["11 ≤ q"]
+
+  - id: lean_not_rr_W3_17_17_11
+    kind: lean
+    decl: Open012Ext.not_realRooted_W3_17_17_11
+  - id: lean_not_rr_W3_7_3
+    kind: lean
+    decl: Open012Ext.not_realRooted_W3_7_3
+    expected_hypotheses:
+      - name: q_ge_42
+        role: domain
+        match_any: ["42 ≤ q"]
+  - id: lean_not_rr_W3_6_3
+    kind: lean
+    decl: Open012Ext.not_realRooted_W3_6_3
+    expected_hypotheses:
+      - name: q_ge_47
+        role: domain
+        match_any: ["47 ≤ q"]
+
+  - id: lean_strict_ulc_W
+    kind: lean
+    decl: Open012Ext.strictULC_descentPoly_skew2Row_b12
+    expected_hypotheses:
+      - name: b_in_12
+        role: domain
+        match_any: ["b ∈ {1, 2}"]
+  - id: lean_strict_ulc_quot
+    kind: lean
+    decl: Open012Ext.strictULC_skew2RowQuot_b12
+    expected_hypotheses:
+      - name: b_in_12
+        role: domain
+        match_any: ["b ∈ {1, 2}"]
+      - name: x_quot
+        role: domain
+        match_any: ["Polynomial.X * P"]
+
+  # ---------- Lean 4 kernel nodes (Open012ULC) ----------
+  - id: lean_ulc_degrees
+    kind: lean
+    decl: Open100.ULC.degrees
+    expected_hypotheses:
+      - name: b_ge_1
+        role: domain
+        match_any: ["1 ≤ b"]
+
+  - id: lean_strict_ulc_twoRow
+    kind: lean
+    decl: Open100.ULC.strictULC_twoRow
+    expected_hypotheses:
+      - name: b_ge_1
+        role: domain
+        match_any: ["1 ≤ b"]
+      - name: x_quot
+        role: domain
+        match_any: ["Polynomial.X * P"]
+
+  - id: lean_strict_ulc_all
+    kind: lean
+    decl: Open100.ULC.strictULC_all
+    expected_hypotheses:
+      - name: b_ge_1
+        role: domain
+        match_any: ["1 ≤ b"]
+
+  - id: lean_strict_ulc_intrinsic
+    kind: lean
+    decl: Open100.ULC.strictULC_intrinsic
+    expected_hypotheses:
+      - name: b_ge_1
+        role: domain
+        match_any: ["1 ≤ b"]
+
+  # ---------- Python exact verifier nodes ----------
+  - id: py_ce17_sturm
+    kind: python
+    script: problems/OPEN-012/verify.py
+    func: check_step_2_minimal_counterexample
+    zero_float: true
+    summary: "Exact Sturm (5 of 7 real roots), 4-element orbit, Newton ratios"
+
+  - id: py_ribbon_p_le_5
+    kind: python
+    script: problems/OPEN-012/verify_ext.py
+    func: check_q1a_p_le_5
+    zero_float: true
+    bridge_tags: ["ferrari_distinct_neg", "sturm_exact"]
+    summary: "Shifted polynomial invariants & distinct negative roots for 1 <= p <= 5"
+
+  - id: py_ribbon_dichotomy
+    kind: python
+    script: problems/OPEN-012/verify_ext.py
+    func: check_q1b_q1c_q1d_ribbons
+    zero_float: true
+    bridge_tags: ["below_threshold_sturm"]
+    summary: "54 below-threshold Sturm checks (6<=p<=10), Laguerre Q_p, R_{a,b} table, q_0<=q<q_1 Sturm"
+
+  - id: py_ribbon_strip_11_249
+    kind: python
+    script: problems/OPEN-012/verify_ext.py
+    func: check_ribbon_strip_11_249
+    zero_float: true
+    summary: "Exact Kronecker strip for 11 <= p <= 249"
+
+  - id: py_3row_ce
+    kind: python
+    script: problems/OPEN-012/verify_ext.py
+    func: check_q2_3row_counterexamples
+    zero_float: true
+    summary: "Exact 3-row JT vs brute-force SYT and Sturm/Turan checks"
+
+  # ---------- Prose & External bridges ----------
+  - id: ext_ord25_suite
+    kind: external
+    summary: "Bundled ordinary25 + sweep_connected_19.c: C++/GMP n<=25 all-heights sweep (639,933,316 connected, 251 exceptions), 11,062 disconnected tests, families.gp"
+
+  - id: ext_nat89_suite
+    kind: external
+    summary: "Bundled natural89 suite: verify_finite.py (31,395 reps), verify_infinite.py (d=1,2 uniform Laguerre), scan_exact.gp, direct.gp"
+
+  - id: ext_below89_suite
+    kind: external
+    summary: "Bundled below89 suite: C++/GMP Graeffe-Kurtz sweeps (n<=24 all heights 69,301,674 reps, 3-row n<=90 8,437,608 reps, 4-row n<=40 4,047,458 reps, restricted 4-row 41..88 2,730,960 reps), isolated.gp"
+
+  - id: ext_jacobi_checks
+    kind: external
+    summary: "Separate Lean 4 ProofLens suite replayed via lean/Open100/Open012Natural/verify.sh (Open012Natural, PodoliakoBridge, JacobiFinal). Outside the three legacy manifests."
+
+  - id: ext_jacobi_earlier
+    kind: external
+    summary: "overhang012/frontier.sh checks all 2,022 pre-threshold polynomials via GMP brackets (supplying the 2 remaining external minimality intervals for (3,17) p<805 and (4,8) p<964); jacobi3.sh, general.sh, reproduce.sh provide independent cross-checks."
+
+  - id: ext_limit012_suite
+    kind: external
+    summary: "Bundled limit012 suite: gap.gp (j=1,2), exact.gp (illustrative Sturm)"
+
+  - id: ext_closure012_suite
+    kind: external
+    summary: "Bundled closure012 suite: test.py finite consistency check on 1,488 natural and 1,066 ordinary pairs"
+
+  - id: ext_intrinsic012_suite
+    kind: external
+    summary: "Bundled intrinsic012 + transfer012 suite: small.gp (2<=L0<=11), large.gp (L0>=12, 131 sectors / 308 leaves), audit.py, test.py, replay.sh"
+
+  - id: prose_Dr_ulc
+    kind: prose
+    summary: "Prose proof of D_r(p,q,b) exact formula and strict reduced ULC in arbitrary height"
+
+  - id: prose_corner_a1
+    kind: prose
+    summary: "Prose proof of simple real zeros for a=1 (new for ordinary W; shorter operator proof for natural N, prior art CYZ18)"
+
+  - id: prose_nat_ulc
+    kind: prose
+    summary: "Self-contained elementary algebraic proof of strict intrinsic ULC for 2-row N_D (weak prior art AJ24, strict via CP24; kernel-verified in Open012Natural)"
+
+  - id: prose_pos_density
+    kind: prose
+    summary: "Analytic prose proof of positive limiting nonreal-root density for W and N in 0 < h < a <= 1"
+
+  - id: prose_ulc_closure
+    kind: prose
+    summary: "Prose proof of strict intrinsic ULC under Hadamard product (BFJ Lemmas 2.4-2.5, Lorentzian Hessian radical argument for a>=2, majorant for a=1)"
+
+  - id: prose_ribbon_ulc
+    kind: prose
+    summary: "Prose proof of W_S/t^R ULC and trivariate Lorentzian lift (BH20 Def. 2.6 & Thm. 2.25; Thm. 2.10) + Cauchy-Binet charging on width-3 ribbons S(P,Q,R)"
+
+  - id: prose_ribbon_distinct_neg
+    kind: prose
+    bridge_tags: ["ferrari_distinct_neg"]
+    summary: "Prose proof of distinct negative roots (Ferrari/Descartes/IVT) beyond Lean Splits"
+
+  - id: prose_alpha_box_asymptotic
+    kind: prose
+    summary: "Prose alpha-box proof for asymmetric p, q >= 250 and Laguerre limit Q_p"
+
+  - id: prose_jt3_to_syt
+    kind: prose
+    bridge_tags: ["jt3_to_syt"]
+    summary: "Prose Jacobi-Trudi derivation linking W3Formula to SYT"
+
+  # ---------- Headline Claims (Refactored V2 numbering) ----------
+  - id: claim_turan
+    kind: claim
+    title: "Lemma 1 (Turan-Laguerre necessity)"
+    label: lem:turan
+    claimed_tier: KERNEL
+    novelty: known
+    depends_on: [lean_turan_nonneg, lean_not_rr_turan]
+    conclusion_assertions:
+      - lean_decl: Open012.turan_nonneg_of_splits
+        conclusion_head: LE.le
+        lean_conclusion_all: ["0 ≤ Open100.Open012.turan p t"]
+        paper_all: ["\\ge 0"]
+      - lean_decl: Open012.not_realRooted_of_X_mul_turan_neg
+        conclusion_head: Not
+        lean_conclusion_all: ["¬Open100.Open012.RealRooted"]
+        title_all: ["Turan"]
+
+  - id: claim_2row_formula
+    kind: claim
+    title: "Proposition 1 (2-row ordinary descent polynomial)"
+    label: prop:2row
+    claimed_tier: KERNEL
+    novelty: known
+    depends_on: [lean_descent_2row]
+    corroborated_by: [lit_krattenthaler2015]
+    conclusion_assertions:
+      - lean_decl: Open012.descentPoly_skew2Row_eq
+        conclusion_head: Eq
+        lean_hypotheses_all: ["1 ≤ b"]
+        lean_conclusion_all: ["Open100.Open012.descentPoly", "skew2Row"]
+        paper_all: ["b \\ge 1"]
+
+  - id: claim_ce17
+    kind: claim
+    title: "Theorem 1 (17-cell counterexample (15,9)/(7))"
+    label: thm:ce17
+    claimed_tier: KERNEL
+    novelty: known
+    depends_on: [lean_not_rr_15_9_7, lean_descent_2row, lean_not_rr_turan]
+    corroborated_by: [py_ce17_sturm, lit_podoliako2026]
+    conclusion_assertions:
+      - lean_decl: Open012.not_realRooted_15_9_7
+        conclusion_head: Not
+        lean_conclusion_all: ["¬Open100.Open012.RealRooted", "skew2Row 7 2 6"]
+        title_all: ["17", "(15,9)/(7)"]
+        paper_all: ["(15, 9)/(7)", "\\textbf{not} real-rooted"]
+    paper_must_contain: ["not_realRooted_15_9_7", "-3/7"]
+
+  - id: claim_sym_families
+    kind: claim
+    title: "Theorem 2 (Symmetric 2-row infinite families: b=1 m>=11, b=2 m>=9, fixed b>=1)"
+    label: thm:sym-families
+    claimed_tier: KERNEL
+    novelty: new
+    depends_on: [lean_not_rr_ribbon, lean_not_rr_b2, lean_not_rr_fixed_b]
+    corroborated_by: [lit_branden2004]
+    conclusion_assertions:
+      - lean_decl: Open012.not_realRooted_ribbon
+        conclusion_head: Not
+        lean_hypotheses_all: ["11 ≤ m"]
+        lean_conclusion_all: ["¬Open100.Open012.RealRooted", "skew2Row (m - 1) 1 (m - 1)"]
+        paper_all: ["m \\ge 11", "\\textbf{not} real-rooted"]
+      - lean_decl: Open012.not_realRooted_b2
+        conclusion_head: Not
+        lean_hypotheses_all: ["9 ≤ m"]
+        lean_conclusion_all: ["¬Open100.Open012.RealRooted", "skew2Row (m - 2) 2 (m - 2)"]
+        paper_all: ["m \\ge 9", "\\textbf{not} real-rooted"]
+      - lean_decl: Open012.not_realRooted_fixed_b
+        conclusion_head: Exists
+        lean_hypotheses_all: ["1 ≤ b"]
+        lean_conclusion_all: ["∃ (M : ℕ)", "¬Open100.Open012.RealRooted"]
+        paper_all: ["b \\ge 1"]
+
+  - id: claim_ribbon_dichotomy
+    kind: claim
+    title: "Theorem 3 (Complete 2-row ribbon classification)"
+    label: thm:ribbon-dichotomy
+    claimed_tier: PROSE
+    novelty: new
+    semantic_tags: ["distinct_negative_roots", "exact_threshold_minimality"]
+    depends_on:
+      - lean_rr_ribbon_le_5
+      - lean_not_rr_ribbon_6
+      - lean_not_rr_ribbon_7
+      - lean_not_rr_ribbon_8
+      - lean_not_rr_ribbon_9
+      - lean_not_rr_ribbon_10
+      - py_ribbon_p_le_5
+      - py_ribbon_dichotomy
+      - py_ribbon_strip_11_249
+      - prose_ribbon_distinct_neg
+      - prose_alpha_box_asymptotic
+    shared_witnesses:
+      - {value: "36", paper: "36"}
+      - {value: "20", paper: "20"}
+      - {value: "15", paper: "15"}
+      - {value: "12", paper: "12"}
+      - {value: "11", paper: "11"}
+    paper_must_contain: ["realRooted_ribbon_le_5"]
+
+  - id: claim_corner_a1
+    kind: claim
+    title: "Proposition 3 (One-corner overhang a = 1: new for W_D; CYZ18 for N_D)"
+    label: prop:corner-a1
+    claimed_tier: PROSE
+    novelty: new
+    depends_on: [prose_corner_a1, lit_krattenthaler2015, lit_cyz2018]
+    paper_must_contain: ["(q + 1, p)/(1)", "cyz2018"]
+
+  - id: claim_ord_minima
+    kind: claim
+    title: "Theorem 4 (Global ordinary minima through n = 25: 17, 21, 25, 23)"
+    label: thm:ord-minima
+    claimed_tier: EXTERNAL
+    novelty: new
+    depends_on: [ext_ord25_suite, lit_wagner1992, lit_kurtz1992, lit_podoliako2026]
+    paper_must_contain: ["639{,}933{,}316", "160{,}010{,}636", "251", "(18, 18, 18, 13)/(17, 17, 8)"]
+
+  - id: claim_Dr_ulc
+    kind: claim
+    title: "Theorem 5 (Arbitrary-height D_r(p,q,b) formula and strict reduced ULC)"
+    label: thm:Dr-ulc
+    claimed_tier: PROSE
+    novelty: new
+    depends_on: [prose_Dr_ulc]
+    corroborated_by: [ext_ord25_suite]
+    paper_must_contain: ["D_r(p, q, b)", "strictly ULC"]
+
+  - id: claim_Dr_slices
+    kind: claim
+    title: "Proposition 4 (Infinite higher-height families and non-monotone slices)"
+    label: prop:Dr-slices
+    claimed_tier: EXTERNAL
+    novelty: new
+    semantic_tags: ["syt_linked"]
+    depends_on:
+      - lean_not_rr_W3_17_17_11
+      - lean_not_rr_W3_7_3
+      - lean_not_rr_W3_6_3
+      - py_3row_ce
+      - prose_jt3_to_syt
+      - ext_ord25_suite
+      - claim_Dr_ulc
+    shared_witnesses:
+      - {value: "42"}
+      - {value: "47"}
+    paper_must_contain: ["W3Formula", "42", "47", "families.gp"]
+
+  - id: claim_jacobi_bound
+    kind: claim
+    title: "Theorem 10 (Jacobi-extremum lower bound for a >= 2)"
+    label: thm:jacobi-bound
+    claimed_tier: EXTERNAL
+    novelty: new
+    depends_on: [ext_jacobi_checks, ext_jacobi_earlier, lit_shohat1937, lit_bdz2004, lit_joulak2005, lit_driver2016]
+    paper_must_contain: ["p - 2\\lfloor(a - 1)/2\\rfloor", "Jacobi.Extrema", "natural_one_pair"]
+
+  - id: claim_small_a
+    kind: claim
+    title: "Corollary 2 (Real-rootedness for min(a,c) <= 2 with rectangular degree b - 1)"
+    label: cor:small-a
+    claimed_tier: EXTERNAL
+    novelty: new
+    depends_on: [claim_jacobi_bound, ext_jacobi_checks, lit_cyz2018, lit_brenti1989]
+    paper_must_contain: ["natural_small_overhang", "natural_straight", "Jacobi.Boundary", "b - 1", "a = c = 0", "Narayana numbers"]
+
+  - id: claim_jacobi_front
+    kind: claim
+    title: "Theorem 11 (Sharp overhang boundaries a+c<=11, a=3 boundary, five thresholds, seven exact rays)"
+    label: thm:jacobi-front
+    claimed_tier: EXTERNAL
+    novelty: new
+    depends_on: [claim_jacobi_bound, claim_small_a, ext_jacobi_checks, ext_jacobi_earlier, lit_alexandersson2026]
+    paper_must_contain: ["natural_classification_sum_le_11", "natural_sum_eleven", "natural_a3_boundary", "natural_five_thresholds", "natural_seven_exact", "GraeffeKurtz", "N_{(p+c,\\, p)/(a)}", "there exists an overlap", "verify_lst52.log", "frontier.sh", "jacobi3.sh"]
+
+  - id: claim_nat_spectrum
+    kind: claim
+    title: "Theorem 12 (Natural-descent <=3-row spectrum n=89 or n>=91 and global bounds 25 <= n_* <= 89)"
+    label: thm:nat-spectrum
+    claimed_tier: EXTERNAL
+    novelty: new
+    depends_on: [ext_nat89_suite, ext_below89_suite, lit_alexandersson2026, lit_podoliako2026, lit_fmp2026, lit_wagner1992, lit_kurtz1992, lit_stanley1986]
+    paper_must_contain: ["25 \\le n_* \\le 89", "(51, 44)/(6)", "31{,}395", "8{,}437{,}608", "69{,}301{,}674", "4{,}047{,}458", "2{,}730{,}960", "isolated.gp", "remains open"]
+
+  - id: claim_pos_density
+    kind: claim
+    title: "Theorem 6 (Positive limiting density of nonreal zeros in two-row diagrams)"
+    label: thm:pos-density
+    claimed_tier: PROSE
+    novelty: new
+    depends_on: [prose_pos_density, lit_branden2004, lit_alexandersson2026, lit_dlmf]
+    corroborated_by: [ext_limit012_suite]
+    paper_must_contain: ["2\\arccos(1 - s)", "0 < \\beta < \\alpha \\le 1", "Z_I(U - V) \\le Z_I(U) + 2 Z_I(V) + 2"]
+
+  - id: claim_ulc_all
+    kind: claim
+    title: "Theorem 7 (Strict intrinsic ULC for every 2-row ordinary overlap b >= 1)"
+    label: thm:ulc-all
+    claimed_tier: KERNEL
+    novelty: new
+    semantic_tags: ["exact_degree_ulc"]
+    depends_on: [lean_ulc_degrees, lean_strict_ulc_twoRow, lean_strict_ulc_all, lean_strict_ulc_intrinsic, lean_strict_ulc_W, lean_strict_ulc_quot]
+    corroborated_by: [lit_brenti1989]
+    conclusion_assertions:
+      - lean_decl: Open100.ULC.strictULC_intrinsic
+        conclusion_head: And
+        lean_hypotheses_all: ["1 ≤ b"]
+        lean_conclusion_all: ["Open100.Open012Ext.StrictULC", "natDegree", "Open100.Open012.descentPoly"]
+        paper_all: ["b \\ge 1", "intrinsic degrees"]
+      - lean_decl: Open100.ULC.degrees
+        conclusion_head: And
+        lean_hypotheses_all: ["1 ≤ b"]
+        lean_conclusion_all: ["natDegree", "min (a + b) (b + c)"]
+        paper_all: ["\\min(a + b,\\, b + c)", "\\deg W_{\\lambda/\\mu} = p"]
+    paper_must_contain: ["Open100.ULC.strictULC_intrinsic", "Open100.ULC.degrees"]
+
+  - id: claim_nat_ulc
+    kind: claim
+    title: "Proposition 5 (Elementary & Lean 4 proof of strict intrinsic ULC for 2-row N_D; prior art AJ24 + CP24)"
+    label: prop:nat-ulc
+    claimed_tier: EXTERNAL
+    novelty: known
+    depends_on: [prose_nat_ulc, ext_jacobi_checks, ext_limit012_suite, lit_alexandersson_jal2024, lit_chan_pak2024]
+    paper_must_contain: ["alexandersson_jal2024", "chan_pak2024", "gap.gp"]
+
+  - id: claim_ulc_closure
+    kind: claim
+    title: "Theorem 8 & Corollary 1 (Strict intrinsic ULC closure under Hadamard product and disjoint union)"
+    label: thm:ulc-closure
+    claimed_tier: PROSE
+    novelty: new
+    depends_on: [prose_ulc_closure, lit_bfj2024, lit_branden_huh2020]
+    corroborated_by: [ext_closure012_suite]
+    paper_must_contain: ["branden_ferroni_jochemko2024", "crossed-maxima"]
+
+  - id: claim_ribbon_ulc
+    kind: claim
+    title: "Theorem 9 (Unrestricted strict intrinsic ULC on width-3 single-vertical-segment ribbons S(P,Q,R))"
+    label: thm:ribbon-ulc
+    claimed_tier: EXTERNAL
+    novelty: new
+    depends_on: [prose_ribbon_ulc, ext_intrinsic012_suite, lit_branden_huh2020, lit_alexandersson_jal2024, lit_braun_jal2026, lit_ferroni2022]
+    paper_must_contain: ["small.gp", "large.gp", "131", "308", "Definition~2.6 and Theorem~2.25"]

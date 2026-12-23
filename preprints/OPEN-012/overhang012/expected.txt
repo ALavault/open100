@@ -1,0 +1,14 @@
+PASS [3, 0, 0, 9] direct=0 symbol=5 tail=4 roots
+PASS [3, 1, 0, 10] direct=0 symbol=6 tail=4 roots
+PASS [3, 2, 0, 11] direct=0 symbol=7 tail=4 roots
+PASS [3, 3, 3, 19] direct=3 symbol=12 tail=7 roots
+PASS [3, 4, 7, 78] direct=7 symbol=67 tail=11 roots
+PASS [3, 5, 12, 194] direct=12 symbol=178 tail=16 roots
+PASS [3, 6, 22, 545] direct=22 symbol=519 tail=26 roots
+PASS [3, 7, 35, 1269] direct=35 symbol=1230 tail=39 roots
+PASS [3, 8, 55, 2930] direct=55 symbol=2871 tail=59 roots
+PASS [4, 0, 3, 32] direct=3 symbol=24 tail=8 roots
+PASS [4, 1, 11, 167] direct=11 symbol=151 tail=16 roots
+PASS [4, 2, 40, 1571] direct=40 symbol=1526 tail=45 roots
+PASS [5, 0, 70, 4535] direct=70 symbol=4459 tail=76 roots
+PASS all 13 infinite families

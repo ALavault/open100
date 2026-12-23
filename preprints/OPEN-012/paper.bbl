@@ -8,25 +8,34 @@ Per Alexandersson.
   \url{https://www.symmetricfunctions.com/realRootedOpenProblems.htm}.
 \newblock Consulted December 2026.
 
+\bibitem{alexandersson2026}
+Per Alexandersson.
+\newblock Nonreal zeros for two-row skew shapes, nonnesting rooks and flow
+  polytopes.
+\newblock Preprint,
+  \href{https://arxiv.org/abs/2612.34774v1}{arXiv:2612.34774v1}
+  (21~December~2026), 2026.
+
+\bibitem{alexandersson_jal2024}
+Per Alexandersson and Aryaman Jal.
+\newblock Rook matroids and log-concavity of {$P$}-{E}ulerian polynomials.
+\newblock Preprint,
+  \href{https://arxiv.org/abs/2410.00127v3}{arXiv:2410.00127v3} (2024; revised
+  July 2026), 2024.
+
 \bibitem{andre1887}
 D\'esir\'e Andr\'e.
 \newblock Solution directe du probl\`eme r\'esolu par {M}.~{B}ertrand.
 \newblock {\em C. R. Acad. Sci. Paris}, 105:436--437, 1887.
 
-\bibitem{borcea_branden2009}
-Julius Borcea and Petter Br\"and\'en.
-\newblock The {L}ee--{Y}ang and {P}\'olya--{S}chur programs. {I}. {L}inear
-  operators preserving stability.
-\newblock {\em Invent. Math.}, 177(3):541--569, 2009.
-\newblock
-  \href{https://doi.org/10.1007/s00222-009-0189-3}{doi:10.1007/s00222-009-0189-3}.
-
 \bibitem{branden2004}
 Petter Br\"and\'en.
 \newblock Counterexamples to the {N}eggers--{S}tanley conjecture.
-\newblock {\em Electron. Res. Announc. Amer. Math. Soc.}, 10:155--158, 2004.
+\newblock {\em Electron. Res. Announc. Amer. Math. Soc.}, 10(17):155--158,
+  2004.
 \newblock
-  \href{https://doi.org/10.1090/S1079-6762-04-00140-4}{doi:10.1090/S1079-6762-04-00140-4}.
+  \href{https://doi.org/10.1090/S1079-6762-04-00140-4}{doi:10.1090/S1079-6762-04-00140-4},
+  \href{https://arxiv.org/abs/math/0408312}{arXiv:math/0408312}.
 
 \bibitem{branden2015}
 Petter Br\"and\'en.
@@ -35,6 +44,14 @@ Petter Br\"and\'en.
   Combinatorics}, pages 437--483. CRC Press, Boca Raton, FL, 2015.
 \newblock \href{https://arxiv.org/abs/1410.6601}{arXiv:1410.6601}.
 
+\bibitem{branden_ferroni_jochemko2024}
+Petter Br\"and\'en, Luis Ferroni, and Katharina Jochemko.
+\newblock Preservation of inequalities under {H}adamard products.
+\newblock {\em Trans. Amer. Math. Soc.}, 2026.
+\newblock Published online 22~September~2026,
+  \href{https://doi.org/10.1090/tran/9683}{doi:10.1090/tran/9683},
+  \href{https://arxiv.org/abs/2408.12386v2}{arXiv:2408.12386v2}.
+
 \bibitem{branden_huh2020}
 Petter Br\"and\'en and June Huh.
 \newblock Lorentzian polynomials.
@@ -42,12 +59,44 @@ Petter Br\"and\'en and June Huh.
 \newblock
   \href{https://doi.org/10.4007/annals.2020.192.3.4}{doi:10.4007/annals.2020.192.3.4}.
 
+\bibitem{braun_jal2026}
+Benjamin Braun and Aryaman Jal.
+\newblock Order polytopes of generalized snake posets are {$h^*$}-real-rooted.
+\newblock Preprint, \href{https://arxiv.org/abs/2607.00922}{arXiv:2607.00922}
+  (July 2026), 2026.
+
 \bibitem{brenti1989}
 Francesco Brenti.
 \newblock {\em Unimodal, Log-Concave and {P}\'olya Frequency Sequences in
   Combinatorics}, volume 81, no.~413 of {\em Memoirs of the American
   Mathematical Society}.
 \newblock American Mathematical Society, Providence, RI, 1989.
+\newblock \href{https://doi.org/10.1090/memo/0413}{doi:10.1090/memo/0413}.
+
+\bibitem{bdz2004}
+Claude Brezinski, Kathy~A. Driver, and Michela Redivo-Zaglia.
+\newblock Quasi-orthogonality with applications to some families of classical
+  orthogonal polynomials.
+\newblock {\em Appl. Numer. Math.}, 48(2):157--168, 2004.
+\newblock
+  \href{https://doi.org/10.1016/j.apnum.2003.10.001}{doi:10.1016/j.apnum.2003.10.001}.
+
+\bibitem{chan_pak2024}
+Swee~Hong Chan and Igor Pak.
+\newblock Equality cases of the {S}tanley--{Y}an log-concave matroid
+  inequality.
+\newblock Preprint,
+  \href{https://arxiv.org/abs/2407.19608v2}{arXiv:2407.19608v2} (2024; revised
+  September 2026), 2024.
+
+\bibitem{cyz2018}
+Herman Z.~Q. Chen, Arthur L.~B. Yang, and Philip~B. Zhang.
+\newblock The real-rootedness of generalized {N}arayana polynomials related to
+  the {B}oros--{M}oll polynomials.
+\newblock {\em Rocky Mountain J. Math.}, 48(1):107--119, 2018.
+\newblock
+  \href{https://doi.org/10.1216/RMJ-2018-48-1-107}{doi:10.1216/RMJ-2018-48-1-107},
+  \href{https://arxiv.org/abs/1602.00521v2}{arXiv:1602.00521v2}.
 
 \bibitem{craven_csordas1989}
 Thomas Craven and George Csordas.
@@ -56,11 +105,81 @@ Thomas Craven and George Csordas.
 \newblock
   \href{https://doi.org/10.2140/pjm.1989.136.241}{doi:10.2140/pjm.1989.136.241}.
 
-\bibitem{fisk2006}
-Steve Fisk.
-\newblock Polynomials, roots, and interlacing.
-\newblock Preprint,
-  \href{https://arxiv.org/abs/math/0612833}{arXiv:math/0612833}, 2006.
+\bibitem{dlmf}
+{NIST} {D}igital {L}ibrary of {M}athematical {F}unctions.
+\newblock \url{https://dlmf.nist.gov/}, Release 1.2 (Section~10.17: Asymptotic
+  Expansions for Large Argument of Bessel Functions), 2024.
+
+\bibitem{driver2016}
+Kathy Driver and Kerstin Jordaan.
+\newblock Zeros of quasi-orthogonal {J}acobi polynomials.
+\newblock {\em SIGMA}, 12:042, 13~pp., 2016.
+\newblock
+  \href{https://doi.org/10.3842/SIGMA.2016.042}{doi:10.3842/SIGMA.2016.042}.
+
+\bibitem{ferroni2022}
+Luis Ferroni.
+\newblock On the {E}hrhart polynomial of minimal matroids.
+\newblock {\em Discrete Comput. Geom.}, 68(1):255--273, 2022.
+\newblock
+  \href{https://doi.org/10.1007/s00454-021-00313-4}{doi:10.1007/s00454-021-00313-4}.
+
+\bibitem{ferroni_morales_panova2026}
+Luis Ferroni, Alejandro~H. Morales, and Greta Panova.
+\newblock Skew shapes, {E}hrhart positivity, and beyond.
+\newblock {\em Proc. Lond. Math. Soc. (3)}, 133(2):e70204, 2026.
+\newblock \href{https://doi.org/10.1112/plms.70204}{doi:10.1112/plms.70204},
+  \href{https://arxiv.org/abs/2503.16403v3}{arXiv:2503.16403v3}.
+
+\bibitem{hmmsd2022}
+June Huh, Jacob~P. Matherne, Karola M\'esz\'aros, and Avery St.~Dizier.
+\newblock Logarithmic concavity of {S}chur and related polynomials.
+\newblock {\em Trans. Amer. Math. Soc.}, 375(6):4411--4427, 2022.
+\newblock \href{https://doi.org/10.1090/tran/8606}{doi:10.1090/tran/8606},
+  \href{https://arxiv.org/abs/1906.09633}{arXiv:1906.09633}.
+
+\bibitem{joulak2005}
+H\'edi Joulak.
+\newblock A contribution to quasi-orthogonal polynomials and associated
+  polynomials.
+\newblock {\em Appl. Numer. Math.}, 54(1):65--78, 2005.
+\newblock
+  \href{https://doi.org/10.1016/j.apnum.2004.10.004}{doi:10.1016/j.apnum.2004.10.004}.
+
+\bibitem{krattenthaler2015}
+Christian Krattenthaler.
+\newblock Lattice path enumeration.
+\newblock In Mikl\'os B\'ona, editor, {\em Handbook of Enumerative
+  Combinatorics}, pages 589--678. Chapman and Hall/CRC, Boca Raton, FL, 2015.
+\newblock \href{https://doi.org/10.1201/b18255-16}{doi:10.1201/b18255-16},
+  \href{https://arxiv.org/abs/1503.05930}{arXiv:1503.05930}.
+
+\bibitem{krattenthaler_mohanty1993}
+Christian Krattenthaler and Sri~Gopal Mohanty.
+\newblock On lattice path counting by major index and descents.
+\newblock {\em European J. Combin.}, 14(1):43--51, 1993.
+\newblock
+  \href{https://doi.org/10.1006/eujc.1993.1007}{doi:10.1006/eujc.1993.1007}.
+
+\bibitem{kurtz1992}
+David~C. Kurtz.
+\newblock A sufficient condition for all the roots of a polynomial to be real.
+\newblock {\em Amer. Math. Monthly}, 99(3):259--263, 1992.
+\newblock
+  \href{https://doi.org/10.1080/00029890.1992.11995845}{doi:10.1080/00029890.1992.11995845}.
+
+\bibitem{liggett1997}
+Thomas~M. Liggett.
+\newblock Ultra logconcave sequences and negative dependence.
+\newblock {\em J. Combin. Theory Ser. A}, 79(2):315--325, 1997.
+\newblock
+  \href{https://doi.org/10.1006/jcta.1997.2790}{doi:10.1006/jcta.1997.2790}.
+
+\bibitem{liu_mao2026}
+Yanxin Liu and Jianxi Mao.
+\newblock Preservation of log-concavity under {H}adamard products.
+\newblock Preprint, \href{https://arxiv.org/abs/2609.11589}{arXiv:2609.11589}
+  (September 2026), 2026.
 
 \bibitem{podoliako2026}
 Vlad Podoliako.
@@ -75,11 +194,31 @@ Vlad Podoliako.
   \href{https://doi.org/10.5281/zenodo.25424500}{zenodo.25424500}, v3:
   \href{https://doi.org/10.5281/zenodo.25545859}{zenodo.25545859}).
 
+\bibitem{shohat1937}
+J.~Shohat.
+\newblock On mechanical quadratures, in particular, with positive coefficients.
+\newblock {\em Trans. Amer. Math. Soc.}, 42(3):461--496, 1937.
+\newblock \href{https://doi.org/10.2307/1989740}{doi:10.2307/1989740}.
+
 \bibitem{stanley1972}
 Richard~P. Stanley.
 \newblock {\em Ordered Structures and Partitions}.
 \newblock Number 119 in Memoirs of the American Mathematical Society. American
   Mathematical Society, Providence, RI, 1972.
+
+\bibitem{stanley1981}
+Richard~P. Stanley.
+\newblock Two combinatorial applications of the {A}leksandrov--{F}enchel
+  inequalities.
+\newblock {\em J. Combin. Theory Ser. A}, 31(1):56--65, 1981.
+\newblock
+  \href{https://doi.org/10.1016/0097-3165(81)90053-4}{doi:10.1016/0097-3165(81)90053-4}.
+
+\bibitem{stanley1986}
+Richard~P. Stanley.
+\newblock Two poset polytopes.
+\newblock {\em Discrete Comput. Geom.}, 1(1):9--23, 1986.
+\newblock \href{https://doi.org/10.1007/BF02187680}{doi:10.1007/BF02187680}.
 
 \bibitem{stanley1989}
 Richard~P. Stanley.
@@ -120,5 +259,17 @@ David~G. Wagner.
 G.~N. Watson.
 \newblock {\em A Treatise on the Theory of {B}essel Functions}.
 \newblock Cambridge University Press, Cambridge, 2nd edition, 1944.
+
+\bibitem{yan2023}
+Alan Yan.
+\newblock Log-concavity in combinatorics.
+\newblock Senior thesis, Princeton University,
+  \href{https://arxiv.org/abs/2404.10284}{arXiv:2404.10284}, 2023.
+
+\bibitem{zhang2026}
+Philip~B. Zhang.
+\newblock Normalized skew {S}chur polynomials are {L}orentzian.
+\newblock Preprint, \href{https://arxiv.org/abs/2608.12266}{arXiv:2608.12266}
+  (August 2026), 2026.
 
 \end{thebibliography}
