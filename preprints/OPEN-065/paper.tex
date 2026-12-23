@@ -105,11 +105,9 @@ Our contribution is threefold:
   We relate the upper bound to the non-asymptotic Rademacher tail inequalities of Eaton \cite{eaton1970} (moment comparison and conjecture), Pinelis \cite{pinelis1994} ($2e^3/9$), and Bentkus--Dzindzalieta \cite{bentkus2015} (sharp universal constant), recall the Gaussian benchmark of \v{S}id\'ak \cite{sidak1967}, Royen \cite{royen2014}, and Sinha \cite{sinha2025} (Theorem~\ref{thm:gaussian-bench}) with finite-$n$ comparisons including normalized Sylvester Hadamard matrices, and prove via an exact integer-verified i.i.d.\ $\pm 1/\sqrt{n}$ calculation at $n = 144$ that a strict improvement over the balanced-tree bound \eqref{eq:dyadic-lb} occurs somewhere in $10 \le n \le 144$.
 \end{enumerate}
 
-\paragraph{AI-assisted development and changes in version 2.}
-This preprint belongs to an experimental batch on robust formal-to-prose (\texttt{lean2tex}) mathematical alignment, developed under the direction of the human author using AI-assisted proof exploration, certificate generation, and Lean~4 formalization (\emph{Gemini Neon}, \emph{Gemini Helium}, and \emph{Claude Opus}), with Round~1 adversarial read-only AI review by \emph{Codex Astra} (\texttt{gpt-6.3-astra}) and an independent AI reviewer.
-No human subject-matter specialist has refereed the prose proofs; machine-checked claims are separated explicitly from prose proofs and deterministic Python certificates in Section~\ref{sec:verify} and Table~\ref{tab:verification-map}.
-The author assumes full responsibility for the mathematical statements, exposition, and citations.
-In version~2 (all theorem numbers and Lean~4 modules unchanged from version~1, 21~December~2026), we add the missed citation to Daniel Huang \cite{huang2026} for $M_8 = 2$, state explicitly that no human specialist has refereed the prose proofs, remove the uncertified merged-Palomar note from Section~\ref{sec:ai-provenance}, and link both the permanent Zenodo concept DOI \href{https://doi.org/10.5281/zenodo.25475140}{\texttt{doi:10.5281/zenodo.25475140}} and the minimal public repository.
+\paragraph{Changes in version 2.}
+All theorem numbers and Lean~4 modules remain unchanged from version~1 (21~December~2026).
+Version~2 adds the missed citation to Daniel Huang \cite{huang2026} for $M_8 = 2$, removes the uncertified merged-Palomar note from Section~\ref{sec:ai-provenance}, links the permanent Zenodo concept DOI \href{https://doi.org/10.5281/zenodo.25475140}{\texttt{doi:10.5281/zenodo.25475140}} alongside the minimal public repository, and states the experimental formal-to-prose provenance and lack of human specialist refereeing in Section~\ref{sec:ai-provenance} (with machine-checked vs.\ prose scope mapped in Table~\ref{tab:verification-map}).
 
 \subsection{Main results}
 
@@ -958,7 +956,7 @@ Thm.~\ref{thm:gaussian-bench}, Prop.~\ref{prop:rademacher-144}, Table~\ref{tab:g
 \subsection{AI-assisted development and verification}\label{sec:ai-provenance}
 
 \paragraph{Provenance and availability.}
-This work was developed under the human author's direction using AI-assisted proof exploration, certificate generation, literature verification, and Lean~4 formalization.
+This preprint belongs to an experimental batch on robust formal-to-prose (\texttt{lean2tex}) mathematical alignment, developed under the human author's direction using AI-assisted proof exploration, certificate generation, literature verification, and Lean~4 formalization.
 Specifically, the models \emph{Gemini Neon}, \emph{Gemini Helium}, and \emph{Claude Opus} were used during exploration, Lean~4 encoding, certificate scripting, and manuscript preparation, and Round~1 adversarial read-only review was performed by \emph{Codex Astra} (\texttt{gpt-6.3-astra}) together with an independent AI reviewer.
 Every finite statement in Theorem~\ref{thm:exact} ($n = 2,\dots,8$) is checked directly by the Lean~4 kernel (\texttt{v4.36.0}, standard axioms only); companion module \texttt{Open100.Open065Ext} kernel-verifies the general balanced-tree lower bound, \texttt{M9\_lower\_bound}, the general even-$n$ Rademacher averaging bound, and the limiting Bonferroni integral identity; the deterministic algebraic cores of Theorem~\ref{thm:second-order} are checked conditionally inside Lean~4 under the explicit hypotheses summarized in Table~\ref{tab:verification-map} (and stated in full in Section~\ref{sec:asymptotics} and the Lean declarations); the upper bound of Theorem~\ref{thm:dim9} ($n = 9$) and the numerical instantiation of Proposition~\ref{prop:rademacher-144} ($n = 144$) are supported by deterministic zero-float checks in \nolinkurl{verify_dim9.py}; and bibliography metadata were checked against primary publication records and indexed bibliographic sources where available (we do not claim full-text inspection of every original article).
 The human author retains full accountability for the paper.
@@ -981,7 +979,7 @@ The following questions remain open:
   In particular, can structured matrices asymptotically beat the Gaussian benchmark $2\gamma$ (Theorem~\ref{thm:gaussian-bench}), or can Bonferroni-type bounds incorporating joint overlap estimates improve on the first-order union-bound barrier $2$ (Remark~\ref{rem:bonferroni})?
   \item \textbf{Full Lean~4 formalization of Theorems~\ref{thm:dim9} and~\ref{thm:second-order}.}
   Finding a compact sparse certificate for $M_9 = (14 + \sqrt{5})/8$ analogous to \nolinkurl{Open065Dim8.lean} would bring dimension~$9$ inside the Lean~4 kernel.
-  Removing the remaining prose hypotheses from \texttt{bn\_sq\_asymptotic}, \texttt{M\_sq\_second\_order}, \texttt{lower\_bound\_cs\_step}, and \texttt{upper\_bound\_second\_order\_cond} would require formalizing Pinelis's Rademacher tail theorem \cite{pinelis2012}, the probabilistic union bound, layer-cake identity, integrability, Mills-ratio convergence, the standard Gaussian row construction, chi-square MGF, Cauchy--Schwarz application, complementary-event estimate, passage from the random construction to the extremum, and the Gumbel dominated-convergence limit.
+  Discharging the analytic hypotheses remaining outside Lean in Theorem~\ref{thm:second-order} (listed in Table~\ref{tab:verification-map}, notably Pinelis's Rademacher tail theorem \cite{pinelis2012}, the Gaussian-row construction, and the Gumbel dominated-convergence limit) likewise remains open.
 \end{enumerate}
 
 \clearpage

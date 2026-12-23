@@ -62,3 +62,4 @@ lake exe cache get
 lake build
 ```
 Each `lean/manifests/*_manifest.json` records the exact kernel-extracted declaration list, axiom audit (`propext`, `Classical.choice`, `Quot.sound`), `any_sorry: false`, and `source_sha256` matching the corresponding file in `lean/Open100/`.
+All six standalone Zenodo `*_lean_manifests.zip` archives have been tested by clean extraction and `lake build` (zero errors, zero `sorry`), and all three standalone Palomar packages (`OPEN-059`, `OPEN-064`, `OPEN-076`) pass `lake comparator --paranoid` inside its `bwrap` sandbox across all six independent kernels (`Lean` default, `leanchecker-paranoid`, `nanoda_bin` 0.4.17, `lean4lean`, `con-leche`, `con-ron`).
