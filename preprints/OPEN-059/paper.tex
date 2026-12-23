@@ -1,0 +1,570 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Hodd}{H_{\mathrm{odd}}}
+
+\title{Exact Quadratic Logarithmic Growth of Steinerberger's Greedy Torus Exponential Sum}
+\author{Antoine Lavault\\
+\small Universit\'e Savoie Mont Blanc, LISTIC, F-74940 Annecy, France\\
+\small \href{https://orcid.org/0009-0001-9266-786X}{ORCID: 0009-0001-9266-786X}}
+\date{December 2026 (Version 2; Version 1: 20 December 2026)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Stefan Steinerberger proposed a greedy energy sequence on the one-dimensional torus $\T = \R/\Z$ for the periodic Bernoulli kernel $f(x) = \{x\}^2 - \{x\} + 1/6$ and conjectured that the weighted exponential sum $S(n) = \sum_{\ell=1}^n \ell^{-1} \bigl|\sum_{j=0}^{n-1} \exp(2\pi i \ell x_j)\bigr|$ satisfies $S(n) = O(\log n)$. I refute this conjecture for every single-point initialization $x_0 \in \R$ and every tie-breaking rule among global minimizers. Using an exact dyadic grid identity, I show that every prefix of length $n$ decomposes modulo $\Z$ into pairwise disjoint dyadic grids indexed by the binary digits of $n$ satisfying a midpoint nesting condition. This structure yields the exact Fourier modulus $\bigl|\sum_{j=0}^{n-1} e(2^v h x_j)\bigr| = 2^{v+1} \dist(n / 2^{v+1}, \Z)$ for every positive odd integer $h$ (and for negative odd $h$ by conjugation). A 2-adic decomposition of $S(n)$, a uniform upper bound, and a matching lower bound along the subsequence $n_m = (4^m - 1)/3$ establish the exact limit superior
+\[
+  \limsup_{n \to \infty} \frac{S(n)}{(\log n)^2} = \frac{1}{6 \log 2}.
+\]
+By contrast, $S(2^m) = 1$ for every $m \ge 1$. The two main results, the dyadic identities, the potential and Fourier prefix representation, and the quantitative estimates used in their proofs are formally verified in Lean~4 (\texttt{v4.36.0}) with Mathlib (\texttt{v4.36.0}) using only the standard axioms.
+\end{abstract}
+
+\section{Introduction}
+
+Identify the one-dimensional torus $\T = \R/\Z$ with $[0,1)$, write $\{x\} = x - \lfloor x \rfloor$ for the fractional part of $x \in \R$, and define the 1-periodic kernel
+\[
+  f(x) = \{x\}^2 - \{x\} + \frac{1}{6}.
+\]
+This kernel attains its unique minimum $-1/12$ at $\{x\} = 1/2$, its maximum $1/6$ at $\{x\} = 0$, and has mean value $0$ on $\T$. In Section~23 (pp.~25--26) of \emph{Some Open Problems} \cite{steinerberger_open_problems} (listed as Section~20, p.~23 in earlier editions), Steinerberger considers sequences built by choosing an initial point and then selecting each subsequent point as a global minimizer of the accumulated potential:
+\[
+  x_{n+1} \in \operatorname*{arg\,min}_{x \in \T} \sum_{k=1}^n f(x - x_k).
+\]
+In the same section, he writes that ``one explicit conjecture one could make is''
+\[
+  \sum_{\ell=1}^n \frac{1}{\ell} \left| \sum_{k=1}^n e^{2\pi i \ell x_k} \right| \lesssim \log n.
+\]
+
+This note resolves that conjecture in the negative for every single-point initialization and every rule that breaks ties between global minimizers. To align with the accompanying Lean~4 formalization, I use 0-indexed sequences $(x_j)_{j \ge 0}$ in $\R$ and consider the first $n$ points $x_0, \dots, x_{n-1}$. Writing $e(t) = \exp(2\pi i t)$, define the weighted exponential sum
+\[
+  S(x, n) = \sum_{\ell=1}^n \frac{1}{\ell} \left| \sum_{j=0}^{n-1} e(\ell x_j) \right|.
+\]
+
+\begin{definition}\label{def:greedy}
+A sequence $x \colon \N \to \R$ is \emph{greedy} for $f$ if for every integer $n \ge 1$ and every $y \in \R$,
+\[
+  \sum_{j=0}^{n-1} f(x_n - x_j) \le \sum_{j=0}^{n-1} f(y - x_j).
+\]
+\end{definition}
+
+Definition~\ref{def:greedy} fixes neither the starting point $x_0 \in \R$ nor any tie-breaking rule when the potential has multiple global minimizers. Such sequences exist for every $x_0 \in \R$, since $f$ extends continuously to the compact torus $\T$ and every finite accumulated potential therefore attains a global minimum. I prove the following two results.
+
+\begin{theorem}\label{thm:limsup}
+Let $x \colon \N \to \R$ be any greedy sequence for $f$. With natural logarithms,
+\[
+  \limsup_{n \to \infty} \frac{S(x, n)}{(\log n)^2} = \frac{1}{6 \log 2}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:refute}
+Let $x \colon \N \to \R$ be any greedy sequence for $f$. No real constant $C$ satisfies
+\[
+  S(x, n) \le C (\log n + 1) \qquad \text{for all } n \ge 1.
+\]
+\end{corollary}
+
+In particular, the conjecture fails even when $C$ may depend on $x_0$ and on the tie-breaking rule. Note that Corollary~\ref{cor:refute} is equivalent to the negation of the conventional eventual bound ($\exists C > 0, \exists N \ge 1, \forall n \ge N, S(x, n) \le C \log n$), since finitely many initial indices can be absorbed into the constant using $\log n + 1 \ge 1$. The growth is not uniform in $n$: Theorem~\ref{thm:pow2} shows that $S(x, 2^m) = 1$ for every $m \ge 1$, so $(\log n)^2$ governs only the upper limit.
+
+\paragraph{Context and scope.}
+Steinerberger \cite{steinerberger2020dynamically} introduced greedy dynamical sequences on $\T$ for the logarithmic kernel $-\log|2\sin(\pi x)|$ (with an additional separation condition in the displayed optimization). Pausinger \cite{pausinger2021greedy} (Theorem~2.1) established a binary van der Corput structure for greedy sequences generated by a general class of symmetric kernels satisfying $f(x) = f(1 - x)$, $f \in C^2((0, 1))$, and $f''(x) > 0$, initialized at $x_0 = 0$ with arbitrary tie-breaking among global minima; the Bernoulli kernel $f(x) = \{x\}^2 - \{x\} + 1/6$ belongs directly to this class ($f''(x) = 2$), and arbitrary single-point initialization $x_0 \in \R$ follows by translation invariance. Brown and Steinerberger \cite{brown2020positive} analyzed positive-definite kernels on $\T$ and higher-dimensional tori, establishing $L^\infty$ potential bounds and Wasserstein discrepancy bounds for greedy sequences.
+In closely related contemporary work formalized in Lean~4, Denkta{\c s} \cite{denktas2026bernoulli} (2--3~December~2026) proves for the same second Bernoulli kernel $B_2$ (starting from any finite initial list) that the accumulated energy grows at most as $O(\log n)$, the potential remains bounded, and the arc-count error is $O(\log n)$.
+The present note addresses the distinct question from \cite{steinerberger_open_problems} concerning the weighted exponential sum $S(x, n)$, giving a self-contained elementary dyadic proof adapted to the algebraic computation of the exact Fourier moduli and the sharp $\limsup$ constant $1/(6\log 2)$.
+
+I state the exact scope of Theorem~\ref{thm:limsup} and Corollary~\ref{cor:refute}. They cover single-point initialization $x_0 \in \R$ with arbitrary tie-breaking for $f(x) = \{x\}^2 - \{x\} + 1/6$ on $\T$. They do not address multi-point initial configurations, other kernels (such as $-\log|2\sin(\pi x)|$), or higher dimensions.
+
+\section{Dyadic Grid Identities}
+
+For integers $a \ge 0$ and $c \in \R$, consider the dyadic grid and its midpoint grid modulo $\Z$:
+\[
+  G_a(c) = \left\{ c + \frac{j}{2^a} : 0 \le j < 2^a \right\}, \qquad
+  M_a(c) = \left\{ y \in \R : \{2^a(y - c)\} = \frac{1}{2} \right\}.
+\]
+The set $M_a(c)$ consists of the real numbers $y$ satisfying $2^a(y - c) = z + 1/2$ for some $z \in \Z$.
+
+\begin{lemma}\label{lem:grid-f}
+For every integer $N \ge 1$ and all $c, x \in \R$,
+\[
+  \sum_{j=0}^{N-1} f\!\left(x - \left(c + \frac{j}{N}\right)\right) = \frac{1}{N} f\bigl(N(x - c)\bigr).
+\]
+In particular, for every integer $a \ge 0$ and all $c, x \in \R$,
+\begin{equation}\label{eq:dyadic-f}
+  \sum_{j=0}^{2^a - 1} f\!\left(x - \left(c + \frac{j}{2^a}\right)\right) = 2^{-a} f\bigl(2^a(x - c)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $u = x - c$, $m = \lfloor N u \rfloor \in \Z$, and $t = \{N u\} \in [0,1)$, so that $N u = t + m$. For each $j \in \{0, \dots, N-1\}$, let $\sigma(j) \in \{0, \dots, N-1\}$ be the unique residue of $m - j$ modulo $N$, and let $q_j = \lfloor (m - j)/N \rfloor$ be the integer Euclidean quotient with remainder $\sigma(j) \in \{0, \dots, N-1\}$. The map $\sigma$ is a bijection on $\{0, \dots, N-1\}$ because $j \equiv m - \sigma(j) \pmod N$. Moreover,
+\[
+  x - \left(c + \frac{j}{N}\right) = \frac{t + m - j}{N} = \frac{t + \sigma(j)}{N} + q_j.
+\]
+Since $0 \le t + \sigma(j) < N$, we have $0 \le (t + \sigma(j))/N < 1$, so by 1-periodicity of $f$,
+\[
+  f\!\left(x - \left(c + \frac{j}{N}\right)\right) = \left(\frac{t + \sigma(j)}{N}\right)^2 - \frac{t + \sigma(j)}{N} + \frac{1}{6}.
+\]
+Reindexing by $k = \sigma(j)$ and using the elementary sums $\sum_{k=0}^{N-1} k = N(N-1)/2$ and $\sum_{k=0}^{N-1} k^2 = N(N-1)(2N-1)/6$, we obtain
+\begin{align*}
+  \sum_{k=0}^{N-1} \left(\frac{(t+k)^2}{N^2} - \frac{t+k}{N} + \frac{1}{6}\right)
+  &= \frac{t^2}{N} - t + \frac{N}{6} + \left(\frac{2t}{N^2} - \frac{1}{N}\right)\frac{N(N-1)}{2} + \frac{1}{N^2}\frac{N(N-1)(2N-1)}{6} \\
+  &= \frac{t^2 - t + 1/6}{N} = \frac{1}{N} f\bigl(N(x - c)\bigr). \qedhere
+\end{align*}
+\end{proof}
+
+Applying Lemma~\ref{lem:grid-f} with $N = 2$ and $c = 0$ yields the duplication identity
+\begin{equation}\label{eq:dup-f}
+  f(u) + f\!\left(u - \frac{1}{2}\right) = \frac{1}{2} f(2u) \qquad (u \in \R).
+\end{equation}
+
+\begin{lemma}\label{lem:grid-e}
+For all integers $a \ge 0$, $\ell \ge 0$, and every $c \in \R$,
+\[
+  \sum_{j=0}^{2^a - 1} e\!\left(\ell\left(c + \frac{j}{2^a}\right)\right)
+  = \begin{cases}
+      2^a e(\ell c) & \text{if } 2^a \mid \ell, \\
+      0 & \text{otherwise.}
+    \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Factor out $e(\ell c)$ and set $\omega = e(\ell / 2^a)$. The sum equals $e(\ell c) \sum_{j=0}^{2^a - 1} \omega^j$. If $2^a \mid \ell$, then $\ell / 2^a \in \Z$, so $\omega = 1$ and the sum equals $2^a e(\ell c)$. Otherwise $\ell / 2^a \notin \Z$, so $\omega \ne 1$ while $\omega^{2^a} = e(\ell) = 1$, and the geometric sum vanishes.
+\end{proof}
+
+\section{Binary Structure of Greedy Prefixes}
+
+I encode a prefix of size $n$ as a finite collection of nested dyadic grids matching the binary expansion of $n$.
+
+\begin{definition}\label{def:dyadic-prefix}
+A \emph{dyadic prefix} of size $n \ge 1$ is a pair $P = (A, c)$ consisting of a finite set $A \subset \N$ and a map $c \colon \N \to \R$ such that:
+\begin{enumerate}
+  \item $\sum_{a \in A} 2^a = n$;
+  \item for all $a, b \in A$ with $b < a$, we have $c_b \in M_a(c_a)$.
+\end{enumerate}
+Define its associated potential and Fourier sum by
+\[
+  \Phi_P(y) = \sum_{a \in A} 2^{-a} f\bigl(2^a(y - c_a)\bigr), \qquad
+  F_P(\ell) = \sum_{\substack{a \in A \\ 2^a \mid \ell}} 2^a e(\ell c_a).
+\]
+\end{definition}
+
+Note that the uniqueness of binary expansions forces $A$ to be the set of indices of 1-bits of $n$. The next lemma collects the nesting property of midpoints and the merging identities used for binary carries.
+
+\begin{lemma}\label{lem:nesting-merge}
+Let $a, b, k, \ell \in \N$ and $c_a, c_b, c, d \in \R$.
+\begin{enumerate}
+  \item[(a)] If $b < a$ and $c_b \in M_a(c_a)$, then $M_b(c_b) \subset M_a(c_a)$.
+  \item[(b)] If $d \in M_k(c)$, then for every $x \in \R$,
+  \[
+    2^{-k} f\bigl(2^k(x - c)\bigr) + 2^{-k} f\bigl(2^k(x - d)\bigr) = 2^{-(k+1)} f\bigl(2^{k+1}(x - c)\bigr).
+  \]
+  \item[(c)] If $d \in M_k(c)$, then
+  \[
+    \mathbf{1}_{2^k \mid \ell} \, 2^k e(\ell c) + \mathbf{1}_{2^k \mid \ell} \, 2^k e(\ell d)
+    = \mathbf{1}_{2^{k+1} \mid \ell} \, 2^{k+1} e(\ell c).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), assume $2^a(c_b - c_a) = z_1 + 1/2$ and $2^b(x - c_b) = z_2 + 1/2$ with $z_1, z_2 \in \Z$. Since $a - b \ge 1$, the factor $2^{a-b} = 2 \cdot 2^{a-b-1}$ is an even integer, so
+\[
+  2^a(x - c_a) = 2^a(c_b - c_a) + 2^{a-b}\cdot 2^b(x - c_b) = \bigl(z_1 + (2z_2 + 1)2^{a-b-1}\bigr) + \frac{1}{2}.
+\]
+Thus $x \in M_a(c_a)$.
+
+For (b), write $2^k(d - c) = z + 1/2$ with $z \in \Z$. Then $2^k(x - d) = 2^k(x - c) - 1/2 - z$. By 1-periodicity of $f$ and the duplication identity \eqref{eq:dup-f},
+\[
+  2^{-k}\Bigl(f\bigl(2^k(x - c)\bigr) + f\bigl(2^k(x - c) - \tfrac{1}{2}\bigr)\Bigr)
+  = 2^{-(k+1)} f\bigl(2^{k+1}(x - c)\bigr).
+\]
+
+For (c), both sides vanish if $2^k \nmid \ell$. Suppose $\ell = q 2^k$ for some $q \in \N$. With $2^k(d - c) = z + 1/2$ ($z \in \Z$), we have $\ell d = \ell c + qz + q/2$, hence $e(\ell d) = e(\ell c) e(q/2)$. If $q$ is even, then $2^{k+1} \mid \ell$ and $e(q/2) = 1$, so the sum equals $2^{k+1} e(\ell c)$. If $q$ is odd, then $2^{k+1} \nmid \ell$ and $e(q/2) = -1$, so the sum equals $0$.
+\end{proof}
+
+\begin{lemma}\label{lem:min-char}
+Let $P = (A, c)$ be a dyadic prefix of size $n \ge 1$, and let $a_0 = \min A$. A point $x \in \R$ is a global minimizer of $\Phi_P$ if and only if $x \in M_{a_0}(c_{a_0})$.
+\end{lemma}
+
+\begin{proof}
+Since $f(u) \ge -1/12$ for all $u \in \R$, with equality if and only if $\{u\} = 1/2$, the potential satisfies the pointwise lower bound
+\[
+  \Phi_P(y) \ge -\frac{1}{12} \sum_{a \in A} 2^{-a} \qquad \text{for all } y \in \R.
+\]
+If $x \in M_{a_0}(c_{a_0})$, then for every $a \in A$ with $a > a_0$, Lemma~\ref{lem:nesting-merge}(a) and the nesting condition $c_{a_0} \in M_a(c_a)$ imply $x \in M_a(c_a)$. Thus every term in $\Phi_P(x)$ achieves its minimum $-2^{-a}/12$, so $x$ is a global minimizer of $\Phi_P$.
+
+Conversely, the set $M_{a_0}(c_{a_0})$ is nonempty (it contains $c_{a_0} + 2^{-a_0-1}$), so any global minimizer $x$ of $\Phi_P$ must attain the value $-\frac{1}{12}\sum_{a \in A} 2^{-a}$. Since every summand is at least $-2^{-a}/12$, the $a_0$-term must achieve equality, which gives $f(2^{a_0}(x - c_{a_0})) = -1/12$ and therefore $x \in M_{a_0}(c_{a_0})$.
+\end{proof}
+
+\begin{lemma}\label{lem:carry}
+Let $A \subset \N$ be a finite set, let $c \colon \N \to \R$, let $k \in \N$, and let $d \in \R$. Assume that:
+\begin{itemize}
+  \item $c_b \in M_a(c_a)$ for all $a, b \in A$ with $b < a$;
+  \item $d \in M_a(c_a)$ for all $a \in A$ with $k \le a$;
+  \item $k \le b$ for all $b \in A$.
+\end{itemize}
+Then there exist a finite set $A' \subset \N$ and a map $c' \colon \N \to \R$ satisfying:
+\begin{enumerate}
+  \item $\sum_{a \in A'} 2^a = \sum_{a \in A} 2^a + 2^k$;
+  \item $c'_b \in M_a(c'_a)$ for all $a, b \in A'$ with $b < a$;
+  \item for all $y \in \R$, $\sum_{a \in A'} 2^{-a} f(2^a(y - c'_a)) = \sum_{a \in A} 2^{-a} f(2^a(y - c_a)) + 2^{-k} f(2^k(y - d))$;
+  \item for all $\ell \in \N$, $\sum_{a \in A', 2^a \mid \ell} 2^a e(\ell c'_a) = \sum_{a \in A, 2^a \mid \ell} 2^a e(\ell c_a) + \mathbf{1}_{2^k \mid \ell} 2^k e(\ell d)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Induct on $|A|$. If $|A| = 0$, take $A' = \{k\}$ and $c'(a) = d$. Assume $|A| \ge 1$.
+
+If $k \notin A$, set $A' = A \cup \{k\}$ and define $c'$ to agree with $c$ on $A$ and satisfy $c'_k = d$. Since every $a \in A$ satisfies $a > k$, the hypothesis $d \in M_a(c_a)$ yields the nesting condition for pairs involving $k$. Properties (1), (3), and (4) hold immediately.
+
+If $k \in A$, set $A_1 = A \setminus \{k\}$, which has strictly smaller cardinality $|A_1| = |A| - 1$. Every $b \in A_1$ satisfies $k + 1 \le b$, and every $a \in A_1$ satisfies $c_k \in M_a(c_a)$ by the nesting hypothesis on $A$. Apply the induction hypothesis to $(A_1, c, k + 1, c_k)$ to obtain $(A', c')$. By hypothesis $d \in M_k(c_k)$, so Lemma~\ref{lem:nesting-merge}(b) and (c) identify the sum of the $k$-terms for $c_k$ and $d$ with the $(k+1)$-term for $c_k$ in both the potential and the Fourier sum. Properties (1)--(4) follow immediately.
+\end{proof}
+
+\begin{proposition}\label{prop:prefix}
+Let $x \colon \N \to \R$ be any greedy sequence for $f$. For every integer $n \ge 1$, there exists a dyadic prefix $P$ of size $n$ such that
+\[
+  \Phi_P(y) = \sum_{j=0}^{n-1} f(y - x_j) \quad (y \in \R)
+  \qquad \text{and} \qquad
+  F_P(\ell) = \sum_{j=0}^{n-1} e(\ell x_j) \quad (\ell \in \N).
+\]
+\end{proposition}
+
+\begin{proof}
+Induct on $n \ge 1$. For $n = 1$, take $A = \{0\}$ and $c(a) = x_0$; both identities hold trivially. For the step from $n$ to $n + 1$, let $P = (A, c)$ represent the first $n$ points. Since $x_n$ globally minimizes $\sum_{j=0}^{n-1} f(y - x_j) = \Phi_P(y)$, Lemma~\ref{lem:min-char} implies $x_n \in M_{a_0}(c_{a_0})$, where $a_0 = \min A$. By Lemma~\ref{lem:nesting-merge}(a) and the nesting condition on $P$, we have $x_n \in M_a(c_a)$ for every $a \in A$. Apply Lemma~\ref{lem:carry} with $k = 0$ and $d = x_n$ to obtain a dyadic prefix $P' = (A', c')$ of size $n + 1$. Its potential adds $f(y - x_n)$ to $\Phi_P(y)$, and its Fourier sum adds $e(\ell x_n)$ to $F_P(\ell)$.
+\end{proof}
+
+\noindent\textit{Geometric remark.} Whenever $d \in M_k(c)$, the grids $G_k(c)$ and $G_k(d)$ are disjoint modulo $\Z$ and their union modulo $\Z$ is $G_{k+1}(c)$; moreover, for $b < a$, the nesting condition $c_b \in M_a(c_a)$ implies $G_b(c_b) \subset M_a(c_a)$, which is disjoint from $G_a(c_a)$ modulo $\Z$. Hence the carry construction also partitions the multiset $\{x_0, \dots, x_{n-1}\}$ modulo $\Z$ into pairwise disjoint shifted dyadic grids. The Lean~4 formalization records the potential and Fourier identities directly, which suffice for every subsequent estimate.
+
+\section{Exact Fourier Modulus}
+
+For integers $n \ge 1$ and $v \ge 0$, define the distance to the nearest integer
+\[
+  d_v(n) = \dist\!\left(\frac{n}{2^{v+1}}, \Z\right)
+  = \min\!\left(\left\{\frac{n}{2^{v+1}}\right\}, \, 1 - \left\{\frac{n}{2^{v+1}}\right\}\right).
+\]
+Writing $r = n \bmod 2^{v+1} \in \{0, \dots, 2^{v+1} - 1\}$, we have $\{n / 2^{v+1}\} = r / 2^{v+1}$, and therefore
+\begin{equation}\label{eq:dv-mod}
+  2^{v+1} d_v(n) =
+  \begin{cases}
+    r & \text{if } r < 2^v, \\
+    2^{v+1} - r & \text{if } r \ge 2^v.
+  \end{cases}
+\end{equation}
+
+\begin{theorem}\label{thm:modulus}
+Let $x \colon \N \to \R$ be any greedy sequence for $f$, let $n \ge 1$, and write $\ell = 2^v h$ with $v \ge 0$ and $h \ge 1$ odd. Then
+\[
+  \left| \sum_{j=0}^{n-1} e(\ell x_j) \right| = 2^{v+1} d_v(n).
+\]
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:prefix}, represent the first $n$ points by a dyadic prefix $P = (A, c)$ of size $n$, so that $\sum_{j=0}^{n-1} e(\ell x_j) = F_P(\ell)$. Because $h$ is odd, $2^a \mid 2^v h$ holds if and only if $a \le v$. Putting $T = \{a \in A : a \le v\}$, we obtain
+\[
+  F_P(\ell) = \sum_{a \in T} 2^a e(\ell c_a).
+\]
+Let $r = n \bmod 2^{v+1}$. Since $\sum_{a \in T} 2^a < \sum_{a=0}^v 2^a + 1 = 2^{v+1}$ and $2^{v+1}$ divides $\sum_{a \in A \setminus T} 2^a$, we have $\sum_{a \in T} 2^a = r$.
+
+Consider any two elements $a, b \in T$ with $b < a$. Since $c_b \in M_a(c_a)$, write $2^a(c_b - c_a) = z + 1/2$ with $z \in \Z$. Then
+\[
+  \ell c_b = \ell c_a + 2^{v-a} h z + \frac{2^{v-a} h}{2}.
+\]
+Because $h$ is odd, this yields the phase relation
+\[
+  e(\ell c_b) =
+  \begin{cases}
+    -e(\ell c_a) & \text{if } a = v, \\
+    e(\ell c_a) & \text{if } a < v.
+  \end{cases}
+\]
+
+We split into two cases.
+
+\emph{Case 1: $v \in A$.} Then $r \ge 2^v$ and every $a \in T \setminus \{v\}$ satisfies $a < v$, so $e(\ell c_a) = -e(\ell c_v)$. Consequently,
+\[
+  F_P(\ell) = \left(2^v - \sum_{a \in T \setminus \{v\}} 2^a\right) e(\ell c_v)
+  = \bigl(2^v - (r - 2^v)\bigr) e(\ell c_v) = (2^{v+1} - r) e(\ell c_v).
+\]
+Since $r < 2^{v+1}$, we have $|F_P(\ell)| = 2^{v+1} - r = 2^{v+1} d_v(n)$ by \eqref{eq:dv-mod}.
+
+\emph{Case 2: $v \notin A$.} Then $r = \sum_{a \in T} 2^a \le 2^v - 1 < 2^v$. If $T = \emptyset$, then $r = 0$ and $|F_P(\ell)| = 0 = 2^{v+1} d_v(n)$. If $T \ne \emptyset$, let $a_1 = \max T < v$. Every $a \in T$ satisfies $e(\ell c_a) = e(\ell c_{a_1})$, so
+\[
+  F_P(\ell) = \left(\sum_{a \in T} 2^a\right) e(\ell c_{a_1}) = r e(\ell c_{a_1}),
+\]
+and $|F_P(\ell)| = r = 2^{v+1} d_v(n)$ by \eqref{eq:dv-mod}.
+\end{proof}
+
+\section{The Optimal Constant and Refutation}
+
+For any real $X \ge 1$ (and in particular any integer $X \ge 1$), define the odd harmonic sum
+\[
+  \Hodd(X) = \sum_{\substack{1 \le h \le X \\ h \text{ odd}}} \frac{1}{h}.
+\]
+Grouping the frequencies $\ell \in \{1, \dots, n\}$ by their 2-adic valuation $v = v_2(\ell) \in \{0, \dots, L\}$, where $L = \lfloor \log_2 n \rfloor$, and writing $\ell = 2^v h$ with $h$ odd and $1 \le h \le \lfloor n / 2^v \rfloor$, Theorem~\ref{thm:modulus} yields the exact decomposition
+\begin{equation}\label{eq:S-decomp}
+  S(x, n) = \sum_{v=0}^L \sum_{\substack{1 \le h \le \lfloor n/2^v \rfloor \\ h \text{ odd}}} \frac{2^{v+1} d_v(n)}{2^v h}
+  = \sum_{v=0}^L 2 d_v(n) \, \Hodd(\lfloor n / 2^v \rfloor).
+\end{equation}
+
+\begin{theorem}\label{thm:pow2}
+Let $x \colon \N \to \R$ be any greedy sequence for $f$. For every integer $m \ge 1$, $S(x, 2^m) = 1$.
+\end{theorem}
+
+\begin{proof}
+For $n = 2^m$ we have $L = m$. When $0 \le v < m$, $2^{v+1} \mid 2^m$, so $d_v(2^m) = 0$. When $v = m$, $2^m \bmod 2^{m+1} = 2^m$, so $d_m(2^m) = 1/2$ and $\lfloor 2^m / 2^m \rfloor = 1$. By \eqref{eq:S-decomp}, $S(x, 2^m) = 2 \cdot \frac{1}{2} \cdot \Hodd(1) = 1$.
+\end{proof}
+
+\subsection{Elementary Bounds on \texorpdfstring{$\Hodd(X)$}{H\_odd(X)} and \texorpdfstring{$d_v(n)$}{d\_v(n)}}
+
+\begin{lemma}\label{lem:hodd}
+For every integer $X \ge 1$,
+\[
+  \frac{\log 2}{2} \lfloor \log_2 X \rfloor - 1
+  \le \Hodd(X) \le
+  \frac{\log 2}{2} \lfloor \log_2 X \rfloor + 2.
+\]
+\end{lemma}
+
+\begin{proof}
+First recall the standard harmonic sum bounds for any integer $N \ge 1$:
+\begin{equation}\label{eq:harm}
+  \log(N + 1) \le H_N = \sum_{k=1}^N \frac{1}{k} \le \log N + 1.
+\end{equation}
+This follows by induction from $\log(1 + u) \le u$: the base case $N = 1$ uses $\log 2 \le 1$, and the step uses $\log\frac{k+3}{k+2} \le \frac{1}{k+2}$ and $\log\frac{k+1}{k+2} \le -\frac{1}{k+2}$.
+
+Subtracting the even terms gives $\Hodd(X) = H_X - \frac{1}{2} H_{\lfloor X/2 \rfloor}$. For $X = 1$, $\Hodd(1) = 1$ and $\lfloor \log_2 1 \rfloor = 0$, so both inequalities hold directly. Assume $X \ge 2$ and write $M = \lfloor X / 2 \rfloor \ge 1$, so that $M \le X/2 \le M + 1$. Set $k = \lfloor \log_2 X \rfloor$; then $k \log 2 \le \log X \le (k + 1)\log 2$. Using \eqref{eq:harm} and $\log 2 \le 1$,
+\begin{align*}
+  \Hodd(X) &\le (\log X + 1) - \frac{1}{2}\log(M + 1)
+  \le \log X + 1 - \frac{1}{2}(\log X - \log 2) \\
+  &= \frac{1}{2}\log X + \frac{\log 2}{2} + 1
+  \le \frac{\log 2}{2} k + \log 2 + 1 \le \frac{\log 2}{2} k + 2.
+\end{align*}
+Similarly, using $\log(X + 1) \ge \log X$ and $\log 2 > 0$,
+\begin{align*}
+  \Hodd(X) &\ge \log(X + 1) - \frac{1}{2}(\log M + 1)
+  \ge \log X - \frac{1}{2}(\log X - \log 2 + 1) \\
+  &= \frac{1}{2}\log X + \frac{\log 2}{2} - \frac{1}{2}
+  \ge \frac{\log 2}{2} k - \frac{1}{2} \ge \frac{\log 2}{2} k - 1. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{lemma}\label{lem:dv-sum}
+For all integers $n \ge 1$, $v \ge 1$, $j \ge 0$, and $L \ge 0$:
+\begin{enumerate}
+  \item[(a)] $2 d_v(n) + d_{v-1}(n) \le 1$;
+  \item[(b)] $3 \sum_{v=0}^j d_v(n) \le j + 2 d_0(n) + d_j(n)$, and in particular $\sum_{v=0}^j d_v(n) \le j/3 + 1/2$;
+  \item[(c)] $\sum_{v=0}^L (L - v) d_v(n) \le L^2 / 6 + L$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), write $u = n / 2^{v+1}$ and $t = \{u\} \in [0,1)$, so that $n / 2^v = 2u$ has the same fractional part as $2t$. If $t < 1/2$, then $\{2t\} = 2t$, $d_v(n) = t$, and $d_{v-1}(n) \le 1 - 2t$, so $2 d_v(n) + d_{v-1}(n) \le 1$. If $t \ge 1/2$, then $\{2t\} = 2t - 1$, $d_v(n) = 1 - t$, and $d_{v-1}(n) \le 2t - 1$, so again $2 d_v(n) + d_{v-1}(n) \le 1$.
+
+For (b), induct on $j$. For $j = 0$, the inequality reads $3 d_0(n) \le 3 d_0(n)$. Adding (a) for $v = j + 1$ to the induction hypothesis yields
+\[
+  3 \sum_{v=0}^{j+1} d_v(n) \le j + 2 d_0(n) + d_j(n) + 3 d_{j+1}(n)
+  \le j + 1 + 2 d_0(n) + d_{j+1}(n).
+\]
+Since $0 \le d_v(n) \le 1/2$ for all $v$, we obtain $3 \sum_{v=0}^j d_v(n) \le j + 3/2$, i.e., $\sum_{v=0}^j d_v(n) \le j/3 + 1/2$.
+
+For (c), reverse the order of summation and apply (b):
+\[
+  \sum_{v=0}^L (L - v) d_v(n)
+  = \sum_{j=0}^{L-1} \sum_{v=0}^j d_v(n)
+  \le \sum_{j=0}^{L-1} \left(\frac{j}{3} + \frac{1}{2}\right)
+  = \frac{L(L-1)}{6} + \frac{L}{2} = \frac{L^2}{6} + \frac{L}{3} \le \frac{L^2}{6} + L. \qedhere
+\]
+\end{proof}
+
+Note also the identity $\lfloor \log_2 \lfloor n / 2^v \rfloor \rfloor = \lfloor \log_2 n \rfloor - v$ for every integer $n \ge 1$ and every $0 \le v \le \lfloor \log_2 n \rfloor$. Indeed, writing $L = \lfloor \log_2 n \rfloor$, we have $2^{L-v} \cdot 2^v = 2^L \le n$, so $\lfloor n/2^v \rfloor \ge 2^{L-v}$, while $\lfloor n/2^v \rfloor \ge 2^{L-v+1}$ would imply $n \ge 2^v \lfloor n/2^v \rfloor \ge 2^{L+1}$, contradicting $L = \lfloor \log_2 n \rfloor$.
+
+\subsection{Uniform Upper Bound}
+
+\begin{proposition}\label{prop:upper}
+Let $x \colon \N \to \R$ be any greedy sequence for $f$. For every integer $n \ge 1$,
+\[
+  S(x, n) \le \frac{1}{6 \log 2} (\log n)^2 + 4(\log n + 1).
+\]
+\end{proposition}
+
+\begin{proof}
+Set $L = \lfloor \log_2 n \rfloor$. Substituting the upper bound of Lemma~\ref{lem:hodd} with $\lfloor \log_2 \lfloor n / 2^v \rfloor \rfloor = L - v$ into \eqref{eq:S-decomp}, and then applying Lemma~\ref{lem:dv-sum}(b) and (c), yields
+\begin{align*}
+  S(x, n) &\le \sum_{v=0}^L 2 d_v(n) \left(\frac{\log 2}{2}(L - v) + 2\right) \\
+  &= (\log 2) \sum_{v=0}^L (L - v) d_v(n) + 4 \sum_{v=0}^L d_v(n) \\
+  &\le (\log 2)\left(\frac{L^2}{6} + L\right) + 4\left(\frac{L}{3} + \frac{1}{2}\right).
+\end{align*}
+Since $L \log 2 \le \log n$, we have
+\[
+  (\log 2) \frac{L^2}{6} = \frac{(L \log 2)^2}{6 \log 2} \le \frac{(\log n)^2}{6 \log 2}.
+\]
+Because $1/2 < \log 2 \le 1$, we also have $L \le 2 \log n$ and $(\log 2) L \le \log n$, so
+\[
+  (\log 2) L + \frac{4}{3} L + 2 \le \log n + \frac{8}{3} \log n + 2 \le 4(\log n + 1). \qedhere
+\]
+\end{proof}
+
+\subsection{Optimal Lower Bound Along \texorpdfstring{$n_m = (4^m - 1)/3$}{n\_m = (4\textasciicircum m - 1)/3}}
+
+For each integer $m \ge 1$, define
+\[
+  n_m = \frac{4^m - 1}{3} = \sum_{k=0}^{m-1} 4^k.
+\]
+Then $3 n_m = 4^m - 1 = 2^{2m} - 1$. Since $2^{2m-2} \le (2^{2m} - 1)/3 < 2^{2m-1}$ for all $m \ge 1$, we have $\lfloor \log_2 n_m \rfloor = 2m - 2$.
+
+\begin{lemma}\label{lem:subseq-dv}
+For all integers $m \ge 1$ and $0 \le v \le 2m - 2$,
+\[
+  \left| d_v(n_m) - \frac{1}{3} \right| \le \frac{1}{2^{v+1}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $u = n_m / 2^{v+1}$ and $k = 2m - v - 1 \ge 1$, so that $k + v + 1 = 2m$. From $3 n_m = 2^{2m} - 1$ we obtain
+\[
+  3 u = 2^k - \frac{1}{2^{v+1}}.
+\]
+Write $2^k = 3q + r$ with $q \in \N$ and $r \in \{1, 2\}$ (since $3 \nmid 2^k$). Put $\varepsilon = \frac{1}{3 \cdot 2^{v+1}}$. Because $2^{v+1} \ge 2$, we have $0 < \varepsilon \le 1/6$.
+\begin{itemize}
+  \item If $r = 1$, then $u = q + (1/3 - \varepsilon)$. Since $1/6 \le 1/3 - \varepsilon < 1/3 < 1/2$, we get $\{u\} = 1/3 - \varepsilon$ and $d_v(n_m) = 1/3 - \varepsilon$.
+  \item If $r = 2$, then $u = q + (2/3 - \varepsilon)$. Since $1/2 \le 2/3 - \varepsilon < 2/3 < 1$, we get $\{u\} = 2/3 - \varepsilon$ and $d_v(n_m) = 1 - (2/3 - \varepsilon) = 1/3 + \varepsilon$.
+\end{itemize}
+In both cases $|d_v(n_m) - 1/3| = \varepsilon = \frac{1}{3 \cdot 2^{v+1}} \le \frac{1}{2^{v+1}}$.
+\end{proof}
+
+\begin{proposition}\label{prop:lower}
+Let $x \colon \N \to \R$ be any greedy sequence for $f$. For every integer $m \ge 1$,
+\[
+  S(x, n_m) \ge \frac{1}{6 \log 2} (\log n_m)^2 - 4(\log n_m + 1).
+\]
+\end{proposition}
+
+\begin{proof}
+Set $L = 2m - 2 = \lfloor \log_2 n_m \rfloor$. Substituting the lower bound of Lemma~\ref{lem:hodd} into \eqref{eq:S-decomp} gives
+\[
+  S(x, n_m) \ge (\log 2) \sum_{v=0}^L (L - v) d_v(n_m) - 2 \sum_{v=0}^L d_v(n_m).
+\]
+By Lemma~\ref{lem:subseq-dv}, $d_v(n_m) \ge 1/3 - 2^{-v-1}$ for every $0 \le v \le L$. Using $\sum_{v=0}^L (L - v) = L(L+1)/2$ and $\sum_{v=0}^L 2^{-v-1} \le 1$, we obtain
+\[
+  \sum_{v=0}^L (L - v) d_v(n_m)
+  \ge \frac{L(L+1)}{6} - L \sum_{v=0}^L 2^{-v-1}
+  \ge \frac{L^2}{6} - L.
+\]
+Combined with Lemma~\ref{lem:dv-sum}(b), this gives
+\begin{equation}\label{eq:lower-L}
+  S(x, n_m) \ge (\log 2)\frac{L^2}{6} - (\log 2) L - \frac{2}{3} L - 1.
+\end{equation}
+
+For $m = 1$, $n_1 = 1$ and $\log n_1 = 0$, while $S(x, 1) = 1 \ge -4$. Assume $m \ge 2$, so that $n_m \ge 5 > 2$ and hence $\log n_m - \log 2 \ge 0$. From $n_m < 2^{L+1}$ we get $0 \le \log n_m - \log 2 \le L \log 2$. Squaring and dividing by $6 \log 2$ yields
+\[
+  (\log 2)\frac{L^2}{6}
+  \ge \frac{(\log n_m - \log 2)^2}{6 \log 2}
+  = \frac{(\log n_m)^2}{6 \log 2} - \frac{\log n_m}{3} + \frac{\log 2}{6}
+  \ge \frac{(\log n_m)^2}{6 \log 2} - \frac{\log n_m}{3}.
+\]
+Substituting this bound into \eqref{eq:lower-L} and using $(\log 2) L \le \log n_m$ and $L \le 2 \log n_m$ gives
+\[
+  S(x, n_m) \ge \frac{(\log n_m)^2}{6 \log 2} - \left(\frac{1}{3} + 1 + \frac{4}{3}\right)\log n_m - 1
+  \ge \frac{(\log n_m)^2}{6 \log 2} - 4(\log n_m + 1). \qedhere
+\]
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:limsup}}{1.2} and Corollary~\texorpdfstring{\ref{cor:refute}}{1.3}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:limsup}]
+Write $\alpha = \frac{1}{6 \log 2}$. For every $n \ge 2$, dividing Proposition~\ref{prop:upper} by $(\log n)^2 > 0$ yields
+\[
+  0 \le \frac{S(x, n)}{(\log n)^2} \le \alpha + \frac{4(\log n + 1)}{(\log n)^2}.
+\]
+Because $4(\log n + 1)/(\log n)^2 \to 0$ as $n \to \infty$, we obtain $\limsup_{n \to \infty} S(x, n)/(\log n)^2 \le \alpha$.
+
+Along the subsequence $n_m = (4^m - 1)/3 \to \infty$, dividing Proposition~\ref{prop:lower} by $(\log n_m)^2$ for $m \ge 2$ yields
+\[
+  \frac{S(x, n_m)}{(\log n_m)^2} \ge \alpha - \frac{4(\log n_m + 1)}{(\log n_m)^2}.
+\]
+Since the error term vanishes as $m \to \infty$, we conclude that $\limsup_{n \to \infty} S(x, n)/(\log n)^2 \ge \alpha$. Combining the two bounds gives Theorem~\ref{thm:limsup}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:refute}]
+Suppose for contradiction that some $C \in \R$ satisfies $S(x, n) \le C(\log n + 1)$ for all $n \ge 1$. Put $M = \max(C, 0)$ and $\alpha = \frac{1}{6 \log 2}$. Since $\log n_m \ge (2m - 2)\log 2 \to \infty$, pick $m \ge 1$ large enough that $\log n_m > 6 (\log 2)(M + 5)$. Then $\alpha \log n_m > M + 5$ and $\log n_m > M + 4$ (as $6\log 2 > 3$ and $\log n_m > 15 > 1$), so
+\[
+  (M + 4)(\log n_m + 1) = (M + 4)\log n_m + (M + 4) < (M + 5)\log n_m < \alpha (\log n_m)^2.
+\]
+On the other hand, Proposition~\ref{prop:lower} and the assumed upper bound give
+\[
+  \alpha (\log n_m)^2 - 4(\log n_m + 1) \le S(x, n_m) \le C(\log n_m + 1) \le M(\log n_m + 1),
+\]
+so $\alpha (\log n_m)^2 \le (M + 4)(\log n_m + 1)$, a contradiction.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Values of $S(x, n_m)$ along $n_m = (4^m - 1)/3$ computed from \eqref{eq:S-decomp} and rounded to six decimal places, compared with the asymptotic upper limit $\alpha = \frac{1}{6\log 2} \approx 0.240449$.}
+\label{tab:subseq}
+\begin{tabular}{rrrcr}
+\toprule
+$m$ & $n_m = (4^m - 1)/3$ & $L = \lfloor \log_2 n_m \rfloor$ & $S(x, n_m)$ & $S(x, n_m) / (\log n_m)^2$ \\
+\midrule
+1 & 1 & 0 & 1.000000 & n/a \\
+2 & 5 & 2 & 2.783333 & 1.074526 \\
+3 & 21 & 4 & 5.537025 & 0.597363 \\
+4 & 85 & 6 & 9.249409 & 0.468629 \\
+5 & 341 & 8 & 13.900451 & 0.408706 \\
+6 & 1365 & 10 & 19.480769 & 0.373820 \\
+8 & 21845 & 14 & 33.417765 & 0.334731 \\
+10 & 349525 & 18 & 51.052385 & 0.313343 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification and Reproducibility}
+
+The formal proof of the main results and their supporting lemmas is implemented in Lean~4 (\texttt{v4.36.0}) with Mathlib (\texttt{v4.36.0}) as a standalone Palomar-format Lean~4 package containing \nolinkurl{Challenge.lean}, \nolinkurl{Solution.lean}, \nolinkurl{comparator.json}, \nolinkurl{formalization.yaml}, \nolinkurl{lakefile.toml}, \nolinkurl{lake-manifest.json}, and \nolinkurl{lean-toolchain}. The package exposes two Lean modules under the namespace \texttt{Open059}:
+\begin{itemize}
+  \item \texttt{Challenge.lean} contains the four fully specified definitions \texttt{f}, \texttt{e}, \texttt{IsGreedySeq}, and \texttt{S} (no \texttt{sorry}), together with the two target theorem statements \texttt{greedy\_refutes\_O\_log} and \texttt{greedy\_limsup\_eq} whose proofs are replaced by \texttt{sorry}.
+  \item \texttt{Solution.lean} proves both target theorems and the formal lemmas used in their proofs without \texttt{sorry}, \texttt{admit}, custom axioms, or \texttt{native\_decide}.
+\end{itemize}
+
+The manifest \texttt{comparator.json} pairs \texttt{Challenge} and \texttt{Solution} with \texttt{enable\_nanoda: true} (configured for kernel equivalence checking of the four definitions and two theorem types between \texttt{Challenge} and \texttt{Solution}) and restricts permitted axioms to \texttt{propext}, \texttt{Quot.sound}, and \texttt{Classical.choice}.
+Building with \texttt{lake build} exits with code $0$ and emits zero \texttt{sorry} warnings on \texttt{Solution}.
+Checking \texttt{\#print axioms} confirms that both \texttt{greedy\_refutes\_O\_log} and \texttt{greedy\_limsup\_eq} depend only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The standalone Palomar bundle and companion LaTeX sources are archived permanently on Zenodo at \href{https://doi.org/10.5281/zenodo.25440144}{doi:10.5281/zenodo.25440144} and mirrored in the minimal public repository \url{https://github.com/ALavault/open100}. Note that the formalization covers positive odd frequencies $h \in \N$ (negative odd $h$ follow by conjugation using \texttt{e\_neg\_eq\_conj}), natural-number cutoffs $X \in \N$ in $H_{\mathrm{odd}}$, and potential/Fourier prefix equalities; the geometric multiset remark, greedy-sequence existence via compactness, and the rounded numerical Table~\ref{tab:subseq} are presented informally.
+
+\paragraph{Provenance and changes in version 2.}
+This preprint belongs to an experimental batch on robust formal-to-prose (\texttt{lean2tex}) mathematical alignment.
+I directed the mathematical argument, the Lean~4 formalization, the verification checks, and the Palomar packaging, using AI-assisted proof engineering and drafting (\emph{Gemini Neon} and \emph{Opus~5.5}) together with adversarial read-only AI review (\emph{Codex Astra~6.3}).
+No human subject-matter specialist has refereed the prose exposition; every formal claim in Theorems~\ref{thm:limsup} and \ref{thm:pow2} and Corollary~\ref{cor:refute} rests on the Lean~4 kernel check rather than unverified computation.
+Version~2 (all theorems and Lean~4 files unchanged from version~1, 20~December~2026) adds the contemporary reference \cite{denktas2026bernoulli} on Bernoulli energy growth, clarifies the experimental formal-to-prose provenance and lack of human specialist review, and links the Zenodo concept DOI alongside the minimal public repository.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

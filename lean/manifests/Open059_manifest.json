@@ -1,0 +1,1727 @@
+{
+  "total_declarations": 63,
+  "num_theorems": 52,
+  "num_structures": 1,
+  "num_public_theorems": 44,
+  "num_private_theorems": 8,
+  "num_inductives": 0,
+  "num_defs": 10,
+  "num_axioms_decl": 0,
+  "nonstandard_axioms": [],
+  "module": "Open100.Open059",
+  "lean_version": "4.36.0",
+  "declarations": [
+    {
+      "value": "fun (x : ℝ) ↦ Int.fract x ^ 2 - Int.fract x + 1 / 6",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℝ → ℝ",
+      "start_line": 41,
+      "short_name": "f",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.f",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 43,
+      "doc": "La fonction `f(x) = {x}² - {x} + 1/6` sur `ℝ` (1-périodique).",
+      "decl_line": 42,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (t : ℝ) ↦ Complex.exp (2 * ↑Real.pi * Complex.I * ↑t)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℝ → ℂ",
+      "start_line": 45,
+      "short_name": "e",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.e",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 47,
+      "doc": "Caractère exponentiel `e(t) = exp(2πi t)`.",
+      "decl_line": 46,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "f"
+      ],
+      "type": "∀ (x : ℝ) (z : ℤ), Open100.Open059.f (x + ↑z) = Open100.Open059.f x",
+      "start_line": 49,
+      "short_name": "f_add_int",
+      "proof_deps": [
+        "f"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.f_add_int",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 50,
+      "decl_line": 49,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "f"
+      ],
+      "type": "∀ (x : ℝ) (z : ℤ), Open100.Open059.f (x - ↑z) = Open100.Open059.f x",
+      "start_line": 52,
+      "short_name": "f_sub_int",
+      "proof_deps": [
+        "f"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.f_sub_int",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 53,
+      "decl_line": 52,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "f"
+      ],
+      "type": "∀ (x : ℝ), -1 / 12 ≤ Open100.Open059.f x",
+      "start_line": 55,
+      "short_name": "f_ge_neg_twelfth",
+      "proof_deps": [
+        "f"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.f_ge_neg_twelfth",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 57,
+      "decl_line": 55,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "f"
+      ],
+      "type": "∀ (x : ℝ), Open100.Open059.f x ≤ 1 / 6",
+      "start_line": 59,
+      "short_name": "f_le_sixth",
+      "proof_deps": [
+        "f"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.f_le_sixth",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 63,
+      "decl_line": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "f"
+      ],
+      "type": "∀ (x : ℝ), Open100.Open059.f x = -1 / 12 ↔ Int.fract x = 1 / 2",
+      "start_line": 65,
+      "short_name": "f_eq_min_iff",
+      "proof_deps": [
+        "f"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.f_eq_min_iff",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 72,
+      "decl_line": 65,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "f"
+      ],
+      "type": "∀ (x : ℝ), Int.fract x = 1 / 2 → Open100.Open059.f x = -1 / 12",
+      "start_line": 74,
+      "short_name": "f_add_half_eq",
+      "proof_deps": [
+        "f",
+        "f_eq_min_iff"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.f_add_half_eq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 75,
+      "decl_line": 74,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "e"
+      ],
+      "type": "∀ (s t : ℝ), Open100.Open059.e (s + t) = Open100.Open059.e s * Open100.Open059.e t",
+      "start_line": 77,
+      "short_name": "e_add",
+      "proof_deps": [
+        "e"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.e_add",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 80,
+      "decl_line": 77,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "e"
+      ],
+      "type": "∀ (z : ℤ), Open100.Open059.e ↑z = 1",
+      "start_line": 82,
+      "short_name": "e_int",
+      "proof_deps": [
+        "e"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.e_int",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 86,
+      "decl_line": 82,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "e"
+      ],
+      "type": "∀ (s : ℝ) (z : ℤ), Open100.Open059.e (s + ↑z) = Open100.Open059.e s",
+      "start_line": 88,
+      "short_name": "e_add_int",
+      "proof_deps": [
+        "e",
+        "e_add",
+        "e_int"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.e_add_int",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 89,
+      "decl_line": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "e"
+      ],
+      "type": "Open100.Open059.e (1 / 2) = -1",
+      "start_line": 91,
+      "short_name": "e_half",
+      "proof_deps": [
+        "e"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.e_half",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 95,
+      "decl_line": 91,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "e"
+      ],
+      "type": "∀ (h : ℕ), Odd h → Open100.Open059.e (↑h / 2) = -1",
+      "start_line": 97,
+      "short_name": "e_odd_half",
+      "proof_deps": [
+        "e",
+        "e_add_int",
+        "e_half"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.e_odd_half",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 101,
+      "decl_line": 97,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "e"
+      ],
+      "type": "∀ (t : ℝ), Open100.Open059.e (-t) = (starRingEnd ℂ) (Open100.Open059.e t)",
+      "start_line": 103,
+      "short_name": "e_neg_eq_conj",
+      "proof_deps": [
+        "e"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.e_neg_eq_conj",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 107,
+      "decl_line": 103,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "e"
+      ],
+      "type": "∀ (t : ℝ), ‖Open100.Open059.e t‖ = 1",
+      "start_line": 109,
+      "short_name": "norm_e",
+      "proof_deps": [
+        "e"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.norm_e",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 113,
+      "decl_line": 109,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (N : ℕ), ∑ k : Fin N, ↑↑k = ↑N * (↑N - 1) / 2",
+      "start_line": 117,
+      "short_name": "sum_fin_natCast",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.sum_fin_natCast",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 125,
+      "decl_line": 117,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (N : ℕ), ∑ k : Fin N, ↑↑k ^ 2 = ↑N * (↑N - 1) * (2 * ↑N - 1) / 6",
+      "start_line": 127,
+      "short_name": "sum_fin_sq_natCast",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.sum_fin_sq_natCast",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 135,
+      "decl_line": 127,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "f"
+      ],
+      "type": "∀ (N : ℕ),\n  0 < N →\n    ∀ (c x : ℝ),\n      ∑ j : Fin N, Open100.Open059.f (x - (c + ↑↑j / ↑N)) = Open100.Open059.f (↑N * (x - c)) / ↑N",
+      "start_line": 137,
+      "short_name": "grid_sum_f_nat",
+      "proof_deps": [
+        "f",
+        "f_add_int",
+        "sum_fin_natCast",
+        "sum_fin_sq_natCast"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.grid_sum_f_nat",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 224,
+      "doc": "Identité générale de grille régulière à `N ≥ 1` points :\n`∑_{j=0}^{N-1} f(x - (c + j / N)) = f(N * (x - c)) / N`.",
+      "decl_line": 139,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "f"
+      ],
+      "type": "∀ (a : ℕ) (c x : ℝ),\n  ∑ j : Fin (2 ^ a), Open100.Open059.f (x - (c + ↑↑j / 2 ^ a)) =\n    2 ^ (-↑a) * Open100.Open059.f (2 ^ a * (x - c))",
+      "start_line": 226,
+      "short_name": "dyadic_grid_sum_f",
+      "proof_deps": [
+        "f",
+        "grid_sum_f_nat"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.dyadic_grid_sum_f",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 234,
+      "doc": "Identité exacte de grille dyadique :\n`∑_{y ∈ G_a(c)} f(x - y) = 2^{-a} * f(2^a * (x - c))`.",
+      "decl_line": 228,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "f"
+      ],
+      "type": "∀ (u : ℝ), Open100.Open059.f u + Open100.Open059.f (u - 1 / 2) = 1 / 2 * Open100.Open059.f (2 * u)",
+      "start_line": 236,
+      "short_name": "f_add_f_half",
+      "proof_deps": [
+        "f",
+        "grid_sum_f_nat"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.f_add_f_half",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 241,
+      "doc": "Duplication de `f` : `f(u) + f(u - 1/2) = (1/2) * f(2u)`.",
+      "decl_line": 237,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "e"
+      ],
+      "type": "∀ (a ℓ : ℕ) (c : ℝ),\n  ∑ j : Fin (2 ^ a), Open100.Open059.e (↑ℓ * (c + ↑↑j / 2 ^ a)) =\n    if 2 ^ a ∣ ℓ then 2 ^ a * Open100.Open059.e (↑ℓ * c) else 0",
+      "start_line": 243,
+      "short_name": "dyadic_grid_sum_e",
+      "proof_deps": [
+        "e",
+        "e_add",
+        "e_int"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.dyadic_grid_sum_e",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 312,
+      "doc": "Somme géométrique de `e` sur une grille dyadique `G_a(c)`.",
+      "decl_line": 244,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (a : ℕ) (c x : ℝ) ↦ Int.fract (2 ^ a * (x - c)) = 1 / 2",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℝ → ℝ → Prop",
+      "start_line": 316,
+      "short_name": "inMid",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.inMid",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 318,
+      "doc": "`x ∈ M_a(c)` : `{2^a * (x - c)} = 1/2`.",
+      "decl_line": 317,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "inMid"
+      ],
+      "type": "∀ (a : ℕ) (c x : ℝ), Open100.Open059.inMid a c x ↔ ∃ (z : ℤ), 2 ^ a * (x - c) = ↑z + 1 / 2",
+      "start_line": 320,
+      "short_name": "inMid_iff_exists_int",
+      "proof_deps": [
+        "inMid"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.inMid_iff_exists_int",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 330,
+      "decl_line": 320,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "inMid"
+      ],
+      "type": "∀ (a b : ℕ),\n  b < a →\n    ∀ (ca cb x : ℝ),\n      Open100.Open059.inMid a ca cb → Open100.Open059.inMid b cb x → Open100.Open059.inMid a ca x",
+      "start_line": 332,
+      "short_name": "inMid_of_mid_sub",
+      "proof_deps": [
+        "inMid",
+        "inMid_iff_exists_int"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.inMid_of_mid_sub",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 352,
+      "doc": "Si `b < a` et `c_b ∈ M_a(c_a)`, alors `M_b(c_b) ⊂ M_a(c_a)`.",
+      "decl_line": 333,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "inMid"
+      ],
+      "type": "∀ (a b : ℕ),\n  b < a →\n    ∀ (ca cb : ℝ),\n      Open100.Open059.inMid a ca cb → ∀ (j : ℕ), Open100.Open059.inMid a ca (cb + ↑j / 2 ^ b)",
+      "start_line": 354,
+      "short_name": "inMid_of_grid_sub",
+      "proof_deps": [
+        "inMid",
+        "inMid_iff_exists_int"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.inMid_of_grid_sub",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 369,
+      "doc": "Si `b < a` et `c_b ∈ M_a(c_a)`, alors tout point de `G_b(c_b)` est dans `M_a(c_a)`.",
+      "decl_line": 355,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "inMid"
+      ],
+      "type": "ℕ → Type",
+      "start_line": 371,
+      "short_name": "DyadicPrefix",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.DyadicPrefix",
+      "kind": "structure",
+      "is_private": false,
+      "fields": [
+        "A",
+        "c",
+        "card_eq",
+        "nested"
+      ],
+      "field_types": [
+        {
+          "type": "{n : ℕ} → Open100.Open059.DyadicPrefix n → Finset ℕ",
+          "name": "A"
+        },
+        {
+          "type": "{n : ℕ} → Open100.Open059.DyadicPrefix n → ℕ → ℝ",
+          "name": "c"
+        },
+        {
+          "type": "∀ {n : ℕ} (self : Open100.Open059.DyadicPrefix n), ∑ a ∈ self.A, 2 ^ a = n",
+          "name": "card_eq"
+        },
+        {
+          "type": "∀ {n : ℕ} (self : Open100.Open059.DyadicPrefix n),\n  ∀ a ∈ self.A, ∀ b ∈ self.A, b < a → Open100.Open059.inMid a (self.c a) (self.c b)",
+          "name": "nested"
+        }
+      ],
+      "end_line": 376,
+      "doc": "Structure d'un préfixe dyadique de taille `n`.",
+      "decl_line": 372,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun {n : ℕ} (P : Open100.Open059.DyadicPrefix n) (x : ℝ) ↦\n  ∑ a ∈ P.A, 2 ^ (-↑a) * Open100.Open059.f (2 ^ a * (x - P.c a))",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "DyadicPrefix"
+      ],
+      "type": "{n : ℕ} → Open100.Open059.DyadicPrefix n → ℝ → ℝ",
+      "start_line": 378,
+      "short_name": "DyadicPrefix.potential",
+      "proof_deps": [
+        "DyadicPrefix",
+        "f"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.DyadicPrefix.potential",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 380,
+      "doc": "Le potentiel `Φ_A(x) = ∑_{a ∈ A} 2^{-a} f(2^a (x - c_a))`.",
+      "decl_line": 379,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun {n : ℕ} (P : Open100.Open059.DyadicPrefix n) (ℓ : ℕ) ↦\n  ∑ a ∈ P.A, if 2 ^ a ∣ ℓ then 2 ^ a * Open100.Open059.e (↑ℓ * P.c a) else 0",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "DyadicPrefix"
+      ],
+      "type": "{n : ℕ} → Open100.Open059.DyadicPrefix n → ℕ → ℂ",
+      "start_line": 382,
+      "short_name": "DyadicPrefix.fourierSum",
+      "proof_deps": [
+        "DyadicPrefix",
+        "e"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.DyadicPrefix.fourierSum",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 384,
+      "doc": "La somme exponentielle `∑_{a ∈ A, 2^a ∣ ℓ} 2^a e(ℓ c_a)`.",
+      "decl_line": 383,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "DyadicPrefix",
+        "DyadicPrefix.potential",
+        "inMid"
+      ],
+      "type": "∀ {n : ℕ} (P : Open100.Open059.DyadicPrefix n) (hne : P.A.Nonempty) (x : ℝ),\n  (∀ (y : ℝ), P.potential x ≤ P.potential y) ↔\n    Open100.Open059.inMid (P.A.min' hne) (P.c (P.A.min' hne)) x",
+      "start_line": 386,
+      "short_name": "DyadicPrefix.isGlobalMin_iff",
+      "proof_deps": [
+        "DyadicPrefix",
+        "DyadicPrefix.potential",
+        "f",
+        "f_add_half_eq",
+        "f_eq_min_iff",
+        "f_ge_neg_twelfth",
+        "inMid",
+        "inMid_iff_exists_int",
+        "inMid_of_mid_sub"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.DyadicPrefix.isGlobalMin_iff",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 441,
+      "doc": "Caractérisation exacte des minima globaux d'un préfixe dyadique non vide.",
+      "decl_line": 387,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "f",
+        "inMid"
+      ],
+      "type": "∀ (k : ℕ) (c d x : ℝ),\n  Open100.Open059.inMid k c d →\n    2 ^ (-↑k) * Open100.Open059.f (2 ^ k * (x - c)) +\n        2 ^ (-↑k) * Open100.Open059.f (2 ^ k * (x - d)) =\n      2 ^ (-↑(k + 1)) * Open100.Open059.f (2 ^ (k + 1) * (x - c))",
+      "start_line": 443,
+      "short_name": "merge_potential_eq",
+      "proof_deps": [
+        "f",
+        "f_add_f_half",
+        "f_add_int",
+        "inMid",
+        "inMid_iff_exists_int"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.merge_potential_eq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 459,
+      "doc": "Fusion de deux grilles `G_k(c)` et `G_k(d)` avec `d ∈ M_k(c)` sur le potentiel `f`.",
+      "decl_line": 444,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "e",
+        "inMid"
+      ],
+      "type": "∀ (k ℓ : ℕ) (c d : ℝ),\n  Open100.Open059.inMid k c d →\n    ((if 2 ^ k ∣ ℓ then 2 ^ k * Open100.Open059.e (↑ℓ * c) else 0) +\n        if 2 ^ k ∣ ℓ then 2 ^ k * Open100.Open059.e (↑ℓ * d) else 0) =\n      if 2 ^ (k + 1) ∣ ℓ then 2 ^ (k + 1) * Open100.Open059.e (↑ℓ * c) else 0",
+      "start_line": 461,
+      "short_name": "merge_fourier_eq",
+      "proof_deps": [
+        "e",
+        "e_add",
+        "e_add_int",
+        "e_int",
+        "e_odd_half",
+        "inMid",
+        "inMid_iff_exists_int"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.merge_fourier_eq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 503,
+      "doc": "Fusion de deux grilles `G_k(c)` et `G_k(d)` avec `d ∈ M_k(c)` sur la somme exponentielle.",
+      "decl_line": 462,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "e",
+        "f",
+        "inMid"
+      ],
+      "type": "∀ (r : ℕ) {m : ℕ} (A : Finset ℕ) (c : ℕ → ℝ),\n  A.card ≤ r →\n    ∑ a ∈ A, 2 ^ a = m →\n      (∀ a ∈ A, ∀ b ∈ A, b < a → Open100.Open059.inMid a (c a) (c b)) →\n        ∀ (k : ℕ) (d : ℝ),\n          (∀ a ∈ A, k ≤ a → Open100.Open059.inMid a (c a) d) →\n            (∀ b ∈ A, k ≤ b) →\n              ∃ (A' : Finset ℕ) (c' : ℕ → ℝ),\n                ∑ a ∈ A', 2 ^ a = m + 2 ^ k ∧\n                  (∀ a ∈ A', ∀ b ∈ A', b < a → Open100.Open059.inMid a (c' a) (c' b)) ∧\n                    (∀ (x : ℝ),\n                        ∑ a ∈ A', 2 ^ (-↑a) * Open100.Open059.f (2 ^ a * (x - c' a)) =\n                          ∑ a ∈ A, 2 ^ (-↑a) * Open100.Open059.f (2 ^ a * (x - c a)) +\n                            2 ^ (-↑k) * Open100.Open059.f (2 ^ k * (x - d))) ∧\n                      ∀ (ℓ : ℕ),\n                        (∑ a ∈ A', if 2 ^ a ∣ ℓ then 2 ^ a * Open100.Open059.e (↑ℓ * c' a) else 0) =\n                          (∑ a ∈ A, if 2 ^ a ∣ ℓ then 2 ^ a * Open100.Open059.e (↑ℓ * c a) else 0) +\n                            if 2 ^ k ∣ ℓ then 2 ^ k * Open100.Open059.e (↑ℓ * d) else 0",
+      "start_line": 505,
+      "short_name": "add_grid_carry",
+      "proof_deps": [
+        "e",
+        "f",
+        "inMid",
+        "merge_fourier_eq",
+        "merge_potential_eq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.add_grid_carry",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 606,
+      "doc": "Étape de retenue : ajouter une grille `G_k(d)` vérifiant `d ∈ M_a(c_a)` pour tout `a ∈ A`\navec `k ≤ a` (et aucun bit `< k` dans `A`) préserve l'invariant, le potentiel et la somme\nexponentielle à toute fréquence.",
+      "decl_line": 508,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (x : ℕ → ℝ) ↦\n  ∀ (n : ℕ),\n    0 < n →\n      ∀ (y : ℝ),\n        ∑ j ∈ Finset.range n, Open100.Open059.f (x n - x j) ≤\n          ∑ j ∈ Finset.range n, Open100.Open059.f (y - x j)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "(ℕ → ℝ) → Prop",
+      "start_line": 608,
+      "short_name": "IsGreedySeq",
+      "proof_deps": [
+        "f"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.IsGreedySeq",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 612,
+      "doc": "Une suite gloutonne partant de `x₀` : à chaque étape `n ≥ 1`, `x n` minimise\nglobalement `∑_{j=0}^{n-1} f(x - x_j)`.",
+      "decl_line": 610,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "DyadicPrefix",
+        "DyadicPrefix.fourierSum",
+        "DyadicPrefix.potential",
+        "IsGreedySeq",
+        "e",
+        "f"
+      ],
+      "type": "∀ (x : ℕ → ℝ),\n  Open100.Open059.IsGreedySeq x →\n    ∀ (n : ℕ),\n      0 < n →\n        ∃ (P : Open100.Open059.DyadicPrefix n),\n          (∀ (y : ℝ), P.potential y = ∑ j ∈ Finset.range n, Open100.Open059.f (y - x j)) ∧\n            ∀ (ℓ : ℕ), P.fourierSum ℓ = ∑ j ∈ Finset.range n, Open100.Open059.e (↑ℓ * x j)",
+      "start_line": 614,
+      "short_name": "greedy_has_dyadic_prefix",
+      "proof_deps": [
+        "DyadicPrefix",
+        "DyadicPrefix.fourierSum",
+        "DyadicPrefix.isGlobalMin_iff",
+        "DyadicPrefix.potential",
+        "IsGreedySeq",
+        "add_grid_carry",
+        "e",
+        "f",
+        "inMid",
+        "inMid_of_mid_sub"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.greedy_has_dyadic_prefix",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 663,
+      "doc": "**Théorème de structure des préfixes** : pour toute suite gloutonne (quel que soit\nle départage des égalités), tout préfixe de longueur `n ≥ 1` admet une représentation\ndyadique exacte `DyadicPrefix n` ayant le même potentiel en tout point et la même\nsomme exponentielle à toute fréquence.",
+      "decl_line": 618,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (n v : ℕ) ↦ min (Int.fract (↑n / 2 ^ (v + 1))) (1 - Int.fract (↑n / 2 ^ (v + 1)))",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℕ → ℝ",
+      "start_line": 667,
+      "short_name": "dv",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.dv",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 670,
+      "doc": "Distance à l'entier le plus proche `d_v(n) = dist(n / 2^{v+1}, ℤ)`.",
+      "decl_line": 668,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "dv"
+      ],
+      "type": "∀ (n v : ℕ), 0 ≤ Open100.Open059.dv n v",
+      "start_line": 672,
+      "short_name": "dv_nonneg",
+      "proof_deps": [
+        "dv"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.dv_nonneg",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 674,
+      "decl_line": 672,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "dv"
+      ],
+      "type": "∀ (n v : ℕ), Open100.Open059.dv n v ≤ 1 / 2",
+      "start_line": 676,
+      "short_name": "dv_le_half",
+      "proof_deps": [
+        "dv"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.dv_le_half",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 682,
+      "decl_line": 676,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "dv"
+      ],
+      "type": "∀ (n v : ℕ),\n  2 ^ (v + 1) * Open100.Open059.dv n v =\n    if n % 2 ^ (v + 1) < 2 ^ v then ↑(n % 2 ^ (v + 1)) else ↑(2 ^ (v + 1) - n % 2 ^ (v + 1))",
+      "start_line": 684,
+      "short_name": "two_pow_mul_dv",
+      "proof_deps": [
+        "dv"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.two_pow_mul_dv",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 725,
+      "doc": "Représentation de `2^{v+1} d_v(n)` en fonction de `r = n % 2^{v+1}`.",
+      "decl_line": 685,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (m : ℕ), ∑ a ∈ Finset.range m, 2 ^ a = 2 ^ m - 1",
+      "start_line": 727,
+      "short_name": "sum_range_pow_two",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.sum_range_pow_two",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 734,
+      "decl_line": 727,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (A : Finset ℕ) (v : ℕ), ∑ a ∈ A with a ≤ v, 2 ^ a = (∑ a ∈ A, 2 ^ a) % 2 ^ (v + 1)",
+      "start_line": 736,
+      "short_name": "sum_filter_le_eq_mod",
+      "proof_deps": [
+        "sum_range_pow_two"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.sum_filter_le_eq_mod",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 756,
+      "doc": "**Lemme clé binaire** : pour tout `A : Finset ℕ`, `∑_{a ∈ A, a ≤ v} 2^a = (∑_{a ∈ A} 2^a) % 2^{v+1}`.",
+      "decl_line": 737,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (a v h : ℕ), Odd h → (2 ^ a ∣ 2 ^ v * h ↔ a ≤ v)",
+      "start_line": 758,
+      "short_name": "pow_two_dvd_iff_le",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.pow_two_dvd_iff_le",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 770,
+      "doc": "Pour `ℓ = 2^v * h` (`h` impair), `2^a ∣ ℓ ↔ a ≤ v`.",
+      "decl_line": 759,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "DyadicPrefix",
+        "DyadicPrefix.fourierSum",
+        "dv"
+      ],
+      "type": "∀ {n : ℕ} (P : Open100.Open059.DyadicPrefix n) (v h : ℕ),\n  Odd h → ‖P.fourierSum (2 ^ v * h)‖ = 2 ^ (v + 1) * Open100.Open059.dv n v",
+      "start_line": 772,
+      "short_name": "DyadicPrefix.norm_fourierSum_eq",
+      "proof_deps": [
+        "DyadicPrefix",
+        "DyadicPrefix.fourierSum",
+        "dv",
+        "e",
+        "e_add",
+        "e_add_int",
+        "e_int",
+        "e_odd_half",
+        "inMid",
+        "inMid_iff_exists_int",
+        "norm_e",
+        "pow_two_dvd_iff_le",
+        "sum_filter_le_eq_mod",
+        "sum_range_pow_two",
+        "two_pow_mul_dv"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.DyadicPrefix.norm_fourierSum_eq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 883,
+      "doc": "**Théorème du module exact** : pour toute fréquence `ℓ = 2^v * h` (`h` impair) et tout\npréfixe dyadique `P` de taille `n`, `‖P.fourierSum ℓ‖ = 2^{v+1} * d_v(n)`.",
+      "decl_line": 774,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "IsGreedySeq",
+        "dv",
+        "e"
+      ],
+      "type": "∀ (x : ℕ → ℝ),\n  Open100.Open059.IsGreedySeq x →\n    ∀ (n : ℕ),\n      0 < n →\n        ∀ (v h : ℕ),\n          Odd h →\n            ‖∑ j ∈ Finset.range n, Open100.Open059.e (↑(2 ^ v * h) * x j)‖ =\n              2 ^ (v + 1) * Open100.Open059.dv n v",
+      "start_line": 885,
+      "short_name": "greedy_fourier_modulus",
+      "proof_deps": [
+        "DyadicPrefix",
+        "DyadicPrefix.fourierSum",
+        "DyadicPrefix.norm_fourierSum_eq",
+        "DyadicPrefix.potential",
+        "IsGreedySeq",
+        "dv",
+        "e",
+        "f",
+        "greedy_has_dyadic_prefix"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.greedy_fourier_modulus",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 892,
+      "doc": "**Théorème du module exact pour une suite gloutonne** : pour tout `n ≥ 1`, tout `v, h` avec `h`\nimpair, `‖∑_{j=0}^{n-1} e(2^v h x_j)‖ = 2^{v+1} d_v(n)`.",
+      "decl_line": 887,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (x : ℕ → ℝ) (n : ℕ) ↦\n  ∑ ℓ ∈ Finset.Icc 1 n, 1 / ↑ℓ * ‖∑ j ∈ Finset.range n, Open100.Open059.e (↑ℓ * x j)‖",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "(ℕ → ℝ) → ℕ → ℝ",
+      "start_line": 896,
+      "short_name": "S",
+      "proof_deps": [
+        "e"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.S",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 898,
+      "doc": "La somme harmonique `S(x, n) = ∑_{ℓ=1}^{n} (1/ℓ) * ‖∑_{j=0}^{n-1} e(ℓ x_j)‖`.",
+      "decl_line": 897,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (X : ℕ) ↦ ∑ h ∈ Finset.Icc 1 X with Odd h, 1 / ↑h",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℝ",
+      "start_line": 900,
+      "short_name": "Hodd",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.Hodd",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 903,
+      "doc": "Décomposition par valuation 2-adique : pour tout `n ≥ 1`,\n`S(x, n) = ∑_{v=0}^{L} 2 * d_v(n) * H_odd(n / 2^v)` avec `L = Nat.log 2 n`.",
+      "decl_line": 902,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_div"
+      ],
+      "type_deps": [
+        "Hodd",
+        "IsGreedySeq",
+        "S",
+        "dv"
+      ],
+      "type": "∀ (x : ℕ → ℝ),\n  Open100.Open059.IsGreedySeq x →\n    ∀ (n : ℕ),\n      0 < n →\n        Open100.Open059.S x n =\n          ∑ v ∈ Finset.range (Nat.log 2 n + 1),\n            2 * Open100.Open059.dv n v * Open100.Open059.Hodd (n / 2 ^ v)",
+      "start_line": 905,
+      "short_name": "greedy_S_decomp",
+      "proof_deps": [
+        "Hodd",
+        "IsGreedySeq",
+        "S",
+        "dv",
+        "e",
+        "greedy_fourier_modulus"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.greedy_S_decomp",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 972,
+      "decl_line": 905,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "IsGreedySeq",
+        "S"
+      ],
+      "type": "∀ (x : ℕ → ℝ), Open100.Open059.IsGreedySeq x → ∀ (m : ℕ), 1 ≤ m → Open100.Open059.S x (2 ^ m) = 1",
+      "start_line": 974,
+      "short_name": "greedy_S_pow_two",
+      "proof_deps": [
+        "Hodd",
+        "IsGreedySeq",
+        "S",
+        "dv",
+        "greedy_S_decomp",
+        "two_pow_mul_dv"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.greedy_S_pow_two",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1012,
+      "doc": "**Contraste de taille** : pour `n = 2^m` (`m ≥ 1`), seule la fréquence `ℓ = 2^m`\ncontribue et `S(2^m) = 1`.",
+      "decl_line": 976,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "real_log"
+      ],
+      "type_deps": [],
+      "type": "∀ (N : ℕ),\n  1 ≤ N →\n    Real.log ↑(N + 1) ≤ ∑ k ∈ Finset.Icc 1 N, 1 / ↑k ∧\n      ∑ k ∈ Finset.Icc 1 N, 1 / ↑k ≤ Real.log ↑N + 1",
+      "start_line": 1016,
+      "short_name": "harmonic_bounds",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.harmonic_bounds",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 1061,
+      "doc": "Borne inférieure et supérieure uniforme sur `Hodd(X)` en fonction de `Nat.log 2 X` :\npour tout `X ≥ 1`, `((log 2)/2) * Nat.log 2 X - 1 ≤ Hodd X ≤ ((log 2)/2) * Nat.log 2 X + 2`.",
+      "decl_line": 1018,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_div"
+      ],
+      "type_deps": [
+        "Hodd"
+      ],
+      "type": "∀ (X : ℕ),\n  Open100.Open059.Hodd X = ∑ k ∈ Finset.Icc 1 X, 1 / ↑k - 1 / 2 * ∑ k ∈ Finset.Icc 1 (X / 2), 1 / ↑k",
+      "start_line": 1063,
+      "short_name": "Hodd_eq_sub",
+      "proof_deps": [
+        "Hodd"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.Hodd_eq_sub",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 1093,
+      "decl_line": 1063,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "real_log"
+      ],
+      "type_deps": [
+        "Hodd"
+      ],
+      "type": "∀ (X : ℕ),\n  1 ≤ X →\n    Real.log 2 / 2 * ↑(Nat.log 2 X) - 1 ≤ Open100.Open059.Hodd X ∧\n      Open100.Open059.Hodd X ≤ Real.log 2 / 2 * ↑(Nat.log 2 X) + 2",
+      "start_line": 1095,
+      "short_name": "Hodd_bounds_natLog",
+      "proof_deps": [
+        "Hodd",
+        "Hodd_eq_sub",
+        "harmonic_bounds"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.Hodd_bounds_natLog",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1146,
+      "decl_line": 1095,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "dv"
+      ],
+      "type": "∀ (n v : ℕ), 1 ≤ v → 2 * Open100.Open059.dv n v + Open100.Open059.dv n (v - 1) ≤ 1",
+      "start_line": 1150,
+      "short_name": "dv_step_le",
+      "proof_deps": [
+        "dv"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.dv_step_le",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1184,
+      "decl_line": 1150,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "dv"
+      ],
+      "type": "∀ (n j : ℕ),\n  3 * ∑ v ∈ Finset.range (j + 1), Open100.Open059.dv n v ≤\n    ↑j + 2 * Open100.Open059.dv n 0 + Open100.Open059.dv n j",
+      "start_line": 1186,
+      "short_name": "three_mul_sum_dv_le",
+      "proof_deps": [
+        "dv",
+        "dv_step_le"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.three_mul_sum_dv_le",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1195,
+      "decl_line": 1186,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "dv"
+      ],
+      "type": "∀ (n L : ℕ), ∑ v ∈ Finset.range (L + 1), ↑(L - v) * Open100.Open059.dv n v ≤ ↑L ^ 2 / 6 + ↑L",
+      "start_line": 1197,
+      "short_name": "weighted_sum_dv_le",
+      "proof_deps": [
+        "dv",
+        "dv_le_half",
+        "sum_fin_natCast",
+        "three_mul_sum_dv_le"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.weighted_sum_dv_le",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1234,
+      "decl_line": 1197,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "real_log"
+      ],
+      "type_deps": [
+        "IsGreedySeq",
+        "S"
+      ],
+      "type": "∀ (x : ℕ → ℝ),\n  Open100.Open059.IsGreedySeq x →\n    ∀ (n : ℕ),\n      1 ≤ n → Open100.Open059.S x n ≤ 1 / (6 * Real.log 2) * Real.log ↑n ^ 2 + 4 * (Real.log ↑n + 1)",
+      "start_line": 1236,
+      "short_name": "greedy_S_upper_bound",
+      "proof_deps": [
+        "Hodd",
+        "Hodd_bounds_natLog",
+        "IsGreedySeq",
+        "S",
+        "dv",
+        "dv_le_half",
+        "dv_nonneg",
+        "greedy_S_decomp",
+        "three_mul_sum_dv_le",
+        "weighted_sum_dv_le"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.greedy_S_upper_bound",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1306,
+      "doc": "**Majoration uniforme** de `S(x, n)` pour toute suite gloutonne et tout `n ≥ 1`.",
+      "decl_line": 1237,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (m : ℕ) ↦ (4 ^ m - 1) / 3",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℕ",
+      "start_line": 1310,
+      "short_name": "subseq",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.subseq",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 1311,
+      "doc": "La sous-suite optimale `n_m = (4^m - 1) / 3 = 1 + 4 + ⋯ + 4^{m-1}`.",
+      "decl_line": 1311,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "subseq"
+      ],
+      "type": "∀ (m : ℕ), 3 * Open100.Open059.subseq m = 4 ^ m - 1",
+      "start_line": 1313,
+      "short_name": "three_mul_subseq",
+      "proof_deps": [
+        "subseq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.three_mul_subseq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1322,
+      "decl_line": 1313,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "subseq"
+      ],
+      "type": "∀ (m : ℕ), 1 ≤ m → 0 < Open100.Open059.subseq m",
+      "start_line": 1324,
+      "short_name": "subseq_pos",
+      "proof_deps": [
+        "subseq",
+        "three_mul_subseq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.subseq_pos",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1328,
+      "decl_line": 1324,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "subseq"
+      ],
+      "type": "∀ (m : ℕ), 1 ≤ m → Nat.log 2 (Open100.Open059.subseq m) = 2 * m - 2",
+      "start_line": 1330,
+      "short_name": "log2_subseq",
+      "proof_deps": [
+        "subseq",
+        "subseq_pos",
+        "three_mul_subseq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.log2_subseq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1345,
+      "decl_line": 1330,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "dv",
+        "subseq"
+      ],
+      "type": "∀ (m v : ℕ),\n  1 ≤ m →\n    v ≤ 2 * m - 2 → |Open100.Open059.dv (Open100.Open059.subseq m) v - 1 / 3| ≤ 1 / 2 ^ (v + 1)",
+      "start_line": 1347,
+      "short_name": "dist_subseq_approx",
+      "proof_deps": [
+        "dv",
+        "subseq",
+        "three_mul_subseq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.dist_subseq_approx",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1419,
+      "doc": "**Approximation exacte sur la sous-suite** :\npour tout `m ≥ 1` et `0 ≤ v ≤ 2m - 2`, `|d_v(n_m) - 1/3| ≤ 2^{-(v+1)}`.",
+      "decl_line": 1349,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (N : ℕ), ∑ v ∈ Finset.range N, 1 / 2 ^ (v + 1) ≤ 1",
+      "start_line": 1421,
+      "short_name": "sum_geom_half_le",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.sum_geom_half_le",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 1435,
+      "decl_line": 1421,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "real_log"
+      ],
+      "type_deps": [
+        "IsGreedySeq",
+        "S",
+        "subseq"
+      ],
+      "type": "∀ (x : ℕ → ℝ),\n  Open100.Open059.IsGreedySeq x →\n    ∀ (m : ℕ),\n      1 ≤ m →\n        1 / (6 * Real.log 2) * Real.log ↑(Open100.Open059.subseq m) ^ 2 -\n            4 * (Real.log ↑(Open100.Open059.subseq m) + 1) ≤\n          Open100.Open059.S x (Open100.Open059.subseq m)",
+      "start_line": 1437,
+      "short_name": "greedy_S_subseq_lower_bound",
+      "proof_deps": [
+        "Hodd",
+        "Hodd_bounds_natLog",
+        "IsGreedySeq",
+        "S",
+        "dist_subseq_approx",
+        "dv",
+        "dv_le_half",
+        "dv_nonneg",
+        "greedy_S_decomp",
+        "log2_subseq",
+        "subseq",
+        "subseq_pos",
+        "sum_geom_half_le",
+        "three_mul_subseq",
+        "three_mul_sum_dv_le"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.greedy_S_subseq_lower_bound",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1575,
+      "doc": "**Minoration sur la sous-suite optimale** `n_m = (4^m - 1) / 3`.",
+      "decl_line": 1438,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "real_log"
+      ],
+      "type_deps": [
+        "IsGreedySeq",
+        "S"
+      ],
+      "type": "∀ (x : ℕ → ℝ),\n  Open100.Open059.IsGreedySeq x →\n    ¬∃ (C : ℝ), ∀ (n : ℕ), 1 ≤ n → Open100.Open059.S x n ≤ C * (Real.log ↑n + 1)",
+      "start_line": 1577,
+      "short_name": "greedy_refutes_O_log",
+      "proof_deps": [
+        "IsGreedySeq",
+        "S",
+        "greedy_S_subseq_lower_bound",
+        "log2_subseq",
+        "subseq",
+        "subseq_pos"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.greedy_refutes_O_log",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1634,
+      "doc": "**Réfutation de la borne `O(log n)`** (avec constante arbitraire et point initial arbitraire).",
+      "decl_line": 1578,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "real_log"
+      ],
+      "type_deps": [
+        "IsGreedySeq",
+        "S"
+      ],
+      "type": "∀ (x : ℕ → ℝ),\n  Open100.Open059.IsGreedySeq x →\n    Filter.limsup (fun (n : ℕ) ↦ Open100.Open059.S x n / Real.log ↑n ^ 2) Filter.atTop =\n      1 / (6 * Real.log 2)",
+      "start_line": 1636,
+      "short_name": "greedy_limsup_eq",
+      "proof_deps": [
+        "IsGreedySeq",
+        "S",
+        "e",
+        "greedy_S_subseq_lower_bound",
+        "greedy_S_upper_bound",
+        "log2_subseq",
+        "subseq",
+        "subseq_pos",
+        "three_mul_subseq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open059.greedy_limsup_eq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1738,
+      "doc": "**Théorème principal OPEN-059** : pour toute suite gloutonne et tout départage des égalités,\n`limsup_{n → ∞} S(n) / (log n)² = 1 / (6 log 2)`.",
+      "decl_line": 1638,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "any_sorry": false,
+  "all_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_path": "lean/Open100/Open059.lean",
+  "source_sha256": "6d69effcbfbecf6b836bcd3871823e8124256bde3df6219f1a2a2eef5840ddd0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+}

@@ -1,0 +1,1294 @@
+{
+  "total_declarations": 46,
+  "num_theorems": 34,
+  "num_structures": 0,
+  "num_public_theorems": 34,
+  "num_private_theorems": 0,
+  "num_inductives": 0,
+  "num_defs": 12,
+  "num_axioms_decl": 0,
+  "nonstandard_axioms": [],
+  "module": "Open100.Open076",
+  "lean_version": "4.36.0",
+  "declarations": [
+    {
+      "value": "fun {n : ℕ} (u v : Fin n → ℝ) ↦ ∑ i : Fin n, u i * v i",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "{n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → ℝ",
+      "start_line": 28,
+      "short_name": "dot",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.dot",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 29,
+      "doc": "Euclidean inner product on `Fin n → ℝ`.",
+      "decl_line": 29,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun {n : ℕ} (u : Fin n → ℝ) ↦ Open100.Open076.dot u u",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "{n : ℕ} → (Fin n → ℝ) → ℝ",
+      "start_line": 31,
+      "short_name": "normSq",
+      "proof_deps": [
+        "dot"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.normSq",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 32,
+      "doc": "Squared Euclidean norm on `Fin n → ℝ`.",
+      "decl_line": 32,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) ↦ ∑ i : Fin n, Open100.Open076.normSq (A i)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "{n : ℕ} → Matrix (Fin n) (Fin n) ℝ → ℝ",
+      "start_line": 34,
+      "short_name": "frobNormSq",
+      "proof_deps": [
+        "normSq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.frobNormSq",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 36,
+      "doc": "Squared Frobenius norm of an `n × n` real matrix.",
+      "decl_line": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (v : Fin n → ℝ) (i : Fin n) ↦ Open100.Open076.dot (A i) v",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "{n : ℕ} → Matrix (Fin n) (Fin n) ℝ → (Fin n → ℝ) → Fin n → ℝ",
+      "start_line": 38,
+      "short_name": "matVec",
+      "proof_deps": [
+        "dot"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.matVec",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 40,
+      "doc": "Matrix-vector product `(A v)_i = ⟨A i, v⟩`.",
+      "decl_line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (M : ℝ) ↦\n  0 ≤ M ∧\n    ∀ (v : Fin n → ℝ),\n      Open100.Open076.normSq (Open100.Open076.matVec A v) ≤ M ^ 2 * Open100.Open076.normSq v",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "{n : ℕ} → Matrix (Fin n) (Fin n) ℝ → ℝ → Prop",
+      "start_line": 42,
+      "short_name": "IsOpNormBound",
+      "proof_deps": [
+        "matVec",
+        "normSq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.IsOpNormBound",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 44,
+      "doc": "`M` is an upper bound on the Euclidean operator norm of `A`.",
+      "decl_line": 43,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (b : Fin n → ℝ) (i : Fin n) (y : Fin n → ℝ) ↦\n  have c := (Open100.Open076.dot (A i) y - b i) / Open100.Open076.normSq (A i);\n  fun (j : Fin n) ↦ y j - c * A i j",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "{n : ℕ} → Matrix (Fin n) (Fin n) ℝ → (Fin n → ℝ) → Fin n → (Fin n → ℝ) → Fin n → ℝ",
+      "start_line": 46,
+      "short_name": "projStep",
+      "proof_deps": [
+        "dot",
+        "normSq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.projStep",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 50,
+      "doc": "Orthogonal projection of `y` onto the `i`-th hyperplane `{z : ⟨A i, z⟩ = b i}`.",
+      "decl_line": 47,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (b : Fin n → ℝ) (x : List (Fin n)) (x_1 : Fin n → ℝ) ↦\n  List.brecOn (motive := fun (x : List (Fin n)) ↦ (Fin n → ℝ) → Fin n → ℝ) x\n    (Open100.Open076.applySeq._f A b) x_1",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "{n : ℕ} → Matrix (Fin n) (Fin n) ℝ → (Fin n → ℝ) → List (Fin n) → (Fin n → ℝ) → Fin n → ℝ",
+      "start_line": 52,
+      "short_name": "applySeq",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.applySeq",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 56,
+      "doc": "Apply a sequence of row projections from left to right.",
+      "decl_line": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "dot"
+      ],
+      "type": "∀ {n : ℕ} (u v : Fin n → ℝ), Open100.Open076.dot u v = Open100.Open076.dot v u",
+      "start_line": 58,
+      "short_name": "dot_comm",
+      "proof_deps": [
+        "dot"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.dot_comm",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 59,
+      "decl_line": 58,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "dot"
+      ],
+      "type": "∀ {n : ℕ} (u v w : Fin n → ℝ),\n  (Open100.Open076.dot u fun (j : Fin n) ↦ v j + w j) =\n    Open100.Open076.dot u v + Open100.Open076.dot u w",
+      "start_line": 61,
+      "short_name": "dot_add_right",
+      "proof_deps": [
+        "dot"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.dot_add_right",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 63,
+      "decl_line": 61,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "dot"
+      ],
+      "type": "∀ {n : ℕ} (u v w : Fin n → ℝ),\n  (Open100.Open076.dot u fun (j : Fin n) ↦ v j - w j) =\n    Open100.Open076.dot u v - Open100.Open076.dot u w",
+      "start_line": 65,
+      "short_name": "dot_sub_right",
+      "proof_deps": [
+        "dot"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.dot_sub_right",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 67,
+      "decl_line": 65,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "dot"
+      ],
+      "type": "∀ {n : ℕ} (u v : Fin n → ℝ) (c : ℝ),\n  (Open100.Open076.dot u fun (j : Fin n) ↦ c * v j) = c * Open100.Open076.dot u v",
+      "start_line": 69,
+      "short_name": "dot_smul_right",
+      "proof_deps": [
+        "dot"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.dot_smul_right",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 72,
+      "decl_line": 69,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "normSq"
+      ],
+      "type": "∀ {n : ℕ} (u : Fin n → ℝ), 0 ≤ Open100.Open076.normSq u",
+      "start_line": 74,
+      "short_name": "normSq_nonneg",
+      "proof_deps": [
+        "dot",
+        "normSq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.normSq_nonneg",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 75,
+      "decl_line": 74,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "normSq"
+      ],
+      "type": "∀ {n : ℕ} (u : Fin n → ℝ), Open100.Open076.normSq u = ∑ i : Fin n, u i ^ 2",
+      "start_line": 77,
+      "short_name": "normSq_eq_sum_sq",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.normSq_eq_sum_sq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 78,
+      "decl_line": 77,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "frobNormSq"
+      ],
+      "type": "∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ), 0 ≤ Open100.Open076.frobNormSq A",
+      "start_line": 80,
+      "short_name": "frobNormSq_nonneg",
+      "proof_deps": [
+        "normSq",
+        "normSq_nonneg"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.frobNormSq_nonneg",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 81,
+      "decl_line": 80,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "normSq"
+      ],
+      "type": "∀ {n : ℕ}, Open100.Open076.normSq 0 = 0",
+      "start_line": 83,
+      "short_name": "normSq_zero",
+      "proof_deps": [
+        "normSq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.normSq_zero",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 84,
+      "decl_line": 83,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "normSq"
+      ],
+      "type": "∀ {n : ℕ} (x : Fin n → ℝ),\n  (Open100.Open076.normSq fun (j : Fin n) ↦ 0 j - x j) = Open100.Open076.normSq x",
+      "start_line": 86,
+      "short_name": "normSq_sub_zero",
+      "proof_deps": [
+        "normSq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.normSq_sub_zero",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 88,
+      "decl_line": 86,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "matVec"
+      ],
+      "type": "∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ), Open100.Open076.matVec A 0 = 0",
+      "start_line": 90,
+      "short_name": "matVec_zero",
+      "proof_deps": [
+        "matVec"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.matVec_zero",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 92,
+      "decl_line": 90,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "normSq"
+      ],
+      "type": "∀ {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ},\n  IsUnit A.det → ∀ (i : Fin n), 0 < Open100.Open076.normSq (A i)",
+      "start_line": 94,
+      "short_name": "row_normSq_pos_of_isUnit",
+      "proof_deps": [
+        "normSq",
+        "normSq_eq_sum_sq",
+        "normSq_nonneg"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.row_normSq_pos_of_isUnit",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 104,
+      "doc": "If `A` is invertible, every row of `A` has strictly positive squared norm.",
+      "decl_line": 95,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "IsOpNormBound",
+        "frobNormSq"
+      ],
+      "type": "∀ {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} {M : ℝ},\n  Open100.Open076.IsOpNormBound A M → Open100.Open076.frobNormSq A ≤ ↑n * M ^ 2",
+      "start_line": 106,
+      "short_name": "frobNormSq_le_mul_opNormSq",
+      "proof_deps": [
+        "IsOpNormBound",
+        "frobNormSq",
+        "matVec",
+        "normSq",
+        "normSq_eq_sum_sq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.frobNormSq_le_mul_opNormSq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 123,
+      "doc": "`‖A‖_F² ≤ n * M²` for any operator norm bound `M` on `A`.",
+      "decl_line": 107,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "dot",
+        "matVec",
+        "normSq",
+        "projStep"
+      ],
+      "type": "∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) (i : Fin n) (y : Fin n → ℝ),\n  Open100.Open076.normSq (A i) ≠ 0 →\n    ((Open100.Open076.normSq fun (j : Fin n) ↦ y j - x j) -\n        Open100.Open076.normSq fun (j : Fin n) ↦\n          Open100.Open076.projStep A (Open100.Open076.matVec A x) i y j - x j) =\n      (Open100.Open076.dot (A i) y - Open100.Open076.matVec A x i) ^ 2 /\n        Open100.Open076.normSq (A i)",
+      "start_line": 127,
+      "short_name": "projStep_pythagoras",
+      "proof_deps": [
+        "dot",
+        "dot_comm",
+        "dot_sub_right",
+        "matVec",
+        "normSq",
+        "projStep"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.projStep_pythagoras",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 154,
+      "doc": "Exact Pythagorean drop for a single orthogonal projection onto `{z : ⟨A i, z⟩ = ⟨A i, x⟩}`.",
+      "decl_line": 128,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "dot",
+        "frobNormSq",
+        "matVec",
+        "normSq"
+      ],
+      "type": "∀ {n : ℕ},\n  0 < n →\n    ∀ {A : Matrix (Fin n) (Fin n) ℝ},\n      (∀ (i : Fin n), 0 < Open100.Open076.normSq (A i)) →\n        ∀ (b y : Fin n → ℝ),\n          ∃ (i : Fin n),\n            (Open100.Open076.normSq fun (k : Fin n) ↦ Open100.Open076.matVec A y k - b k) ≤\n              Open100.Open076.frobNormSq A *\n                ((Open100.Open076.dot (A i) y - b i) ^ 2 / Open100.Open076.normSq (A i))",
+      "start_line": 156,
+      "short_name": "exists_greedy_row",
+      "proof_deps": [
+        "dot",
+        "frobNormSq",
+        "matVec",
+        "normSq",
+        "normSq_eq_sum_sq",
+        "normSq_nonneg"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.exists_greedy_row",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 178,
+      "doc": "Weighted-average inequality: the best row achieves drop at least `‖Ay - b‖² / ‖A‖_F²`.",
+      "decl_line": 157,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "applySeq",
+        "frobNormSq",
+        "matVec",
+        "normSq"
+      ],
+      "type": "∀ {n : ℕ},\n  0 < n →\n    ∀ {A : Matrix (Fin n) (Fin n) ℝ},\n      (∀ (i : Fin n), 0 < Open100.Open076.normSq (A i)) →\n        ∀ (x : Fin n → ℝ) (T : ℕ),\n          1 ≤ T →\n            ∃ (L : List (Fin n)),\n              L.length < T ∧\n                (Open100.Open076.normSq fun (k : Fin n) ↦\n                    Open100.Open076.matVec A\n                        (Open100.Open076.applySeq A (Open100.Open076.matVec A x) L 0) k -\n                      Open100.Open076.matVec A x k) ≤\n                  Open100.Open076.frobNormSq A * Open100.Open076.normSq x / ↑T",
+      "start_line": 180,
+      "short_name": "greedy_telescoping",
+      "proof_deps": [
+        "applySeq",
+        "dot",
+        "exists_greedy_row",
+        "frobNormSq",
+        "frobNormSq_nonneg",
+        "matVec",
+        "normSq",
+        "normSq_nonneg",
+        "normSq_sub_zero",
+        "projStep",
+        "projStep_pythagoras"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.greedy_telescoping",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 245,
+      "doc": "Existence of a greedy row-projection sequence achieving the exact telescoping bound:\nfor every `T ≥ 1`, there is a list `L` of length `j < T` such that\n`‖A y_j - A x‖² ≤ ‖A‖_F² ‖x‖² / T`.",
+      "decl_line": 183,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "IsOpNormBound",
+        "applySeq",
+        "frobNormSq",
+        "matVec",
+        "normSq"
+      ],
+      "type": "∀ {n : ℕ},\n  0 < n →\n    ∀ {A : Matrix (Fin n) (Fin n) ℝ},\n      IsUnit A.det →\n        ∀ (x : Fin n → ℝ) {M ε : ℝ},\n          Open100.Open076.IsOpNormBound A M →\n            0 < ε →\n              ∃ (L : List (Fin n)),\n                ↑L.length < Open100.Open076.frobNormSq A / (ε ^ 2 * M ^ 2) ∧\n                  √(Open100.Open076.normSq fun (k : Fin n) ↦\n                        Open100.Open076.matVec A\n                            (Open100.Open076.applySeq A (Open100.Open076.matVec A x) L 0) k -\n                          Open100.Open076.matVec A x k) ≤\n                    ε * M * √(Open100.Open076.normSq x)",
+      "start_line": 247,
+      "short_name": "greedy_upper_bound_frob",
+      "proof_deps": [
+        "IsOpNormBound",
+        "applySeq",
+        "frobNormSq",
+        "frobNormSq_le_mul_opNormSq",
+        "frobNormSq_nonneg",
+        "greedy_telescoping",
+        "matVec",
+        "normSq",
+        "normSq_nonneg",
+        "row_normSq_pos_of_isUnit"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.greedy_upper_bound_frob",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 293,
+      "doc": "Refined deterministic upper bound: `T = ⌈‖A‖_F² / (ε² M²)⌉₊` steps suffice.",
+      "decl_line": 248,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "IsOpNormBound",
+        "applySeq",
+        "matVec",
+        "normSq"
+      ],
+      "type": "∀ {n : ℕ},\n  0 < n →\n    ∀ {A : Matrix (Fin n) (Fin n) ℝ},\n      IsUnit A.det →\n        ∀ (x : Fin n → ℝ) {M ε : ℝ},\n          Open100.Open076.IsOpNormBound A M →\n            0 < ε →\n              ∃ (L : List (Fin n)),\n                ↑L.length < ↑n / ε ^ 2 ∧\n                  √(Open100.Open076.normSq fun (k : Fin n) ↦\n                        Open100.Open076.matVec A\n                            (Open100.Open076.applySeq A (Open100.Open076.matVec A x) L 0) k -\n                          Open100.Open076.matVec A x k) ≤\n                    ε * M * √(Open100.Open076.normSq x)",
+      "start_line": 295,
+      "short_name": "greedy_upper_bound",
+      "proof_deps": [
+        "IsOpNormBound",
+        "applySeq",
+        "frobNormSq",
+        "frobNormSq_le_mul_opNormSq",
+        "greedy_upper_bound_frob",
+        "matVec",
+        "normSq",
+        "row_normSq_pos_of_isUnit"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.greedy_upper_bound",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 317,
+      "doc": "Headline deterministic upper bound: `K(n, ε) ≤ n / ε²` (in fact strictly less than `n / ε²`)\nfor all `n ≥ 1` and `ε > 0` (in particular all `0 < ε < 1`).",
+      "decl_line": 297,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (n : ℕ) (p q : ℝ) (i j : Fin n) ↦\n  have bi := ↑i / 2;\n  have bj := ↑j / 2;\n  if 2 * bi + 1 < n then\n    if bi = bj then if ↑i % 2 = 0 then if ↑j % 2 = 0 then p else q else if ↑j % 2 = 0 then p else -q\n    else 0\n  else if i = j then 1 else 0",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "(n : ℕ) → ℝ → ℝ → Matrix (Fin n) (Fin n) ℝ",
+      "start_line": 321,
+      "short_name": "hardMatrix",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.hardMatrix",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 335,
+      "doc": "Block-diagonal hard matrix `A` with `m = n / 2` copies of `B = [[p, q], [p, -q]]`\nand a `[1]` block if `n` is odd.",
+      "decl_line": 323,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (n : ℕ) (i : Fin n) ↦ if 2 * (↑i / 2) + 1 < n ∧ ↑i % 2 = 1 then 1 else 0",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "(n : ℕ) → Fin n → ℝ",
+      "start_line": 337,
+      "short_name": "hardVec",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.hardVec",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 339,
+      "doc": "Hard vector `x`: `(0, 1)` in each 2×2 block, `0` on the leftover odd coordinate.",
+      "decl_line": 338,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (n : ℕ) (p q : ℝ) (i j : Fin n) ↦\n  have bi := ↑i / 2;\n  have bj := ↑j / 2;\n  if 2 * bi + 1 < n then\n    if bi = bj then\n      if ↑i % 2 = 0 then if ↑j % 2 = 0 then 1 / (2 * p) else 1 / (2 * p)\n      else if ↑j % 2 = 0 then 1 / (2 * q) else -1 / (2 * q)\n    else 0\n  else if i = j then 1 else 0",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "(n : ℕ) → ℝ → ℝ → Matrix (Fin n) (Fin n) ℝ",
+      "start_line": 341,
+      "short_name": "hardMatrixInv",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.hardMatrixInv",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 354,
+      "doc": "Explicit inverse of `hardMatrix n p q` when `p ≠ 0` and `q ≠ 0`.",
+      "decl_line": 342,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "hardMatrix",
+        "hardMatrixInv"
+      ],
+      "type": "∀ (n : ℕ) {p q : ℝ},\n  p ≠ 0 → q ≠ 0 → Open100.Open076.hardMatrix n p q * Open100.Open076.hardMatrixInv n p q = 1",
+      "start_line": 356,
+      "short_name": "hardMatrix_mul_inv",
+      "proof_deps": [
+        "hardMatrix",
+        "hardMatrixInv"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.hardMatrix_mul_inv",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 448,
+      "decl_line": 356,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "hardMatrix"
+      ],
+      "type": "∀ (n : ℕ) {p q : ℝ}, p ≠ 0 → q ≠ 0 → IsUnit (Open100.Open076.hardMatrix n p q).det",
+      "start_line": 450,
+      "short_name": "hardMatrix_isUnit",
+      "proof_deps": [
+        "hardMatrix",
+        "hardMatrixInv",
+        "hardMatrix_mul_inv"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.hardMatrix_isUnit",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 453,
+      "decl_line": 450,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_div"
+      ],
+      "type_deps": [
+        "hardVec",
+        "normSq"
+      ],
+      "type": "∀ (n : ℕ), Open100.Open076.normSq (Open100.Open076.hardVec n) = ↑(n / 2)",
+      "start_line": 455,
+      "short_name": "normSq_hardVec",
+      "proof_deps": [
+        "hardVec",
+        "normSq",
+        "normSq_eq_sum_sq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.normSq_hardVec",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 483,
+      "doc": "Squared Euclidean norm of `hardVec n` is `n / 2 = ⌊n/2⌋`.",
+      "decl_line": 456,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_div"
+      ],
+      "type_deps": [],
+      "type": "∀ {n : ℕ} (g : Fin n → ℝ),\n  ∑ i : Fin n, g i =\n    ∑ b : Fin (n / 2), (g ⟨2 * ↑b, ⋯⟩ + g ⟨2 * ↑b + 1, ⋯⟩) +\n      if h : 2 * (n / 2) < n then g ⟨2 * (n / 2), h⟩ else 0",
+      "start_line": 485,
+      "short_name": "sum_fin_pairs",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.sum_fin_pairs",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 534,
+      "doc": "Helper: decomposing a sum over `Fin n` into `m = n / 2` pairs plus an optional last term.",
+      "decl_line": 486,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_div"
+      ],
+      "type_deps": [
+        "hardMatrix",
+        "matVec"
+      ],
+      "type": "∀ {n : ℕ} (p q : ℝ) (v : Fin n → ℝ) (b : Fin (n / 2)),\n  Open100.Open076.matVec (Open100.Open076.hardMatrix n p q) v ⟨2 * ↑b, ⋯⟩ =\n    p * v ⟨2 * ↑b, ⋯⟩ + q * v ⟨2 * ↑b + 1, ⋯⟩",
+      "start_line": 536,
+      "short_name": "matVec_hardMatrix_even",
+      "proof_deps": [
+        "dot",
+        "hardMatrix",
+        "matVec"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.matVec_hardMatrix_even",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 572,
+      "decl_line": 536,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_div"
+      ],
+      "type_deps": [
+        "hardMatrix",
+        "matVec"
+      ],
+      "type": "∀ {n : ℕ} (p q : ℝ) (v : Fin n → ℝ) (b : Fin (n / 2)),\n  Open100.Open076.matVec (Open100.Open076.hardMatrix n p q) v ⟨2 * ↑b + 1, ⋯⟩ =\n    p * v ⟨2 * ↑b, ⋯⟩ - q * v ⟨2 * ↑b + 1, ⋯⟩",
+      "start_line": 574,
+      "short_name": "matVec_hardMatrix_odd",
+      "proof_deps": [
+        "dot",
+        "hardMatrix",
+        "matVec"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.matVec_hardMatrix_odd",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 610,
+      "decl_line": 574,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_div"
+      ],
+      "type_deps": [
+        "hardMatrix",
+        "matVec"
+      ],
+      "type": "∀ {n : ℕ} (p q : ℝ) (v : Fin n → ℝ) (h : 2 * (n / 2) < n),\n  Open100.Open076.matVec (Open100.Open076.hardMatrix n p q) v ⟨2 * (n / 2), h⟩ = v ⟨2 * (n / 2), h⟩",
+      "start_line": 612,
+      "short_name": "matVec_hardMatrix_last",
+      "proof_deps": [
+        "dot",
+        "hardMatrix",
+        "matVec"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.matVec_hardMatrix_last",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 621,
+      "decl_line": 612,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "IsOpNormBound",
+        "hardMatrix"
+      ],
+      "type": "∀ (n : ℕ) {c p q : ℝ},\n  0 ≤ c →\n    c ≤ 1 →\n      p ^ 2 = (1 + c) / 2 →\n        q ^ 2 = (1 - c) / 2 →\n          Open100.Open076.IsOpNormBound (Open100.Open076.hardMatrix n p q) √(1 + c)",
+      "start_line": 623,
+      "short_name": "hardMatrix_opNormBound",
+      "proof_deps": [
+        "hardMatrix",
+        "matVec",
+        "matVec_hardMatrix_even",
+        "matVec_hardMatrix_last",
+        "matVec_hardMatrix_odd",
+        "normSq",
+        "normSq_eq_sum_sq",
+        "sum_fin_pairs"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.hardMatrix_opNormBound",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 644,
+      "doc": "Exact operator norm bound `‖hardMatrix n p q‖² ≤ 1 + c` (in fact equality when `n ≥ 2`),\nwhere `p² = (1 + c)/2`, `q² = (1 - c)/2`, and `0 ≤ c ≤ 1`.",
+      "decl_line": 625,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "hardMatrix",
+        "matVec",
+        "normSq"
+      ],
+      "type": "∀ {n : ℕ} (hn : 2 ≤ n) {c p q : ℝ},\n  p ^ 2 = (1 + c) / 2 →\n    q ^ 2 = (1 - c) / 2 →\n      Open100.Open076.normSq\n          (Open100.Open076.matVec (Open100.Open076.hardMatrix n p q) (Pi.single ⟨0, ⋯⟩ 1)) =\n        (1 + c) * Open100.Open076.normSq (Pi.single ⟨0, ⋯⟩ 1)",
+      "start_line": 646,
+      "short_name": "hardMatrix_opNorm_exact",
+      "proof_deps": [
+        "hardMatrix",
+        "matVec",
+        "matVec_hardMatrix_even",
+        "matVec_hardMatrix_last",
+        "matVec_hardMatrix_odd",
+        "normSq",
+        "normSq_eq_sum_sq",
+        "sum_fin_pairs"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.hardMatrix_opNorm_exact",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 680,
+      "doc": "Tightness: `‖hardMatrix n p q‖² = 1 + c` for `n ≥ 2` (attained at `e_0`).",
+      "decl_line": 647,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun {n : ℕ} (b : Fin (n / 2)) (L : List (Fin n)) ↦ List.countP (fun (i : Fin n) ↦ ↑i / 2 == ↑b) L",
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_div"
+      ],
+      "type_deps": [],
+      "type": "{n : ℕ} → Fin (n / 2) → List (Fin n) → ℕ",
+      "start_line": 682,
+      "short_name": "blockCount",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.blockCount",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 684,
+      "doc": "Number of projections in list `L` that target block `b`.",
+      "decl_line": 683,
+      "axioms": []
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_div"
+      ],
+      "type_deps": [
+        "blockCount"
+      ],
+      "type": "∀ {n : ℕ} (L : List (Fin n)), ∑ b : Fin (n / 2), Open100.Open076.blockCount b L ≤ L.length",
+      "start_line": 686,
+      "short_name": "sum_blockCount_le",
+      "proof_deps": [
+        "blockCount"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.sum_blockCount_le",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 708,
+      "decl_line": 686,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (c p q : ℝ) (k : ℕ) (e0 e1 : ℝ) ↦\n  k = 0 ∧ e0 = 0 ∧ e1 = -1 ∨\n    1 ≤ k ∧ ∃ (t : ℝ), p * c ^ (k - 1) ≤ |t| ∧ (e0 = -q * t ∧ e1 = p * t ∨ e0 = q * t ∧ e1 = p * t)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℝ → ℝ → ℝ → ℕ → ℝ → ℝ → Prop",
+      "start_line": 710,
+      "short_name": "BlockInvariant",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.BlockInvariant",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 718,
+      "doc": "Invariant for the 2×2 block error `e = (e0, e1)` after `k` projections onto\nthe rows of `B = [[p, q], [p, -q]]`:\n- If `k = 0`: `e = (0, -1)`.\n- If `k ≥ 1`: there exists `t ∈ ℝ` with `|t| ≥ p * c^{k-1}` such that\n  `e = (-q * t, p * t)` or `e = (q * t, p * t)`.",
+      "decl_line": 715,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "BlockInvariant"
+      ],
+      "type": "∀ {c p q : ℝ},\n  0 ≤ c →\n    c ≤ 1 →\n      0 < p →\n        p ^ 2 + q ^ 2 = 1 →\n          p ^ 2 - q ^ 2 = c →\n            ∀ {k : ℕ} {e0 e1 : ℝ},\n              Open100.Open076.BlockInvariant c p q k e0 e1 →\n                ∀ (isOdd : Bool),\n                  have s := if isOdd = true then -1 else 1;\n                  have alpha := p * e0 + s * q * e1;\n                  Open100.Open076.BlockInvariant c p q (k + 1) (e0 - alpha * p)\n                    (e1 - alpha * (s * q))",
+      "start_line": 720,
+      "short_name": "blockInvariant_step",
+      "proof_deps": [
+        "BlockInvariant"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.blockInvariant_step",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 794,
+      "doc": "A single projection in a 2×2 block preserves `BlockInvariant` with `k ↦ k + 1`.",
+      "decl_line": 721,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "BlockInvariant"
+      ],
+      "type": "∀ {c p q : ℝ},\n  0 ≤ c →\n    c ≤ 1 →\n      0 < p →\n        p ^ 2 = (1 + c) / 2 →\n          q ^ 2 = (1 - c) / 2 →\n            ∀ {k : ℕ} {e0 e1 : ℝ},\n              Open100.Open076.BlockInvariant c p q k e0 e1 →\n                (1 - c) * c ^ (2 * k) ≤ (p * e0 + q * e1) ^ 2 + (p * e0 - q * e1) ^ 2",
+      "start_line": 796,
+      "short_name": "blockInvariant_residual_ge",
+      "proof_deps": [
+        "BlockInvariant"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.blockInvariant_residual_ge",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 828,
+      "doc": "Exact residual lower bound on a single 2×2 block under `BlockInvariant`.",
+      "decl_line": 797,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_div"
+      ],
+      "type_deps": [
+        "BlockInvariant",
+        "blockCount",
+        "hardMatrix",
+        "hardVec",
+        "matVec",
+        "projStep"
+      ],
+      "type": "∀ {n : ℕ} {c p q : ℝ},\n  0 ≤ c →\n    c ≤ 1 →\n      0 < p →\n        p ^ 2 = (1 + c) / 2 →\n          q ^ 2 = (1 - c) / 2 →\n            ∀ (i : Fin n) (y : Fin n → ℝ) (L : List (Fin n)),\n              (∀ (b : Fin (n / 2)),\n                  Open100.Open076.BlockInvariant c p q (Open100.Open076.blockCount b L)\n                    (y ⟨2 * ↑b, ⋯⟩ - Open100.Open076.hardVec n ⟨2 * ↑b, ⋯⟩)\n                    (y ⟨2 * ↑b + 1, ⋯⟩ - Open100.Open076.hardVec n ⟨2 * ↑b + 1, ⋯⟩)) →\n                have y' :=\n                  Open100.Open076.projStep (Open100.Open076.hardMatrix n p q)\n                    (Open100.Open076.matVec (Open100.Open076.hardMatrix n p q)\n                      (Open100.Open076.hardVec n))\n                    i y;\n                ∀ (b : Fin (n / 2)),\n                  Open100.Open076.BlockInvariant c p q (Open100.Open076.blockCount b (i :: L))\n                    (y' ⟨2 * ↑b, ⋯⟩ - Open100.Open076.hardVec n ⟨2 * ↑b, ⋯⟩)\n                    (y' ⟨2 * ↑b + 1, ⋯⟩ - Open100.Open076.hardVec n ⟨2 * ↑b + 1, ⋯⟩)",
+      "start_line": 830,
+      "short_name": "projStep_preserves_blockInvariant",
+      "proof_deps": [
+        "BlockInvariant",
+        "blockCount",
+        "blockInvariant_step",
+        "dot",
+        "hardMatrix",
+        "hardVec",
+        "matVec",
+        "matVec_hardMatrix_even",
+        "matVec_hardMatrix_odd",
+        "normSq",
+        "normSq_eq_sum_sq",
+        "projStep",
+        "sum_fin_pairs"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.projStep_preserves_blockInvariant",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 966,
+      "doc": "A projection onto row `i` of `hardMatrix n p q` preserves `BlockInvariant` on every block:\nit advances the targeted block `b` by 1 and leaves all other blocks unchanged.",
+      "decl_line": 832,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_div"
+      ],
+      "type_deps": [
+        "BlockInvariant",
+        "applySeq",
+        "blockCount",
+        "hardMatrix",
+        "hardVec",
+        "matVec"
+      ],
+      "type": "∀ {n : ℕ} {c p q : ℝ},\n  0 ≤ c →\n    c ≤ 1 →\n      0 < p →\n        p ^ 2 = (1 + c) / 2 →\n          q ^ 2 = (1 - c) / 2 →\n            ∀ (L : List (Fin n)) (y : Fin n → ℝ) (acc : List (Fin n)),\n              (∀ (b : Fin (n / 2)),\n                  Open100.Open076.BlockInvariant c p q (Open100.Open076.blockCount b acc)\n                    (y ⟨2 * ↑b, ⋯⟩ - Open100.Open076.hardVec n ⟨2 * ↑b, ⋯⟩)\n                    (y ⟨2 * ↑b + 1, ⋯⟩ - Open100.Open076.hardVec n ⟨2 * ↑b + 1, ⋯⟩)) →\n                have y' :=\n                  Open100.Open076.applySeq (Open100.Open076.hardMatrix n p q)\n                    (Open100.Open076.matVec (Open100.Open076.hardMatrix n p q)\n                      (Open100.Open076.hardVec n))\n                    L y;\n                ∀ (b : Fin (n / 2)),\n                  Open100.Open076.BlockInvariant c p q\n                    (Open100.Open076.blockCount b (L.reverse ++ acc))\n                    (y' ⟨2 * ↑b, ⋯⟩ - Open100.Open076.hardVec n ⟨2 * ↑b, ⋯⟩)\n                    (y' ⟨2 * ↑b + 1, ⋯⟩ - Open100.Open076.hardVec n ⟨2 * ↑b + 1, ⋯⟩)",
+      "start_line": 968,
+      "short_name": "applySeq_preserves_blockInvariant",
+      "proof_deps": [
+        "BlockInvariant",
+        "applySeq",
+        "blockCount",
+        "hardMatrix",
+        "hardVec",
+        "matVec",
+        "projStep",
+        "projStep_preserves_blockInvariant"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.applySeq_preserves_blockInvariant",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 983,
+      "decl_line": 968,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {m : ℕ},\n  0 < m →\n    ∀ {c : ℝ},\n      0 < c →\n        c ≤ 1 →\n          ∀ (ks : Fin m → ℕ) {k : ℕ},\n            ∑ b : Fin m, ks b ≤ k → ↑m * c ^ (2 * ↑k / ↑m) ≤ ∑ b : Fin m, c ^ (2 * ks b)",
+      "start_line": 985,
+      "short_name": "jensen_pow_bound",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.jensen_pow_bound",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1031,
+      "doc": "Convexity lower bound (Jensen on `t ↦ exp((2 log c) * t)`):\n`∑_{b < m} c^{2 k_b} ≥ m * c^{2 (∑ k_b) / m} ≥ m * c^{2 k / m}`.",
+      "decl_line": 987,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "real_log"
+      ],
+      "type_deps": [
+        "IsOpNormBound",
+        "applySeq",
+        "matVec",
+        "normSq"
+      ],
+      "type": "∀ {n : ℕ},\n  2 ≤ n →\n    ∀ {ε : ℝ},\n      0 < ε →\n        ε ≤ 1 / 4 →\n          ∃ (A : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) (M : ℝ),\n            IsUnit A.det ∧\n              Open100.Open076.IsOpNormBound A M ∧\n                ∀ (L : List (Fin n)),\n                  √(Open100.Open076.normSq fun (k : Fin n) ↦\n                          Open100.Open076.matVec A\n                              (Open100.Open076.applySeq A (Open100.Open076.matVec A x) L 0) k -\n                            Open100.Open076.matVec A x k) ≤\n                      ε * M * √(Open100.Open076.normSq x) →\n                    Real.log 4 / 96 * (↑n / ε ^ 2) ≤ ↑L.length",
+      "start_line": 1033,
+      "short_name": "adversarial_lower_bound",
+      "proof_deps": [
+        "BlockInvariant",
+        "IsOpNormBound",
+        "applySeq",
+        "applySeq_preserves_blockInvariant",
+        "blockCount",
+        "blockInvariant_residual_ge",
+        "hardMatrix",
+        "hardMatrix_isUnit",
+        "hardMatrix_opNormBound",
+        "hardVec",
+        "jensen_pow_bound",
+        "matVec",
+        "matVec_hardMatrix_even",
+        "matVec_hardMatrix_odd",
+        "normSq",
+        "normSq_eq_sum_sq",
+        "normSq_hardVec",
+        "normSq_nonneg",
+        "sum_blockCount_le",
+        "sum_fin_pairs"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.adversarial_lower_bound",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1180,
+      "doc": "Headline adversarial lower bound: for every `n ≥ 2` and `0 < ε ≤ 1/4`, there exist an\ninvertible matrix `A` (with exact operator norm `√(1 + c)`) and a vector `x` such that ANY\nsequence `L` of orthogonal projections onto hyperplanes of `A y = A x` achieving\n`‖A y - A x‖ ≤ ε * ‖A‖ * ‖x‖` must satisfy\n`(log 4 / 96) * (n / ε²) ≤ L.length`.",
+      "decl_line": 1038,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "real_log"
+      ],
+      "type_deps": [
+        "IsOpNormBound",
+        "applySeq",
+        "matVec",
+        "normSq"
+      ],
+      "type": "∀ {n : ℕ},\n  2 ≤ n →\n    ∀ {ε : ℝ},\n      0 < ε →\n        ε ≤ 1 / 4 →\n          (∀ (A : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) (M : ℝ),\n              IsUnit A.det →\n                Open100.Open076.IsOpNormBound A M →\n                  ∃ (L : List (Fin n)),\n                    ↑L.length < ↑n / ε ^ 2 ∧\n                      √(Open100.Open076.normSq fun (k : Fin n) ↦\n                            Open100.Open076.matVec A\n                                (Open100.Open076.applySeq A (Open100.Open076.matVec A x) L 0) k -\n                              Open100.Open076.matVec A x k) ≤\n                        ε * M * √(Open100.Open076.normSq x)) ∧\n            ∃ (A : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) (M : ℝ),\n              IsUnit A.det ∧\n                Open100.Open076.IsOpNormBound A M ∧\n                  ∀ (L : List (Fin n)),\n                    √(Open100.Open076.normSq fun (k : Fin n) ↦\n                            Open100.Open076.matVec A\n                                (Open100.Open076.applySeq A (Open100.Open076.matVec A x) L 0) k -\n                              Open100.Open076.matVec A x k) ≤\n                        ε * M * √(Open100.Open076.normSq x) →\n                      Real.log 4 / 96 * (↑n / ε ^ 2) ≤ ↑L.length",
+      "start_line": 1182,
+      "short_name": "optimal_projection_bounds",
+      "proof_deps": [
+        "IsOpNormBound",
+        "adversarial_lower_bound",
+        "applySeq",
+        "greedy_upper_bound",
+        "matVec",
+        "normSq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open076.optimal_projection_bounds",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1201,
+      "doc": "Combined headline theorem of OPEN-076: for `n ≥ 2` and `0 < ε ≤ 1/4`,\nevery instance `(A, x)` can be solved in strictly fewer than `n / ε²` projections,\nand there exists an adversarial instance `(A, x)` requiring at least `(log 4 / 96) * (n / ε²)`\nprojections under any strategy.",
+      "decl_line": 1186,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "any_sorry": false,
+  "all_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_path": "lean/Open100/Open076.lean",
+  "source_sha256": "3d71c6aa29b753976ada1268e1b3c354e81dca201616e75cd74e72f906b71ae2",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+}

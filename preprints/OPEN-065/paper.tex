@@ -1,0 +1,989 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ip}[2]{\left\langle #1, #2 \right\rangle}
+
+\title{Exact Constants in Dimensions 2 to 9,\\ Gaussian Comparison, and Second-Order Asymptotics\\ for Bad Science Matrices}
+\author{Antoine Lavault\\
+\small Universit\'e Savoie Mont Blanc, LISTIC, F-74940 Annecy, France\\
+\small \href{https://orcid.org/0009-0001-9266-786X}{ORCID: 0009-0001-9266-786X}}
+\date{December 2026 (Version 2; Version 1: 21 December 2026)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $M_n := \max_{A} \E\|A\varepsilon\|_\infty$, where $A$ ranges over all real $n \times n$ matrices with unit $\ell^2$-norm rows and $\varepsilon$ is uniform on $\{-1, 1\}^n$.
+Introduced by Stefan Steinerberger (who proved $M_n = (1 + o(1))\sqrt{2\log n}$ and tabulated decimal lower bounds for $2 \le n \le 8$), this problem admits three contributions here, with dimension~$9$ as the primary new finite-dimensional result.
+First, we give an independent, finite, self-contained certificate determining $M_n$ for $2 \le n \le 8$:
+\[
+  M_2 = \sqrt{2}, \qquad
+  M_3 = \frac{\sqrt{3} + \sqrt{2}}{2}, \qquad
+  M_n = \frac{(8 - n)\sqrt{3} + 2(n - 4)}{4} \quad (4 \le n \le 8),
+\]
+so $M_4 = \sqrt{3}$, $M_5 = (3\sqrt{3} + 2)/4$, $M_6 = (\sqrt{3} + 2)/2$, $M_7 = (\sqrt{3} + 6)/4$, and $M_8 = 2$.
+All seven values are formalized unconditionally as \texttt{IsGreatest} theorems in Lean~4 (\texttt{v4.36.0}, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only), closing $M_8 = 2$ via a sparse three-stage domination certificate in $\Z[\sqrt{3}]$.
+We cite earlier and overlapping public work for $n \le 8$ (Huang \cite{huang2026}, 28~November~2026, for $n = 8$; Malek \cite{malek2026} for $4 \le n \le 8$; The Omega Institute blueprint \cite{omegainstitute2026} for $n = 5$) and do not claim priority over those proofs.
+Second, as our centerpiece new exact result, we prove the matching upper bound establishing $M_9 = (14 + \sqrt{5})/8 \approx 2.0295084972$, matching the balanced-tree lower bound of Albors et al.\ \cite[Theorem~3]{albors2026}, which equals $((2^{k+1}-n)\sqrt{k+1} + (n-2^k)\sqrt{k+2})/2^k$ for $2^k \le n \le 2^{k+1}$ and is exact for $2 \le n \le 9$.
+The dimension-$9$ affine envelope is driven by the Hamming-ball cylinder $B_H(8, 1) \times \{-1, 1\}$ at $m = 18$ ($M_9 \le (47 + 7\sqrt{2})/28$); a discrete dynamic program tightens this to $(96 + 14\sqrt{2} + \sqrt{199})/64$ and isolates $(32^6, 28, 18^2)$ as the unique potentially beating tuple, ruled out by a weight-$4$ packing contradiction ($6 \cdot 12 = 72 > 70$).
+All finite checks for $M_9$ are verified with zero floats by \nolinkurl{verify_dim9.py}, and a companion module \texttt{Open100.Open065Ext} kernel-verifies the general balanced-tree lower bound (and hence $M_9 \ge (14 + \sqrt{5})/8$), the general finite-$n$ Rademacher averaging lower bound, and the Bonferroni integral identity.
+Third, letting $Q(t) := \Prob(|Z| > t)$ for $Z \sim \mathcal{N}(0, 1)$ and $n Q(b_n) = 1$, we prove the unconditional bounds
+\[
+  \gamma \le \liminf_{n \to \infty} b_n (M_n - b_n) \le \limsup_{n \to \infty} b_n (M_n - b_n) \le 1,
+\]
+where $\gamma \approx 0.5772156649$ is the Euler--Mascheroni constant, yielding $M_n^2 = 2\log n - \log\log n - \log\pi + C_n$ with $2\gamma - o(1) \le C_n \le 2 + o(1)$.
+We contrast this with the known Gaussian benchmark $\max_A \E\|AG\|_\infty = \E\|G\|_\infty = b_n + (\gamma + o(1))/b_n$ (cf.\ Sinha \cite{sinha2025}), tabulate finite-$n$ comparisons including Sylvester Hadamard matrices, and give an exact integer-verified Rademacher lower bound $M_{144} \ge 2.8525257341\ldots > (7\sqrt{8} + 3)/8$, proving a strict improvement over the balanced-tree bound at some dimension $10 \le n \le 144$.
+Exact values of $M_n$ for $n \ge 10$ and the precise asymptotic value of $C_n$ remain open.
+\end{abstract}
+
+\section{Introduction}
+
+In \emph{Bad Science Matrices} \cite{steinerberger2024} and \emph{Some Open Problems} \cite{steinerberger2025} (Section~33, p.~34 in the January~6, 2025 revision; Section~30, p.~31 in the March~31, 2026 revision), Stefan Steinerberger poses the following extremal problem.
+Let $\mathcal{U}_n$ denote the compact set of real $n \times n$ matrices $A$ whose rows $A_1, \dots, A_n \in \R^n$ each satisfy $\|A_i\|_2 = 1$, and let $\varepsilon = (\varepsilon_1, \dots, \varepsilon_n)$ be uniformly distributed on the discrete hypercube $\{-1, 1\}^n$.
+Define
+\[
+  \beta(A) := \E\|A\varepsilon\|_\infty = \frac{1}{2^n} \sum_{\varepsilon \in \{-1, 1\}^n} \max_{1 \le i \le n} \abs{\ip{A_i}{\varepsilon}},
+  \qquad
+  M_n := \max_{A \in \mathcal{U}_n} \beta(A).
+\]
+The maximum exists by continuity of $\beta$ and compactness of $\mathcal{U}_n$.
+Steinerberger \cite{steinerberger2024} proved the leading asymptotic $M_n = (1 + o(1))\sqrt{2\log n}$ and, in \cite{steinerberger2025}, tabulated truncated decimal lower bounds for $2 \le n \le 8$ matching the closed forms below (along with an explicit witness for $n = 5$ attaining $(2 + 3\sqrt{3})/4$).
+Albors, Bhatti, Ganjoo, Guo, Kunisky, Mukherjee, Stepin, and Zeng \cite{albors2026} studied the structure of optimal matrices, explicitly constructed a balanced binary-tree family \cite[Theorem~3, p.~6]{albors2026} attaining the piecewise-linear lower bound~\eqref{eq:dyadic-lb} (and its simplified corollary $\beta(A) \ge \sqrt{\log_2(n + 1)}$), proved that the square of every entry of an optimal matrix is rational (allowing negative entries), and determined optimal matrices for $n \le 4$.
+
+\paragraph{Related work.}
+Four further developments directly overlap with parts of this problem and deserve explicit distinction.
+First, Shridhar Sinha \cite{sinha2025} (arXiv:2509.10580, submitted September~11, 2025) studies extremal bad science matrices via hypercube isoperimetry and Gaussian approximation.
+In particular, \cite[p.~16, Lemma~3.2]{sinha2025} records the identity-covariance Gaussian extremal comparison and the second-order expansion $\E\|G\|_\infty = b_n + (\gamma + o(1))/b_n$ for the maximum of $n$ i.i.d.\ standard normal magnitudes (Theorem~\ref{thm:gaussian-bench} below is therefore known, not claimed as new).
+Sinha analyzes Gaussian approximation under structural assumptions on the rows; by contrast, Theorem~\ref{thm:second-order} below establishes an unconditional interval $[\gamma - o(1),\, 1 + o(1)]$ for the unrestricted optimization problem $M_n$.
+Second, Daniel Huang \cite{huang2026} (28~November~2026, \texttt{doi:10.5281/zenodo.24620950}) proves global optimality of the twice-lifted $8 \times 8$ matrix ($M_8 = 2$) via an affine centroid inequality and an enumeration of $9{,}177$ order ideals, classifies all maximizing $8 \times 8$ matrices, and provides a companion Lean~4 file (\nolinkurl{badscience8.lean}); version~1 of our paper missed this record and we explicitly acknowledge Huang's priority on $M_8 = 2$.
+Third, Aafi Khan Malek \cite{malek2026} (\texttt{hexagon:2612.02339v1}, December 2026) reports exact optimality for all $25$ pairs of row count and input dimension between $4$ and $8$ (including the square cases $n = 6, 7, 8$), proved via a one-row excess estimate and an exact finite certificate on the eight-cube, with a Lean~4 kernel check.
+Fourth, The Omega Institute publishes an online blueprint for exact optimality in dimension $n = 5$ \cite{omegainstitute2026}.
+We have not independently certified those external Lean developments or blueprints, and we do not claim priority over the candidate values or optimality proofs for $2 \le n \le 8$.
+
+Our contribution is threefold:
+\begin{enumerate}
+  \item \textbf{Matching exact upper bound establishing $M_9 = (14 + \sqrt{5})/8$ (Theorem~\ref{thm:dim9}).}
+  This is the centerpiece new finite-dimensional result of the paper.
+  The matching lower bound comes from the balanced-tree construction of Albors et al.\ \cite[Theorem~3, p.~6]{albors2026} (Proposition~\ref{prop:dyadic}).
+  In dimension~$9$, the naive affine envelope through $m = 16$ and $m = 32$ is violated by the Hamming-ball cylinder $B_H(8, 1) \times \{-1, 1\}$ at $m = 18$; replacing it by the envelope through $m = 18$ and $m = 32$ yields the closed-form bound $M_9 \le (47 + 7\sqrt{2})/28$, tightening to $(96 + 14\sqrt{2} + \sqrt{199})/64$ via a discrete dynamic program.
+  Ruling out the unique remaining size tuple $(32^6, 28, 18^2)$ via a weight-$4$ packing contradiction ($6 \cdot 12 = 72 > 70$) proves $M_9 = (14 + \sqrt{5})/8$, with all finite computational checks verified using zero floating-point arithmetic by \nolinkurl{verify_dim9.py}.
+  \item \textbf{Independent, kernel-verified exact certificate for $M_2, \dots, M_8$ (Theorem~\ref{thm:exact}).}
+  Using an exact antipodal partition reformulation, majorization (domination) frontiers on projected hypercubes, and an affine envelope bound in dimensions $7$ and $8$, we give an independent, self-contained determination of $M_2, \dots, M_8$.
+  In particular, a sparse three-stage domination certificate closes $M_8 = 2$ unconditionally inside the Lean~4 kernel (\texttt{v4.36.0}) using \texttt{decide} for the finite Boolean certificate checks and standard tactics/axioms throughout (zero \texttt{sorry}, zero \texttt{native\_decide}).
+  Note that our earlier informal draft mistakenly remarked that the Cauchy--Schwarz bound $M_n \le \sqrt{n}$ suffices for both $n = 2$ and $n = 8$; in fact $\sqrt{8} = 2\sqrt{2} > 2$, which is why dimension~$8$ requires a dedicated certificate (see Remark~\ref{rem:n8-typo}).
+  \item \textbf{Unconditional second-order asymptotic bounds and finite-$n$ Rademacher bound (Theorem~\ref{thm:second-order}, Proposition~\ref{prop:rademacher-144}).}
+  Combining Pinelis's asymptotically Gaussian upper bound for Rademacher tails \cite[Theorem~1.1]{pinelis2012} with a normalized i.i.d.\ Gaussian matrix construction, we confine the $O(1/\sqrt{\log n})$ correction to the unrestricted optimum $M_n$ between $\gamma/\sqrt{2\log n}$ and $1/\sqrt{2\log n}$, sharpening the $(1 + o(1))\sqrt{2\log n}$ equivalent of \cite{steinerberger2024}.
+  We relate the upper bound to the non-asymptotic Rademacher tail inequalities of Eaton \cite{eaton1970} (moment comparison and conjecture), Pinelis \cite{pinelis1994} ($2e^3/9$), and Bentkus--Dzindzalieta \cite{bentkus2015} (sharp universal constant), recall the Gaussian benchmark of \v{S}id\'ak \cite{sidak1967}, Royen \cite{royen2014}, and Sinha \cite{sinha2025} (Theorem~\ref{thm:gaussian-bench}) with finite-$n$ comparisons including normalized Sylvester Hadamard matrices, and prove via an exact integer-verified i.i.d.\ $\pm 1/\sqrt{n}$ calculation at $n = 144$ that a strict improvement over the balanced-tree bound \eqref{eq:dyadic-lb} occurs somewhere in $10 \le n \le 144$.
+\end{enumerate}
+
+\paragraph{AI-assisted development and changes in version 2.}
+This preprint belongs to an experimental batch on robust formal-to-prose (\texttt{lean2tex}) mathematical alignment, developed under the direction of the human author using AI-assisted proof exploration, certificate generation, and Lean~4 formalization (\emph{Gemini Neon}, \emph{Gemini Helium}, and \emph{Claude Opus}), with Round~1 adversarial read-only AI review by \emph{Codex Astra} (\texttt{gpt-6.3-astra}) and an independent AI reviewer.
+No human subject-matter specialist has refereed the prose proofs; machine-checked claims are separated explicitly from prose proofs and deterministic Python certificates in Section~\ref{sec:verify} and Table~\ref{tab:verification-map}.
+The author assumes full responsibility for the mathematical statements, exposition, and citations.
+In version~2 (all theorem numbers and Lean~4 modules unchanged from version~1, 21~December~2026), we add the missed citation to Daniel Huang \cite{huang2026} for $M_8 = 2$, state explicitly that no human specialist has refereed the prose proofs, remove the uncertified merged-Palomar note from Section~\ref{sec:ai-provenance}, and link both the permanent Zenodo concept DOI \href{https://doi.org/10.5281/zenodo.25475140}{\texttt{doi:10.5281/zenodo.25475140}} and the minimal public repository.
+
+\subsection{Main results}
+
+\begin{theorem}[Exact maxima in dimensions $2$ through $8$]\label{thm:exact}
+For $2 \le n \le 8$, the exact value of $M_n = \max_{A \in \mathcal{U}_n} \E\|A\varepsilon\|_\infty$ is
+\begin{equation}\label{eq:exact-values}
+  M_2 = \sqrt{2}, \qquad
+  M_3 = \frac{\sqrt{3} + \sqrt{2}}{2}, \qquad
+  M_n = \frac{(8 - n)\sqrt{3} + 2(n - 4)}{4} \quad (4 \le n \le 8).
+\end{equation}
+Numerically, the values are summarized in Table~\ref{tab:exact-values}.
+Every identity in \eqref{eq:exact-values} is verified unconditionally as an \texttt{IsGreatest} statement in Lean~4 (\texttt{v4.36.0}, standard axioms only).
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Exact values of $M_n$ for $2 \le n \le 9$, compared with the Cauchy--Schwarz bound $\sqrt{n}$, together with verification status. Dimensions $2$--$8$ are unconditional Lean~4 theorems; dimension~$9$ is certified with zero floats in \nolinkurl{verify_dim9.py}.}\label{tab:exact-values}
+\smallskip
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}c c r r l@{}}
+\toprule
+$n$ & Exact value $M_n$ & Decimal & $\sqrt{n}$ & Verification \\
+\midrule
+$2$ & $\sqrt{2}$ & $1.4142135624$ & $1.4142135624$ & \texttt{Open100.Open065.M2\_exact} \\
+$3$ & $(\sqrt{3} + \sqrt{2})/2$ & $1.5731321850$ & $1.7320508076$ & \texttt{Open100.Open065.M3\_exact} \\
+$4$ & $\sqrt{3}$ & $1.7320508076$ & $2.0000000000$ & \texttt{Open100.Open065.M4\_exact} \\
+$5$ & $(3\sqrt{3} + 2)/4$ & $1.7990381057$ & $2.2360679775$ & \texttt{Open100.Open065.M5\_exact} \\
+$6$ & $(\sqrt{3} + 2)/2$ & $1.8660254038$ & $2.4494897428$ & \texttt{Open100.Open065.M6\_exact} \\
+$7$ & $(\sqrt{3} + 6)/4$ & $1.9330127019$ & $2.6457513111$ & \texttt{Open100.Open065.M7\_exact} \\
+$8$ & $2$ & $2.0000000000$ & $2.8284271247$ & \texttt{Open100.Open065.M8\_exact} \\
+$9$ & $(14 + \sqrt{5})/8$ & $2.0295084972$ & $3.0000000000$ & Prose + \nolinkurl{verify_dim9.py} (zero-float) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Exact maximum in dimension $9$]\label{thm:dim9}
+In dimension $n = 9$,
+\begin{equation}\label{eq:M9-exact}
+  M_9 = \frac{14 + \sqrt{5}}{8} \approx 2.0295084972.
+\end{equation}
+Along the way, the affine envelope through $m = 18$ and $m = 32$ gives $M_9 \le (47 + 7\sqrt{2})/28 \approx 2.0321248192$, the discrete dynamic-program refinement gives $M_9 \le (96 + 14\sqrt{2} + \sqrt{199})/64 \approx 2.0297769665$, and a weight-$4$ packing argument eliminates the unique remaining size tuple $(32, 32, 32, 32, 32, 32, 28, 18, 18)$.
+Every computational assertion is verified deterministically with zero floating-point arithmetic by \nolinkurl{problems/OPEN-065/verify_dim9.py}.
+\end{theorem}
+
+\begin{theorem}[Second-order asymptotics]\label{thm:second-order}
+Let $Z \sim \mathcal{N}(0, 1)$, set $Q(t) := \Prob(|Z| > t)$, and for each integer $n \ge 2$ let $b_n > 0$ be the unique solution of $n Q(b_n) = 1$.
+Then
+\begin{equation}\label{eq:second-order}
+  \gamma \le \liminf_{n \to \infty} b_n (M_n - b_n) \le \limsup_{n \to \infty} b_n (M_n - b_n) \le 1,
+\end{equation}
+where $\gamma := \int_0^\infty (-\log t) e^{-t}\dd t \approx 0.5772156649$ is the Euler--Mascheroni constant.
+In particular,
+\begin{equation}\label{eq:Mn-sq}
+  M_n^2 = 2\log n - \log\log n - \log\pi + C_n,
+  \qquad
+  2\gamma - o(1) \le C_n \le 2 + o(1),
+\end{equation}
+where $2\gamma \approx 1.1544313298$.
+\end{theorem}
+
+\begin{theorem}[Gaussian comparison benchmark; cf.\ \cite{sidak1967,royen2014,sinha2025}]\label{thm:gaussian-bench}
+Let $G \sim \mathcal{N}(0, I_n)$ be a standard Gaussian vector in $\R^n$.
+For every integer $n \ge 1$ and every matrix $A \in \mathcal{U}_n$,
+\begin{equation}\label{eq:sidak-bench}
+  \E\|AG\|_\infty \le \E\|G\|_\infty,
+\end{equation}
+with equality whenever $A$ is orthogonal (in particular, $A = I_n$).
+Moreover, as $n \to \infty$,
+\begin{equation}\label{eq:gauss-second-order}
+  b_n\bigl(\E\|G\|_\infty - b_n\bigr) \longrightarrow \gamma,
+  \qquad
+  \bigl(\E\|G\|_\infty\bigr)^2 = 2\log n - \log\log n - \log\pi + 2\gamma + o(1).
+\end{equation}
+\end{theorem}
+
+The rest of the paper is organized as follows.
+Section~\ref{sec:partition} develops the antipodal partition reformulation, the orthogonality bound $M_n \le \sqrt{n}$, and the exact determination of $M_2$ and $M_3$.
+Section~\ref{sec:dim4to7} presents the domination (majorization) framework, the dimension-$7$ integer certificate, the affine envelope bound $L_7$, the embedding for $4 \le n \le 7$, and the optimal construction for $4 \le n \le 8$.
+Section~\ref{sec:dim8} details the sparse three-stage certificate closing $M_8 = 2$ unconditionally in Lean~4.
+Section~\ref{sec:dim9} recalls the balanced-tree lower bound family of Albors et al.\ \cite{albors2026} (with an alternative antipodal-partition derivation) and proves Theorem~\ref{thm:dim9} ($M_9 = (14 + \sqrt{5})/8$).
+Section~\ref{sec:asymptotics} proves Theorem~\ref{thm:second-order}, gives a self-contained proof of Theorem~\ref{thm:gaussian-bench}, discusses Rademacher tail bounds and the Bonferroni union-bound barrier at $1$, proves the exact $n = 144$ Rademacher lower bound beating the balanced-tree construction, and presents the finite-$n$ comparison against $\E\|G\|_\infty$ and Sylvester Hadamard matrices.
+Section~\ref{sec:verify} maps every claim to its verification status across Lean~4, Python, and prose, states the AI-assisted development workflow, and records provenance and availability.
+Section~\ref{sec:open} lists remaining open problems.
+
+\section{Antipodal Partition and Dimensions 2 and 3}\label{sec:partition}
+
+Let $n \ge 1$ and put $H := 2^{n-1}$.
+Since $\|A(-\varepsilon)\|_\infty = \|A\varepsilon\|_\infty$, we may restrict attention to the half-cube $\mathcal{H}_n := \{x \in \{-1, 1\}^n : x_1 = 1\}$ of cardinality $H$, picking one representative from each antipodal pair.
+
+\begin{lemma}[Oriented partition reformulation]\label{lem:partition}
+For every $n \ge 1$,
+\begin{equation}\label{eq:partition-eq}
+  H M_n = \max_{(S_1, \dots, S_n),\, \sigma} \sum_{i=1}^n \norm{\sum_{x \in S_i} \sigma(x) x}_2,
+\end{equation}
+where the maximum runs over all partitions $(S_1, \dots, S_n)$ of $\mathcal{H}_n$ into $n$ (possibly empty) pairwise disjoint subsets and all sign assignments $\sigma : \mathcal{H}_n \to \{-1, 1\}$.
+\end{lemma}
+
+\begin{proof}
+Given $A \in \mathcal{U}_n$, assign each $x \in \mathcal{H}_n$ to a row index $i(x) \in \{1, \dots, n\}$ maximizing $|\ip{A_i}{x}|$, and choose $\sigma(x) \in \{-1, 1\}$ so that $\sigma(x)\ip{A_{i(x)}}{x} = |\ip{A_{i(x)}}{x}| \ge 0$.
+Let $S_i := \{x \in \mathcal{H}_n : i(x) = i\}$.
+By Cauchy--Schwarz and $\|A_i\|_2 = 1$,
+\[
+  H \beta(A) = \sum_{i=1}^n \sum_{x \in S_i} \ip{A_i}{\sigma(x) x}
+  = \sum_{i=1}^n \ip{A_i}{\sum_{x \in S_i} \sigma(x) x}
+  \le \sum_{i=1}^n \norm{\sum_{x \in S_i} \sigma(x) x}_2.
+\]
+Conversely, given any pairwise disjoint family $(S_1, \dots, S_n)$ covering $\mathcal{H}_n$ and any $\sigma : \mathcal{H}_n \to \{-1, 1\}$, set $v_i := \sum_{x \in S_i} \sigma(x) x$, and define $A_i := v_i / \|v_i\|_2$ if $v_i \ne 0$ (and $A_i := e_1$ otherwise).
+Then $A \in \mathcal{U}_n$ and
+\[
+  H \beta(A) = \sum_{i=1}^n \sum_{x \in S_i} \max_{1 \le k \le n} |\ip{A_k}{x}|
+  \ge \sum_{i=1}^n \sum_{x \in S_i} \ip{A_i}{\sigma(x) x}
+  = \sum_{i=1}^n \|v_i\|_2.
+\]
+Taking maxima on both sides yields \eqref{eq:partition-eq}.
+\end{proof}
+
+\begin{lemma}[Orthogonality bound]\label{lem:ortho}
+For every $n \ge 1$, every subset $S \subseteq \mathcal{H}_n$ of size $m := |S|$, and every $\sigma : \mathcal{H}_n \to \{-1, 1\}$,
+\begin{equation}\label{eq:class-sqrt}
+  \norm{\sum_{x \in S} \sigma(x) x}_2 \le \sqrt{H m}.
+\end{equation}
+Consequently, $M_n \le \sqrt{n}$.
+\end{lemma}
+
+\begin{proof}
+For any vector $u \in \R^n$, expanding $\ip{u}{x}^2 = \sum_{j, k} u_j u_k x_j x_k$ and summing over $x \in \mathcal{H}_n$ yields
+\[
+  \sum_{x \in \mathcal{H}_n} \ip{u}{x}^2
+  = \frac{1}{2} \sum_{x \in \{-1, 1\}^n} \ip{u}{x}^2
+  = \frac{1}{2} \cdot 2^n \sum_{j=1}^n u_j^2
+  = H \|u\|_2^2,
+\]
+since $\sum_{x \in \{-1,1\}^n} x_j x_k = 2^n \delta_{jk}$.
+Let $v := \sum_{x \in S} \sigma(x) x$.
+If $v = 0$, \eqref{eq:class-sqrt} is trivial.
+Otherwise, set $u := v / \|v\|_2$ and apply Cauchy--Schwarz:
+\[
+  \|v\|_2^2 = \left(\sum_{x \in S} \ip{u}{\sigma(x) x}\right)^2
+  \le |S| \sum_{x \in S} \ip{u}{x}^2
+  \le m \sum_{x \in \mathcal{H}_n} \ip{u}{x}^2
+  = H m.
+\]
+For each $A \in \mathcal{U}_n$, choose a maximizing oriented partition $(S_1, \dots, S_n)$ of $\mathcal{H}_n$ with $m_i := |S_i|$ ($\sum_{i=1}^n m_i = H$) supplied by Lemma~\ref{lem:partition}.
+Applying \eqref{eq:class-sqrt} and Cauchy--Schwarz a second time gives
+\[
+  H \beta(A) \le \sum_{i=1}^n \sqrt{H m_i} \le \sqrt{n H \sum_{i=1}^n m_i} = H \sqrt{n},
+\]
+so $M_n \le \sqrt{n}$.
+\end{proof}
+
+\begin{remark}[Correction regarding $n = 8$]\label{rem:n8-typo}
+The informal source note \nolinkurl{exact.md} states that the Cauchy--Schwarz bound $M_n \le \sqrt{n}$ suffices for both $n = 2$ and $n = 8$.
+That is a typo for $n = 8$: Lemma~\ref{lem:ortho} yields only $M_8 \le \sqrt{8} = 2\sqrt{2} \approx 2.8284$ (formalized as \texttt{M8\_sqrt\_upper\_bound}), which is strictly larger than the optimal value $M_8 = 2$.
+Closing dimension~$8$ unconditionally therefore requires the dedicated certificate of Section~\ref{sec:dim8}.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact} for $n = 2$ and $n = 3$]
+For $n = 2$ ($H = 2$), Lemma~\ref{lem:ortho} gives $M_2 \le \sqrt{2}$.
+Partitioning $\mathcal{H}_2$ into two singletons gives two class sums of norm $\sqrt{2}$, so Lemma~\ref{lem:partition} yields $2 M_2 \ge 2\sqrt{2}$ and hence $M_2 = \sqrt{2}$.
+
+For $n = 3$ ($H = 4$), by the triangle inequality, splitting any class of size at least $2$ into nonempty subclasses never decreases the sum of Euclidean norms.
+Hence the maximum in \eqref{eq:partition-eq} is attained by a partition into three nonempty classes, whose sizes must be $(2, 1, 1)$.
+Each singleton has norm $\sqrt{3}$.
+Any two distinct points $x, y \in \mathcal{H}_3$ satisfy $x \ne \pm y$ (since $x_1 = y_1 = 1$), so $|\ip{x}{y}| \le 1$ (since $x_1 y_1 = 1$ and at least one of $x_2 y_2, x_3 y_3 \in \{\pm 1\}$ equals $-1$ when $x \ne y$, the inner product $\ip{x}{y}$ belongs to $\{-1, 1\}$).
+Thus for any signs $\sigma(x), \sigma(y) \in \{\pm 1\}$,
+\[
+  \|\sigma(x) x + \sigma(y) y\|_2^2 = 3 + 3 + 2\sigma(x)\sigma(y)\ip{x}{y} \le 8,
+\]
+so the pair sum has norm at most $2\sqrt{2}$.
+Therefore $4 M_3 \le 2\sqrt{2} + 2\sqrt{3}$, i.e., $M_3 \le (\sqrt{3} + \sqrt{2})/2$.
+Equality is achieved by taking $\sigma \equiv 1$, pairing two neighbors $(1, 1, 1)$ and $(1, 1, -1)$ (whose sum $(2, 2, 0)$ has norm $2\sqrt{2}$), and leaving the remaining two vertices as singletons (each of norm $\sqrt{3}$).
+\end{proof}
+
+\section{Domination Certificates and Dimensions 4 to 7}\label{sec:dim4to7}
+
+\subsection{Majorization and cube recurrence}
+
+For any integer vector $s \in \Z^d$, let $\operatorname{abs}(s) \in \N^d$ be the list of absolute values $(|s_1|, \dots, |s_d|)$, and let $\operatorname{sort}_\downarrow(\operatorname{abs}(s))$ denote its nonincreasing rearrangement.
+Given two lists $v, w \in \N^d$ of equal length $d$, we say that $v$ \emph{dominates} $w$ (written $v \succeq w$) if every prefix sum of $v$ is at least the corresponding prefix sum of $w$:
+\[
+  \sum_{j=1}^k v_j \ge \sum_{j=1}^k w_j \qquad (1 \le k \le d).
+\]
+We write $\|v\|_2^2 := \sum_{j=1}^d v_j^2$.
+
+\begin{lemma}[Soundness of domination]\label{lem:dom}
+\leavevmode
+\begin{enumerate}
+  \item If $v, w \in \N^d$ are nonincreasing and $v \succeq w$, then $\|v\|_2^2 \ge \|w\|_2^2$.
+  \item Let $S \subseteq \{-1, 1\}^{d+1}$ be split by its last coordinate into $S_0 := \{y \in \{-1, 1\}^d : (y, -1) \in S\}$ and $S_1 := \{y \in \{-1, 1\}^d : (y, +1) \in S\}$, with $a := |S_0|$ and $b := |S_1|$ ($a + b = |S|$).
+  If $u, v \in \N^d$ are nonincreasing with $u \succeq \operatorname{sort}_\downarrow(\operatorname{abs}(\sum_{y \in S_0} y))$ and $v \succeq \operatorname{sort}_\downarrow(\operatorname{abs}(\sum_{y \in S_1} y))$, then
+  \[
+    \operatorname{sort}_\downarrow\bigl(u + v,\; |b - a|\bigr)
+    \;\succeq\;
+    \operatorname{sort}_\downarrow\!\left(\operatorname{abs}\!\left(\sum_{x \in S} x\right)\right),
+  \]
+  where $u + v$ denotes coordinatewise addition and $|b - a|$ is appended before sorting.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Put $P_k := \sum_{j=1}^k (v_j - w_j) \ge 0$ (with $P_0 := 0$).
+Summation by parts yields
+\[
+  \sum_{j=1}^d (v_j^2 - w_j^2)
+  = \sum_{j=1}^d (P_j - P_{j-1})(v_j + w_j)
+  = P_d (v_d + w_d) + \sum_{j=1}^{d-1} P_j \bigl((v_j + w_j) - (v_{j+1} + w_{j+1})\bigr) \ge 0,
+\]
+since $P_j \ge 0$ and both $v$ and $w$ are nonincreasing.
+
+(2) Let $s_0 := \sum_{y \in S_0} y$, $s_1 := \sum_{y \in S_1} y$, and $s := s_0 + s_1$.
+For any subset $T \subseteq \{1, \dots, d\}$ of size $k$, the triangle inequality gives
+\[
+  \sum_{j \in T} |s_j|
+  \le \sum_{j \in T} |s_{0,j}| + \sum_{j \in T} |s_{1,j}|
+  \le \sum_{j=1}^k u_j + \sum_{j=1}^k v_j
+  = \sum_{j=1}^k (u + v)_j,
+\]
+so $u + v \succeq \operatorname{sort}_\downarrow(\operatorname{abs}(s))$ (note that $u + v$ is already nonincreasing).
+The last coordinate of $\sum_{x \in S} x$ equals $b - a$.
+For any $k \le d + 1$, the sum of the $k$ largest entries of $\operatorname{sort}_\downarrow(z, c)$ (for nonincreasing $z \in \N^d$ and $c \in \N$) equals $\max(\sum_{j=1}^k z_j,\; c + \sum_{j=1}^{k-1} z_j)$ (with the convention $\sum_{j=1}^d z_j$ when $k = d + 1$ in the first term).
+This maximum is monotone in the prefix sums of $z$, so inserting $|b - a|$ into $u + v$ and sorting preserves domination.
+\end{proof}
+
+Lemma~\ref{lem:dom} justifies an exact dynamic program generating, for each dimension $d$ and subset size $m$, a finite \emph{frontier} $\mathcal{F}_{d, m} \subset \N^d$ of nonincreasing vectors that collectively dominate $\operatorname{sort}_\downarrow(\operatorname{abs}(\sum_{x \in S} x))$ for every $S \subseteq \{-1, 1\}^d$ of size $m$ (even allowing antipodal pairs).
+Starting from $\mathcal{F}_{0, 0} = \mathcal{F}_{0, 1} = \{()\}$, at step $d \to d + 1$ one forms all candidates $\operatorname{sort}_\downarrow(u + v, m - 2a)$ with $\max(0, m - 2^d) \le a \le \lfloor m/2 \rfloor$, $u \in \mathcal{F}_{d, a}$, $v \in \mathcal{F}_{d, m - a}$, and discards any candidate dominated by another.
+Because domination is transitive, every retained frontier remains sound, and sizes beyond a target cutoff $m_{\max}$ are never needed to certify sizes up to $m_{\max}$.
+Moreover, every vector retained in an unpruned-up-to-domination frontier $\mathcal{F}_{d, m}$ is \emph{realizable} by a subset $S \subseteq \{-1, 1\}^d$ of size $m$, by induction on $d$: given realizations of the two child vectors $u \in \mathcal{F}_{d, a}$ and $v \in \mathcal{F}_{d, b}$ ($a + b = m$), independently permute coordinates and flip coordinate signs in each child cube so that their sums equal the prescribed nonnegative nonincreasing vectors $u$ and $v$, place them in the $-1$ and $+1$ last-coordinate slices (which contributes $b - a$ to the last coordinate), and apply a final signed permutation so the resulting sum vector is sorted and nonnegative.
+Complementation preserves realizability of $\operatorname{abs}(\sum_{x \in S} x)$ (since $\sum_{x \in S^c} x = -\sum_{x \in S} x$), and pruning discards only dominated vectors while retaining realizable ones.
+Consequently, the maximum of $\|v\|_2^2$ over $\mathcal{F}_{d, m}$ equals the \emph{exact} maximum of $\|\sum_{x \in S} x\|_2^2$ over all subsets $S \subseteq \{-1, 1\}^d$ of size $m$ (whenever all contributing splits are kept).
+Lean~4 checks only the \emph{soundness} of the precomputed frontiers and explicit witness indices via \texttt{decide}, avoiding any need to re-run the pruning algorithm inside the kernel.
+
+\subsection{Affine bound in dimension 7 and exact values for \texorpdfstring{$4 \le n \le 7$}{4 <= n <= 7}}
+
+Define the affine function
+\[
+  L_7(m) := 2(16 - m) + 2\sqrt{3}(m - 8) = (32 - 16\sqrt{3}) + (2\sqrt{3} - 2)m.
+\]
+Note that $L_7(m) \ge 0$ for all $m \ge 0$ (since $32 - 16\sqrt{3} > 0$ and $2\sqrt{3} - 2 > 0$).
+
+\begin{proposition}[Dimension-$7$ affine envelope]\label{prop:L7}
+Every subset $S \subseteq \{-1, 1\}^7$ without antipodal pairs satisfies
+\begin{equation}\label{eq:L7-bound}
+  \norm{\sum_{x \in S} x}_2 \le L_7(|S|).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $m := |S|$.
+Since $S$ contains no antipodal pairs, $m \le 64$.
+
+\emph{Case $m \ge 24$.}
+By Lemma~\ref{lem:ortho} with $n = 7$ ($H = 64$), $\norm{\sum_{x \in S} x}_2 \le 8\sqrt{m}$.
+For $m \ge 24$, write $L_7(m) = (32\sqrt{3} - 16) + (2\sqrt{3} - 2)(m - 24)$.
+At $m = 24$, we have $L_7(24)^2 = (32\sqrt{3} - 16)^2 \approx 1554.38 > 1536 = 64 \cdot 24$, and the derivative satisfies $2 L_7(24)(2\sqrt{3} - 2) \approx 115.45 > 64$.
+Hence
+\[
+  L_7(m)^2 \ge L_7(24)^2 + 2 L_7(24)(2\sqrt{3} - 2)(m - 24) \ge 64 \cdot 24 + 64(m - 24) = 64 m,
+\]
+so $8\sqrt{m} \le L_7(m)$ (formalized as \texttt{sqrt64\_le\_L7}).
+
+\emph{Case $0 \le m \le 23$.}
+Running the domination recurrence of Lemma~\ref{lem:dom} up to $d = 7$ and $m \le 23$ (both in \nolinkurl{certificate.py} and verified inside the Lean~4 kernel by \texttt{decide} as \texttt{dim7\_normSq\_le\_maxSq7}) certifies that for \emph{every} subset $S \subseteq \{-1, 1\}^7$ of size $m \le 23$ (even allowing antipodal pairs), $\norm{\sum_{x \in S} x}_2^2 \le \mathrm{maxSq7}[m]$, where
+\begin{center}
+\begin{tabular}{@{}r *{8}{r}@{}}
+$m = 0,\dots,7$:   & $0$ & $7$ & $24$ & $47$ & $80$ & $111$ & $152$ & $199$ \\
+$m = 8,\dots,15$:  & $256$ & $295$ & $344$ & $399$ & $464$ & $527$ & $600$ & $679$ \\
+$m = 16,\dots,23$: & $768$ & $807$ & $856$ & $911$ & $976$ & $1039$ & $1112$ & $1191$
+\end{tabular}
+\end{center}
+Each entry satisfies $\mathrm{maxSq7}[m] \le L_7(m)^2$ (checked exactly in $\Q(\sqrt{3})$ by \nolinkurl{certificate.py}, with equality only at $m = 8$ where $L_7(8)^2 = 256$ and $m = 16$ where $L_7(16)^2 = 768$; verified as \texttt{maxSq7\_le\_L7\_sq} in Lean~4 using $1.7320 < \sqrt{3} < 1.7321$).
+Taking square roots completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact} for $4 \le n \le 7$, and lower bound for $n = 8$]
+\emph{Upper bound ($4 \le n \le 7$).}
+Let $r := 2^{7-n}$ and $H := 2^{n-1}$, so $r H = 64$.
+Take any oriented partition $(S_1, \dots, S_n)$ of $\mathcal{H}_n$ with sign assignment $\sigma$, and identify each oriented point $\sigma(x) x$ with a vertex of $\{-1, 1\}^n$ (forming a subset without antipodal pairs).
+For each class $i$ of size $m_i$, replace every vertex by all $r$ of its extensions in $\{-1, 1\}^7$.
+The resulting subset $\widetilde{S}_i \subseteq \{-1, 1\}^7$ has size $r m_i$ and still contains no antipodal pairs (as its first $n$ coordinates have no antipodal pairs).
+The free $7 - n$ coordinates sum to zero, while each of the first $n$ coordinates is multiplied by $r$.
+Applying Proposition~\ref{prop:L7} to $\widetilde{S}_i$ gives
+\[
+  \norm{\sum_{x \in S_i} \sigma(x) x}_2 = \frac{1}{r}\norm{\sum_{y \in \widetilde{S}_i} y}_2 \le \frac{L_7(r m_i)}{r} = \frac{32 - 16\sqrt{3}}{r} + (2\sqrt{3} - 2) m_i.
+\]
+Summing over $i = 1, \dots, n$, using $\sum_{i=1}^n m_i = H$ and $r H = 64$, and dividing by $H$ gives
+\[
+  M_n \le \frac{n(32 - 16\sqrt{3})}{64} + (2\sqrt{3} - 2) = \frac{(8 - n)\sqrt{3} + 2(n - 4)}{4}
+\]
+(formalized as \texttt{upper\_bound\_4\_to\_7}).
+
+\emph{Matching construction ($4 \le n \le 8$).}
+Represent $\mathcal{H}_n$ by fixing $x_1 = 1$, and orient every representative with $\sigma \equiv 1$.
+Partition $\mathcal{H}_n$ initially into $4$ equal classes of size $H / 4$ according to $(x_2, x_3) \in \{\pm 1\}^2$.
+Split $n - 4$ of these $4$ classes further according to $x_4 \in \{\pm 1\}$ (since $4 \le n \le 8$, we have $0 \le n - 4 \le 4$), leaving $8 - n$ intact classes and creating $2(n - 4)$ split classes, for a total of $(8 - n) + 2(n - 4) = n$ classes.
+In each intact class, the first $3$ coordinates are fixed and the remaining $n - 3$ free coordinates cancel in the sum, yielding a vector of norm $(H/4)\sqrt{3}$.
+In each split class, the first $4$ coordinates are fixed and the remaining $n - 4$ free coordinates cancel, yielding a vector of norm $(H/8) \cdot 2 = H/4$.
+By Lemma~\ref{lem:partition},
+\[
+  H M_n \ge (8 - n)\frac{H}{4}\sqrt{3} + 2(n - 4)\frac{H}{4} = H \cdot \frac{(8 - n)\sqrt{3} + 2(n - 4)}{4}
+\]
+(formalized as \texttt{witness\_4\_to\_8}).
+For $4 \le n \le 7$, this matches the upper bound and proves \texttt{M4\_to\_7\_exact}.
+For $n = 8$, it gives $M_8 \ge 2$ (\texttt{M8\_lower\_bound}).
+\end{proof}
+
+\section{Unconditional Closure of Dimension 8 (\texorpdfstring{$M_8 = 2$}{M8 = 2})}\label{sec:dim8}
+
+Define the affine envelope in dimension~$8$:
+\[
+  L_8(m) := 2(32 - m) + 2\sqrt{3}(m - 16) = (64 - 32\sqrt{3}) + (2\sqrt{3} - 2)m.
+\]
+Notice that $L_8(16) = 32$ and $L_8(32) = 32\sqrt{3}$.
+If every oriented class $S \subseteq \mathcal{H}_8$ of size $m := |S|$ satisfies $\norm{\sum_{x \in S} \sigma(x) x}_2 \le L_8(m)$, then summing over any $8$-class partition of $\mathcal{H}_8$ ($\sum_{i=1}^8 m_i = H = 128$) gives
+\[
+  128 M_8 \le 8(64 - 32\sqrt{3}) + (2\sqrt{3} - 2) \cdot 128 = 256,
+\]
+so $M_8 \le 2$, which together with $M_8 \ge 2$ yields $M_8 = 2$ (\texttt{M8\_exact\_cond} in \nolinkurl{Open065.lean}).
+
+A direct domination frontier in dimension~$7$ up to $m = 47$ would be prohibitively large to verify with \texttt{decide} inside the Lean~4 kernel.
+Module \texttt{Open100.Open065Dim8} (generated and pre-checked by \nolinkurl{verify_dim8.py}) instead proves the following unconditional stronger bound for \emph{every} subset $S \subseteq \{-1, 1\}^8$ of size $m \le 47$:
+\begin{equation}\label{eq:dim8-cert}
+  \norm{\sum_{x \in S} x}_2^2 \le \lfloor L_8(m)^2 \rfloor \qquad (0 \le m \le 47),
+\end{equation}
+using a sparse three-stage certificate with six ingredients:
+
+\begin{enumerate}
+  \item \textbf{Complementation symmetry.}
+  Since $\sum_{x \in \{-1,1\}^d} x = 0$, every subset $S \subseteq \{-1, 1\}^d$ satisfies $\sum_{x \in S^c} x = -\sum_{x \in S} x$, and hence $\operatorname{abs}(\sum_{x \in S^c} x) = \operatorname{abs}(\sum_{x \in S} x)$.
+  Consequently, domination frontiers for size $m$ also cover size $2^d - m$, reducing $d = 5$ to $m \le 16$ and $d = 6$ to $m \le 32$.
+
+  \item \textbf{Elementary Hamming $\ell^1$ bound.}
+  For every $d \ge 0$, every $S \subseteq \{-1, 1\}^d$, and every threshold $c \in \Z$, let $\sigma \in \{\pm 1\}^d$ agree with the signs of $s := \sum_{x \in S} x$.
+  Then
+  \begin{align*}
+    \sum_{j=1}^d |s_j|
+    = \sum_{x \in S} \ip{x}{\sigma}
+    &= c |S| + \sum_{x \in S} \bigl(\ip{x}{\sigma} - c\bigr) \\
+    &\le c |S| + \sum_{x \in \{-1,1\}^d} \max\bigl(0,\, \ip{x}{\sigma} - c\bigr) \\
+    &= c |S| + \sum_{k=0}^d \binom{d}{k} \max(0,\, d - 2k - c).
+  \end{align*}
+  Formalized as \texttt{Open100.Open065.subsetSumInt\_l1\_le\_hammingTail}, whose exported signature wraps the integer upper bound in \texttt{Int.toNat} (the stronger integer inequality itself is established internally in the proof).
+  Combined with complementation, this bounds the cross term $\ip{s_0}{s_1} \le |S_0| \cdot \|s_1\|_1$ when splitting a subset along its last coordinate into $S_0$ and $S_1$.
+
+  \item \textbf{Pure-integer triangle check.}
+  When $\|s_0\|_2^2 \le A$ and $\|s_1\|_2^2 \le B$, Cauchy--Schwarz yields $\|s_0 + s_1\|_2^2 + C^2 \le D$ whenever $A + B + C^2 \le D$ and $4AB \le (D - (A + B + C^2))^2$ (checked purely over $\N$ by \texttt{triOkBool}, with no square roots).
+
+  \item \textbf{Compact reduced frontiers.}
+  Using complementation, the reduced domination frontiers $\mathcal{F}_0, \dots, \mathcal{F}_7$ are built only up to $m \le \min(17, 2^{d-1})$.
+  Including $\mathcal{F}_0 = \{()\}$ (size $1$), the complete collection contains $385$ vectors, with sizes $2, 3, 6, 15, 63, 123, 172$ for $d = 1, \dots, 7$.
+  All frontier validity checks and step domination witness tables are verified inside the Lean~4 kernel by \texttt{decide}.
+
+  \item \textbf{Three sparse certification stages.}
+  At each splitting step $(a, b)$ with $a \le b$, the certificate first attempts the pure-integer triangle check, then the Hamming $\ell^1$ cross-term check (over the optimal threshold $c = d - 2k$), and falls back to explicit pairwise vector checks on the reduced frontiers only for the remaining cases:
+  \begin{itemize}
+    \item \emph{Stage 3 ($d = 5 \to 6$, $m = 18,\dots,32$):} establishes the exact maximum squared norm table for $d = 6$ up to $m = 32$ ($68$ pair checks, $131$ triangle/$\ell^1$ checks).
+    \item \emph{Stage 2 ($d = 6 \to 7$, $b = 24,\dots,47$):} extends the certified dimension-$7$ upper bounds from $m \le 23$ (already proved in \nolinkurl{Open065.lean}) to $m \le 47$ using a slightly slackened integer table \texttt{Open100.Open065.B7\_tbl} ($8$ pair checks, $436$ triangle/$\ell^1$ checks).
+    \item \emph{Stage 1 ($d = 7 \to 8$, $m = 0,\dots,47$):} certifies the integer upper-bound table \texttt{floorL8Sq} ($22$ pair checks, $578$ triangle/$\ell^1$ checks), yielding the Lean theorem \par\noindent\texttt{Open100.Open065.dim8\_normSq\_le\_floorL8Sq}.
+  \end{itemize}
+
+  \item \textbf{Exact $\Z[\sqrt{3}]$ comparison and concavity cutoff.}
+  For each $0 \le m \le 47$, writing $L_8(m)^2 = a_m + b_m \sqrt{3}$ with $a_m, b_m \in \Z$, the inequality $\mathrm{floorL8Sq}[m] \le a_m + b_m\sqrt{3}$ is verified by squaring the integer residual against $3 b_m^2$ via \texttt{decide}, yielding
+  \begin{center}
+    \texttt{Open100.Open065.floorL8Sq\_le\_L8\_sq}.
+  \end{center}
+  Thus Lean certifies the chain $\|\sum S\|_2^2 \le \mathrm{floorL8Sq}[m] \le L_8(m)^2$; the separate identification of each entry of \texttt{floorL8Sq} with the \emph{exact floor} $\lfloor L_8(m)^2 \rfloor$ is checked externally by \nolinkurl{verify_dim8.py}.
+  Note that $\mathrm{floorL8Sq}[16] = 1024 = L_8(16)^2$ and $\mathrm{floorL8Sq}[32] = 3072 = L_8(32)^2$ are tight.
+  For $m \ge 48$, Lemma~\ref{lem:ortho} with $n = 8$ ($H = 128$) gives $\norm{\sum_{x \in S} \sigma(x) x}_2 \le \sqrt{128 m}$, and writing $L_8(m) = (64\sqrt{3} - 32) + (2\sqrt{3} - 2)(m - 48)$ yields
+  \begin{multline*}
+    L_8(48)^2 = (64\sqrt{3} - 32)^2 \approx 6217.52 > 6144 = 128 \cdot 48,\\
+    2 L_8(48)(2\sqrt{3} - 2) \approx 230.89 > 128,
+  \end{multline*}
+  so $\sqrt{128 m} \le L_8(m)$ for all $m \ge 48$ (\texttt{Open100.Open065.sqrt128\_le\_L8}).
+\end{enumerate}
+
+Combining the two regimes yields the bound
+\begin{center}
+\texttt{Open100.Open065.dim8\_class\_vecNorm\_le\_L8},
+\end{center}
+and feeding it into \texttt{M8\_exact\_cond} closes \texttt{Open100.Open065.M8\_exact}: $M_8 = 2$ unconditionally.
+
+\section{Dimension 9 and the Balanced-Tree Family}\label{sec:dim9}
+
+\subsection{Balanced-tree lower bound of Albors et al.}
+
+The splitting construction used for $4 \le n \le 8$ coincides with the balanced binary-tree construction evaluated by Albors et al.\ \cite[Section~2.3, Theorem~3, p.~6]{albors2026}.
+We record their formula and give a short alternative derivation via Lemma~\ref{lem:partition}.
+
+\begin{proposition}[Balanced-tree lower bound of Albors et al.\ {\cite[Theorem~3, p.~6]{albors2026}}]\label{prop:dyadic}
+For every integer $k \ge 1$ and every integer $n$ with $2^k \le n \le 2^{k+1}$,
+\begin{equation}\label{eq:dyadic-lb}
+  M_n \ge D_n := 2\sqrt{k + 1} - \sqrt{k + 2} + \frac{n}{2^k}\bigl(\sqrt{k + 2} - \sqrt{k + 1}\bigr)
+  = \frac{(2^{k+1} - n)\sqrt{k + 1} + (n - 2^k)\sqrt{k + 2}}{2^k}.
+\end{equation}
+In particular, for $8 \le n \le 16$ ($k = 3$),
+\[
+  M_n \ge \frac{2(16 - n) + (n - 8)\sqrt{5}}{8},
+\]
+so $M_9 \ge (14 + \sqrt{5})/8 \approx 2.0295084972$, $M_{10} \ge (6 + \sqrt{5})/4 \approx 2.0590169944$, and $M_{16} \ge \sqrt{5} \approx 2.2360679775$.
+\end{proposition}
+
+\begin{proof}[Alternative derivation via Lemma~\ref{lem:partition}]
+Fix $x_1 = 1$ on $\mathcal{H}_n$ ($H = 2^{n-1}$) and set $\sigma \equiv 1$.
+Partition $\mathcal{H}_n$ into $2^k$ equal classes of size $H / 2^k$ according to $(x_2, \dots, x_{k+1}) \in \{\pm 1\}^k$.
+Note that $k + 1 \le n$ holds whenever $n \ge 2^k$ (for $k = 1$, $n \ge 2$; for $k \ge 2$, $2^k \ge k + 2$).
+If $n > 2^k$, then $k + 2 \le n$ as well; split $n - 2^k$ of the $2^k$ classes according to $x_{k+2} \in \{\pm 1\}$.
+This yields $2^{k+1} - n$ intact classes (each with $k + 1$ fixed coordinates, size $H / 2^k$, and sum norm $(H / 2^k)\sqrt{k + 1}$) and $2(n - 2^k)$ split classes (each with $k + 2$ fixed coordinates, size $H / 2^{k+1}$, and sum norm $(H / 2^{k+1})\sqrt{k + 2}$), for a total of $n$ classes.
+Applying Lemma~\ref{lem:partition} gives \eqref{eq:dyadic-lb} (kernel-verified unconditionally in \texttt{Open100.Open065Ext} as \texttt{dyadic\_lower\_bound}).
+\end{proof}
+
+At powers of two $n = 2^k$ ($k \ge 1$), the balanced-tree bound \eqref{eq:dyadic-lb} attains $\sqrt{k + 1} = \sqrt{\log_2(2n)}$, which is sharper than the \emph{simplified logarithmic bound} $\sqrt{\log_2(n + 1)}$ often quoted from \cite{albors2026}.
+(Numerically, $D_n$ exceeds $\sqrt{\log_2(n + 1)}$ for every $2 \le n \le 1024$ by at least $0.143$, attained at $n = 772$, though asymptotically $\sqrt{\log_2 n} \approx 1.201\sqrt{\log n}$ falls below the $\sqrt{2\log n}$ scale.)
+This construction matches $M_n$ for every $2 \le n \le 8$ by Theorem~\ref{thm:exact}.
+Our primary new dimension-$9$ contribution is the \emph{matching exact upper bound} proving that \eqref{eq:dyadic-lb} remains sharp at $n = 9$.
+
+\subsection{Proof of Theorem~\ref{thm:dim9} (\texorpdfstring{$M_9 = (14 + \sqrt{5})/8$}{M9 = (14 + sqrt(5))/8})}
+
+The lower bound $M_9 \ge (14 + \sqrt{5})/8$ is given by the balanced-tree construction of Proposition~\ref{prop:dyadic} with $k = 3$ and $n = 9$: seven classes of size $32$ (sum norm $64$) and two classes of size $16$ (sum norm $16\sqrt{5}$) sum to $448 + 32\sqrt{5} = 256 \cdot (14 + \sqrt{5})/8$.
+
+\emph{Step 1: Why the naive affine envelope fails, and the sharp envelope $L_9^*$.}
+A natural first attempt to match $M_9 \ge (14 + \sqrt{5})/8$ is the affine line through $(16, 16\sqrt{5})$ and $(32, 64)$, namely $L_9(m) = (4 - \sqrt{5})m + (32\sqrt{5} - 64)$.
+However, $L_9(18) \approx 39.3050$ is \emph{violated} in $\{-1, 1\}^9$ by the Hamming-ball cylinder
+\[
+  S_* := B_H(8, 1) \times \{-1, 1\} \subset \{-1, 1\}^9,
+\]
+where $B_H(8, 1) := \{y \in \{-1, 1\}^8 : \#\{j : y_j = -1\} \le 1\}$.
+Indeed, $|S_*| = (1 + 8)\cdot 2 = 18$ and $\sum_{x \in S_*} x = (14, 14, 14, 14, 14, 14, 14, 14, 0)$, whose squared norm is $8 \cdot 14^2 = 1568 = (28\sqrt{2})^2$ (so norm $28\sqrt{2} \approx 39.5980 > L_9(18)$).
+
+We instead define the affine envelope passing through $(18, 28\sqrt{2})$ and $(32, 64)$:
+\[
+  L_9^*(m) := \frac{32 - 14\sqrt{2}}{7}\,m + \frac{448\sqrt{2} - 576}{7}.
+\]
+Its slope $(32 - 14\sqrt{2})/7 \approx 1.74300$ and intercept $(448\sqrt{2} - 576)/7 \approx 8.22395$ are both positive, so $L_9^*(m) > 0$ for all $m \ge 0$.
+Note that $L_9^*(18)^2 = 1568$ and $L_9^*(32)^2 = 4096$ exactly.
+
+For $m \ge 75$, Lemma~\ref{lem:ortho} with $n = 9$ ($H = 256$) implies that every oriented class $S \subseteq \mathcal{H}_9$ (without antipodal pairs) satisfies $\norm{\sum_{x \in S} \sigma(x) x}_2 \le \sqrt{256 m} = 16\sqrt{m}$.
+At $m = 75$, exact integer arithmetic in $\Z[\sqrt{2}]$ (checked in \nolinkurl{verify_dim9.py}) confirms
+\[
+  \lfloor L_9^*(75)^2 \rfloor = 19306 \ge 19200 = 256 \cdot 75,
+  \qquad
+  2 L_9^*(75)\,\frac{32 - 14\sqrt{2}}{7} \approx 484.38 \ge 256,
+\]
+so $\sqrt{256 m} \le L_9^*(m)$ for all $m \ge 75$ by the same convexity argument as in Proposition~\ref{prop:L7}.
+
+For $0 \le m \le 74$, \nolinkurl{verify_dim9.py} builds the exact reduced domination frontiers (using complementation symmetry) $\mathcal{F}_0, \dots, \mathcal{F}_6$ (sizes $1, 2, 3, 6, 15, 63, 575$), $\mathcal{F}_7$ for $0 \le m \le 38$ ($3{,}200$ vectors), and $\mathcal{F}_8$ for $0 \le m \le 32$ ($3{,}557$ vectors), totaling $7{,}422$ vectors across dimensions $0$ through $8$ ($7{,}332$ in dimensions $6$ through $8$ alone).
+From these, it computes exact maximum squared norms $\mathrm{maxSq7}[0..64]$ and $\mathrm{maxSq8}[0..38]$ (confirming consistency with $\mathrm{maxSq7}[0..23]$ from Section~\ref{sec:dim4to7} and $\mathrm{maxSq8}[16] = 1024$, $\mathrm{maxSq8}[32] = 3072$), extends to certified upper bounds $B_8[39..128]$ via the pure-integer triangle and Hamming $\ell^1$ bounds of Section~\ref{sec:dim8}, and certifies that every subset $S \subseteq \{-1, 1\}^9$ of size $0 \le m \le 74$ satisfies $\norm{\sum_{x \in S} x}_2^2 \le \lfloor L_9^*(m)^2 \rfloor$ ($1{,}426$ triangle/$\ell^1$ checks and only $18$ slice-pair checks on $\mathcal{F}_8$).
+Summing $L_9^*(m_i)$ over any $9$-class partition of $\mathcal{H}_9$ ($\sum_{i=1}^9 m_i = 256$) immediately yields the closed-form upper bound
+\begin{equation}\label{eq:M9-affine-ub}
+  M_9 \le \frac{9 \cdot (448\sqrt{2} - 576) + 256 \cdot (32 - 14\sqrt{2})}{7 \cdot 256}
+      = \frac{47 + 7\sqrt{2}}{28} \approx 2.0321248192,
+\end{equation}
+already reducing the gap above $(14 + \sqrt{5})/8$ to $0.00262$ (and improving Cauchy--Schwarz $M_9 \le 3$ by nearly~$1$).
+
+\emph{Step 2: Discrete dynamic-program refinement and unique beating tuple.}
+Notice that $256$ cannot be written as a sum of nine integers drawn solely from $\{18, 32\}$ (since $32a + 18(9 - a) = 162 + 14a \equiv 8 \not\equiv 256 \pmod{14}$).
+Along with verifying \eqref{eq:M9-affine-ub}, \nolinkurl{verify_dim9.py} computes a tight certified table $B_9[0..74]$ (exact for $m \le 32$, certified via $\mathcal{F}_8$ and triangle/$\ell^1$ bounds for $33 \le m \le 74$, with $B_9[16] = 1280$, $B_9[18] = 1568$, $B_9[28] = 3184$, $B_9[30] = 3616$, $B_9[32] = 4096$).
+Setting $U(m) := \min(B_9[m], \lfloor L_9^*(m)^2 \rfloor)$ for $m \le 74$ and $U(m) := 256 m$ for $75 \le m \le 256$, let $S := 2^{40}$, $u_{\mathrm{sc}}(m) := \lceil S\sqrt{U(m)} \rceil$, and $T_{\mathrm{sc}} := 448 S + \lfloor 32 S\sqrt{5} \rfloor$ (computed purely with \texttt{math.isqrt}, zero floating-point operations).
+Define the dynamic-programming table by $\mathrm{dp}[0][0] := 0$, unreachable states set to $-1$, and for $1 \le k \le 9$, $0 \le s \le 256$,
+\[
+  \mathrm{dp}[k][s] := \max\bigl\{\mathrm{dp}[k - 1][s - m] + u_{\mathrm{sc}}(m) : 0 \le m \le s,\; \mathrm{dp}[k - 1][s - m] \ge 0\bigr\}.
+\]
+In \nolinkurl{verify_dim9.py}, this achieves $\mathrm{dp}[9][256] = 6 u_{\mathrm{sc}}(32) + u_{\mathrm{sc}}(28) + 2 u_{\mathrm{sc}}(18)$, directly implying the rounded-up bound $256 M_9 \le \mathrm{dp}[9][256]/S$.
+Because $u_{\mathrm{sc}}(m) \ge S\sqrt{U(m)}$ and $T_{\mathrm{sc}} \le S(448 + 32\sqrt{5})$, any nonincreasing $9$-tuple $(m_1 \ge \dots \ge m_9)$ summing to $256$ whose exact sum $\sum_{i=1}^9 \sqrt{U(m_i)}$ exceeds $448 + 32\sqrt{5}$ must satisfy $\sum_{i=1}^9 u_{\mathrm{sc}}(m_i) > T_{\mathrm{sc}}$.
+Exhaustive branch-and-bound (\texttt{dfs}) in \nolinkurl{verify_dim9.py} returns \emph{exact\-ly two} surviving nonincreasing tuples strictly exceeding $T_{\mathrm{sc}}$; the table below lists both DFS survivors together with one additional explicitly asserted comparison tuple $(32^6, 30, 18, 16)$ (evaluated via $B_9[30] = 3616 < \lfloor L_9^*(30)^2 \rfloor = 3661$):
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l r l@{}}
+\toprule
+Nonincreasing $9$-tuple & $\sum_{i=1}^9 u_{\mathrm{sc}}(m_i) - T_{\mathrm{sc}}$ (scale $2^{40}$) & Status \\
+\midrule
+$(32^6, 28, 18^2)$ & $+75{,}567{,}379{,}811$ & DFS survivor (unique beating) \\
+$(32^7, 16^2)$ & $+2$ & DFS survivor (equality, $2$-ulp) \\
+$(32^6, 30, 18, 16)$ & $-50{,}492{,}190{,}847$ & Excluded comparison (not DFS) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Removing the integer rounding now yields the exact radical bound: every tuple outside the two DFS survivors has exact sum $\sum_{i=1}^9 \sqrt{U(m_i)} \le 448 + 32\sqrt{5}$; the equality witness $(32^7, 16^2)$ has exact sum $7\sqrt{4096} + 2\sqrt{1280} = 448 + 32\sqrt{5}$; and the remaining survivor $(32^6, 28, 18^2)$ has exact sum $6\sqrt{4096} + \sqrt{3184} + 2\sqrt{1568} = 384 + 56\sqrt{2} + 4\sqrt{199}$ (strictly exceeding $448 + 32\sqrt{5}$, since its scaled slack $+75{,}567{,}379{,}811$ vastly exceeds the at most $9$-ulp combined rounding: up to $9$ ceiling roundings in $u_{\mathrm{sc}}$ plus $1$ floor rounding in $T_{\mathrm{sc}}$, giving total discrepancy $< 10$ and hence $\le 9$ integer ulps).
+Therefore
+\[
+  M_9 \le \frac{384 + 56\sqrt{2} + 4\sqrt{199}}{256}
+      = \frac{96 + 14\sqrt{2} + \sqrt{199}}{64} \approx 2.0297769665,
+\]
+only $0.0002685$ above $(14 + \sqrt{5})/8$, and
+\begin{equation}\label{eq:unique-tuple}
+  (32, 32, 32, 32, 32, 32, 28, 18, 18)
+\end{equation}
+is the \emph{unique} $9$-tuple whose exact upper-bound sum $\sum_{i=1}^9 \sqrt{U(m_i)}$ can strictly exceed $448 + 32\sqrt{5}$.
+
+\emph{Step 3: Uniqueness of extremal classes for $m = 32$ and $m = 18$.}
+Suppose for contradiction that some oriented partition $(S_1, \dots, S_9)$ of $\mathcal{H}_9$ achieves $\sum_{i=1}^9 \norm{\sum_{x \in S_i} \sigma(x) x}_2 > 448 + 32\sqrt{5}$.
+By Step~2, its sorted class sizes must be \eqref{eq:unique-tuple}.
+Exact scaled-integer arithmetic in \nolinkurl{verify_dim9.py} checks that:
+\begin{itemize}
+  \item replacing even one $m = 32$ term $\sqrt{4096} = 64$ by $\sqrt{4087}$ drops the sum strictly below $448 + 32\sqrt{5}$ (scaled deficit $-1{,}784{,}545{,}565$; numerically, $64 - \sqrt{4087} \approx 0.0704 > 0.0687 \approx 6 \cdot 64 + \sqrt{3184} + 2\sqrt{1568} - (448 + 32\sqrt{5})$);
+  \item replacing even one $m = 18$ term $\sqrt{1568} = 28\sqrt{2}$ by $\sqrt{1562}$ drops the sum strictly below $448 + 32\sqrt{5}$ (scaled deficit $-7{,}813{,}046{,}221$; numerically, $\sqrt{1568} - \sqrt{1562} \approx 0.0758 > 0.0687$).
+\end{itemize}
+Thus every class $C_1, \dots, C_6$ of size $32$ must satisfy $\|v\|_2^2 > 4087$, and a class $T$ of size $18$ must satisfy $\|v\|_2^2 > 1562$ (where $v$ denotes the oriented class sum).
+
+Exhausting all frontier candidates $\operatorname{sort}_\downarrow(u + v, b - a)$ from $\mathcal{F}_8$ (after pruning splits with triangle/$\ell^1$ bounds $\le 4087$ and $\le 1562$, respectively), \nolinkurl{verify_dim9.py} verifies that:
+\begin{itemize}
+  \item For $m = 32$, the \emph{only} candidate with squared norm $> 4087$ is $w^{(32)} := (32^4, 0^5)$.
+  Let $t \in \N^9$ be the nonincreasing absolute sum vector of any $C_r$, so $w^{(32)} \succeq t$ and every $t_j$ is even (since $|C_r| = 32$ is even).
+  If $t \ne w^{(32)}$, then since $t_1 \le 32$ and $\sum_{j=1}^9 t_j \le 128$, we must have $t_4 \le 30$; hence $(32^3, 30, 2, 0^4) \succeq t$, and Lemma~\ref{lem:dom}(1) gives $\|t\|_2^2 \le 3 \cdot 32^2 + 30^2 + 2^2 = 3976 \le 4087$, contradiction.
+  Thus $t = w^{(32)}$, so all $32$ points of $C_r$ agree on $4$ coordinates; since $2^5 = 32$, each oriented class $C_r$ is a $5$-dimensional subcube of $\{-1, 1\}^9$.
+  \item For $m = 18$, the \emph{only} candidate with squared norm $> 1562$ is $w^{(18)} := (14^8, 0)$.
+  Let $t \in \N^9$ be the nonincreasing absolute sum vector of $T$, so $w^{(18)} \succeq t$ and every $t_j$ is even.
+  If $t \ne w^{(18)}$, then since $t_1 \le 14$ and $\sum_{j=1}^9 t_j \le 112$, we must have $t_8 \le 12$; hence $(14^7, 12, 2) \succeq t$, and Lemma~\ref{lem:dom}(1) gives $\|t\|_2^2 \le 7 \cdot 14^2 + 12^2 + 2^2 = 1520 \le 1562$, contradiction.
+  Thus $t = w^{(18)}$.
+\end{itemize}
+
+\emph{Step 4: Uniqueness of $T$ and the weight-$4$ contradiction.}
+By hyperoctahedral symmetry of $\{-1, 1\}^9$ (permuting coordinates and flipping signs), assume the oriented class $T$ has sum vector $(14, 14, 14, 14, 14, 14, 14, 14, 0)$.
+For each $j \in \{1, \dots, 8\}$, let $n_j$ be the number of points in $T$ with $x_j = -1$; then $18 - 2n_j = 14$, so $n_j = 2$.
+Writing $w(x) := \#\{j \in \{1, \dots, 8\} : x_j = -1\}$ for $x \in \{-1, 1\}^9$, we get $\sum_{x \in T} w(x) = \sum_{j=1}^8 n_j = 16$.
+At most $2$ distinct points of $\{-1, 1\}^9$ satisfy $w(x) = 0$ (namely $(1,\dots,1,\pm 1)$), and the remaining at least $16$ points of $T$ satisfy $w(x) \ge 1$.
+For the sum to equal $16$, $T$ must contain both points with $w(x) = 0$ and exactly $16$ points with $w(x) = 1$; since there are only $8 \cdot 2 = 16$ points in $\{-1, 1\}^9$ with $w(x) = 1$, $T = B_H(8, 1) \times \{-1, 1\}$ uniquely.
+Consequently,
+\[
+  T \cup (-T) = \{x \in \{-1, 1\}^9 : w(x) \in \{0, 1, 7, 8\}\}.
+\]
+
+Because the oriented classes come from distinct antipodal pairs of $\{-1, 1\}^9$, the six $5$-subcubes $C_1, \dots, C_6$ are pairwise disjoint and each is disjoint from $T \cup (-T)$.
+Let $F \subset \{1, \dots, 9\}$ ($|F| = 4$) be the set of fixed coordinates of $C_r$, with fixed signs $(e_j)_{j \in F}$.
+\begin{itemize}
+  \item If $9 \in F$, let $d := \#\{j \in F \setminus \{9\} : e_j = -1\} \in \{0, 1, 2, 3\}$.
+  As the $5$ free coordinates in $\{1, \dots, 8\} \setminus F$ vary over $\{\pm 1\}^5$, $w(x)$ ranges over $\{d, d + 1, \dots, d + 5\}$, which always intersects $\{0, 1, 7, 8\}$ (if $d \le 1$, then $d \in \{0, 1\}$; if $d \ge 2$, then $d + 5 \in \{7, 8\}$), contradicting $C_r \cap (T \cup (-T)) = \emptyset$.
+  \item Thus $F \subset \{1, \dots, 8\}$. Setting $d := \#\{j \in F : e_j = -1\}$, $w(x)$ ranges over $\{d, \dots, d + 4\}$ on $C_r$.
+  Avoiding $\{0, 1, 7, 8\}$ forces $d \ge 2$ and $d + 4 \le 6$, hence $d = 2$.
+  A point $x \in C_r$ therefore satisfies $w(x) = 4$ if and only if exactly $2$ of the $4$ free coordinates in $\{1, \dots, 8\} \setminus F$ equal $-1$ (with $x_9 \in \{\pm 1\}$ arbitrary), giving
+  \[
+    \#\{x \in C_r : w(x) = 4\} = \binom{4}{2} \cdot 2 = 12.
+  \]
+\end{itemize}
+(This count is also confirmed exhaustively over all $\binom{9}{4} \cdot 2^4 = 2016$ five-subcubes of $\{-1, 1\}^9$ by \nolinkurl{verify_dim9.py}, which constructs the canonical cylinder $S_*$; the geometric uniqueness of $T$ up to symmetry is established by the prose negative-coordinate argument above rather than subset enumeration.)
+
+On the other hand, $w(-x) = 8 - w(x)$, so $w(x) = 4$ if and only if $w(-x) = 4$.
+There are $\binom{8}{4} \cdot 2 = 140$ points in $\{-1, 1\}^9$ with $w(x) = 4$, forming exactly $140 / 2 = 70$ antipodal pairs.
+Since the oriented classes select at most one point from each antipodal pair, the pairwise disjoint sets $C_1, \dots, C_6$ can contain at most $70$ points with $w(x) = 4$, contradicting
+\[
+  \sum_{r=1}^6 \#\{x \in C_r : w(x) = 4\} = 6 \cdot 12 = 72 > 70.
+\]
+Hence no oriented partition exceeds $448 + 32\sqrt{5}$, and $M_9 = (14 + \sqrt{5})/8$. \hfill$\square$
+
+\section{Second-Order Asymptotics and Gaussian Comparison}\label{sec:asymptotics}
+
+We now prove Theorems~\ref{thm:second-order} and~\ref{thm:gaussian-bench} and examine the finite-$n$ gap between Rademacher and Gaussian maxima.
+Write $b := b_n$, where $n Q(b_n) = 1$ for $n \ge 2$ and $Q(t) = \Prob(|Z| > t) = 2\int_t^\infty \varphi(x)\dd x$ with $\varphi(x) = (2\pi)^{-1/2} e^{-x^2/2}$.
+
+\subsection{Asymptotic expansion of \texorpdfstring{$b_n^2$}{bn2}}
+
+By Mills' ratio, $Q(t) \sim \sqrt{2/\pi}\, e^{-t^2/2} / t$ as $t \to \infty$.
+Since $n Q(b_n) = 1$ and $b_n \to \infty$, taking logarithms gives
+\[
+  \frac{b_n^2}{2} + \log b_n - \log n + \frac{\log \pi}{2} - \frac{\log 2}{2} \longrightarrow 0.
+\]
+Since $(\log b_n)/b_n^2 \to 0$, dividing by $b_n^2$ yields $b_n^2 / (2\log n) \to 1$, and therefore $\log(b_n^2 / (2\log n)) \to 0$.
+Multiplying the first relation by $2$ and subtracting $\log(b_n^2 / (2\log n))$ gives
+\begin{equation}\label{eq:bn-sq}
+  b_n^2 = 2\log n - \log\log n - \log\pi + o(1).
+\end{equation}
+The deterministic deduction of \eqref{eq:bn-sq}---assuming eventual positivity, $b_n \to \infty$, tail normalization $n Q(b_n) = 1$, and Mills-ratio convergence as hypotheses---is formalized as\par\noindent\texttt{bn\_sq\_asymptotic}.
+
+\subsection{Proof of Theorem~\ref{thm:second-order}}
+
+\emph{Upper bound.}
+For any $b > 0$ and $u \ge 0$, shifting the integration variable $x = y + u/b$ yields
+\[
+  Q(b + u/b) = 2\int_b^\infty \varphi(y + u/b)\dd y
+  = 2\int_b^\infty e^{-u(y/b) - u^2/(2b^2)}\varphi(y)\dd y
+  \le e^{-u} Q(b),
+\]
+since $y/b \ge 1$ on $(b, \infty)$ (\texttt{stdGaussTail\_upper\_translate}).
+
+By Theorem~1.1 of Pinelis \cite{pinelis2012} (an asymptotically Gaussian upper bound on Rademacher tails) and symmetry, for every row $A_i$ ($\|A_i\|_2 = 1$), $\Prob(|\ip{A_i}{\varepsilon}| > t) \le (1 + \eta_n) Q(t)$ uniformly for all $t \ge b_n$, where $\eta_n \to 0$ depends only on $b_n$ (not on the entries of $A$; for example, Pinelis's $1 + C/t$ bound permits $\eta_n = C / b_n$).
+By contrast, earlier non-asymptotic bounds of the form $\Prob(\ip{A_i}{\varepsilon} \ge t) \le c\,\Prob(Z \ge t)$ for all $t \in \R$ require a constant strictly greater than $1$.
+Historically, Eaton \cite{eaton1970} established the moment comparison and formulated the conjecture, Pinelis \cite{pinelis1994} proved the universal tail inequality with constant $c = 2e^3/9 \approx 4.463$, and Bentkus and Dzindzalieta \cite{bentkus2015} determined the sharp universal constant $c_* = (4\Prob(Z \ge \sqrt{2}))^{-1} \approx 3.179$ (cf.\ Haagerup \cite{haagerup1981} for exact moment constants and Ledoux and Talagrand \cite{ledoux1991} for general Rademacher comparison theory).
+Using Pinelis's asymptotic constant $1 + \eta_n$ in the union bound and tail integration yields, for every $A \in \mathcal{U}_n$,
+\begin{align*}
+  b_n (\beta(A) - b_n)
+  &\le b_n \E\bigl[(\|A\varepsilon\|_\infty - b_n)_+\bigr]
+   = \int_0^\infty \Prob(\|A\varepsilon\|_\infty > b_n + u/b_n)\dd u \\
+  &\le (1 + \eta_n) \int_0^\infty n Q(b_n + u/b_n)\dd u
+   \le (1 + \eta_n) \int_0^\infty e^{-u}\dd u
+   = 1 + \eta_n.
+\end{align*}
+Taking the maximum over $A \in \mathcal{U}_n$ and letting $n \to \infty$ gives $\limsup_{n\to\infty} b_n(M_n - b_n) \le 1$.
+In Lean, \texttt{integral\_scaled\_tail\_le\_one} formalizes the last integral bound (assuming $0 < b$, $0 \le n$, $n Q(b) = 1$, and integrability on $(0, \infty)$), and \texttt{upper\_bound\_second\_order\_cond} formalizes the final deterministic deduction from an assumed eventual integrated upper inequality for arbitrary sequences $(M_n, b_n, \varepsilon_n)$ (assuming eventual positivity, tail normalization, integrability, and $\varepsilon_n \to 0$).
+The probabilistic asymptotic upper-bound argument (Pinelis's theorem, union bound, and layer-cake integration) is proved in prose above rather than inside Lean (while finite unit-row matrices and finite Rademacher averaging are formalized in \texttt{Open100.Open065} and \texttt{Open100.Open065Ext}).
+
+\emph{Lower bound.}
+Let $g_1, \dots, g_n \stackrel{\mathrm{i.i.d.}}{\sim} \mathcal{N}(0, I_n)$ be independent standard Gaussian vectors, and form the random matrix $A \in \mathcal{U}_n$ with rows $A_i := g_i / \|g_i\|_2$ (almost surely well defined).
+Put
+\[
+  Y := \max_{1 \le i \le n} \frac{|\ip{g_i}{\varepsilon}|}{\sqrt{n}},
+  \qquad
+  R := \max_{1 \le i \le n} \frac{\|g_i\|_2}{\sqrt{n}},
+\]
+so that $\|A\varepsilon\|_\infty \ge Y / R$ almost surely.
+For any fixed sign vector $\varepsilon \in \{-1, 1\}^n$, the random variables $\ip{g_i}{\varepsilon} / \sqrt{n}$ are i.i.d.\ $\mathcal{N}(0, 1)$, so $Y$ is distributed as the maximum of $n$ i.i.d.\ $|Z_i|$ with $Z_i \sim \mathcal{N}(0, 1)$.
+
+Let $\delta := n^{-1/4}$, $s := (1 + \delta)^2$, and $t := (1 - 1/s)/2 \in (0, 1/2)$.
+Using the chi-square moment generating function $\E[e^{t\|g_i\|_2^2}] = (1 - 2t)^{-n/2}$ (cf.\ Laurent and Massart \cite{laurent2000} and Boucheron, Lugosi, and Massart \cite{boucheron2013}), Markov's inequality and a union bound give
+\[
+  \Prob(R > 1 + \delta)
+  \le n (1 - 2t)^{-n/2} e^{-tns}
+  = n \exp\!\left(-\frac{n(s - 1 - \log s)}{2}\right).
+\]
+The algebraic identity and positivity $s - 1 - \log s > 0$ are formalized in\par\noindent\texttt{chi\_square\_chernoff\_exponent}.
+Since $s - 1 - \log s \sim 2\delta^2 = 2n^{-1/2}$ as $n \to \infty$, there exists $c > 0$ such that $\Prob(R > 1 + \delta) = O(n e^{-c\sqrt{n}})$.
+
+Let $E := \{R > 1 + \delta\}$.
+Since $Y \ge 0$, we have $\E[Y / R] \ge (1 + \delta)^{-1} \E[Y \ind_{E^c}] = (1 + \delta)^{-1}(\E[Y] - \E[Y \ind_E])$.
+By Cauchy--Schwarz,
+\[
+  \E[Y \ind_E] \le \sqrt{\E[Y^2]\,\Prob(E)}.
+\]
+The Lean lemma \texttt{lower\_bound\_cs\_step} proves the resulting algebraic bound, assuming the Cauchy--Schwarz inequality \texttt{hcs}, integrability of $Y$, measurability of $E$, and the complementary-event lower estimate.
+Since $\E[Y^2] \le \sum_{i=1}^n \E[Z_i^2] = n$, we get $\sqrt{\E[Y^2]\,\Prob(E)} = O(n e^{-c\sqrt{n}/2}) = o(1/b_n)$.
+Averaging over the random matrix $A$ and taking the maximum yields
+\begin{equation}\label{eq:Mn-lb-Y}
+  M_n \ge \frac{\E[Y] - o(1/b_n)}{1 + \delta}.
+\end{equation}
+
+Next, we establish the Gumbel limit of $W_n := b_n (Y - b_n)$ (matching classical extreme-value theory as in Leadbetter, Lindgren, and Rootz\'en \cite{leadbetter1983}).
+For every fixed $x \in \R$, Mills' ratio and $n Q(b_n) = 1$ give $n Q(b_n + x/b_n) \to e^{-x}$, and hence
+\[
+  \Prob(W_n \le x) = \bigl(1 - Q(b_n + x/b_n)\bigr)^n \longrightarrow \exp(-e^{-x}).
+\]
+For the right tail ($u \ge 0$), the union bound and \texttt{stdGaussTail\_upper\_translate} yield $\Prob(W_n > u) \le n Q(b_n + u/b_n) \le e^{-u}$.
+For the left tail ($0 \le u \le b_n^2$), shifting $x = y - u/b_n$ yields
+\[
+  Q(b - u/b) = 2\int_b^\infty e^{u(y/b) - u^2/(2b^2)} \varphi(y)\dd y
+  \ge e^{u - u^2/(2b^2)} Q(b)
+  \ge e^{u/2} Q(b),
+\]
+since $y/b \ge 1$ and $u - u^2/(2b^2) \ge u/2$ for $0 \le u \le b^2$ (see \texttt{stdGaussTail\_lower\_translate} and \texttt{lower\_tail\_exponent\_ge\_half}).
+Therefore, for $0 \le u \le b_n^2$, using $(1 - q)^n \le e^{-nq}$ (\texttt{one\_sub\_pow\_le\_exp}),
+\[
+  \Prob(W_n < -u) = \bigl(1 - Q(b_n - u/b_n)\bigr)^n \le \exp\bigl(-n Q(b_n - u/b_n)\bigr) \le \exp(-e^{u/2}),
+\]
+while for $u > b_n^2$ we have $b_n - u/b_n < 0$, so $\Prob(W_n < -u) = 0$ since $Y \ge 0$.
+Both dominating envelopes $e^{-u}$ and $\exp(-e^{u/2})$ are integrable on $(0, \infty)$.
+By continuity of $x \mapsto \exp(-e^{-x})$ and dominated convergence on $\E[W_n] = \int_0^\infty \Prob(W_n > u)\dd u - \int_0^\infty \Prob(W_n < -u)\dd u$,
+\begin{equation}\label{eq:gumbel-mean}
+  \E[W_n] \longrightarrow \int_0^\infty \bigl(1 - \exp(-e^{-u})\bigr)\dd u - \int_0^\infty \exp(-e^{u})\dd u = \E[W],
+\end{equation}
+where $W$ has the law of $-\log T$ for $T \sim \mathrm{Exp}(1)$ (since $\Prob(-\log T \le x) = \Prob(T \ge e^{-x}) = \exp(-e^{-x})$), so $\E[W] = \int_0^\infty (-\log t) e^{-t}\dd t = \gamma$.
+Multiplying \eqref{eq:Mn-lb-Y} by $b_n$ gives
+\[
+  b_n (M_n - b_n) \ge \frac{b_n(\E[Y] - b_n) - \delta b_n^2 - o(1)}{1 + \delta} = \frac{\E[W_n] - \delta b_n^2 - o(1)}{1 + \delta}.
+\]
+Since $\delta = n^{-1/4}$ and $b_n^2 \sim 2\log n$, we have $\delta b_n^2 \to 0$, so $\liminf_{n\to\infty} b_n(M_n - b_n) \ge \gamma$.
+
+\emph{Consequence for $M_n^2$.}
+Writing $M_n^2 - b_n^2 = 2 b_n(M_n - b_n) + \bigl(b_n(M_n - b_n)\bigr)^2 / b_n^2$ and combining \eqref{eq:second-order} with \eqref{eq:bn-sq} yields \eqref{eq:Mn-sq}.
+This transfer from assumed eventual second-order inequalities and the expansion of $b_n^2$ to the squared formulation is formalized as \texttt{M\_sq\_second\_order}. \hfill$\square$
+
+\subsection{Gaussian benchmark, Bonferroni barrier, and finite-\texorpdfstring{$n$}{n} comparison}
+
+As noted in the introduction, Theorem~\ref{thm:gaussian-bench} follows directly from \v{S}id\'ak's inequality (or Royen's Gaussian correlation inequality) and matches the Gaussian second-order expansion recorded in Sinha \cite[Lemma~3.2, p.~16]{sinha2025}; we include a short self-contained proof for completeness.
+
+\begin{proof}[Proof of Theorem~\ref{thm:gaussian-bench}]
+Let $A \in \mathcal{U}_n$ and put $Z := AG = (Z_1, \dots, Z_n)$.
+Then $Z$ is a centered Gaussian vector in $\R^n$ with marginal variances $\operatorname{Var}(Z_i) = \|A_i\|_2^2 = 1$ for every $1 \le i \le n$.
+For any $t \ge 0$, applying \v{S}id\'ak's inequality \cite{sidak1967} (see also Khatri \cite{khatri1967}, and the generalization to arbitrary symmetric convex sets by Royen's Gaussian correlation inequality \cite{royen2014}, expounded in \cite{latala2017}) to the centered symmetric slabs $\{z \in \R^n : |z_i| \le t\}$ gives
+\[
+  \Prob(\|AG\|_\infty \le t)
+  = \Prob\bigl(|Z_1| \le t, \dots, |Z_n| \le t\bigr)
+  \ge \prod_{i=1}^n \Prob(|Z_i| \le t)
+  = \bigl(1 - Q(t)\bigr)^n
+  = \Prob(\|G\|_\infty \le t).
+\]
+Hence $\Prob(\|AG\|_\infty > t) \le \Prob(\|G\|_\infty > t)$ for every $t \ge 0$.
+Integrating over $t \in [0, \infty)$ yields $\E\|AG\|_\infty \le \E\|G\|_\infty$.
+Equality holds whenever $A$ is orthogonal because $AG \stackrel{d}{=} G$ by rotational invariance of $\mathcal{N}(0, I_n)$.
+Finally, $\|G\|_\infty$ has the exact same distribution as the random variable $Y$ in the proof of Theorem~\ref{thm:second-order}, so \eqref{eq:gumbel-mean} yields $b_n(\E\|G\|_\infty - b_n) \to \gamma$, and \eqref{eq:bn-sq} gives the second identity in \eqref{eq:gauss-second-order}.
+\end{proof}
+
+\begin{remark}[Strictly non-Gaussian phenomenon and the union-bound barrier]\label{rem:bonferroni}
+Theorem~\ref{thm:gaussian-bench} shows that under Gaussian inputs $G \sim \mathcal{N}(0, I_n)$, orthogonal rows are optimal and the second-order constant $C_n^{\mathrm{Gauss}} := (\E\|G\|_\infty)^2 - (2\log n - \log\log n - \log\pi)$ converges to $2\gamma \approx 1.1544$.
+Consequently, any asymptotic family $A^{(n)} \in \mathcal{U}_n$ achieving $\limsup_{n\to\infty} C_n(A^{(n)}) > 2\gamma$ must exploit the non-Gaussian structure of the hypercube $\{-1, 1\}^n$.
+On the upper-bound side, our proof of $\limsup_{n\to\infty} b_n(M_n - b_n) \le 1$ replaces $\Prob(\max_i |\ip{A_i}{\varepsilon}| > b_n + u/b_n)$ by the corrected first-order union bound $\min(1, (1 + \eta_n) n Q(b_n + u/b_n))$ (where for any fixed threshold shift $x_0 \le 0$, $b_n + x_0/b_n \to \infty$, so Pinelis's uniform factor $1 + \eta_n' \to 1$ applies on $t \ge b_n + x_0/b_n$).
+As $n \to \infty$, this upper envelope converges pointwise to $\min(1, e^{-u})$.
+Because $\int_0^\infty \min(1, e^{-u})\dd u = 1$ (and shifting the integration threshold preserves $x_0 + \int_{x_0}^\infty \min(1, e^{-u})\dd u = 1$ for every $x_0 \le 0$; this deterministic limiting integral identity alone is formalized as \texttt{bonferroni\_integral\_identity} in \texttt{Open100.Open065Ext}), the first-order union bound combined with the asymptotically Gaussian marginal envelope cannot yield a constant smaller than $1$ (equivalently $2$ for $C_n$), even after a fixed nonpositive threshold shift on the $1/b_n$ scale.
+A natural direction for improvement is a Bonferroni-type refinement incorporating quantitative control of joint overlaps (including appropriate lower estimates on intersections of extreme events $\{|\ip{A_i}{\varepsilon}| > t\} \cap \{|\ip{A_j}{\varepsilon}| > t\}$).
+\end{remark}
+
+\begin{proposition}[Exact i.i.d.\ Rademacher lower bound at $n = 144$]\label{prop:rademacher-144}
+For every even integer $n \ge 2$, define
+\[
+  p_j := 2^{-n} \sum_{\substack{0 \le r \le n \\ |2r - n| \le j}} \binom{n}{r}.
+\]
+Then
+\begin{equation}\label{eq:rademacher-lb}
+  M_n \ge \frac{2}{\sqrt{n}} \sum_{j = 0, 2, \dots, n - 2} \bigl(1 - p_j^n\bigr).
+\end{equation}
+In particular, at $n = 144$, exact integer/rational evaluation yields
+\[
+  M_{144} \ge 2.8525257341\ldots > 2.852 > \frac{7\sqrt{8} + 3}{8} = D_{144} \approx 2.8498737342.
+\]
+Consequently, a strict improvement over the balanced-tree lower bound \eqref{eq:dyadic-lb} exists at some dimension $n$ with $10 \le n \le 144$ (without asserting that $144$ is the smallest such dimension).
+\end{proposition}
+
+\begin{proof}
+Let $A$ be a random $n \times n$ matrix whose entries are independent and uniform on $\{-1/\sqrt{n}, +1/\sqrt{n}\}$, so $A \in \mathcal{U}_n$ deterministically.
+Conditional on any fixed input vector $\varepsilon \in \{-1, 1\}^n$, the $n$ row responses $\ip{A_i}{\varepsilon}$ are i.i.d.\ copies of $S_n / \sqrt{n}$, where $S_n = \sum_{k=1}^n \xi_k$ is a sum of $n$ independent Rademacher signs.
+For even $n$, $|S_n|$ takes values in $\{0, 2, \dots, n\}$ and satisfies $\Prob(|S_n| \le j) = p_j$.
+Therefore, setting $Y := \max_{1 \le i \le n} |S_{n,i}|$,
+\[
+  M_n \ge \E_A \beta(A) = \frac{1}{\sqrt{n}}\E[Y]
+  = \frac{2}{\sqrt{n}} \sum_{j = 0, 2, \dots, n - 2} \Prob(Y > j)
+  = \frac{2}{\sqrt{n}} \sum_{j = 0, 2, \dots, n - 2} (1 - p_j^n),
+\]
+proving \eqref{eq:rademacher-lb}.
+This general bound for all even $n = 2m \ge 2$ is kernel-verified in \texttt{Open100.Open065Ext} as\par\noindent\texttt{rademacher\_lower\_bound}.
+At $n = 144$, \nolinkurl{verify_dim9.py} evaluates the exact rational sum purely in arbitrary-precision integer arithmetic, confirms it strictly exceeds $2852 / 1000$ (with truncated decimal expansion $2.8525257341$), and verifies $D_{144} = (7\sqrt{8} + 3)/8 < 2852 / 1000$ via $49 \cdot 8 \cdot 1000^2 = 392{,}000{,}000 < 392{,}673{,}856 = 19{,}816^2$.
+\end{proof}
+
+To compare finite dimensions without conflating known optima and lower bounds, set
+\[
+  \widehat{M}_n := \begin{cases}
+    M_n, & 2 \le n \le 9 \text{ (exact)}, \\
+    D_n, & n \ge 10 \text{ (balanced-tree lower bound \eqref{eq:dyadic-lb})}.
+  \end{cases}
+\]
+Table~\ref{tab:gaussian-compare} compares $\widehat{M}_n$ against the simplified logarithmic bound $\sqrt{\log_2(n+1)}$ \cite{albors2026} (recall that Albors et al.'s full balanced-tree construction equals $D_n$, matching $\widehat{M}_n$ for $n \ge 10$) and the Gaussian benchmark
+\[
+  \E\|G\|_\infty = \int_0^\infty \bigl[1 - \operatorname{erf}(t/\sqrt{2})^n\bigr]\dd t.
+\]
+(Numerical quadrature values for $\E\|G\|_\infty$ and exact sign enumerations for Hadamard matrices in Table~\ref{tab:gaussian-compare} were computed separately from the three certificate scripts.)
+In small dimensions, Rademacher maxima strictly outperform $\E\|G\|_\infty$: even normalized Sylvester Hadamard matrices $H_n/\sqrt{n}$ (which have orthogonal rows) exceed $\E\|G\|_\infty$ for $n = 2, 4, 8, 16$, attaining
+\[
+  \E\|H_2\varepsilon/\sqrt{2}\|_\infty = \sqrt{2} \;\; (+0.2858), \qquad
+  \E\|H_4\varepsilon/2\|_\infty = 1.5000 \;\; (+0.0353),
+\]
+\[
+  \E\|H_8\varepsilon/\sqrt{8}\|_\infty \approx 1.8562 \;\; (+0.0728), \qquad
+  \E\|H_{16}\varepsilon/4\|_\infty \approx 2.0850 \;\; (+0.0078).
+\]
+Notice also that $b_n(\widehat{M}_n - b_n)$ stays well above $\gamma \approx 0.5772$ throughout $3 \le n \le 16$ (peaking at $0.7147$ for $n = 8$; the true maxima $M_{10}, \dots, M_{16}$ could exceed $\widehat{M}_n$), whereas the sampled Gaussian residuals $b_n(\E\|G\|_\infty - b_n)$ lie below $\gamma$ ($0.3880$ at $n = 10$, $0.4408$ at $n = 10^2$, $0.4767$ at $n = 10^3$, $0.4988$ at $n = 10^4$).
+The balanced-tree lower bound $D_n$ drops below $\E\|G\|_\infty$ between $n = 128$ ($2.8284 > 2.8276$) and $n = 256$ ($3.0000 < 3.0442$); because $\E\|G\|_\infty$ concerns Gaussian inputs rather than $M_n$, that comparison does not by itself imply $M_n > D_n$, whereas Proposition~\ref{prop:rademacher-144} establishes $M_{144} > D_{144}$ rigorously.
+
+\begin{table}[t]
+\centering
+\caption{Finite-$n$ comparison of $\widehat{M}_n$ (exact $M_n$ for $2 \le n \le 9$; balanced-tree lower bound $D_n$ from \eqref{eq:dyadic-lb} marked by ${}^*$ for $n \ge 10$) with the simplified logarithmic bound $\sqrt{\log_2(n+1)}$ \cite{albors2026}, the Gaussian benchmark $\E\|G\|_\infty$, and second-order residuals $b_n(\widehat{M}_n - b_n)$ and $C_n(\widehat{M}_n) := \widehat{M}_n^2 - (2\log n - \log\log n - \log\pi)$. Note $\gamma \approx 0.5772$ and $2\gamma \approx 1.1544$.}\label{tab:gaussian-compare}
+\smallskip
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}r r r r r r r r r r@{}}
+\toprule
+$n$ & $\widehat{M}_n$ & $\sqrt{\log_2(n{+}1)}$ & $\E\|G\|_\infty$ & $\widehat{M}_n{-}\E\|G\|_\infty$ & $b_n$ & $b_n(\widehat{M}_n{-}b_n)$ & $b_n(\E\|G\|_\infty{-}b_n)$ & $C_n(\widehat{M}_n)$ & $C_n(G)$ \\
+\midrule
+$2$   & $1.4142$ & $1.2590$ & $1.1284$ & $+0.2858$ & $0.6745$ & $+0.4989$ & $+0.3061$ & $+1.3919$ & $+0.6652$ \\
+$3$   & $1.5731$ & $1.4142$ & $1.3264$ & $+0.2467$ & $0.9674$ & $+0.5860$ & $+0.3473$ & $+1.5163$ & $+0.8009$ \\
+$4$   & $1.7321$ & $1.5238$ & $1.4647$ & $+0.2673$ & $1.1503$ & $+0.6692$ & $+0.3616$ & $+1.6988$ & $+0.8442$ \\
+$5$   & $1.7990$ & $1.6078$ & $1.5698$ & $+0.2292$ & $1.2816$ & $+0.6632$ & $+0.3694$ & $+1.6383$ & $+0.8661$ \\
+$6$   & $1.8660$ & $1.6755$ & $1.6540$ & $+0.2120$ & $1.3830$ & $+0.6680$ & $+0.3748$ & $+1.6265$ & $+0.8801$ \\
+$7$   & $1.9330$ & $1.7321$ & $1.7239$ & $+0.2092$ & $1.4652$ & $+0.6854$ & $+0.3789$ & $+1.6552$ & $+0.8903$ \\
+$8$   & $2.0000$ & $1.7804$ & $1.7834$ & $+0.2166$ & $1.5341$ & $+0.7147$ & $+0.3824$ & $+1.7179$ & $+0.8983$ \\
+$9$   & $2.0295$ & $1.8226$ & $1.8351$ & $+0.1944$ & $1.5932$ & $+0.6951$ & $+0.3853$ & $+1.6564$ & $+0.9050$ \\
+$10^*$ & $2.0590$ & $1.8600$ & $1.8807$ & $+0.1783$ & $1.6449$ & $+0.6812$ & $+0.3880$ & $+1.6131$ & $+0.9107$ \\
+$12^*$ & $2.1180$ & $1.9237$ & $1.9583$ & $+0.1597$ & $1.7317$ & $+0.6691$ & $+0.3925$ & $+1.5712$ & $+0.9201$ \\
+$16^*$ & $2.2361$ & $2.0217$ & $2.0772$ & $+0.1589$ & $1.8627$ & $+0.6954$ & $+0.3995$ & $+1.6193$ & $+0.9341$ \\
+$32^*$ & $2.4495$ & $2.2460$ & $2.3471$ & $+0.1024$ & $2.1539$ & $+0.6367$ & $+0.4161$ & $+1.4562$ & $+0.9650$ \\
+$64^*$ & $2.6458$ & $2.4541$ & $2.5961$ & $+0.0496$ & $2.4176$ & $+0.5517$ & $+0.4317$ & $+1.2522$ & $+0.9920$ \\
+$128^*$ & $2.8284$ & $2.6479$ & $2.8276$ & $+0.0009$ & $2.6601$ & $+0.4478$ & $+0.4455$ & $+1.0201$ & $+1.0151$ \\
+$256^*$ & $3.0000$ & $2.8294$ & $3.0442$ & $-0.0442$ & $2.8856$ & $+0.3300$ & $+0.4576$ & $+0.7673$ & $+1.0346$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification and Reproducibility}\label{sec:verify}
+
+All results are proved in mathematical prose above, and their combinatorial, algebraic, and kernel-checked cores are verified by the following artifacts under Lean~4 \texttt{v4.36.0} (with Mathlib \texttt{v4.36.0}) and Python~3:
+
+\begin{enumerate}
+  \item \textbf{\texttt{Open100.Open065} (\nolinkurl{Open065.lean}, $4{,}351$ lines).}
+  Contains $371$ declarations ($223$ theorems: $95$ public, $128$ private; $148$ definitions), compiles with zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{axiom} declarations, and zero \texttt{native\_decide}, and depends solely on the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+  It proves $M_2, \dots, M_7$ unconditionally, $M_8 \ge 2$, $M_8 \le 2\sqrt{2}$, the conditional reduction \texttt{M8\_exact\_cond}, and the formalized core of Theorem~\ref{thm:second-order}.
+
+  \item \textbf{\texttt{Open100.Open065Dim8} (\nolinkurl{Open065Dim8.lean}, $8{,}751$ lines).}
+  Imports \texttt{Open100.Open065} and contains $459$ declarations ($285$ theorems: $7$ public, $278$ private; $174$ definitions), compiles with zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{axiom} declarations, and zero \texttt{native\_decide}, and depends solely on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+  It proves the Hamming $\ell^1$ bound, the three-stage sparse certificate for $0 \le m \le 47$, the concavity cutoff $m \ge 48$, and closes \texttt{Open100.Open065.M8\_exact} ($M_8 = 2$) unconditionally.
+
+  \item \textbf{\texttt{Open100.Open065Ext} (\nolinkurl{Open065Ext.lean}, $754$ lines).}
+  Imports \texttt{Open100.Open065} without modifying either base module.
+  The kernel-extracted manifest \texttt{Open065Ext\_manifest.json} records $21$ declarations ($17$ theorems: $4$ public, $13$ private; $4$ definitions; $0$ axiom declarations), compiles with zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{axiom} declarations, and zero \texttt{native\_decide}, and depends solely on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+  It proves the general balanced-tree lower bound \texttt{dyadic\_lower\_bound} (Proposition~\ref{prop:dyadic}, for all $k \ge 1$ and $2^k \le n \le 2^{k+1}$), its corollary \texttt{M9\_lower\_bound} ($M_9 \ge (14 + \sqrt{5})/8$), the general finite-$n$ Rademacher averaging lower bound \texttt{rademacher\_lower\_bound} (for all even $n = 2m \ge 2$), and the Bonferroni integral identity \texttt{bonferroni\_integral\_identity} ($x_0 \le 0$).
+  The finite $n = 144$ numerical instantiation (Proposition~\ref{prop:rademacher-144}) and the heavy $M_9$ upper bound remain in prose and zero-float Python (\nolinkurl{verify_dim9.py}).
+
+  \item \textbf{Deterministic Python verifiers.}
+  Running \nolinkurl{python3 problems/OPEN-065/certificate.py} reproduces the exact dimension-$7$ table for $0 \le m \le 23$ and checks $\mathrm{maxSq7}[m] \le L_7(m)^2$ in $\Q(\sqrt{3})$ (reporting equality precisely at $m \in \{8, 16\}$).
+  Running \nolinkurl{python3 problems/OPEN-065/verify_dim8.py} checks every assertion in the three-stage dimension-$8$ certificate (frontier sizes $[2, 3, 6, 15, 63, 123, 172]$ for $d = 1,\dots,7$, full total $385$ including $d = 0$, slice-pair check counts $22 / 8 / 68$, \texttt{B8[16]=1024}, \texttt{B8[32]=3072}, and a floating-point sanity check $L_8(48)^2 \approx 6217.52 > 6144$; the exact cutoff proof is supplied by Lean) and regenerates \nolinkurl{Open065Dim8.lean} with \texttt{--emit-lean PATH}.
+  Running \nolinkurl{python3 -I problems/OPEN-065/verify_dim9.py} uses exclusively arbitrary-precision integers and \texttt{math.isqrt} (zero floating-point operations, zero third-party packages; a few seconds on a standard desktop CPU) to verify: the exact witness $M_9 \ge (14 + \sqrt{5})/8$ (and size/coefficient identities for $8 \le n \le 16$, without enumerating individual partitions for $10 \le n \le 16$), the complete reduced frontiers $\mathcal{F}_0, \dots, \mathcal{F}_8$ ($7{,}422$ vectors total; $7{,}332$ in dimensions $6$ through $8$ with sizes $575$, $3{,}200$, $3{,}557$), the affine envelope $M_9 \le (47 + 7\sqrt{2})/28$ ($1{,}426$ triangle/$\ell^1$ checks, $18$ slice-pair checks, concavity cutoff $m \ge 75$), the discrete dynamic-program bound $(96 + 14\sqrt{2} + \sqrt{199})/64$ and unique strictly beating tuple $(32^6, 28, 18^2)$, the sum-vector domination bounds for $m = 32$ and $m = 18$, the weight-$4$ packing count across all $2{,}016$ five-subcubes of $\{-1, 1\}^9$ (for the canonical cylinder $S_*$), and the exact rational i.i.d.\ Rademacher lower bound at $n = 144$ (Proposition~\ref{prop:rademacher-144}).
+  (Because the complete dimension-$9$ frontiers contain $7{,}422$ vectors---nearly twenty times the $385$ vectors of \nolinkurl{Open065Dim8.lean}---the upper bound of Theorem~\ref{thm:dim9} is kept in prose and zero-float Python rather than Lean~4, while \texttt{Open100.Open065Ext} kernel-verifies the matching lower bound \texttt{M9\_lower\_bound}.)
+\end{enumerate}
+
+Table~\ref{tab:verification-map} maps every theorem in this paper to its exact kernel-verified scope versus prose and Python verification.
+
+\begin{table}[!htbp]
+\centering
+\caption{Verification map for \texttt{Open100.Open065} ($371$ decls, $223$ thms), \texttt{Open100.Open065Dim8} ($459$ decls, $285$ thms), and \texttt{Open100.Open065Ext} ($21$ decls, $17$ thms; Lean \texttt{v4.36.0}, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only), and deterministic Python verifiers. Hypotheses left outside Lean and steps proved in prose or checked in Python are listed explicitly.}\label{tab:verification-map}
+\smallskip
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{7.4cm} >{\raggedright\arraybackslash}p{5.3cm}@{}}
+\toprule
+Result & Kernel-verified in Lean~4 & Prose proof + Python / hypotheses \\
+\midrule
+Lem.~\ref{lem:partition}--\ref{lem:ortho} &
+\texttt{card\_halfSignVec}, \texttt{expectedNormInf\_eq\_half}, \texttt{partition\_upper\_bound}, \texttt{partition\_lower\_bound}, \texttt{orthogonality\_half\_cube}, \texttt{class\_normSq\_le}, \texttt{class\_vecNorm\_le}, \texttt{expectedNormInf\_le\_sqrt} &
+Compactness remark on existence of $M_n$ \\
+\addlinespace[3pt]
+Thm.~\ref{thm:exact} ($n = 2, 3$) &
+\texttt{M2\_exact}, \texttt{dim3\_pair\_norm\_le}, \texttt{dim3\_single\_norm}, \texttt{vecNorm\_triangle\_classSum}, \texttt{M3\_exact} &
+--- \\
+\addlinespace[3pt]
+Lem.~\ref{lem:dom}, Prop.~\ref{prop:L7}, Thm.~\ref{thm:exact} ($n = 4\text{--}7$) &
+\texttt{listNormSq\_le\_of\_dominates}, \texttt{dominates\_insertDesc}, \texttt{dominates\_addVec\_of\_sum}, \texttt{split\_last\_coord}, \texttt{dim7\_normSq\_le\_maxSq7}, \texttt{maxSq7\_le\_L7\_sq}, \texttt{sqrt64\_le\_L7}, \texttt{dim7\_noantipodal\_norm\_le\_L7}, \texttt{upper\_bound\_4\_to\_7}, \texttt{witness\_4\_to\_8}, \texttt{M4\_to\_7\_exact}, \texttt{M4\_exact}, \texttt{M5\_exact}, \texttt{M6\_exact}, \texttt{M7\_exact}, \texttt{M8\_lower\_bound}, \texttt{M8\_sqrt\_upper\_bound}, \texttt{M8\_exact\_cond} &
+Realizability induction for exactness of retained frontier maxima; exact equality check ``only at $m \in \{8, 16\}$'' in \nolinkurl{certificate.py} \\
+\addlinespace[3pt]
+Thm.~\ref{thm:exact} ($n = 8$) &
+{\scriptsize\texttt{Open100.Open065.subsetSumInt\_l1\_le\_hammingTail}, \texttt{Open100.Open065.dim8\_normSq\_le\_floorL8Sq}, \texttt{Open100.Open065.L8\_nonneg}, \texttt{Open100.Open065.floorL8Sq\_le\_L8\_sq}, \texttt{Open100.Open065.sqrt128\_le\_L8}, \texttt{Open100.Open065.dim8\_class\_vecNorm\_le\_L8}, \texttt{Open100.Open065.M8\_exact}} &
+\texttt{Int.toNat} wrapper on exported Hamming theorem; external identification of \texttt{floorL8Sq} with $\lfloor L_8(m)^2 \rfloor$ and float cutoff sanity check in \nolinkurl{verify_dim8.py} \\
+\addlinespace[3pt]
+Prop.~\ref{prop:dyadic}, Thm.~\ref{thm:dim9} ($n = 9$) &
+\texttt{Open065Ext}: \texttt{dyadic\_lower\_bound}, \texttt{M9\_lower\_bound} (matching lower bounds only) &
+Upper bound $M_9 \le (14 + \sqrt{5})/8$: prose proofs of uniqueness of $T$ up to symmetry and $72 > 70$ contradiction; zero-float checks of witness, $7{,}422$-vector frontiers, $L_9^*$, DP, tuple slacks, sum-vector bounds, and $2{,}016$ subcubes in \nolinkurl{verify_dim9.py} \\
+\addlinespace[3pt]
+Thm.~\ref{thm:second-order} (large $n$) &
+\texttt{stdGaussTail\_upper\_translate}, \texttt{stdGaussTail\_lower\_translate}, \texttt{lower\_tail\_exponent\_ge\_half}, \texttt{one\_sub\_pow\_le\_exp}, \texttt{integral\_scaled\_tail\_le\_one}, \texttt{bn\_sq\_asymptotic}, \texttt{upper\_bound\_second\_order\_cond}, \texttt{chi\_square\_chernoff\_exponent}, \texttt{lower\_bound\_cs\_step}, \texttt{M\_sq\_second\_order}; \texttt{Open065Ext}: \texttt{bonferroni\_integral\_identity} &
+Hypotheses/prose steps outside Lean: explicit theorem inputs ($0 < b$, $0 \le n$, $n Q(b) = 1$, integrability in \texttt{integral\_scaled\_tail\_le\_one}; eventual positivity, $b_n \to \infty$, eventual $n Q(b_n) = 1$, Mills convergence in \texttt{bn\_sq\_asymptotic}; eventual positivity, eventual normalization, $\varepsilon_n \to 0$, assumed eventual integrated upper bound, and eventual integrability in \texttt{upper\_bound\_second\_order\_cond}; $0 < \delta$, measurability of $E$, integrability of $Y$, \texttt{hcs}, complementary-event bound in \texttt{lower\_bound\_cs\_step}; \texttt{Tendsto b atTop atTop}, assumed $b_n^2$ expansion, and both eventual second-order bounds in \texttt{M\_sq\_second\_order}); Pinelis's theorem \cite{pinelis2012}, union bound, layer-cake identity, integrability, Mills-ratio convergence, Gaussian-row construction, chi-square MGF, Cauchy--Schwarz, passage from random construction to extremum, Gumbel limit, and dominated convergence to $\gamma$ \\
+\addlinespace[3pt]
+Thm.~\ref{thm:gaussian-bench}, Prop.~\ref{prop:rademacher-144}, Table~\ref{tab:gaussian-compare} &
+\texttt{Open065Ext}: \texttt{rademacher\_lower\_bound} (general even $n = 2m \ge 2$) &
+\v{S}id\'ak \cite{sidak1967}, Royen \cite{royen2014}, Sinha \cite{sinha2025}; exact rational $n = 144$ instantiation in \nolinkurl{verify_dim9.py}; separate numerical quadrature for $\E\|G\|_\infty$ and exact Hadamard enumerations \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{AI-assisted development and verification}\label{sec:ai-provenance}
+
+\paragraph{Provenance and availability.}
+This work was developed under the human author's direction using AI-assisted proof exploration, certificate generation, literature verification, and Lean~4 formalization.
+Specifically, the models \emph{Gemini Neon}, \emph{Gemini Helium}, and \emph{Claude Opus} were used during exploration, Lean~4 encoding, certificate scripting, and manuscript preparation, and Round~1 adversarial read-only review was performed by \emph{Codex Astra} (\texttt{gpt-6.3-astra}) together with an independent AI reviewer.
+Every finite statement in Theorem~\ref{thm:exact} ($n = 2,\dots,8$) is checked directly by the Lean~4 kernel (\texttt{v4.36.0}, standard axioms only); companion module \texttt{Open100.Open065Ext} kernel-verifies the general balanced-tree lower bound, \texttt{M9\_lower\_bound}, the general even-$n$ Rademacher averaging bound, and the limiting Bonferroni integral identity; the deterministic algebraic cores of Theorem~\ref{thm:second-order} are checked conditionally inside Lean~4 under the explicit hypotheses summarized in Table~\ref{tab:verification-map} (and stated in full in Section~\ref{sec:asymptotics} and the Lean declarations); the upper bound of Theorem~\ref{thm:dim9} ($n = 9$) and the numerical instantiation of Proposition~\ref{prop:rademacher-144} ($n = 144$) are supported by deterministic zero-float checks in \nolinkurl{verify_dim9.py}; and bibliography metadata were checked against primary publication records and indexed bibliographic sources where available (we do not claim full-text inspection of every original article).
+The human author retains full accountability for the paper.
+
+All Lean~4 modules (\nolinkurl{Open065.lean}, \nolinkurl{Open065Dim8.lean}, \nolinkurl{Open065Ext.lean}), kernel-extracted manifests (\nolinkurl{Open065_manifest.json}, \nolinkurl{Open065Dim8_manifest.json}, \nolinkurl{Open065Ext_manifest.json}), and verification scripts (\nolinkurl{certificate.py}, \nolinkurl{verify_dim8.py}, \nolinkurl{verify_dim9.py}) are archived permanently on Zenodo at \href{https://doi.org/10.5281/zenodo.25475140}{doi:10.5281/zenodo.25475140} and mirrored in the minimal public repository \url{https://github.com/ALavault/open100}.
+No human subject-matter specialist has refereed the prose proofs; verification rests on the Lean~4 kernel and deterministic scripts as mapped in Table~\ref{tab:verification-map}.
+
+\section{Open Questions}\label{sec:open}
+
+The following questions remain open:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Dimensions $n \ge 10$.}
+  Determine the exact value of $M_n$ and explicit optimal matrices for $n \ge 10$.
+  In particular, does the balanced-tree lower bound of Proposition~\ref{prop:dyadic} remain exact at $n = 10$ ($M_{10} = (6 + \sqrt{5})/4$), and all the way to $n = 16$ ($M_{16} = \sqrt{5}$)?
+  By Proposition~\ref{prop:rademacher-144}, a non-dyadic construction first strictly beats \eqref{eq:dyadic-lb} at some dimension $n$ with $10 \le n \le 144$; determining the exact first such dimension remains open.
+  \item \textbf{Exact second-order constant.}
+  Theorem~\ref{thm:second-order} confines $C_n := M_n^2 - (2\log n - \log\log n - \log\pi)$ asymptotically to $[2\gamma - o(1),\, 2 + o(1)]$ (equivalently $b_n(M_n - b_n) \in [\gamma - o(1),\, 1 + o(1)]$).
+  Does $\lim_{n \to \infty} C_n$ exist, and if so, what is its value?
+  In particular, can structured matrices asymptotically beat the Gaussian benchmark $2\gamma$ (Theorem~\ref{thm:gaussian-bench}), or can Bonferroni-type bounds incorporating joint overlap estimates improve on the first-order union-bound barrier $2$ (Remark~\ref{rem:bonferroni})?
+  \item \textbf{Full Lean~4 formalization of Theorems~\ref{thm:dim9} and~\ref{thm:second-order}.}
+  Finding a compact sparse certificate for $M_9 = (14 + \sqrt{5})/8$ analogous to \nolinkurl{Open065Dim8.lean} would bring dimension~$9$ inside the Lean~4 kernel.
+  Removing the remaining prose hypotheses from \texttt{bn\_sq\_asymptotic}, \texttt{M\_sq\_second\_order}, \texttt{lower\_bound\_cs\_step}, and \texttt{upper\_bound\_second\_order\_cond} would require formalizing Pinelis's Rademacher tail theorem \cite{pinelis2012}, the probabilistic union bound, layer-cake identity, integrability, Mills-ratio convergence, the standard Gaussian row construction, chi-square MGF, Cauchy--Schwarz application, complementary-event estimate, passage from the random construction to the extremum, and the Gumbel dominated-convergence limit.
+\end{enumerate}
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

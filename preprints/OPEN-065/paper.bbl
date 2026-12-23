@@ -1,0 +1,161 @@
+\begin{thebibliography}{10}
+
+\bibitem{albors2026}
+Alex Albors, Hisham Bhatti, Lukshya Ganjoo, Raymond Guo, Dmitriy Kunisky, Rohan
+  Mukherjee, Alicia Stepin, and Tony Zeng.
+\newblock On the structure of bad science matrices.
+\newblock {\em Involve, a Journal of Mathematics}, 19(3):443--460, 2026.
+\newblock
+  \href{https://doi.org/10.2140/involve.2026.19.443}{doi:10.2140/involve.2026.19.443},
+  \href{https://arxiv.org/abs/2408.00933}{arXiv:2408.00933}.
+
+\bibitem{bentkus2015}
+Vidmantas~Kastytis Bentkus and Dainius Dzindzalieta.
+\newblock A tight {G}aussian bound for weighted sums of {R}ademacher random
+  variables.
+\newblock {\em Bernoulli}, 21(2):1231--1237, 2015.
+\newblock \href{https://doi.org/10.3150/14-BEJ603}{doi:10.3150/14-BEJ603}.
+
+\bibitem{boucheron2013}
+St{\'e}phane Boucheron, G{\'a}bor Lugosi, and Pascal Massart.
+\newblock {\em Concentration Inequalities: A Nonasymptotic Theory of
+  Independence}.
+\newblock Oxford University Press, Oxford, 2013.
+\newblock
+  \href{https://doi.org/10.1093/acprof:oso/9780199535255.001.0001}{doi:10.1093/acprof:oso/9780199535255.001.0001}.
+
+\bibitem{eaton1970}
+Morris~L. Eaton.
+\newblock A note on symmetric {B}ernoulli random variables.
+\newblock {\em Ann. Math. Statist.}, 41(4):1223--1226, 1970.
+\newblock
+  \href{https://doi.org/10.1214/aoms/1177696897}{doi:10.1214/aoms/1177696897}.
+
+\bibitem{haagerup1981}
+Uffe Haagerup.
+\newblock The best constants in the {K}hintchine inequality.
+\newblock {\em Studia Math.}, 70(3):231--283, 1981.
+\newblock
+  \href{https://doi.org/10.4064/sm-70-3-231-283}{doi:10.4064/sm-70-3-231-283}.
+
+\bibitem{huang2026}
+Daniel Huang.
+\newblock Optimality of the lifted eight-dimensional bad science matrix.
+\newblock Zenodo, 28 November 2026, 2026.
+\newblock
+  \href{https://doi.org/10.5281/zenodo.24620950}{doi:10.5281/zenodo.24620950}
+  (v1: \href{https://doi.org/10.5281/zenodo.24620951}{zenodo.24620951}); proves
+  $M_8 = 2$ and classifies optimal $8 \times 8$ matrices with a companion
+  Lean~4 file.
+
+\bibitem{khatri1967}
+C.~G. Khatri.
+\newblock On certain inequalities for normal distributions and their
+  applications to simultaneous confidence bounds.
+\newblock {\em Ann. Math. Statist.}, 38(6):1853--1867, 1967.
+\newblock
+  \href{https://doi.org/10.1214/aoms/1177698618}{doi:10.1214/aoms/1177698618}.
+
+\bibitem{latala2017}
+Rafa{\l} Lata{\l}a and Dariusz Matlak.
+\newblock Royen's proof of the {G}aussian correlation inequality.
+\newblock In {\em Geometric Aspects of Functional Analysis: Israel Seminar
+  (GAFA) 2014--2016}, volume 2169 of {\em Lecture Notes in Mathematics}, pages
+  265--275. Springer, 2017.
+\newblock
+  \href{https://doi.org/10.1007/978-3-319-45282-1_17}{doi:10.1007/978-3-319-45282-1\_17},
+  \href{https://arxiv.org/abs/1512.08776}{arXiv:1512.08776}.
+
+\bibitem{laurent2000}
+B{\'e}atrice Laurent and Pascal Massart.
+\newblock Adaptive estimation of a quadratic functional by model selection.
+\newblock {\em Ann. Statist.}, 28(5):1302--1338, 2000.
+\newblock
+  \href{https://doi.org/10.1214/aos/1015957395}{doi:10.1214/aos/1015957395}.
+
+\bibitem{leadbetter1983}
+M.~R. Leadbetter, Georg Lindgren, and Holger Rootz{\'e}n.
+\newblock {\em Extremes and Related Properties of Random Sequences and
+  Processes}.
+\newblock Springer Series in Statistics. Springer, New York, 1983.
+\newblock
+  \href{https://doi.org/10.1007/978-1-4612-5449-2}{doi:10.1007/978-1-4612-5449-2}.
+
+\bibitem{ledoux1991}
+Michel Ledoux and Michel Talagrand.
+\newblock {\em Probability in {B}anach Spaces: Isoperimetry and Processes},
+  volume~23 of {\em Ergebnisse der Mathematik und ihrer Grenzgebiete (3)}.
+\newblock Springer, Berlin, Heidelberg, 1991.
+\newblock
+  \href{https://doi.org/10.1007/978-3-642-20212-4}{doi:10.1007/978-3-642-20212-4}.
+
+\bibitem{malek2026}
+Aafi~Khan Malek.
+\newblock A sharp bound for the largest of four to eight normalized sign tests.
+\newblock Hexagon preprint \texttt{hexagon:2612.02339v1},
+  \url{https://hexagonmath.org/}, 2026.
+\newblock December 2026; exact optimality for all row counts and dimensions in
+  $\{4,\dots,8\}$ with Lean~4 kernel check.
+
+\bibitem{pinelis1994}
+Iosif Pinelis.
+\newblock Extremal probabilistic problems and {H}otelling's {$T^2$} test under
+  a symmetry condition.
+\newblock {\em Ann. Statist.}, 22(1):357--368, 1994.
+\newblock
+  \href{https://doi.org/10.1214/aos/1176325373}{doi:10.1214/aos/1176325373}.
+
+\bibitem{pinelis2012}
+Iosif Pinelis.
+\newblock An asymptotically {G}aussian bound on the {R}ademacher tails.
+\newblock {\em Electron. J. Probab.}, 17:Paper no.~35, 1--22, 2012.
+\newblock
+  \href{https://doi.org/10.1214/EJP.v17-2026}{doi:10.1214/EJP.v17-2026},
+  \href{https://arxiv.org/abs/1007.2137}{arXiv:1007.2137}.
+
+\bibitem{royen2014}
+Thomas Royen.
+\newblock A simple proof of the {G}aussian correlation conjecture extended to
+  some multivariate gamma distributions.
+\newblock {\em Far East J. Theor. Stat.}, 48(2):139--145, 2014.
+\newblock \href{https://arxiv.org/abs/1408.1028}{arXiv:1408.1028}.
+
+\bibitem{sidak1967}
+Zbyn{\v e}k {\v S}id{\'a}k.
+\newblock Rectangular confidence regions for the means of multivariate normal
+  distributions.
+\newblock {\em J. Amer. Statist. Assoc.}, 62(318):626--633, 1967.
+\newblock
+  \href{https://doi.org/10.1080/01621459.1967.10482935}{doi:10.1080/01621459.1967.10482935}.
+
+\bibitem{sinha2025}
+Shridhar Sinha.
+\newblock The structure of extremal bad science matrices.
+\newblock Preprint, \href{https://arxiv.org/abs/2509.10580}{arXiv:2509.10580},
+  2025.
+\newblock Submitted September 11, 2025.
+
+\bibitem{steinerberger2024}
+Stefan Steinerberger.
+\newblock Bad science matrices.
+\newblock Preprint, \href{https://arxiv.org/abs/2402.03205}{arXiv:2402.03205},
+  2024.
+
+\bibitem{steinerberger2025}
+Stefan Steinerberger.
+\newblock Some open problems.
+\newblock Unpublished problem list,
+  \url{https://faculty.washington.edu/steinerb/openproblems.pdf}, 2025.
+\newblock Section~33 (Bad Science Matrices), p.~34 in the January 6, 2025
+  revision; later updated at the same URL (March 31, 2026 revision places Bad
+  Science Matrices at Section~30, p.~31).
+
+\bibitem{omegainstitute2026}
+{The Omega Institute}.
+\newblock Bad science five optimality blueprint (\texttt{trureturing-mdbook}).
+\newblock Online mathematical blueprint,
+  \url{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Hamming/BadScienceFiveOptimality.html},
+  2026.
+\newblock Public online blueprint for exact optimality in dimension $n = 5$.
+
+\end{thebibliography}

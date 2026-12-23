@@ -1,0 +1,54 @@
+\begin{thebibliography}{1}
+
+\bibitem{blaschke1917}
+Wilhelm Blaschke.
+\newblock {\"U}ber affine {G}eometrie {XI}: {L}{\"o}sung des
+  ``{V}ierpunktproblems'' von {S}ylvester aus der {T}heorie der geometrischen
+  {W}ahrscheinlichkeiten.
+\newblock {\em Ber. Verh. S{\"a}chs. Akad. Wiss. Leipzig Math.-Phys. Kl.},
+  69:436--453, 1917.
+
+\bibitem{bonnet2021}
+Gilles Bonnet, Anna Gusakova, Christoph Th{\"a}le, and Dmitry Zaporozhets.
+\newblock Sharp inequalities for the mean distance of random points in convex
+  bodies.
+\newblock {\em Adv. Math.}, 386:107813, 2021.
+\newblock \href{https://arxiv.org/abs/2010.03351}{arXiv:2010.03351}.
+
+\bibitem{liu2026}
+{ChatGPT} and Ruoshui Liu.
+\newblock The minimum variance of interpoint distances at fixed volume.
+\newblock Zenodo, 12 December 2026, 2026.
+\newblock
+  \href{https://doi.org/10.5281/zenodo.25130955}{doi:10.5281/zenodo.25130955}
+  (concept DOI
+  \href{https://doi.org/10.5281/zenodo.25130954}{zenodo.25130954}).
+
+\bibitem{davies2022}
+Cameron Davies, Tongseok Lim, and Robert~J. McCann.
+\newblock Classifying minimum energy states for interacting particles:
+  spherical shells.
+\newblock {\em SIAM J. Appl. Math.}, 82(4):1520--1536, 2022.
+\newblock \href{https://arxiv.org/abs/2107.11718}{arXiv:2107.11718}.
+
+\bibitem{lim2021}
+Tongseok Lim and Robert~J. McCann.
+\newblock Isodiametry, variance, and regular simplices from particle
+  interactions.
+\newblock {\em Arch. Ration. Mech. Anal.}, 241:553--576, 2021.
+\newblock \href{https://arxiv.org/abs/1907.13593}{arXiv:1907.13593}.
+
+\bibitem{schoenberg1938}
+I.~J. Schoenberg.
+\newblock Metric spaces and positive definite functions.
+\newblock {\em Trans. Amer. Math. Soc.}, 44(3):522--536, 1938.
+
+\bibitem{steinerberger2025}
+Stefan Steinerberger.
+\newblock Some open problems.
+\newblock Unpublished problem list, last update January 6, 2025, Section~31
+  (Geometric Probability), p.~33 (Section~28, p.~30 in the March 2026
+  revision), \url{https://faculty.washington.edu/steinerb/openproblems.pdf},
+  2025.
+
+\end{thebibliography}

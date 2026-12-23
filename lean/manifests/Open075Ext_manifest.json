@@ -1,0 +1,3363 @@
+{
+  "total_declarations": 53,
+  "num_theorems": 37,
+  "num_structures": 0,
+  "num_public_theorems": 36,
+  "num_private_theorems": 1,
+  "num_inductives": 0,
+  "num_defs": 16,
+  "num_axioms_decl": 0,
+  "nonstandard_axioms": [],
+  "module": "Open100.Open075Ext",
+  "manifest_schema": 2,
+  "lean_version": "4.36.0",
+  "extractor_version": "lean2tex_extract-v2",
+  "declarations": [
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {m : ℕ} (w w_1 : Fin m → ℝ) (e_w : w = w_1) (pos : ∀ (k : Fin m), 0 < w k)\n  (sum_even : ∑ k : Fin m with ↑k % 2 = 0, w k = 1)\n  (sum_odd : ∑ k : Fin m with ↑k % 2 = 1, w k = 1),\n  { w := w, pos := pos, sum_even := sum_even, sum_odd := sum_odd } =\n    { w := w_1, pos := ⋯, sum_even := ⋯, sum_odd := ⋯ }",
+      "start_line": 0,
+      "short_name": "Open100.Open075.AltWeights.mk.congr_simp",
+      "prop_hypotheses": [
+        "w✝ = w",
+        "∀ (k : Fin m), 0 < w✝ k",
+        "∑ k : Fin m with ↑k % 2 = 0, w✝ k = 1",
+        "∑ k : Fin m with ↑k % 2 = 1, w✝ k = 1"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075.AltWeights.mk.congr_simp",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 0,
+      "decl_line": 0,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "Eq.ndrec",
+        "Fin",
+        "Fin.fintype",
+        "Fin.val",
+        "Finset.filter",
+        "Finset.sum",
+        "Finset.univ",
+        "HMod.hMod",
+        "LT.lt",
+        "Nat",
+        "Nat.instMod",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Open100.Open075.AltWeights",
+        "Open100.Open075.AltWeights.mk",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instLT",
+        "Real.instOne",
+        "Real.instZero",
+        "Zero.toOfNat0",
+        "instDecidableEqNat",
+        "instHMod",
+        "instOfNatNat"
+      ],
+      "conclusion": "{ w := w✝, pos := pos, sum_even := sum_even, sum_odd := sum_odd } =\n  { w := w, pos := ⋯, sum_even := ⋯, sum_odd := ⋯ }",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Fin m → ℝ",
+          "name": "w",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "Fin m → ℝ",
+          "name": "w",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "w✝ = w",
+          "name": "e_w",
+          "is_prop": true,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "∀ (k : Fin m), 0 < w✝ k",
+          "name": "pos",
+          "is_prop": true,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "∑ k : Fin m with ↑k % 2 = 0, w✝ k = 1",
+          "name": "sum_even",
+          "is_prop": true,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "∑ k : Fin m with ↑k % 2 = 1, w✝ k = 1",
+          "name": "sum_odd",
+          "is_prop": true,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "halfWeights"
+      ],
+      "type": "∀ (k : ℕ) (W W_1 : Open100.Open075.AltWeights (2 * k + 1)) (e_W : W = W_1)\n  (hpal : ∀ (i : Fin (2 * k + 1)), W.w ⟨2 * k - ↑i, ⋯⟩ = W.w i),\n  Open100.Open075Ext.halfWeights k W hpal = Open100.Open075Ext.halfWeights k W_1 ⋯",
+      "start_line": 0,
+      "short_name": "halfWeights.congr_simp",
+      "prop_hypotheses": [
+        "W✝ = W",
+        "∀ (i : Fin (2 * k + 1)), W✝.w ⟨2 * k - ↑i, ⋯⟩ = W✝.w i"
+      ],
+      "proof_deps": [
+        "halfWeights"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.halfWeights.congr_simp",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 0,
+      "decl_line": 0,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Decidable.byContradiction",
+        "Eq",
+        "Eq.ndrec",
+        "Fin",
+        "Fin.mk",
+        "Fin.val",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HSub.hSub",
+        "LT.lt",
+        "Nat",
+        "Nat.decLt",
+        "Not",
+        "OfNat.ofNat",
+        "Open100.Open075.AltWeights",
+        "Open100.Open075.AltWeights.w",
+        "Open100.Open075Ext.halfWeights",
+        "Open100.Open075Ext.halfWeights._proof_1",
+        "Real",
+        "instAddNat",
+        "instHAdd",
+        "instHMul",
+        "instHSub",
+        "instLTNat",
+        "instMulNat",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open075Ext.halfWeights k W✝ hpal = Open100.Open075Ext.halfWeights k W ⋯",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open075.AltWeights (2 * k + 1)",
+          "name": "W",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open075.AltWeights (2 * k + 1)",
+          "name": "W",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "W✝ = W",
+          "name": "e_W",
+          "is_prop": true,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "∀ (i : Fin (2 * k + 1)), W✝.w ⟨2 * k - ↑i, ⋯⟩ = W✝.w i",
+          "name": "hpal",
+          "is_prop": true,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (k : ℕ) (W : Open100.Open075.AltWeights (2 * k + 1))\n    (hpal : ∀ (i : Fin (2 * k + 1)), W.w ⟨2 * k - ↑i, ⋯⟩ = W.w i) ↦\n  { w := fun (i : Fin (k + 1)) ↦ if ↑i < k then 2 * W.w ⟨↑i, ⋯⟩ else W.w ⟨k, ⋯⟩, pos := ⋯,\n    sum_even := ⋯, sum_odd := ⋯ }",
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "(k : ℕ) →\n  (W : Open100.Open075.AltWeights (2 * k + 1)) →\n    (∀ (i : Fin (2 * k + 1)), W.w ⟨2 * k - ↑i, ⋯⟩ = W.w i) → Open100.Open075.AltWeights (k + 1)",
+      "start_line": 35,
+      "short_name": "halfWeights",
+      "prop_hypotheses": [
+        "∀ (i : Fin (2 * k + 1)), W.w ⟨2 * k - ↑i, ⋯⟩ = W.w i"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.halfWeights",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 146,
+      "doc": "Half-word normalized weights for a palindromic `W : AltWeights (2 * k + 1)`:\n`w'_i = 2 w_i` for `i < k`, and `w'_k = w_k`.",
+      "decl_line": 37,
+      "conclusion_head": "Open100.Open075.AltWeights",
+      "conclusion_consts": [
+        "HAdd.hAdd",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open075.AltWeights",
+        "instAddNat",
+        "instHAdd",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open075.AltWeights (k + 1)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open075.AltWeights (2 * k + 1)",
+          "name": "W",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "∀ (i : Fin (2 * k + 1)), W.w ⟨2 * k - ↑i, ⋯⟩ = W.w i",
+          "name": "hpal",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "halfWeights"
+      ],
+      "type": "∀ (k : ℕ) (W : Open100.Open075.AltWeights (2 * k + 1))\n  (hpal : ∀ (i : Fin (2 * k + 1)), W.w ⟨2 * k - ↑i, ⋯⟩ = W.w i),\n  ∀ r ≤ k,\n    Open100.Open075.partialAlt W.w r =\n      Open100.Open075.partialAlt (Open100.Open075Ext.halfWeights k W hpal).w r / 2",
+      "start_line": 148,
+      "short_name": "partialAlt_palindrome_left",
+      "prop_hypotheses": [
+        "∀ (i : Fin (2 * k + 1)), W.w ⟨2 * k - ↑i, ⋯⟩ = W.w i",
+        "r ≤ k"
+      ],
+      "proof_deps": [
+        "halfWeights"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.partialAlt_palindrome_left",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 164,
+      "doc": "Partial-sum relation for palindromes: first half `D_r = D'_r / 2` (`r ≤ k`).",
+      "decl_line": 149,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "DivInvMonoid.toDiv",
+        "Eq",
+        "HAdd.hAdd",
+        "HDiv.hDiv",
+        "HMul.hMul",
+        "Nat",
+        "Nat.instAtLeastTwoHAddOfNat",
+        "Nat.instNeZeroSucc",
+        "OfNat.ofNat",
+        "Open100.Open075.AltWeights.w",
+        "Open100.Open075.partialAlt",
+        "Open100.Open075Ext.halfWeights",
+        "Real",
+        "Real.instDivInvMonoid",
+        "Real.instNatCast",
+        "instAddNat",
+        "instHAdd",
+        "instHDiv",
+        "instHMul",
+        "instMulNat",
+        "instOfNatAtLeastTwo",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open075.partialAlt W.w r =\n  Open100.Open075.partialAlt (Open100.Open075Ext.halfWeights k W hpal).w r / 2",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open075.AltWeights (2 * k + 1)",
+          "name": "W",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "∀ (i : Fin (2 * k + 1)), W.w ⟨2 * k - ↑i, ⋯⟩ = W.w i",
+          "name": "hpal",
+          "is_prop": true,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "r",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "r ≤ k",
+          "name": "hr",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (k : ℕ) (W : Open100.Open075.AltWeights (2 * k + 1)),\n  (∀ (i : Fin (2 * k + 1)), W.w ⟨2 * k - ↑i, ⋯⟩ = W.w i) →\n    ∀ r ≤ 2 * k + 1,\n      Open100.Open075.partialAlt W.w (2 * k + 1 - r) = -Open100.Open075.partialAlt W.w r",
+      "start_line": 166,
+      "short_name": "partialAlt_palindrome_sym",
+      "prop_hypotheses": [
+        "∀ (i : Fin (2 * k + 1)), W.w ⟨2 * k - ↑i, ⋯⟩ = W.w i",
+        "r ≤ 2 * k + 1"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.partialAlt_palindrome_sym",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 193,
+      "doc": "Reversal antisymmetry of alternating partial sums for palindromes:\n`D_{2k+1-r} = -D_r` for all `r ≤ 2k + 1`.",
+      "decl_line": 168,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HSub.hSub",
+        "Nat",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Open100.Open075.AltWeights.w",
+        "Open100.Open075.partialAlt",
+        "Real",
+        "Real.instNeg",
+        "instAddNat",
+        "instHAdd",
+        "instHMul",
+        "instHSub",
+        "instMulNat",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open075.partialAlt W.w (2 * k + 1 - r) = -Open100.Open075.partialAlt W.w r",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open075.AltWeights (2 * k + 1)",
+          "name": "W",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "∀ (i : Fin (2 * k + 1)), W.w ⟨2 * k - ↑i, ⋯⟩ = W.w i",
+          "name": "hpal",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "r",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "r ≤ 2 * k + 1",
+          "name": "hr",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "halfWeights"
+      ],
+      "type": "∀ (k : ℕ) (W : Open100.Open075.AltWeights (2 * k + 1))\n  (hpal : ∀ (i : Fin (2 * k + 1)), W.w ⟨2 * k - ↑i, ⋯⟩ = W.w i),\n  Open100.Open075.CondD W.w ↔ Open100.Open075.CondD (Open100.Open075Ext.halfWeights k W hpal).w",
+      "start_line": 195,
+      "short_name": "palindrome_condD_iff",
+      "prop_hypotheses": [
+        "∀ (i : Fin (2 * k + 1)), W.w ⟨2 * k - ↑i, ⋯⟩ = W.w i"
+      ],
+      "proof_deps": [
+        "halfWeights",
+        "partialAlt_palindrome_left",
+        "partialAlt_palindrome_sym"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.palindrome_condD_iff",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 243,
+      "doc": "**Palindrome reduction** (`paper.tex` Section 2):\n`u X^c u^*` satisfies `(D)` if and only if the half-word `u X^{c/2}` satisfies `(D)`.",
+      "decl_line": 197,
+      "conclusion_head": "Iff",
+      "conclusion_consts": [
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "Iff",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open075.AltWeights.w",
+        "Open100.Open075.CondD",
+        "Open100.Open075Ext.halfWeights",
+        "instAddNat",
+        "instHAdd",
+        "instHMul",
+        "instMulNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open075.CondD W.w ↔ Open100.Open075.CondD (Open100.Open075Ext.halfWeights k W hpal).w",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open075.AltWeights (2 * k + 1)",
+          "name": "W",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "∀ (i : Fin (2 * k + 1)), W.w ⟨2 * k - ↑i, ⋯⟩ = W.w i",
+          "name": "hpal",
+          "is_prop": true,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun {m : ℕ} (w : Fin m → ℝ) (k : ℕ) ↦ ∑ r : Fin m with ↑r % 2 = 0 ∧ ↑r < k, w r",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "{m : ℕ} → (Fin m → ℝ) → ℕ → ℝ",
+      "start_line": 247,
+      "short_name": "alphaPref",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.alphaPref",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 249,
+      "doc": "Prefix sum of even-indexed (`A`) weights before index `k`.",
+      "decl_line": 248,
+      "conclusion_head": "Real",
+      "conclusion_consts": [
+        "Real"
+      ],
+      "conclusion": "ℝ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Fin m → ℝ",
+          "name": "w",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun {m : ℕ} (w : Fin m → ℝ) (k : ℕ) ↦ ∑ r : Fin m with ↑r % 2 = 1 ∧ ↑r < k, w r",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "{m : ℕ} → (Fin m → ℝ) → ℕ → ℝ",
+      "start_line": 251,
+      "short_name": "betaPref",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.betaPref",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 253,
+      "doc": "Prefix sum of odd-indexed (`B`) weights before index `k`.",
+      "decl_line": 252,
+      "conclusion_head": "Real",
+      "conclusion_consts": [
+        "Real"
+      ],
+      "conclusion": "ℝ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Fin m → ℝ",
+          "name": "w",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun {m : ℕ} (w : Fin m → ℝ) (k : ℕ) ↦ ∑ r : Fin m with ↑r % 2 = 0 ∧ k ≤ ↑r, w r",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "{m : ℕ} → (Fin m → ℝ) → ℕ → ℝ",
+      "start_line": 255,
+      "short_name": "alphaSuff",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.alphaSuff",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 257,
+      "doc": "Suffix sum of even-indexed (`A`) weights from index `k` onward.",
+      "decl_line": 256,
+      "conclusion_head": "Real",
+      "conclusion_consts": [
+        "Real"
+      ],
+      "conclusion": "ℝ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Fin m → ℝ",
+          "name": "w",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun {m : ℕ} (w : Fin m → ℝ) (k : ℕ) ↦ ∑ r : Fin m with ↑r % 2 = 1 ∧ k ≤ ↑r, w r",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "{m : ℕ} → (Fin m → ℝ) → ℕ → ℝ",
+      "start_line": 259,
+      "short_name": "betaSuff",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.betaSuff",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 261,
+      "doc": "Suffix sum of odd-indexed (`B`) weights from index `k` onward.",
+      "decl_line": 260,
+      "conclusion_head": "Real",
+      "conclusion_consts": [
+        "Real"
+      ],
+      "conclusion": "ℝ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Fin m → ℝ",
+          "name": "w",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "alphaPref",
+        "betaPref"
+      ],
+      "type": "∀ {m : ℕ} (w : Fin m → ℝ) (k : ℕ),\n  Open100.Open075.partialAlt w k =\n    Open100.Open075Ext.alphaPref w k - Open100.Open075Ext.betaPref w k",
+      "start_line": 263,
+      "short_name": "partialAlt_eq_pref_diff",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "alphaPref",
+        "betaPref"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.partialAlt_eq_pref_diff",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 279,
+      "decl_line": 263,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "HSub.hSub",
+        "Open100.Open075.partialAlt",
+        "Open100.Open075Ext.alphaPref",
+        "Open100.Open075Ext.betaPref",
+        "Real",
+        "Real.instSub",
+        "instHSub"
+      ],
+      "conclusion": "Open100.Open075.partialAlt w k = Open100.Open075Ext.alphaPref w k - Open100.Open075Ext.betaPref w k",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Fin m → ℝ",
+          "name": "w",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "alphaPref",
+        "alphaSuff",
+        "betaPref",
+        "betaSuff"
+      ],
+      "type": "∀ {m : ℕ} (W : Open100.Open075.AltWeights m) (k : ℕ),\n  Open100.Open075Ext.alphaPref W.w k + Open100.Open075Ext.alphaSuff W.w k = 1 ∧\n    Open100.Open075Ext.betaPref W.w k + Open100.Open075Ext.betaSuff W.w k = 1",
+      "start_line": 281,
+      "short_name": "pref_add_suff_eq_one",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "alphaPref",
+        "alphaSuff",
+        "betaPref",
+        "betaSuff"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.pref_add_suff_eq_one",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 292,
+      "decl_line": 281,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "Eq",
+        "HAdd.hAdd",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Open100.Open075.AltWeights.w",
+        "Open100.Open075Ext.alphaPref",
+        "Open100.Open075Ext.alphaSuff",
+        "Open100.Open075Ext.betaPref",
+        "Open100.Open075Ext.betaSuff",
+        "Real",
+        "Real.instAdd",
+        "Real.instOne",
+        "instHAdd"
+      ],
+      "conclusion": "Open100.Open075Ext.alphaPref W.w k + Open100.Open075Ext.alphaSuff W.w k = 1 ∧\n  Open100.Open075Ext.betaPref W.w k + Open100.Open075Ext.betaSuff W.w k = 1",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Open100.Open075.AltWeights m",
+          "name": "W",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "alphaPref",
+        "alphaSuff",
+        "betaPref",
+        "betaSuff"
+      ],
+      "type": "∀ {m : ℕ} (W : Open100.Open075.AltWeights m) (k : ℕ),\n  Open100.Open075Ext.alphaPref W.w k - Open100.Open075Ext.betaPref W.w k =\n      Open100.Open075Ext.betaSuff W.w k - Open100.Open075Ext.alphaSuff W.w k ∧\n    Open100.Open075Ext.betaPref W.w k - Open100.Open075Ext.alphaPref W.w k =\n      Open100.Open075Ext.alphaSuff W.w k - Open100.Open075Ext.betaSuff W.w k",
+      "start_line": 294,
+      "short_name": "drury_suffix_identities",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "alphaPref",
+        "alphaSuff",
+        "betaPref",
+        "betaSuff",
+        "pref_add_suff_eq_one"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.drury_suffix_identities",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 301,
+      "doc": "Exact prefix-to-suffix identities from `prop:drury`:\n- `P_j - Q_{j-1} = ∑_{i ≥ j} β_i - ∑_{i > j} α_i` (at `k = 2j - 1`),\n- `Q_j - P_j = ∑_{i > j} α_i - ∑_{i > j} β_i` (at `k = 2j`).",
+      "decl_line": 297,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "Eq",
+        "HSub.hSub",
+        "Open100.Open075.AltWeights.w",
+        "Open100.Open075Ext.alphaPref",
+        "Open100.Open075Ext.alphaSuff",
+        "Open100.Open075Ext.betaPref",
+        "Open100.Open075Ext.betaSuff",
+        "Real",
+        "Real.instSub",
+        "instHSub"
+      ],
+      "conclusion": "Open100.Open075Ext.alphaPref W.w k - Open100.Open075Ext.betaPref W.w k =\n    Open100.Open075Ext.betaSuff W.w k - Open100.Open075Ext.alphaSuff W.w k ∧\n  Open100.Open075Ext.betaPref W.w k - Open100.Open075Ext.alphaPref W.w k =\n    Open100.Open075Ext.alphaSuff W.w k - Open100.Open075Ext.betaSuff W.w k",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Open100.Open075.AltWeights m",
+          "name": "W",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun {m : ℕ} (w : Fin m → ℝ) ↦\n  ∀ (k : ℕ),\n    1 ≤ k →\n      k < m →\n        (k % 2 = 1 → Open100.Open075Ext.alphaSuff w k ≤ Open100.Open075Ext.betaSuff w k) ∧\n          (k % 2 = 0 → Open100.Open075Ext.betaSuff w k ≤ Open100.Open075Ext.alphaSuff w k)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "{m : ℕ} → (Fin m → ℝ) → Prop",
+      "start_line": 303,
+      "short_name": "CondDrurySuffix",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "alphaSuff",
+        "betaSuff"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.CondDrurySuffix",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 307,
+      "doc": "Drury's (2009) alternating suffix-sum condition (`prop:drury`, Tables 1 & 2 of Drury 2009).",
+      "decl_line": 304,
+      "conclusion_head": "",
+      "conclusion_consts": [],
+      "conclusion": "Prop",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Fin m → ℝ",
+          "name": "w",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "CondDrurySuffix"
+      ],
+      "type": "∀ {m : ℕ} (W : Open100.Open075.AltWeights m),\n  Open100.Open075.CondD W.w ↔ Open100.Open075Ext.CondDrurySuffix W.w",
+      "start_line": 309,
+      "short_name": "condD_iff_condDrurySuffix",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "alphaPref",
+        "alphaSuff",
+        "betaPref",
+        "betaSuff",
+        "drury_suffix_identities",
+        "partialAlt_eq_pref_diff"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.condD_iff_condDrurySuffix",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 317,
+      "doc": "**Proposition (`prop:drury`, unified)**: `CondD W.w ↔ CondDrurySuffix W.w`.",
+      "decl_line": 310,
+      "conclusion_head": "Iff",
+      "conclusion_consts": [
+        "Iff",
+        "Open100.Open075.AltWeights.w",
+        "Open100.Open075.CondD",
+        "Open100.Open075Ext.CondDrurySuffix"
+      ],
+      "conclusion": "Open100.Open075.CondD W.w ↔ Open100.Open075Ext.CondDrurySuffix W.w",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Open100.Open075.AltWeights m",
+          "name": "W",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "alphaPref",
+        "betaPref"
+      ],
+      "type": "∀ {r : ℕ} (W : Open100.Open075.AltWeights (2 * r)),\n  Open100.Open075.CondD W.w ↔\n    (∀ (j : ℕ),\n        1 ≤ j →\n          j ≤ r →\n            Open100.Open075Ext.betaPref W.w (2 * j - 1) ≤\n              Open100.Open075Ext.alphaPref W.w (2 * j - 1)) ∧\n      ∀ (j : ℕ),\n        1 ≤ j →\n          j < r → Open100.Open075Ext.alphaPref W.w (2 * j) ≤ Open100.Open075Ext.betaPref W.w (2 * j)",
+      "start_line": 319,
+      "short_name": "condD_iff_drury_even",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "alphaPref",
+        "betaPref",
+        "partialAlt_eq_pref_diff"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.condD_iff_drury_even",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 340,
+      "doc": "**Proposition (`prop:drury`, explicit `(P_j, Q_j)` form for even `m = 2r`)**:\n`CondD` holds iff `Q_{j-1} ≤ P_j` (`1 ≤ j ≤ r`) and `P_j ≤ Q_j` (`1 ≤ j < r`).",
+      "decl_line": 321,
+      "conclusion_head": "Iff",
+      "conclusion_consts": [
+        "And",
+        "HMul.hMul",
+        "HSub.hSub",
+        "Iff",
+        "LE.le",
+        "LT.lt",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open075.AltWeights.w",
+        "Open100.Open075.CondD",
+        "Open100.Open075Ext.alphaPref",
+        "Open100.Open075Ext.betaPref",
+        "Real",
+        "Real.instLE",
+        "instHMul",
+        "instHSub",
+        "instLENat",
+        "instLTNat",
+        "instMulNat",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open075.CondD W.w ↔\n  (∀ (j : ℕ),\n      1 ≤ j →\n        j ≤ r →\n          Open100.Open075Ext.betaPref W.w (2 * j - 1) ≤\n            Open100.Open075Ext.alphaPref W.w (2 * j - 1)) ∧\n    ∀ (j : ℕ),\n      1 ≤ j →\n        j < r → Open100.Open075Ext.alphaPref W.w (2 * j) ≤ Open100.Open075Ext.betaPref W.w (2 * j)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "r",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Open100.Open075.AltWeights (2 * r)",
+          "name": "W",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "alphaPref",
+        "betaPref"
+      ],
+      "type": "∀ {r : ℕ},\n  1 ≤ r →\n    ∀ (W : Open100.Open075.AltWeights (2 * r - 1)),\n      Open100.Open075.CondD W.w ↔\n        (∀ (j : ℕ),\n            1 ≤ j →\n              j < r →\n                Open100.Open075Ext.betaPref W.w (2 * j - 1) ≤\n                  Open100.Open075Ext.alphaPref W.w (2 * j - 1)) ∧\n          ∀ (j : ℕ),\n            1 ≤ j →\n              j < r →\n                Open100.Open075Ext.alphaPref W.w (2 * j) ≤ Open100.Open075Ext.betaPref W.w (2 * j)",
+      "start_line": 342,
+      "short_name": "condD_iff_drury_odd",
+      "prop_hypotheses": [
+        "1 ≤ r"
+      ],
+      "proof_deps": [
+        "alphaPref",
+        "betaPref",
+        "partialAlt_eq_pref_diff"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.condD_iff_drury_odd",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 363,
+      "doc": "**Proposition (`prop:drury`, explicit `(P_j, Q_j)` form for odd `m = 2r - 1`)**:\n`CondD` holds iff `Q_{j-1} ≤ P_j` (`1 ≤ j < r`) and `P_j ≤ Q_j` (`1 ≤ j < r`).",
+      "decl_line": 344,
+      "conclusion_head": "Iff",
+      "conclusion_consts": [
+        "And",
+        "HMul.hMul",
+        "HSub.hSub",
+        "Iff",
+        "LE.le",
+        "LT.lt",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open075.AltWeights.w",
+        "Open100.Open075.CondD",
+        "Open100.Open075Ext.alphaPref",
+        "Open100.Open075Ext.betaPref",
+        "Real",
+        "Real.instLE",
+        "instHMul",
+        "instHSub",
+        "instLENat",
+        "instLTNat",
+        "instMulNat",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open075.CondD W.w ↔\n  (∀ (j : ℕ),\n      1 ≤ j →\n        j < r →\n          Open100.Open075Ext.betaPref W.w (2 * j - 1) ≤\n            Open100.Open075Ext.alphaPref W.w (2 * j - 1)) ∧\n    ∀ (j : ℕ),\n      1 ≤ j →\n        j < r → Open100.Open075Ext.alphaPref W.w (2 * j) ≤ Open100.Open075Ext.betaPref W.w (2 * j)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "r",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "1 ≤ r",
+          "name": "hr",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open075.AltWeights (2 * r - 1)",
+          "name": "W",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (A B : Matrix (Fin 3) (Fin 3) ℤ) (blocks : List (Bool × ℕ)) (p q : ℕ) (v : Fin 3 → ℤ)\n    (tNum tDen : ℤ) ↦\n  have W := Open100.Open075.evalWord3Z A B blocks;\n  have O := Open100.Open075.mul3Z (Open100.Open075.pow3Z A p) (Open100.Open075.pow3Z B q);\n  have OtO := Open100.Open075.mul3Z (fun (i j : Fin 3) ↦ O j i) O;\n  have lhs := tDen ^ 2 * Open100.Open075.normSq3Z (Open100.Open075.mv3Z W v);\n  have rhs := tNum ^ 2 * Open100.Open075.normSq3Z v;\n  have gap := fun (i j : Fin 3) ↦ (if i = j then lhs else 0) - rhs * OtO i j;\n  Open100.Open075.isSPD3Z A ∧\n    Open100.Open075.isSPD3Z B ∧\n      0 < Open100.Open075.normSq3Z v ∧ 0 < tNum ∧ 0 < tDen ∧ Open100.Open075.isSPD3Z gap",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "Matrix (Fin 3) (Fin 3) ℤ →\n  Matrix (Fin 3) (Fin 3) ℤ → List (Bool × ℕ) → ℕ → ℕ → (Fin 3 → ℤ) → ℤ → ℤ → Prop",
+      "start_line": 367,
+      "short_name": "CertTargetValid",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.CertTargetValid",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 377,
+      "doc": "Target-parameterized exact integer Sylvester certificate proving\n`‖W v‖ / ‖v‖ > (tNum / tDen) * ‖O‖_op` for `A, B ∈ S_3^{++}(ℝ)`.",
+      "decl_line": 369,
+      "conclusion_head": "",
+      "conclusion_consts": [],
+      "conclusion": "Prop",
+      "binders": [
+        {
+          "type": "Matrix (Fin 3) (Fin 3) ℤ",
+          "name": "A",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Matrix (Fin 3) (Fin 3) ℤ",
+          "name": "B",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "List (Bool × ℕ)",
+          "name": "blocks",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Fin 3 → ℤ",
+          "name": "v",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "tNum",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "tDen",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "CertTargetValid"
+      ],
+      "type": "∀ {A B : Matrix (Fin 3) (Fin 3) ℤ} {blocks : List (Bool × ℕ)} {p q : ℕ} {v : Fin 3 → ℤ}\n  {tNum tDen : ℤ},\n  Open100.Open075Ext.CertTargetValid A B blocks p q v tNum tDen →\n    (∀ (x : Fin 3 → ℝ),\n        x ≠ 0 → 0 < ∑ i : Fin 3, x i * ∑ j : Fin 3, Open100.Open075.toReal3 A i j * x j) ∧\n      (∀ (x : Fin 3 → ℝ),\n          x ≠ 0 → 0 < ∑ i : Fin 3, x i * ∑ j : Fin 3, Open100.Open075.toReal3 B i j * x j) ∧\n        0 < ∑ i : Fin 3, ↑(v i) ^ 2 ∧\n          ∀ (x : Fin 3 → ℝ),\n            x ≠ 0 →\n              (↑tNum / ↑tDen) ^ 2 *\n                  ((∑ i : Fin 3,\n                      (∑ j : Fin 3,\n                          Open100.Open075.toReal3\n                              (Open100.Open075.mul3Z (Open100.Open075.pow3Z A p)\n                                (Open100.Open075.pow3Z B q))\n                              i j *\n                            x j) ^\n                        2) /\n                    ∑ i : Fin 3, x i ^ 2) <\n                (∑ i : Fin 3,\n                    (∑ j : Fin 3,\n                        Open100.Open075.toReal3 (Open100.Open075.evalWord3Z A B blocks) i j *\n                          ↑(v j)) ^\n                      2) /\n                  ∑ i : Fin 3, ↑(v i) ^ 2",
+      "start_line": 379,
+      "short_name": "certTargetValid_sound",
+      "prop_hypotheses": [
+        "Open100.Open075Ext.CertTargetValid A B blocks p q v tNum tDen"
+      ],
+      "proof_deps": [
+        "CertTargetValid"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.certTargetValid_sound",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 443,
+      "doc": "Soundness of `CertTargetValid`: for all `x ≠ 0`,\n`(tNum / tDen)^2 * (‖O x‖^2 / ‖x‖^2) < ‖W v‖^2 / ‖v‖^2`.",
+      "decl_line": 381,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "DivInvMonoid.toDiv",
+        "Fin",
+        "Fin.fintype",
+        "Finset.sum",
+        "Finset.univ",
+        "HDiv.hDiv",
+        "HMul.hMul",
+        "HPow.hPow",
+        "Int.cast",
+        "LT.lt",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Ne",
+        "OfNat.ofNat",
+        "Open100.Open075.evalWord3Z",
+        "Open100.Open075.mul3Z",
+        "Open100.Open075.pow3Z",
+        "Open100.Open075.toReal3",
+        "Pi.instZero",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instDivInvMonoid",
+        "Real.instIntCast",
+        "Real.instLT",
+        "Real.instMonoid",
+        "Real.instMul",
+        "Real.instZero",
+        "Zero.toOfNat0",
+        "instHDiv",
+        "instHMul",
+        "instHPow",
+        "instOfNatNat"
+      ],
+      "conclusion": "(∀ (x : Fin 3 → ℝ),\n    x ≠ 0 → 0 < ∑ i : Fin 3, x i * ∑ j : Fin 3, Open100.Open075.toReal3 A i j * x j) ∧\n  (∀ (x : Fin 3 → ℝ),\n      x ≠ 0 → 0 < ∑ i : Fin 3, x i * ∑ j : Fin 3, Open100.Open075.toReal3 B i j * x j) ∧\n    0 < ∑ i : Fin 3, ↑(v i) ^ 2 ∧\n      ∀ (x : Fin 3 → ℝ),\n        x ≠ 0 →\n          (↑tNum / ↑tDen) ^ 2 *\n              ((∑ i : Fin 3,\n                  (∑ j : Fin 3,\n                      Open100.Open075.toReal3\n                          (Open100.Open075.mul3Z (Open100.Open075.pow3Z A p)\n                            (Open100.Open075.pow3Z B q))\n                          i j *\n                        x j) ^\n                    2) /\n                ∑ i : Fin 3, x i ^ 2) <\n            (∑ i : Fin 3,\n                (∑ j : Fin 3,\n                    Open100.Open075.toReal3 (Open100.Open075.evalWord3Z A B blocks) i j * ↑(v j)) ^\n                  2) /\n              ∑ i : Fin 3, ↑(v i) ^ 2",
+      "binders": [
+        {
+          "type": "Matrix (Fin 3) (Fin 3) ℤ",
+          "name": "A",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Matrix (Fin 3) (Fin 3) ℤ",
+          "name": "B",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "List (Bool × ℕ)",
+          "name": "blocks",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Fin 3 → ℤ",
+          "name": "v",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℤ",
+          "name": "tNum",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℤ",
+          "name": "tDen",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Open100.Open075Ext.CertTargetValid A B blocks p q v tNum tDen",
+          "name": "hc",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (A B W O : Matrix (Fin 3) (Fin 3) ℤ) (v : Fin 3 → ℤ) (tNum tDen : ℤ) ↦\n  have OtO := Open100.Open075.mul3Z (fun (i j : Fin 3) ↦ O j i) O;\n  have lhs := tDen ^ 2 * Open100.Open075.normSq3Z (Open100.Open075.mv3Z W v);\n  have rhs := tNum ^ 2 * Open100.Open075.normSq3Z v;\n  have gap := fun (i j : Fin 3) ↦ (if i = j then lhs else 0) - rhs * OtO i j;\n  Open100.Open075.isSPD3Z A ∧\n    Open100.Open075.isSPD3Z B ∧\n      0 < Open100.Open075.normSq3Z v ∧ 0 < tNum ∧ 0 < tDen ∧ Open100.Open075.isSPD3Z gap",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "Matrix (Fin 3) (Fin 3) ℤ →\n  Matrix (Fin 3) (Fin 3) ℤ →\n    Matrix (Fin 3) (Fin 3) ℤ → Matrix (Fin 3) (Fin 3) ℤ → (Fin 3 → ℤ) → ℤ → ℤ → Prop",
+      "start_line": 445,
+      "short_name": "CertPairTargetValid",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.CertPairTargetValid",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 452,
+      "doc": "Shared 3-matrix target certificate used for `cor:deg222` (comparing `W` against `O`).",
+      "decl_line": 446,
+      "conclusion_head": "",
+      "conclusion_consts": [],
+      "conclusion": "Prop",
+      "binders": [
+        {
+          "type": "Matrix (Fin 3) (Fin 3) ℤ",
+          "name": "A",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Matrix (Fin 3) (Fin 3) ℤ",
+          "name": "B",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Matrix (Fin 3) (Fin 3) ℤ",
+          "name": "W",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Matrix (Fin 3) (Fin 3) ℤ",
+          "name": "O",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Fin 3 → ℤ",
+          "name": "v",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "tNum",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "tDen",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "CertPairTargetValid"
+      ],
+      "type": "∀ {A B W O : Matrix (Fin 3) (Fin 3) ℤ} {v : Fin 3 → ℤ} {tNum tDen : ℤ},\n  Open100.Open075Ext.CertPairTargetValid A B W O v tNum tDen →\n    ∀ (x : Fin 3 → ℝ),\n      x ≠ 0 →\n        (↑tNum / ↑tDen) ^ 2 *\n            ((∑ i : Fin 3, (∑ j : Fin 3, Open100.Open075.toReal3 O i j * x j) ^ 2) /\n              ∑ i : Fin 3, x i ^ 2) <\n          (∑ i : Fin 3, (∑ j : Fin 3, Open100.Open075.toReal3 W i j * ↑(v j)) ^ 2) /\n            ∑ i : Fin 3, ↑(v i) ^ 2",
+      "start_line": 454,
+      "short_name": "certPairTargetValid_ratio",
+      "prop_hypotheses": [
+        "Open100.Open075Ext.CertPairTargetValid A B W O v tNum tDen",
+        "x ≠ 0"
+      ],
+      "proof_deps": [
+        "CertPairTargetValid"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.certPairTargetValid_ratio",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 509,
+      "decl_line": 454,
+      "conclusion_head": "LT.lt",
+      "conclusion_consts": [
+        "DivInvMonoid.toDiv",
+        "Fin",
+        "Fin.fintype",
+        "Finset.sum",
+        "Finset.univ",
+        "HDiv.hDiv",
+        "HMul.hMul",
+        "HPow.hPow",
+        "Int.cast",
+        "LT.lt",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open075.toReal3",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instDivInvMonoid",
+        "Real.instIntCast",
+        "Real.instLT",
+        "Real.instMonoid",
+        "Real.instMul",
+        "instHDiv",
+        "instHMul",
+        "instHPow",
+        "instOfNatNat"
+      ],
+      "conclusion": "(↑tNum / ↑tDen) ^ 2 *\n    ((∑ i : Fin 3, (∑ j : Fin 3, Open100.Open075.toReal3 O i j * x j) ^ 2) / ∑ i : Fin 3, x i ^ 2) <\n  (∑ i : Fin 3, (∑ j : Fin 3, Open100.Open075.toReal3 W i j * ↑(v j)) ^ 2) / ∑ i : Fin 3, ↑(v i) ^ 2",
+      "binders": [
+        {
+          "type": "Matrix (Fin 3) (Fin 3) ℤ",
+          "name": "A",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Matrix (Fin 3) (Fin 3) ℤ",
+          "name": "B",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Matrix (Fin 3) (Fin 3) ℤ",
+          "name": "W",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Matrix (Fin 3) (Fin 3) ℤ",
+          "name": "O",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Fin 3 → ℤ",
+          "name": "v",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℤ",
+          "name": "tNum",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℤ",
+          "name": "tDen",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Open100.Open075Ext.CertPairTargetValid A B W O v tNum tDen",
+          "name": "hc",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Fin 3 → ℝ",
+          "name": "x",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "x ≠ 0",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "Lean.ParserDescr.node\n  (((((((Lean.Name.anonymous.mkStr \"_private\").mkStr \"Open100\").mkStr \"Open075Ext\").mkNum 0).mkStr\n            \"Open100\").mkStr\n        \"Open075Ext\").mkStr\n    \"tacticCheck_cert_target\")\n  1024 (Lean.ParserDescr.nonReservedSymbol \"check_cert_target\" false)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "Lean.ParserDescr",
+      "start_line": 511,
+      "short_name": "tacticCheck_cert_target",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.tacticCheck_cert_target",
+      "kind": "def",
+      "is_private": true,
+      "end_line": 513,
+      "decl_line": 511,
+      "conclusion_head": "Lean.ParserDescr",
+      "conclusion_consts": [
+        "Lean.ParserDescr"
+      ],
+      "conclusion": "Lean.ParserDescr",
+      "binders": [],
+      "axioms": []
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "CertTargetValid"
+      ],
+      "type": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 1000 0 0 0 100 0 0 0 1)\n  (Open100.Open075.mat3 24 18 (-18) 18 1021 979 (-18) 979 1021)\n  [(false, 2), (true, 1), (false, 1), (true, 1)] 3 2 (Open100.Open075.vec3 18 82 54) 10682 10000",
+      "start_line": 515,
+      "short_name": "cert_t_A2BAB",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "CertTargetValid"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.cert_t_A2BAB",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 519,
+      "decl_line": 515,
+      "conclusion_head": "Open100.Open075Ext.CertTargetValid",
+      "conclusion_consts": [
+        "Bool",
+        "Bool.false",
+        "Bool.true",
+        "Int",
+        "Int.instNegInt",
+        "List.cons",
+        "List.nil",
+        "Nat",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Open100.Open075.mat3",
+        "Open100.Open075.vec3",
+        "Open100.Open075Ext.CertTargetValid",
+        "Prod",
+        "Prod.mk",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 1000 0 0 0 100 0 0 0 1)\n  (Open100.Open075.mat3 24 18 (-18) 18 1021 979 (-18) 979 1021)\n  [(false, 2), (true, 1), (false, 1), (true, 1)] 3 2 (Open100.Open075.vec3 18 82 54) 10682 10000",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "CertTargetValid"
+      ],
+      "type": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 1000 0 0 0 250 0 0 0 1)\n  (Open100.Open075.mat3 54 48 (-48) 48 1051 949 (-48) 949 1051)\n  [(false, 3), (true, 1), (false, 1), (true, 1)] 4 2 (Open100.Open075.vec3 18 84 51) 14412 10000",
+      "start_line": 521,
+      "short_name": "cert_t_A3BAB",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "CertTargetValid"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.cert_t_A3BAB",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 525,
+      "decl_line": 521,
+      "conclusion_head": "Open100.Open075Ext.CertTargetValid",
+      "conclusion_consts": [
+        "Bool",
+        "Bool.false",
+        "Bool.true",
+        "Int",
+        "Int.instNegInt",
+        "List.cons",
+        "List.nil",
+        "Nat",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Open100.Open075.mat3",
+        "Open100.Open075.vec3",
+        "Open100.Open075Ext.CertTargetValid",
+        "Prod",
+        "Prod.mk",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 1000 0 0 0 250 0 0 0 1)\n  (Open100.Open075.mat3 54 48 (-48) 48 1051 949 (-48) 949 1051)\n  [(false, 3), (true, 1), (false, 1), (true, 1)] 4 2 (Open100.Open075.vec3 18 84 51) 14412 10000",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "CertTargetValid"
+      ],
+      "type": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 3000 0 0 0 1000 0 0 0 3)\n  (Open100.Open075.mat3 204 198 (-198) 198 1201 799 (-198) 799 1201)\n  [(false, 2), (true, 1), (false, 1), (true, 2)] 3 3 (Open100.Open075.vec3 14 82 55) 11034 10000",
+      "start_line": 527,
+      "short_name": "cert_t_A2BAB2",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "CertTargetValid"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.cert_t_A2BAB2",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 531,
+      "decl_line": 527,
+      "conclusion_head": "Open100.Open075Ext.CertTargetValid",
+      "conclusion_consts": [
+        "Bool",
+        "Bool.false",
+        "Bool.true",
+        "Int",
+        "Int.instNegInt",
+        "List.cons",
+        "List.nil",
+        "Nat",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Open100.Open075.mat3",
+        "Open100.Open075.vec3",
+        "Open100.Open075Ext.CertTargetValid",
+        "Prod",
+        "Prod.mk",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 3000 0 0 0 1000 0 0 0 3)\n  (Open100.Open075.mat3 204 198 (-198) 198 1201 799 (-198) 799 1201)\n  [(false, 2), (true, 1), (false, 1), (true, 2)] 3 3 (Open100.Open075.vec3 14 82 55) 11034 10000",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "CertTargetValid"
+      ],
+      "type": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 3000 0 0 0 1000 0 0 0 3)\n  (Open100.Open075.mat3 54 48 (-48) 48 1051 949 (-48) 949 1051)\n  [(false, 4), (true, 1), (false, 1), (true, 1)] 5 2 (Open100.Open075.vec3 15 82 55) 18568 10000",
+      "start_line": 533,
+      "short_name": "cert_t_A4BAB",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "CertTargetValid"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.cert_t_A4BAB",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 537,
+      "decl_line": 533,
+      "conclusion_head": "Open100.Open075Ext.CertTargetValid",
+      "conclusion_consts": [
+        "Bool",
+        "Bool.false",
+        "Bool.true",
+        "Int",
+        "Int.instNegInt",
+        "List.cons",
+        "List.nil",
+        "Nat",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Open100.Open075.mat3",
+        "Open100.Open075.vec3",
+        "Open100.Open075Ext.CertTargetValid",
+        "Prod",
+        "Prod.mk",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 3000 0 0 0 1000 0 0 0 3)\n  (Open100.Open075.mat3 54 48 (-48) 48 1051 949 (-48) 949 1051)\n  [(false, 4), (true, 1), (false, 1), (true, 1)] 5 2 (Open100.Open075.vec3 15 82 55) 18568 10000",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "CertTargetValid"
+      ],
+      "type": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 10000 0 0 0 1000 0 0 0 1)\n  (Open100.Open075.mat3 24 18 (-18) 18 10021 9979 (-18) 9979 10021)\n  [(false, 3), (true, 1), (false, 2), (true, 1)] 5 2 (Open100.Open075.vec3 17 81 56) 10634 10000",
+      "start_line": 539,
+      "short_name": "cert_t_A3BA2B",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "CertTargetValid"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.cert_t_A3BA2B",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 543,
+      "decl_line": 539,
+      "conclusion_head": "Open100.Open075Ext.CertTargetValid",
+      "conclusion_consts": [
+        "Bool",
+        "Bool.false",
+        "Bool.true",
+        "Int",
+        "Int.instNegInt",
+        "List.cons",
+        "List.nil",
+        "Nat",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Open100.Open075.mat3",
+        "Open100.Open075.vec3",
+        "Open100.Open075Ext.CertTargetValid",
+        "Prod",
+        "Prod.mk",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 10000 0 0 0 1000 0 0 0 1)\n  (Open100.Open075.mat3 24 18 (-18) 18 10021 9979 (-18) 9979 10021)\n  [(false, 3), (true, 1), (false, 2), (true, 1)] 5 2 (Open100.Open075.vec3 17 81 56) 10634 10000",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "CertTargetValid"
+      ],
+      "type": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 3000000 0 0 0 100000 0 0 0 3)\n  (Open100.Open075.mat3 204 198 (-198) 198 1000201 999799 (-198) 999799 1000201)\n  [(false, 3), (true, 1), (false, 1), (true, 1), (false, 1)] 5 2 (Open100.Open075.vec3 18 98 0)\n  11023 10000",
+      "start_line": 545,
+      "short_name": "cert_t_A3BABA",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "CertTargetValid"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.cert_t_A3BABA",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 549,
+      "decl_line": 545,
+      "conclusion_head": "Open100.Open075Ext.CertTargetValid",
+      "conclusion_consts": [
+        "Bool",
+        "Bool.false",
+        "Bool.true",
+        "Int",
+        "Int.instNegInt",
+        "List.cons",
+        "List.nil",
+        "Nat",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Open100.Open075.mat3",
+        "Open100.Open075.vec3",
+        "Open100.Open075Ext.CertTargetValid",
+        "Prod",
+        "Prod.mk",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 3000000 0 0 0 100000 0 0 0 3)\n  (Open100.Open075.mat3 204 198 (-198) 198 1000201 999799 (-198) 999799 1000201)\n  [(false, 3), (true, 1), (false, 1), (true, 1), (false, 1)] 5 2 (Open100.Open075.vec3 18 98 0)\n  11023 10000",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "CertTargetValid"
+      ],
+      "type": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 3000 0 0 0 1000 0 0 0 3)\n  (Open100.Open075.mat3 204 198 (-198) 198 1201 799 (-198) 799 1201)\n  [(false, 3), (true, 1), (false, 1), (true, 2)] 4 3 (Open100.Open075.vec3 16 84 52) 15935 10000",
+      "start_line": 551,
+      "short_name": "cert_t_A3BAB2",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "CertTargetValid"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.cert_t_A3BAB2",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 555,
+      "decl_line": 551,
+      "conclusion_head": "Open100.Open075Ext.CertTargetValid",
+      "conclusion_consts": [
+        "Bool",
+        "Bool.false",
+        "Bool.true",
+        "Int",
+        "Int.instNegInt",
+        "List.cons",
+        "List.nil",
+        "Nat",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Open100.Open075.mat3",
+        "Open100.Open075.vec3",
+        "Open100.Open075Ext.CertTargetValid",
+        "Prod",
+        "Prod.mk",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 3000 0 0 0 1000 0 0 0 3)\n  (Open100.Open075.mat3 204 198 (-198) 198 1201 799 (-198) 799 1201)\n  [(false, 3), (true, 1), (false, 1), (true, 2)] 4 3 (Open100.Open075.vec3 16 84 52) 15935 10000",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "CertTargetValid"
+      ],
+      "type": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 1000 0 0 0 25 0 0 0 1)\n  (Open100.Open075.mat3 9 3 (-3) 3 1006 994 (-3) 994 1006)\n  [(false, 3), (true, 2), (false, 1), (true, 1)] 4 3 (Open100.Open075.vec3 32 77 55) 11706 10000",
+      "start_line": 557,
+      "short_name": "cert_t_A3B2AB",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "CertTargetValid"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.cert_t_A3B2AB",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 561,
+      "decl_line": 557,
+      "conclusion_head": "Open100.Open075Ext.CertTargetValid",
+      "conclusion_consts": [
+        "Bool",
+        "Bool.false",
+        "Bool.true",
+        "Int",
+        "Int.instNegInt",
+        "List.cons",
+        "List.nil",
+        "Nat",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Open100.Open075.mat3",
+        "Open100.Open075.vec3",
+        "Open100.Open075Ext.CertTargetValid",
+        "Prod",
+        "Prod.mk",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 1000 0 0 0 25 0 0 0 1)\n  (Open100.Open075.mat3 9 3 (-3) 3 1006 994 (-3) 994 1006)\n  [(false, 3), (true, 2), (false, 1), (true, 1)] 4 3 (Open100.Open075.vec3 32 77 55) 11706 10000",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "CertTargetValid"
+      ],
+      "type": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 1000 0 0 0 125 0 0 0 1)\n  (Open100.Open075.mat3 54 48 (-48) 48 1051 949 (-48) 949 1051)\n  [(false, 2), (true, 1), (false, 2), (true, 2)] 4 3 (Open100.Open075.vec3 17 84 51) 12022 10000",
+      "start_line": 563,
+      "short_name": "cert_t_A2BA2B2",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "CertTargetValid"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.cert_t_A2BA2B2",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 567,
+      "decl_line": 563,
+      "conclusion_head": "Open100.Open075Ext.CertTargetValid",
+      "conclusion_consts": [
+        "Bool",
+        "Bool.false",
+        "Bool.true",
+        "Int",
+        "Int.instNegInt",
+        "List.cons",
+        "List.nil",
+        "Nat",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Open100.Open075.mat3",
+        "Open100.Open075.vec3",
+        "Open100.Open075Ext.CertTargetValid",
+        "Prod",
+        "Prod.mk",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 1000 0 0 0 125 0 0 0 1)\n  (Open100.Open075.mat3 54 48 (-48) 48 1051 949 (-48) 949 1051)\n  [(false, 2), (true, 1), (false, 2), (true, 2)] 4 3 (Open100.Open075.vec3 17 84 51) 12022 10000",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "CertTargetValid"
+      ],
+      "type": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 3000 0 0 0 200 0 0 0 3)\n  (Open100.Open075.mat3 24 18 (-18) 18 1021 979 (-18) 979 1021)\n  [(false, 2), (true, 1), (false, 1), (true, 1), (false, 1), (true, 1)] 4 3\n  (Open100.Open075.vec3 10 78 62) 12857 10000",
+      "start_line": 569,
+      "short_name": "cert_t_A2BABAB",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "CertTargetValid"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.cert_t_A2BABAB",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 573,
+      "decl_line": 569,
+      "conclusion_head": "Open100.Open075Ext.CertTargetValid",
+      "conclusion_consts": [
+        "Bool",
+        "Bool.false",
+        "Bool.true",
+        "Int",
+        "Int.instNegInt",
+        "List.cons",
+        "List.nil",
+        "Nat",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Open100.Open075.mat3",
+        "Open100.Open075.vec3",
+        "Open100.Open075Ext.CertTargetValid",
+        "Prod",
+        "Prod.mk",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 3000 0 0 0 200 0 0 0 3)\n  (Open100.Open075.mat3 24 18 (-18) 18 1021 979 (-18) 979 1021)\n  [(false, 2), (true, 1), (false, 1), (true, 1), (false, 1), (true, 1)] 4 3\n  (Open100.Open075.vec3 10 78 62) 12857 10000",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "CertTargetValid"
+      ],
+      "type": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 3000 0 0 0 200 0 0 0 3)\n  (Open100.Open075.mat3 24 18 (-18) 18 1021 979 (-18) 979 1021)\n  [(false, 2), (true, 1), (false, 1), (true, 2), (false, 1)] 4 3 (Open100.Open075.vec3 18 98 1)\n  13430 10000",
+      "start_line": 575,
+      "short_name": "cert_t_A2BAB2A",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "CertTargetValid"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.cert_t_A2BAB2A",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 579,
+      "decl_line": 575,
+      "conclusion_head": "Open100.Open075Ext.CertTargetValid",
+      "conclusion_consts": [
+        "Bool",
+        "Bool.false",
+        "Bool.true",
+        "Int",
+        "Int.instNegInt",
+        "List.cons",
+        "List.nil",
+        "Nat",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Open100.Open075.mat3",
+        "Open100.Open075.vec3",
+        "Open100.Open075Ext.CertTargetValid",
+        "Prod",
+        "Prod.mk",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 3000 0 0 0 200 0 0 0 3)\n  (Open100.Open075.mat3 24 18 (-18) 18 1021 979 (-18) 979 1021)\n  [(false, 2), (true, 1), (false, 1), (true, 2), (false, 1)] 4 3 (Open100.Open075.vec3 18 98 1)\n  13430 10000",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "CertTargetValid"
+      ],
+      "type": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 300000000 0 0 0 100000 0 0 0 3)\n  (Open100.Open075.mat3 2004 1998 (-1998) 1998 100002001 99997999 (-1998) 99997999 100002001)\n  [(false, 1), (true, 1), (false, 2), (true, 1), (false, 1), (true, 1)] 4 3\n  (Open100.Open075.vec3 4 75 66) 15321 10000",
+      "start_line": 581,
+      "short_name": "cert_t_ABA2BAB",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "CertTargetValid"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.cert_t_ABA2BAB",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 585,
+      "decl_line": 581,
+      "conclusion_head": "Open100.Open075Ext.CertTargetValid",
+      "conclusion_consts": [
+        "Bool",
+        "Bool.false",
+        "Bool.true",
+        "Int",
+        "Int.instNegInt",
+        "List.cons",
+        "List.nil",
+        "Nat",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Open100.Open075.mat3",
+        "Open100.Open075.vec3",
+        "Open100.Open075Ext.CertTargetValid",
+        "Prod",
+        "Prod.mk",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open075Ext.CertTargetValid (Open100.Open075.mat3 300000000 0 0 0 100000 0 0 0 3)\n  (Open100.Open075.mat3 2004 1998 (-1998) 1998 100002001 99997999 (-1998) 99997999 100002001)\n  [(false, 1), (true, 1), (false, 2), (true, 1), (false, 1), (true, 1)] 4 3\n  (Open100.Open075.vec3 4 75 66) 15321 10000",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "CertTargetValid"
+      ],
+      "type": "Open100.Open075Ext.CertTargetValid\n  (Open100.Open075.mat3 24 18 (-18) 18 100021 99979 (-18) 99979 100021)\n  (Open100.Open075.mat3 100000 0 0 0 200 0 0 0 1)\n  [(false, 1), (true, 1), (false, 1), (true, 3), (false, 1)] 3 4 (Open100.Open075.vec3 68 63 (-38))\n  14629 10000",
+      "start_line": 587,
+      "short_name": "cert_t_ABAB3A",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "CertTargetValid"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.cert_t_ABAB3A",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 591,
+      "decl_line": 587,
+      "conclusion_head": "Open100.Open075Ext.CertTargetValid",
+      "conclusion_consts": [
+        "Bool",
+        "Bool.false",
+        "Bool.true",
+        "Int",
+        "Int.instNegInt",
+        "List.cons",
+        "List.nil",
+        "Nat",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Open100.Open075.mat3",
+        "Open100.Open075.vec3",
+        "Open100.Open075Ext.CertTargetValid",
+        "Prod",
+        "Prod.mk",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open075Ext.CertTargetValid\n  (Open100.Open075.mat3 24 18 (-18) 18 100021 99979 (-18) 99979 100021)\n  (Open100.Open075.mat3 100000 0 0 0 200 0 0 0 1)\n  [(false, 1), (true, 1), (false, 1), (true, 3), (false, 1)] 3 4 (Open100.Open075.vec3 68 63 (-38))\n  14629 10000",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (a b c d : ℤ) (i j : Fin 2) ↦\n  match ↑i, ↑j with\n  | 0, 0 => a\n  | 0, 1 => b\n  | 1, 0 => c\n  | x, x_1 => d",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℤ → ℤ → ℤ → ℤ → Matrix (Fin 2) (Fin 2) ℤ",
+      "start_line": 595,
+      "short_name": "mat2",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.mat2",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 597,
+      "decl_line": 595,
+      "conclusion_head": "Matrix",
+      "conclusion_consts": [
+        "Fin",
+        "Int",
+        "Matrix",
+        "Nat",
+        "OfNat.ofNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Matrix (Fin 2) (Fin 2) ℤ",
+      "binders": [
+        {
+          "type": "ℤ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "d",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": []
+    },
+    {
+      "value": "fun (A B : Matrix (Fin 2) (Fin 2) ℤ) (i j : Fin 2) ↦ A i 0 * B 0 j + A i 1 * B 1 j",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "Matrix (Fin 2) (Fin 2) ℤ → Matrix (Fin 2) (Fin 2) ℤ → Matrix (Fin 2) (Fin 2) ℤ",
+      "start_line": 599,
+      "short_name": "mul2Z",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.mul2Z",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 600,
+      "decl_line": 599,
+      "conclusion_head": "Matrix",
+      "conclusion_consts": [
+        "Fin",
+        "Int",
+        "Matrix",
+        "Nat",
+        "OfNat.ofNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Matrix (Fin 2) (Fin 2) ℤ",
+      "binders": [
+        {
+          "type": "Matrix (Fin 2) (Fin 2) ℤ",
+          "name": "A",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Matrix (Fin 2) (Fin 2) ℤ",
+          "name": "B",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (M : Matrix (Fin 2) (Fin 2) ℤ) ↦ M 0 0 + M 1 1",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "Matrix (Fin 2) (Fin 2) ℤ → ℤ",
+      "start_line": 602,
+      "short_name": "tr2Z",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.tr2Z",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 602,
+      "decl_line": 602,
+      "conclusion_head": "Int",
+      "conclusion_consts": [
+        "Int"
+      ],
+      "conclusion": "ℤ",
+      "binders": [
+        {
+          "type": "Matrix (Fin 2) (Fin 2) ℤ",
+          "name": "M",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (M : Matrix (Fin 2) (Fin 2) ℤ) ↦ M 0 0 ^ 2 + M 0 1 ^ 2 + M 1 0 ^ 2 + M 1 1 ^ 2",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "Matrix (Fin 2) (Fin 2) ℤ → ℤ",
+      "start_line": 604,
+      "short_name": "frobSq2Z",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.frobSq2Z",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 605,
+      "decl_line": 604,
+      "conclusion_head": "Int",
+      "conclusion_consts": [
+        "Int"
+      ],
+      "conclusion": "ℤ",
+      "binders": [
+        {
+          "type": "Matrix (Fin 2) (Fin 2) ℤ",
+          "name": "M",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (M : Matrix (Fin 2) (Fin 2) ℤ) ↦ M 0 0 * M 1 1 - M 0 1 * M 1 0",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "Matrix (Fin 2) (Fin 2) ℤ → ℤ",
+      "start_line": 607,
+      "short_name": "det2Z",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.det2Z",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 607,
+      "decl_line": 607,
+      "conclusion_head": "Int",
+      "conclusion_consts": [
+        "Int"
+      ],
+      "conclusion": "ℤ",
+      "binders": [
+        {
+          "type": "Matrix (Fin 2) (Fin 2) ℤ",
+          "name": "M",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (M : Matrix (Fin 2) (Fin 2) ℤ) ↦ M 0 1 = M 1 0 ∧ 0 < M 0 0 ∧ 0 < Open100.Open075Ext.det2Z M",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "Matrix (Fin 2) (Fin 2) ℤ → Prop",
+      "start_line": 609,
+      "short_name": "isSPD2Z",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "det2Z"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.isSPD2Z",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 610,
+      "decl_line": 609,
+      "conclusion_head": "",
+      "conclusion_consts": [],
+      "conclusion": "Prop",
+      "binders": [
+        {
+          "type": "Matrix (Fin 2) (Fin 2) ℤ",
+          "name": "M",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "isSPD2Z"
+      ],
+      "type": "∀ (M : Matrix (Fin 2) (Fin 2) ℤ),\n  Open100.Open075Ext.isSPD2Z M →\n    ∀ (x : Fin 2 → ℝ), x ≠ 0 → 0 < ∑ i : Fin 2, x i * ∑ j : Fin 2, ↑(M i j) * x j",
+      "start_line": 612,
+      "short_name": "isSPD2Z_implies_posDef",
+      "prop_hypotheses": [
+        "Open100.Open075Ext.isSPD2Z M",
+        "x ≠ 0"
+      ],
+      "proof_deps": [
+        "det2Z",
+        "isSPD2Z"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.isSPD2Z_implies_posDef",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 639,
+      "doc": "Soundness of the `2×2` integer Sylvester criterion over `ℝ² \\ {0}`.",
+      "decl_line": 613,
+      "conclusion_head": "LT.lt",
+      "conclusion_consts": [
+        "Fin",
+        "Fin.fintype",
+        "Finset.sum",
+        "Finset.univ",
+        "HMul.hMul",
+        "Int.cast",
+        "LT.lt",
+        "Nat",
+        "OfNat.ofNat",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instIntCast",
+        "Real.instLT",
+        "Real.instMul",
+        "Real.instZero",
+        "Zero.toOfNat0",
+        "instHMul",
+        "instOfNatNat"
+      ],
+      "conclusion": "0 < ∑ i : Fin 2, x i * ∑ j : Fin 2, ↑(M i j) * x j",
+      "binders": [
+        {
+          "type": "Matrix (Fin 2) (Fin 2) ℤ",
+          "name": "M",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open075Ext.isSPD2Z M",
+          "name": "h",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Fin 2 → ℝ",
+          "name": "x",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "x ≠ 0",
+          "name": "hx",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "frobSq2Z",
+        "isSPD2Z",
+        "mat2",
+        "mul2Z",
+        "tr2Z"
+      ],
+      "type": "have A := Open100.Open075Ext.mat2 1 0 0 10;\nhave B := Open100.Open075Ext.mat2 10 9 9 10;\nhave C := Open100.Open075Ext.mat2 10 (-9) (-9) 10;\nOpen100.Open075Ext.isSPD2Z A ∧\n  Open100.Open075Ext.isSPD2Z B ∧\n    Open100.Open075Ext.isSPD2Z C ∧\n      Open100.Open075Ext.tr2Z (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A B) C) = 209 ∧\n        Open100.Open075Ext.tr2Z (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z C B) A) = 209 ∧\n          Open100.Open075Ext.tr2Z (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z B C) A) =\n              209 ∧\n            Open100.Open075Ext.tr2Z (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A C) B) =\n                209 ∧\n              Open100.Open075Ext.tr2Z (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z C A) B) =\n                  209 ∧\n                Open100.Open075Ext.tr2Z\n                      (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z B A) C) =\n                    209 ∧\n                  Open100.Open075Ext.frobSq2Z\n                        (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A B) C) =\n                      36461 ∧\n                    Open100.Open075Ext.frobSq2Z\n                          (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z C B) A) =\n                        36461 ∧\n                      Open100.Open075Ext.frobSq2Z\n                            (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z B C) A) =\n                          36461 ∧\n                        Open100.Open075Ext.frobSq2Z\n                              (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A C) B) =\n                            36461 ∧\n                          Open100.Open075Ext.frobSq2Z\n                                (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z C A) B) =\n                              2660861 ∧\n                            Open100.Open075Ext.frobSq2Z\n                                  (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z B A) C) =\n                                2660861 ∧\n                              72 < 2660861 / 36461",
+      "start_line": 641,
+      "short_name": "m3_perm_norm_fail",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "det2Z",
+        "frobSq2Z",
+        "isSPD2Z",
+        "mat2",
+        "mul2Z",
+        "tr2Z"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.m3_perm_norm_fail",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 661,
+      "doc": "**`thm:m3-fail`(a)**: `m = 3, p = q = r = 1` over `S_2^{++}(ℤ)`. All 6 permutations share\ntrace `209`, while squared Frobenius norms split into `36461` vs `2660861` (ratio `> 72`).",
+      "decl_line": 643,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "Eq",
+        "HDiv.hDiv",
+        "Int",
+        "LT.lt",
+        "OfNat.ofNat",
+        "Open100.Open075Ext.frobSq2Z",
+        "Open100.Open075Ext.isSPD2Z",
+        "Open100.Open075Ext.mul2Z",
+        "Open100.Open075Ext.tr2Z",
+        "Rat",
+        "Rat.instDiv",
+        "Rat.instLT",
+        "Rat.instOfNat",
+        "instHDiv",
+        "instOfNat"
+      ],
+      "conclusion": "Open100.Open075Ext.isSPD2Z A ∧\n  Open100.Open075Ext.isSPD2Z B ∧\n    Open100.Open075Ext.isSPD2Z C ∧\n      Open100.Open075Ext.tr2Z (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A B) C) = 209 ∧\n        Open100.Open075Ext.tr2Z (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z C B) A) = 209 ∧\n          Open100.Open075Ext.tr2Z (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z B C) A) =\n              209 ∧\n            Open100.Open075Ext.tr2Z (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A C) B) =\n                209 ∧\n              Open100.Open075Ext.tr2Z (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z C A) B) =\n                  209 ∧\n                Open100.Open075Ext.tr2Z\n                      (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z B A) C) =\n                    209 ∧\n                  Open100.Open075Ext.frobSq2Z\n                        (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A B) C) =\n                      36461 ∧\n                    Open100.Open075Ext.frobSq2Z\n                          (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z C B) A) =\n                        36461 ∧\n                      Open100.Open075Ext.frobSq2Z\n                            (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z B C) A) =\n                          36461 ∧\n                        Open100.Open075Ext.frobSq2Z\n                              (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A C) B) =\n                            36461 ∧\n                          Open100.Open075Ext.frobSq2Z\n                                (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z C A) B) =\n                              2660861 ∧\n                            Open100.Open075Ext.frobSq2Z\n                                  (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z B A) C) =\n                                2660861 ∧\n                              72 < 2660861 / 36461",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "isSPD2Z",
+        "mat2",
+        "mul2Z",
+        "tr2Z"
+      ],
+      "type": "have A := Open100.Open075Ext.mat2 11 0 0 1;\nhave B := Open100.Open075Ext.mat2 11 10 10 11;\nhave C := Open100.Open075Ext.mat2 11 (-20) (-20) 41;\nOpen100.Open075Ext.isSPD2Z A ∧\n  Open100.Open075Ext.isSPD2Z B ∧\n    Open100.Open075Ext.isSPD2Z C ∧\n      ↑(Open100.Open075Ext.tr2Z (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A B) C)) /\n            10 ^ 3 =\n          -309 / 500 ∧\n        ↑(Open100.Open075Ext.tr2Z\n                  (Open100.Open075Ext.mul2Z\n                    (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A A)\n                      (Open100.Open075Ext.mul2Z B B))\n                    (Open100.Open075Ext.mul2Z C C))) /\n              10 ^ 6 =\n            -6760819 / 500000 ∧\n          ↑(Open100.Open075Ext.tr2Z (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A B) C)) /\n                10 ^ 3 <\n              0 ∧\n            ↑(Open100.Open075Ext.tr2Z\n                    (Open100.Open075Ext.mul2Z\n                      (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A A)\n                        (Open100.Open075Ext.mul2Z B B))\n                      (Open100.Open075Ext.mul2Z C C))) /\n                10 ^ 6 <\n              0",
+      "start_line": 663,
+      "short_name": "m3_negative_trace",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "det2Z",
+        "isSPD2Z",
+        "mat2",
+        "mul2Z",
+        "tr2Z"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.m3_negative_trace",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 674,
+      "doc": "**`thm:m3-fail`(c)**: negative traces over `S_2^{++}(ℚ)` (matrices scaled by `1/10`):\n`tr(ABC) = -309/500 < 0` and `tr(A^2 B^2 C^2) = -6760819/500000 < 0`.",
+      "decl_line": 665,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "Eq",
+        "HDiv.hDiv",
+        "HPow.hPow",
+        "Int.cast",
+        "LT.lt",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Open100.Open075Ext.isSPD2Z",
+        "Open100.Open075Ext.mul2Z",
+        "Open100.Open075Ext.tr2Z",
+        "Rat",
+        "Rat.instDiv",
+        "Rat.instIntCast",
+        "Rat.instLT",
+        "Rat.instNeg",
+        "Rat.instOfNat",
+        "Rat.monoid",
+        "instHDiv",
+        "instHPow",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open075Ext.isSPD2Z A ∧\n  Open100.Open075Ext.isSPD2Z B ∧\n    Open100.Open075Ext.isSPD2Z C ∧\n      ↑(Open100.Open075Ext.tr2Z (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A B) C)) /\n            10 ^ 3 =\n          -309 / 500 ∧\n        ↑(Open100.Open075Ext.tr2Z\n                  (Open100.Open075Ext.mul2Z\n                    (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A A)\n                      (Open100.Open075Ext.mul2Z B B))\n                    (Open100.Open075Ext.mul2Z C C))) /\n              10 ^ 6 =\n            -6760819 / 500000 ∧\n          ↑(Open100.Open075Ext.tr2Z (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A B) C)) /\n                10 ^ 3 <\n              0 ∧\n            ↑(Open100.Open075Ext.tr2Z\n                    (Open100.Open075Ext.mul2Z\n                      (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A A)\n                        (Open100.Open075Ext.mul2Z B B))\n                      (Open100.Open075Ext.mul2Z C C))) /\n                10 ^ 6 <\n              0",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "det2Z",
+        "frobSq2Z",
+        "isSPD2Z",
+        "mat2",
+        "mul2Z",
+        "tr2Z"
+      ],
+      "type": "have A := Open100.Open075Ext.mat2 5 1 1 1;\nhave B := Open100.Open075Ext.mat2 4 2 2 5;\nhave C := Open100.Open075Ext.mat2 5 (-4) (-4) 5;\nhave A2 := Open100.Open075Ext.mul2Z A A;\nhave B2 := Open100.Open075Ext.mul2Z B B;\nhave C2 := Open100.Open075Ext.mul2Z C C;\nhave ordAABBCC := Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A2 B2) C2;\nhave wABC2 :=\n  Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A B) C)\n    (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A B) C);\nhave wABCCBA :=\n  Open100.Open075Ext.mul2Z\n    (Open100.Open075Ext.mul2Z\n      (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A B) C) C) B)\n    A;\nhave wABACBC :=\n  Open100.Open075Ext.mul2Z\n    (Open100.Open075Ext.mul2Z\n      (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A B) A) C) B)\n    C;\nOpen100.Open075Ext.isSPD2Z A ∧\n  Open100.Open075Ext.isSPD2Z B ∧\n    Open100.Open075Ext.isSPD2Z C ∧\n      Open100.Open075Ext.det2Z A = 4 ∧\n        Open100.Open075Ext.det2Z B = 16 ∧\n          Open100.Open075Ext.det2Z C = 9 ∧\n            Open100.Open075Ext.tr2Z ordAABBCC = 634 ∧\n              Open100.Open075Ext.tr2Z\n                    (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z B2 C2) A2) =\n                  634 ∧\n                Open100.Open075Ext.tr2Z\n                      (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z C2 A2) B2) =\n                    634 ∧\n                  Open100.Open075Ext.tr2Z\n                        (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z C2 B2) A2) =\n                      634 ∧\n                    Open100.Open075Ext.tr2Z\n                          (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A2 C2) B2) =\n                        634 ∧\n                      Open100.Open075Ext.tr2Z\n                            (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z B2 A2) C2) =\n                          634 ∧\n                        Open100.Open075Ext.frobSq2Z ordAABBCC = 1829320 ∧\n                          Open100.Open075Ext.frobSq2Z\n                                (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z C2 A2) B2) =\n                              1474759240 ∧\n                            Open100.Open075Ext.tr2Z wABC2 = 2569 ∧\n                              Open100.Open075Ext.frobSq2Z wABC2 = 6773434 ∧\n                                Open100.Open075Ext.tr2Z wABCCBA = 2794 ∧\n                                  Open100.Open075Ext.frobSq2Z wABCCBA = 7142884 ∧\n                                    Open100.Open075Ext.tr2Z wABACBC = 6665 ∧\n                                      Open100.Open075Ext.frobSq2Z wABACBC = 157032122 ∧\n                                        Open100.Open075Ext.det2Z wABC2 =\n                                            Open100.Open075Ext.det2Z ordAABBCC ∧\n                                          Open100.Open075Ext.det2Z wABCCBA =\n                                              Open100.Open075Ext.det2Z ordAABBCC ∧\n                                            Open100.Open075Ext.det2Z wABACBC =\n                                              Open100.Open075Ext.det2Z ordAABBCC",
+      "start_line": 676,
+      "short_name": "m3_deg222_s2_fail",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "det2Z",
+        "frobSq2Z",
+        "isSPD2Z",
+        "mat2",
+        "mul2Z",
+        "tr2Z"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.m3_deg222_s2_fail",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 704,
+      "doc": "**`thm:m3-fail`(d)**: single `S_2^{++}(ℤ)` triple refuting `(ABC)^2`, `ABCCBA`, and `ABACBC`\nagainst all 6 ordered traces (`634`) and against `‖A^2B^2C^2‖_F^2 = 1829320` (with equal det).\nNote: `‖C^2A^2B^2‖_F^2 = 1474759240` strictly exceeds all three unordered words.",
+      "decl_line": 679,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "Eq",
+        "Int",
+        "OfNat.ofNat",
+        "Open100.Open075Ext.det2Z",
+        "Open100.Open075Ext.frobSq2Z",
+        "Open100.Open075Ext.isSPD2Z",
+        "Open100.Open075Ext.mul2Z",
+        "Open100.Open075Ext.tr2Z",
+        "instOfNat"
+      ],
+      "conclusion": "Open100.Open075Ext.isSPD2Z A ∧\n  Open100.Open075Ext.isSPD2Z B ∧\n    Open100.Open075Ext.isSPD2Z C ∧\n      Open100.Open075Ext.det2Z A = 4 ∧\n        Open100.Open075Ext.det2Z B = 16 ∧\n          Open100.Open075Ext.det2Z C = 9 ∧\n            Open100.Open075Ext.tr2Z ordAABBCC = 634 ∧\n              Open100.Open075Ext.tr2Z\n                    (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z B2 C2) A2) =\n                  634 ∧\n                Open100.Open075Ext.tr2Z\n                      (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z C2 A2) B2) =\n                    634 ∧\n                  Open100.Open075Ext.tr2Z\n                        (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z C2 B2) A2) =\n                      634 ∧\n                    Open100.Open075Ext.tr2Z\n                          (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z A2 C2) B2) =\n                        634 ∧\n                      Open100.Open075Ext.tr2Z\n                            (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z B2 A2) C2) =\n                          634 ∧\n                        Open100.Open075Ext.frobSq2Z ordAABBCC = 1829320 ∧\n                          Open100.Open075Ext.frobSq2Z\n                                (Open100.Open075Ext.mul2Z (Open100.Open075Ext.mul2Z C2 A2) B2) =\n                              1474759240 ∧\n                            Open100.Open075Ext.tr2Z wABC2 = 2569 ∧\n                              Open100.Open075Ext.frobSq2Z wABC2 = 6773434 ∧\n                                Open100.Open075Ext.tr2Z wABCCBA = 2794 ∧\n                                  Open100.Open075Ext.frobSq2Z wABCCBA = 7142884 ∧\n                                    Open100.Open075Ext.tr2Z wABACBC = 6665 ∧\n                                      Open100.Open075Ext.frobSq2Z wABACBC = 157032122 ∧\n                                        Open100.Open075Ext.det2Z wABC2 =\n                                            Open100.Open075Ext.det2Z ordAABBCC ∧\n                                          Open100.Open075Ext.det2Z wABCCBA =\n                                              Open100.Open075Ext.det2Z ordAABBCC ∧\n                                            Open100.Open075Ext.det2Z wABACBC =\n                                              Open100.Open075Ext.det2Z ordAABBCC",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "CertPairTargetValid"
+      ],
+      "type": "have A := Open100.Open075.mat3 1000 0 0 0 250 0 0 0 1;\nhave B := Open100.Open075.mat3 54 48 (-48) 48 1051 949 (-48) 949 1051;\nhave C := Open100.Open075.mat3 1000 0 0 0 250 0 0 0 2;\nhave A2 := Open100.Open075.mul3Z A A;\nhave B2 := Open100.Open075.mul3Z B B;\nhave C2 := Open100.Open075.mul3Z C C;\nhave W :=\n  Open100.Open075.mul3Z\n    (Open100.Open075.mul3Z (Open100.Open075.mul3Z (Open100.Open075.mul3Z A2 C) B) C) B;\nhave v := Open100.Open075.vec3 0 1 1;\nA ≠ B ∧\n  B ≠ C ∧\n    A ≠ C ∧\n      Open100.Open075.isSPD3Z A ∧\n        Open100.Open075.isSPD3Z B ∧\n          Open100.Open075.isSPD3Z C ∧\n            Open100.Open075Ext.CertPairTargetValid A B W\n                (Open100.Open075.mul3Z (Open100.Open075.mul3Z A2 B2) C2) v 137 100 ∧\n              Open100.Open075Ext.CertPairTargetValid A B W\n                  (Open100.Open075.mul3Z (Open100.Open075.mul3Z A2 C2) B2) v 137 100 ∧\n                Open100.Open075Ext.CertPairTargetValid A B W\n                    (Open100.Open075.mul3Z (Open100.Open075.mul3Z B2 A2) C2) v 137 100 ∧\n                  Open100.Open075Ext.CertPairTargetValid A B W\n                      (Open100.Open075.mul3Z (Open100.Open075.mul3Z B2 C2) A2) v 137 100 ∧\n                    Open100.Open075Ext.CertPairTargetValid A B W\n                        (Open100.Open075.mul3Z (Open100.Open075.mul3Z C2 A2) B2) v 137 100 ∧\n                      Open100.Open075Ext.CertPairTargetValid A B W\n                        (Open100.Open075.mul3Z (Open100.Open075.mul3Z C2 B2) A2) v 137 100",
+      "start_line": 706,
+      "short_name": "cor_deg222_distinct",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "CertPairTargetValid"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.cor_deg222_distinct",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 733,
+      "doc": "**`cor:deg222`(b)**: pairwise distinct rational `S_3^{++}(ℚ)` triple (scaled by `1000`)\nsuch that `A^2 C B C B` strictly beats ALL 6 ordered products `X^2 Y^2 Z^2` by factor `> 137/100`\nwith test vector `v = (0, 1, 1)`.",
+      "decl_line": 709,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "Fin",
+        "Int",
+        "Matrix",
+        "Nat",
+        "Ne",
+        "OfNat.ofNat",
+        "Open100.Open075.isSPD3Z",
+        "Open100.Open075.mul3Z",
+        "Open100.Open075Ext.CertPairTargetValid",
+        "instOfNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "A ≠ B ∧\n  B ≠ C ∧\n    A ≠ C ∧\n      Open100.Open075.isSPD3Z A ∧\n        Open100.Open075.isSPD3Z B ∧\n          Open100.Open075.isSPD3Z C ∧\n            Open100.Open075Ext.CertPairTargetValid A B W\n                (Open100.Open075.mul3Z (Open100.Open075.mul3Z A2 B2) C2) v 137 100 ∧\n              Open100.Open075Ext.CertPairTargetValid A B W\n                  (Open100.Open075.mul3Z (Open100.Open075.mul3Z A2 C2) B2) v 137 100 ∧\n                Open100.Open075Ext.CertPairTargetValid A B W\n                    (Open100.Open075.mul3Z (Open100.Open075.mul3Z B2 A2) C2) v 137 100 ∧\n                  Open100.Open075Ext.CertPairTargetValid A B W\n                      (Open100.Open075.mul3Z (Open100.Open075.mul3Z B2 C2) A2) v 137 100 ∧\n                    Open100.Open075Ext.CertPairTargetValid A B W\n                        (Open100.Open075.mul3Z (Open100.Open075.mul3Z C2 A2) B2) v 137 100 ∧\n                      Open100.Open075Ext.CertPairTargetValid A B W\n                        (Open100.Open075.mul3Z (Open100.Open075.mul3Z C2 B2) A2) v 137 100",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "have A := Open100.Open075.mat3 1000 0 0 0 250 0 0 0 1;\nhave B := Open100.Open075.mat3 54 48 (-48) 48 1051 949 (-48) 949 1051;\nhave C := Open100.Open075.mat3 1000 0 0 0 250 0 0 0 2;\nhave A2 := Open100.Open075.mul3Z A A;\nhave B2 := Open100.Open075.mul3Z B B;\nhave C2 := Open100.Open075.mul3Z C C;\nhave W :=\n  Open100.Open075.mul3Z\n    (Open100.Open075.mul3Z (Open100.Open075.mul3Z (Open100.Open075.mul3Z A2 C) B) C) B;\nhave v := Open100.Open075.vec3 0 1 1;\n∀\n  O ∈\n    [Open100.Open075.mul3Z (Open100.Open075.mul3Z A2 B2) C2,\n      Open100.Open075.mul3Z (Open100.Open075.mul3Z A2 C2) B2,\n      Open100.Open075.mul3Z (Open100.Open075.mul3Z B2 A2) C2,\n      Open100.Open075.mul3Z (Open100.Open075.mul3Z B2 C2) A2,\n      Open100.Open075.mul3Z (Open100.Open075.mul3Z C2 A2) B2,\n      Open100.Open075.mul3Z (Open100.Open075.mul3Z C2 B2) A2],\n  ∀ (x : Fin 3 → ℝ),\n    x ≠ 0 →\n      (137 / 100) ^ 2 *\n          ((∑ i : Fin 3, (∑ j : Fin 3, Open100.Open075.toReal3 O i j * x j) ^ 2) /\n            ∑ i : Fin 3, x i ^ 2) <\n        (∑ i : Fin 3, (∑ j : Fin 3, Open100.Open075.toReal3 W i j * ↑(v j)) ^ 2) /\n          ∑ i : Fin 3, ↑(v i) ^ 2",
+      "start_line": 735,
+      "short_name": "cor_deg222_distinct_sound",
+      "prop_hypotheses": [
+        "O ∈\n  [Open100.Open075.mul3Z (Open100.Open075.mul3Z A2 B2) C2,\n    Open100.Open075.mul3Z (Open100.Open075.mul3Z A2 C2) B2,\n    Open100.Open075.mul3Z (Open100.Open075.mul3Z B2 A2) C2,\n    Open100.Open075.mul3Z (Open100.Open075.mul3Z B2 C2) A2,\n    Open100.Open075.mul3Z (Open100.Open075.mul3Z C2 A2) B2,\n    Open100.Open075.mul3Z (Open100.Open075.mul3Z C2 B2) A2]",
+        "x ≠ 0"
+      ],
+      "proof_deps": [
+        "CertPairTargetValid",
+        "certPairTargetValid_ratio",
+        "cor_deg222_distinct"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.cor_deg222_distinct_sound",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 760,
+      "doc": "Real operator-norm-ratio corollary extracted from `cor_deg222_distinct`.",
+      "decl_line": 736,
+      "conclusion_head": "LT.lt",
+      "conclusion_consts": [
+        "DivInvMonoid.toDiv",
+        "Fin",
+        "Fin.fintype",
+        "Finset.sum",
+        "Finset.univ",
+        "HDiv.hDiv",
+        "HMul.hMul",
+        "HPow.hPow",
+        "Int.cast",
+        "LT.lt",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.instAtLeastTwoHAddOfNat",
+        "Nat.instNeZeroSucc",
+        "OfNat.ofNat",
+        "Open100.Open075.toReal3",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instDivInvMonoid",
+        "Real.instIntCast",
+        "Real.instLT",
+        "Real.instMonoid",
+        "Real.instMul",
+        "Real.instNatCast",
+        "instHDiv",
+        "instHMul",
+        "instHPow",
+        "instOfNatAtLeastTwo",
+        "instOfNatNat"
+      ],
+      "conclusion": "(137 / 100) ^ 2 *\n    ((∑ i : Fin 3, (∑ j : Fin 3, Open100.Open075.toReal3 O i j * x j) ^ 2) / ∑ i : Fin 3, x i ^ 2) <\n  (∑ i : Fin 3, (∑ j : Fin 3, Open100.Open075.toReal3 W i j * ↑(v j)) ^ 2) / ∑ i : Fin 3, ↑(v i) ^ 2",
+      "binders": [
+        {
+          "type": "Matrix (Fin 3) (Fin 3) ℤ",
+          "name": "O",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "O ∈\n  [Open100.Open075.mul3Z (Open100.Open075.mul3Z A2 B2) C2,\n    Open100.Open075.mul3Z (Open100.Open075.mul3Z A2 C2) B2,\n    Open100.Open075.mul3Z (Open100.Open075.mul3Z B2 A2) C2,\n    Open100.Open075.mul3Z (Open100.Open075.mul3Z B2 C2) A2,\n    Open100.Open075.mul3Z (Open100.Open075.mul3Z C2 A2) B2,\n    Open100.Open075.mul3Z (Open100.Open075.mul3Z C2 B2) A2]",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Fin 3 → ℝ",
+          "name": "x",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "x ≠ 0",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {R : Type u_1} [inst : CommRing R] (A B : Matrix (Fin 2) (Fin 2) R),\n  (A * B * A * B).trace = (A * B).trace ^ 2 - 2 * (A.det * B.det) ∧\n    (A * A * (B * B)).trace =\n      A.trace * B.trace * (A * B).trace - A.trace ^ 2 * B.det - B.trace ^ 2 * A.det +\n        2 * (A.det * B.det)",
+      "start_line": 764,
+      "short_name": "trace2_cayley_identities",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.trace2_cayley_identities",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 771,
+      "doc": "`2×2` Cayley–Hamilton trace identities over any commutative ring.",
+      "decl_line": 765,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "AddGroup.toSubNegMonoid",
+        "AddGroupWithOne.toAddGroup",
+        "AddGroupWithOne.toAddMonoidWithOne",
+        "AddMonoidWithOne.toNatCast",
+        "And",
+        "CommRing.toCommSemiring",
+        "CommRing.toRing",
+        "CommSemiring.toSemiring",
+        "Distrib.toAdd",
+        "Distrib.toMul",
+        "Eq",
+        "Fin",
+        "Fin.fintype",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "Matrix",
+        "Matrix.det",
+        "Matrix.instHMulOfFintypeOfMulOfAddCommMonoid",
+        "Matrix.trace",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.instAtLeastTwoHAddOfNat",
+        "Nat.instNeZeroSucc",
+        "OfNat.ofNat",
+        "Ring.toAddGroupWithOne",
+        "Semiring.toAddCommMonoid",
+        "Semiring.toMonoid",
+        "SubNegMonoid.toSub",
+        "instDecidableEqFin",
+        "instDistribOfSemiring",
+        "instHAdd",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instOfNatAtLeastTwo",
+        "instOfNatNat"
+      ],
+      "conclusion": "(A * B * A * B).trace = (A * B).trace ^ 2 - 2 * (A.det * B.det) ∧\n  (A * A * (B * B)).trace =\n    A.trace * B.trace * (A * B).trace - A.trace ^ 2 * B.det - B.trace ^ 2 * A.det +\n      2 * (A.det * B.det)",
+      "binders": [
+        {
+          "type": "Type u_1",
+          "name": "R",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "CommRing R",
+          "name": "inst._@.Open100.Open075Ext.4072581598._hygCtx._hyg.3",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "instImplicit"
+        },
+        {
+          "type": "Matrix (Fin 2) (Fin 2) R",
+          "name": "A",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "Matrix (Fin 2) (Fin 2) R",
+          "name": "B",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {R : Type u_1} [inst : CommRing R] (A B : Matrix (Fin 2) (Fin 2) R),\n  A 0 1 = A 1 0 →\n    B 0 1 = B 1 0 →\n      ∑ i : Fin 2, ∑ j : Fin 2, (A * B * A) i j ^ 2 = (A * A * B * (A * A * B)).trace ∧\n        ∑ i : Fin 2, ∑ j : Fin 2, (A * A * B) i j ^ 2 = (A * A * A * A * (B * B)).trace",
+      "start_line": 773,
+      "short_name": "frobSq2_sym_identities",
+      "prop_hypotheses": [
+        "A 0 1 = A 1 0",
+        "B 0 1 = B 1 0"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.frobSq2_sym_identities",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 779,
+      "doc": "`2×2` Frobenius-to-trace identities for symmetric matrices (`thm:ratios`(b)).",
+      "decl_line": 774,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "CommRing.toCommSemiring",
+        "CommSemiring.toSemiring",
+        "Distrib.toMul",
+        "Eq",
+        "Fin",
+        "Fin.fintype",
+        "Finset.sum",
+        "Finset.univ",
+        "HMul.hMul",
+        "HPow.hPow",
+        "Matrix",
+        "Matrix.instHMulOfFintypeOfMulOfAddCommMonoid",
+        "Matrix.trace",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "OfNat.ofNat",
+        "Semiring.toAddCommMonoid",
+        "Semiring.toMonoid",
+        "instDistribOfSemiring",
+        "instHPow",
+        "instOfNatNat"
+      ],
+      "conclusion": "∑ i : Fin 2, ∑ j : Fin 2, (A * B * A) i j ^ 2 = (A * A * B * (A * A * B)).trace ∧\n  ∑ i : Fin 2, ∑ j : Fin 2, (A * A * B) i j ^ 2 = (A * A * A * A * (B * B)).trace",
+      "binders": [
+        {
+          "type": "Type u_1",
+          "name": "R",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "CommRing R",
+          "name": "inst._@.Open100.Open075Ext.2530844790._hygCtx._hyg.3",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "instImplicit"
+        },
+        {
+          "type": "Matrix (Fin 2) (Fin 2) R",
+          "name": "A",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "Matrix (Fin 2) (Fin 2) R",
+          "name": "B",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "A 0 1 = A 1 0",
+          "name": "hA",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "B 0 1 = B 1 0",
+          "name": "hB",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (κ₁ κ₂ : ℝ),\n  have a := (κ₁ + 1) * (κ₂ + 1);\n  have b := (κ₁ + κ₂) * (κ₁ * κ₂ + 1) + 2 * κ₁ * κ₂;\n  b = a * (κ₁ * κ₂ + 1) - (κ₁ ^ 2 * κ₂ ^ 2 + 1) ∧\n    b ^ 2 - 2 * κ₁ * κ₂ * a ^ 2 = (κ₁ ^ 2 + κ₂ ^ 2) * (κ₁ ^ 2 * κ₂ ^ 2 + 1)",
+      "start_line": 781,
+      "short_name": "phi_disc_identity",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.phi_disc_identity",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 788,
+      "doc": "Exact discriminant factorization in `thm:ratios`:\n`b^2 - 2 κ₁ κ₂ a^2 = (κ₁^2 + κ₂^2) (κ₁^2 κ₂^2 + 1)`.",
+      "decl_line": 783,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "Eq",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.instAtLeastTwoHAddOfNat",
+        "Nat.instNeZeroSucc",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Real",
+        "Real.instAdd",
+        "Real.instMonoid",
+        "Real.instMul",
+        "Real.instNatCast",
+        "Real.instOne",
+        "Real.instSub",
+        "instHAdd",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instOfNatAtLeastTwo",
+        "instOfNatNat"
+      ],
+      "conclusion": "b = a * (κ₁ * κ₂ + 1) - (κ₁ ^ 2 * κ₂ ^ 2 + 1) ∧\n  b ^ 2 - 2 * κ₁ * κ₂ * a ^ 2 = (κ₁ ^ 2 + κ₂ ^ 2) * (κ₁ ^ 2 * κ₂ ^ 2 + 1)",
+      "binders": [
+        {
+          "type": "ℝ",
+          "name": "κ₁",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℝ",
+          "name": "κ₂",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (κ₁ κ₂ : ℝ) ↦\n  2 * ((κ₁ + κ₂) * (κ₁ * κ₂ + 1) + 2 * κ₁ * κ₂ + √((κ₁ ^ 2 + κ₂ ^ 2) * (κ₁ ^ 2 * κ₂ ^ 2 + 1))) /\n    ((κ₁ + 1) ^ 2 * (κ₂ + 1) ^ 2)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℝ → ℝ → ℝ",
+      "start_line": 790,
+      "short_name": "Phi",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.Phi",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 794,
+      "doc": "Exact closed-form `2×2` extremal ratio envelope `Φ(κ₁, κ₂)` from `thm:ratios`.",
+      "decl_line": 791,
+      "conclusion_head": "Real",
+      "conclusion_consts": [
+        "Real"
+      ],
+      "conclusion": "ℝ",
+      "binders": [
+        {
+          "type": "ℝ",
+          "name": "κ₁",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℝ",
+          "name": "κ₂",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "Phi"
+      ],
+      "type": "∀ {κ₁ κ₂ : ℝ},\n  1 ≤ κ₁ →\n    1 ≤ κ₂ →\n      have a := (κ₁ + 1) * (κ₂ + 1);\n      have b := (κ₁ + κ₂) * (κ₁ * κ₂ + 1) + 2 * κ₁ * κ₂;\n      have vmin := κ₁ ^ 2 + κ₂ ^ 2;\n      have vmax := κ₁ ^ 2 * κ₂ ^ 2 + 1;\n      have vstar := √(vmin * vmax);\n      (vmin ≤ vstar ∧ vstar ≤ vmax) ∧\n        (∀ (v : ℝ),\n            vmin ≤ v →\n              v ≤ vmax →\n                have u := (v + b) / a;\n                Open100.Open075Ext.Phi κ₁ κ₂ ≤ (u ^ 2 - 2 * κ₁ * κ₂) / v ∧\n                  (u ^ 2 - 2 * κ₁ * κ₂) / v ≤ 1) ∧\n          (((vstar + b) / a) ^ 2 - 2 * κ₁ * κ₂) / vstar = Open100.Open075Ext.Phi κ₁ κ₂",
+      "start_line": 796,
+      "short_name": "phi_amgm_sharp",
+      "prop_hypotheses": [
+        "1 ≤ κ₁",
+        "1 ≤ κ₂"
+      ],
+      "proof_deps": [
+        "Phi",
+        "phi_disc_identity"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.phi_amgm_sharp",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 857,
+      "doc": "**Theorem (`thm:ratios`, AM–GM minimum & feasible interval `[v_min, v_max]`)**:\nfor all `κ₁, κ₂ ≥ 1` and `v ∈ [κ₁^2 + κ₂^2, κ₁^2 κ₂^2 + 1]`, writing `u = (v + b)/a`,\n`Φ(κ₁, κ₂) ≤ (u^2 - 2κ₁κ₂)/v ≤ 1`, with minimum attained at `v_* = √((κ₁^2 + κ₂^2)(κ₁^2 κ₂^2 + 1))`\nand maximum `1` attained at both endpoints.",
+      "decl_line": 800,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "DivInvMonoid.toDiv",
+        "Eq",
+        "HAdd.hAdd",
+        "HDiv.hDiv",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "LE.le",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.instAtLeastTwoHAddOfNat",
+        "Nat.instNeZeroSucc",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Open100.Open075Ext.Phi",
+        "Real",
+        "Real.instAdd",
+        "Real.instDivInvMonoid",
+        "Real.instLE",
+        "Real.instMonoid",
+        "Real.instMul",
+        "Real.instNatCast",
+        "Real.instOne",
+        "Real.instSub",
+        "instHAdd",
+        "instHDiv",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instOfNatAtLeastTwo",
+        "instOfNatNat"
+      ],
+      "conclusion": "(vmin ≤ vstar ∧ vstar ≤ vmax) ∧\n  (∀ (v : ℝ),\n      vmin ≤ v →\n        v ≤ vmax →\n          have u := (v + b) / a;\n          Open100.Open075Ext.Phi κ₁ κ₂ ≤ (u ^ 2 - 2 * κ₁ * κ₂) / v ∧\n            (u ^ 2 - 2 * κ₁ * κ₂) / v ≤ 1) ∧\n    (((vstar + b) / a) ^ 2 - 2 * κ₁ * κ₂) / vstar = Open100.Open075Ext.Phi κ₁ κ₂",
+      "binders": [
+        {
+          "type": "ℝ",
+          "name": "κ₁",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℝ",
+          "name": "κ₂",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "1 ≤ κ₁",
+          "name": "h₁",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ κ₂",
+          "name": "h₂",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "Phi"
+      ],
+      "type": "∀ {κ : ℝ},\n  1 ≤ κ →\n    (4 + 2 * √2) * κ ^ 3 / (κ + 1) ^ 4 ≤ Open100.Open075Ext.Phi κ κ ∧\n      Open100.Open075Ext.Phi κ κ ≤ (4 + 2 * √2) / κ",
+      "start_line": 859,
+      "short_name": "phi_global_envelope",
+      "prop_hypotheses": [
+        "1 ≤ κ"
+      ],
+      "proof_deps": [
+        "Phi"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open075Ext.phi_global_envelope",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 895,
+      "doc": "**Theorem (`thm:ratios`(c))**: global envelope bounds for `κ₁ = κ₂ = κ ≥ 1`:\n`(4 + 2√2) κ^3 / (κ + 1)^4 ≤ Φ(κ, κ) ≤ (4 + 2√2) / κ`.",
+      "decl_line": 861,
+      "conclusion_head": "And",
+      "conclusion_consts": [
+        "And",
+        "DivInvMonoid.toDiv",
+        "HAdd.hAdd",
+        "HDiv.hDiv",
+        "HMul.hMul",
+        "HPow.hPow",
+        "LE.le",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.instAtLeastTwoHAddOfNat",
+        "Nat.instNeZeroSucc",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Open100.Open075Ext.Phi",
+        "Real",
+        "Real.instAdd",
+        "Real.instDivInvMonoid",
+        "Real.instLE",
+        "Real.instMonoid",
+        "Real.instMul",
+        "Real.instNatCast",
+        "Real.instOne",
+        "Real.sqrt",
+        "instHAdd",
+        "instHDiv",
+        "instHMul",
+        "instHPow",
+        "instOfNatAtLeastTwo",
+        "instOfNatNat"
+      ],
+      "conclusion": "(4 + 2 * √2) * κ ^ 3 / (κ + 1) ^ 4 ≤ Open100.Open075Ext.Phi κ κ ∧\n  Open100.Open075Ext.Phi κ κ ≤ (4 + 2 * √2) / κ",
+      "binders": [
+        {
+          "type": "ℝ",
+          "name": "κ",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "1 ≤ κ",
+          "name": "hκ",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "any_sorry": false,
+  "all_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_path": "lean/Open100/Open075Ext.lean",
+  "source_sha256": "e6cffef53c20d1ae51267f0e68910ace63e5733c5d13a186c3f1ba0aa011cd88",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+}

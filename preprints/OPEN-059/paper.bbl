@@ -1,0 +1,48 @@
+\begin{thebibliography}{1}
+
+\bibitem{brown2020positive}
+Louis Brown and Stefan Steinerberger.
+\newblock Positive-definite functions, exponential sums and the greedy
+  algorithm: a curious phenomenon.
+\newblock {\em Journal of Complexity}, 61:101485, 2020.
+\newblock
+  \href{https://doi.org/10.1016/j.jco.2020.101485}{doi:10.1016/j.jco.2020.101485};
+  arXiv:1908.11228.
+
+\bibitem{denktas2026bernoulli}
+K{\"o}ksal~Berkay Denkta{\c s}.
+\newblock Logarithmic growth of {B}ernoulli energy for greedy sequences on the
+  circle.
+\newblock Preprint, December 2026,
+  \href{https://arxiv.org/abs/2612.03754}{arXiv:2612.03754}, 2026.
+\newblock
+  \href{https://doi.org/10.5281/zenodo.24749508}{doi:10.5281/zenodo.24749508};
+  Lean~4 formalization of $O(\log n)$ energy and potential bounds for $B_2$.
+
+\bibitem{pausinger2021greedy}
+Florian Pausinger.
+\newblock Greedy energy minimization can count in binary: point charges and the
+  van der {C}orput sequence.
+\newblock {\em Annali di Matematica Pura ed Applicata (1923-)},
+  200(1):165--186, 2021.
+\newblock
+  \href{https://doi.org/10.1007/s10231-020-00990-7}{doi:10.1007/s10231-020-00990-7};
+  arXiv:1905.09641.
+
+\bibitem{steinerberger_open_problems}
+Stefan Steinerberger.
+\newblock Some open problems.
+\newblock Manuscript, University of Washington, ``A Greedy Energy Sequence on
+  the Unit Interval'' (Section 23, pp. 25--26),
+  \url{https://faculty.washington.edu/steinerb/openproblems.pdf}.
+\newblock Earlier editions list this problem as Section 20, p. 23.
+
+\bibitem{steinerberger2020dynamically}
+Stefan Steinerberger.
+\newblock Dynamically defined sequences with small discrepancy.
+\newblock {\em Monatshefte f{\"u}r Mathematik}, 191(3):639--655, 2020.
+\newblock
+  \href{https://doi.org/10.1007/s00605-019-01360-z}{doi:10.1007/s00605-019-01360-z};
+  arXiv:1902.03269.
+
+\end{thebibliography}

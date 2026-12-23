@@ -1,0 +1,1505 @@
+{
+  "total_declarations": 21,
+  "num_theorems": 17,
+  "num_structures": 0,
+  "num_public_theorems": 4,
+  "num_private_theorems": 13,
+  "num_inductives": 0,
+  "num_defs": 4,
+  "num_axioms_decl": 0,
+  "nonstandard_axioms": [],
+  "module": "Open100.Open065Ext",
+  "manifest_schema": 2,
+  "lean_version": "4.36.0",
+  "extractor_version": "lean2tex_extract-v2",
+  "declarations": [
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "maxAbsInt"
+      ],
+      "type": "∀ {n : ℕ} [inst : NeZero n] (v v_1 : Fin n → ℤ),\n  v = v_1 → Open100.Open065Ext.maxAbsInt✝ v = Open100.Open065Ext.maxAbsInt✝ v_1",
+      "start_line": 0,
+      "short_name": "maxAbsInt.congr_simp",
+      "prop_hypotheses": [
+        "NeZero n",
+        "v✝ = v"
+      ],
+      "proof_deps": [
+        "maxAbsInt"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.maxAbsInt.congr_simp",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 0,
+      "decl_line": 0,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "Nat",
+        "_private.Open100.Open065Ext.0.Open100.Open065Ext.maxAbsInt"
+      ],
+      "conclusion": "Open100.Open065Ext.maxAbsInt✝ v✝ = Open100.Open065Ext.maxAbsInt✝ v",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "NeZero n",
+          "name": "inst._@.Open100.Open065Ext.3191838532._hygCtx._hyg.5",
+          "is_prop": true,
+          "is_anonymous": false,
+          "binder_info": "instImplicit"
+        },
+        {
+          "type": "Fin n → ℤ",
+          "name": "v",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "Fin n → ℤ",
+          "name": "v",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "v✝ = v",
+          "name": "e_v",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (x : ℕ) (x_1 : Fin x → Bool) ↦\n  Nat.brecOn (motive := fun (x : ℕ) ↦ (Fin x → Bool) → ℕ) x Open100.Open065Ext.bitsToNat._f✝ x_1",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "{k : ℕ} → (Fin k → Bool) → ℕ",
+      "start_line": 29,
+      "short_name": "bitsToNat",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.bitsToNat",
+      "kind": "def",
+      "is_private": true,
+      "end_line": 32,
+      "doc": "Binary encoding of a bit vector `Fin k → Bool` into `ℕ` (LSB at index `0`).",
+      "decl_line": 30,
+      "conclusion_head": "Nat",
+      "conclusion_consts": [
+        "Nat"
+      ],
+      "conclusion": "ℕ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Fin k → Bool",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "bitsToNat"
+      ],
+      "type": "∀ {k : ℕ} (f : Fin k → Bool), Open100.Open065Ext.bitsToNat✝ f < 2 ^ k",
+      "start_line": 34,
+      "short_name": "bitsToNat_lt",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "bitsToNat"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.bitsToNat_lt",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 39,
+      "decl_line": 34,
+      "conclusion_head": "LT.lt",
+      "conclusion_consts": [
+        "HPow.hPow",
+        "LT.lt",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.instMonoid",
+        "OfNat.ofNat",
+        "_private.Open100.Open065Ext.0.Open100.Open065Ext.bitsToNat",
+        "instHPow",
+        "instLTNat",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open065Ext.bitsToNat✝ f < 2 ^ k",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Fin k → Bool",
+          "name": "f",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "bitsToNat"
+      ],
+      "type": "∀ {k : ℕ} (f : Fin k → Bool) (t : Fin k), (Open100.Open065Ext.bitsToNat✝ f).testBit ↑t = f t",
+      "start_line": 41,
+      "short_name": "testBit_bitsToNat",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "bitsToNat"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.testBit_bitsToNat",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 57,
+      "decl_line": 41,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Bool",
+        "Eq",
+        "Fin.val",
+        "Nat.testBit",
+        "_private.Open100.Open065Ext.0.Open100.Open065Ext.bitsToNat"
+      ],
+      "conclusion": "(Open100.Open065Ext.bitsToNat✝ f).testBit ↑t = f t",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Fin k → Bool",
+          "name": "f",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "Fin k",
+          "name": "t",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "bitsToNat"
+      ],
+      "type": "∀ {k : ℕ}, ∀ c < 2 ^ k, (Open100.Open065Ext.bitsToNat✝ fun (t : Fin k) ↦ c.testBit ↑t) = c",
+      "start_line": 59,
+      "short_name": "bitsToNat_of_testBit",
+      "prop_hypotheses": [
+        "c < 2 ^ k"
+      ],
+      "proof_deps": [
+        "bitsToNat"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.bitsToNat_of_testBit",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 74,
+      "decl_line": 59,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "Fin",
+        "Fin.val",
+        "Nat",
+        "Nat.testBit",
+        "_private.Open100.Open065Ext.0.Open100.Open065Ext.bitsToNat"
+      ],
+      "conclusion": "(Open100.Open065Ext.bitsToNat✝ fun (t : Fin k) ↦ c.testBit ↑t) = c",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "c < 2 ^ k",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {k : ℕ}, 1 ≤ k → k + 1 ≤ 2 ^ k",
+      "start_line": 76,
+      "short_name": "k_add_one_le_two_pow",
+      "prop_hypotheses": [
+        "1 ≤ k"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.k_add_one_le_two_pow",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 79,
+      "decl_line": 76,
+      "conclusion_head": "LE.le",
+      "conclusion_consts": [
+        "HAdd.hAdd",
+        "HPow.hPow",
+        "LE.le",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.instMonoid",
+        "OfNat.ofNat",
+        "instAddNat",
+        "instHAdd",
+        "instHPow",
+        "instLENat",
+        "instOfNatNat"
+      ],
+      "conclusion": "k + 1 ≤ 2 ^ k",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "1 ≤ k",
+          "name": "hk",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {k : ℕ}, 2 ≤ k → k + 2 ≤ 2 ^ k",
+      "start_line": 81,
+      "short_name": "k_add_two_le_two_pow",
+      "prop_hypotheses": [
+        "2 ≤ k"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.k_add_two_le_two_pow",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 84,
+      "decl_line": 81,
+      "conclusion_head": "LE.le",
+      "conclusion_consts": [
+        "HAdd.hAdd",
+        "HPow.hPow",
+        "LE.le",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.instMonoid",
+        "OfNat.ofNat",
+        "instAddNat",
+        "instHAdd",
+        "instHPow",
+        "instLENat",
+        "instOfNatNat"
+      ],
+      "conclusion": "k + 2 ≤ 2 ^ k",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "2 ≤ k",
+          "name": "hk",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {k n : ℕ}, 1 ≤ k → 2 ^ k < n → k + 2 ≤ n",
+      "start_line": 86,
+      "short_name": "k_add_two_le_of_gt_pow",
+      "prop_hypotheses": [
+        "1 ≤ k",
+        "2 ^ k < n"
+      ],
+      "proof_deps": [
+        "k_add_two_le_two_pow"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.k_add_two_le_of_gt_pow",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 89,
+      "decl_line": 86,
+      "conclusion_head": "LE.le",
+      "conclusion_consts": [
+        "HAdd.hAdd",
+        "LE.le",
+        "Nat",
+        "OfNat.ofNat",
+        "instAddNat",
+        "instHAdd",
+        "instLENat",
+        "instOfNatNat"
+      ],
+      "conclusion": "k + 2 ≤ n",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "1 ≤ k",
+          "name": "hk",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "2 ^ k < n",
+          "name": "hgt",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ {n m : ℕ} [inst : NeZero n],\n  1 ≤ m →\n    m ≤ n →\n      ∀ (pat : Fin n → Bool),\n        pat 0 = true →\n          {x : Open100.Open065.HalfSignVec n | ∀ (j : Fin n), ↑j < m → ↑x j = pat j}.card =\n            2 ^ (n - m)",
+      "start_line": 91,
+      "short_name": "card_halfCylinder",
+      "prop_hypotheses": [
+        "NeZero n",
+        "1 ≤ m",
+        "m ≤ n",
+        "pat 0 = true"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.card_halfCylinder",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 120,
+      "doc": "Cardinality of a cylinder in `HalfSignVec n` that fixes coordinates `0..m-1`.",
+      "decl_line": 92,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Bool",
+        "Bool.fintype",
+        "Bool.true",
+        "Eq",
+        "Fin",
+        "Fin.fintype",
+        "Fin.instOfNat",
+        "Fin.val",
+        "Finset.card",
+        "Finset.filter",
+        "Finset.univ",
+        "HPow.hPow",
+        "HSub.hSub",
+        "LT.lt",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.decLt",
+        "Nat.decidableForallFin",
+        "Nat.instMonoid",
+        "OfNat.ofNat",
+        "Open100.Open065.HalfSignVec",
+        "Open100.Open065.SignVec",
+        "Pi.instFintype",
+        "Subtype.fintype",
+        "Subtype.val",
+        "forall_prop_decidable",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instHPow",
+        "instHSub",
+        "instLTNat",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "{x : Open100.Open065.HalfSignVec n | ∀ (j : Fin n), ↑j < m → ↑x j = pat j}.card = 2 ^ (n - m)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "NeZero n",
+          "name": "inst._@.Open100.Open065Ext.1990587955._hygCtx._hyg.8",
+          "is_prop": true,
+          "is_anonymous": false,
+          "binder_info": "instImplicit"
+        },
+        {
+          "type": "1 ≤ m",
+          "name": "hm1",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "m ≤ n",
+          "name": "hmn",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Fin n → Bool",
+          "name": "pat",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "pat 0 = true",
+          "name": "hpat0",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ {n m : ℕ} [inst : NeZero n],\n  1 ≤ m →\n    m ≤ n →\n      ∀ (pat : Fin n → Bool),\n        pat 0 = true →\n          have S := {x : Open100.Open065.HalfSignVec n | ∀ (j : Fin n), ↑j < m → ↑x j = pat j};\n          Open100.Open065.vecNorm\n              (Open100.Open065.classSum S fun (x : Open100.Open065.HalfSignVec n) ↦ true) =\n            ↑(2 ^ (n - m)) * √↑m",
+      "start_line": 122,
+      "short_name": "vecNorm_halfCylinder",
+      "prop_hypotheses": [
+        "NeZero n",
+        "1 ≤ m",
+        "m ≤ n",
+        "pat 0 = true"
+      ],
+      "proof_deps": [
+        "card_halfCylinder"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.vecNorm_halfCylinder",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 187,
+      "doc": "Exact norm of `classSum` for a cylinder fixing coordinates `0..m-1` with `σ ≡ true`.",
+      "decl_line": 123,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Bool.true",
+        "Eq",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.cast",
+        "Nat.instMonoid",
+        "OfNat.ofNat",
+        "Open100.Open065.HalfSignVec",
+        "Open100.Open065.classSum",
+        "Open100.Open065.vecNorm",
+        "Real",
+        "Real.instMul",
+        "Real.instNatCast",
+        "Real.sqrt",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open065.vecNorm\n    (Open100.Open065.classSum S fun (x : Open100.Open065.HalfSignVec n) ↦ true) =\n  ↑(2 ^ (n - m)) * √↑m",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "NeZero n",
+          "name": "inst._@.Open100.Open065Ext.1489906942._hygCtx._hyg.8",
+          "is_prop": true,
+          "is_anonymous": false,
+          "binder_info": "instImplicit"
+        },
+        {
+          "type": "1 ≤ m",
+          "name": "hm1",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "m ≤ n",
+          "name": "hmn",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Fin n → Bool",
+          "name": "pat",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "pat 0 = true",
+          "name": "hpat0",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ {k n : ℕ},\n  1 ≤ k →\n    ∀ (hlo : 2 ^ k ≤ n),\n      n ≤ 2 ^ (k + 1) →\n        ∃ (A : Open100.Open065.UnitRowMat n),\n          (↑(2 ^ (k + 1) - n) * √↑(k + 1) + ↑(n - 2 ^ k) * √↑(k + 2)) / ↑(2 ^ k) ≤\n            Open100.Open065.expectedNormInf ↑A",
+      "start_line": 189,
+      "short_name": "dyadic_lower_bound",
+      "prop_hypotheses": [
+        "1 ≤ k",
+        "2 ^ k ≤ n",
+        "n ≤ 2 ^ (k + 1)"
+      ],
+      "proof_deps": [
+        "bitsToNat",
+        "bitsToNat_lt",
+        "bitsToNat_of_testBit",
+        "k_add_one_le_two_pow",
+        "k_add_two_le_of_gt_pow",
+        "testBit_bitsToNat",
+        "vecNorm_halfCylinder"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.dyadic_lower_bound",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 419,
+      "doc": "**Balanced-tree / dyadic lower bound (`prop:dyadic`, Albors et al. Thm. 3).**\nFor every `k ≥ 1` and `2^k ≤ n ≤ 2^(k+1)`, there exists a unit-row matrix `A ∈ U_n` with\n`((2^(k+1) - n) √(k + 1) + (n - 2^k) √(k + 2)) / 2^k ≤ E‖Aε‖∞`.",
+      "decl_line": 192,
+      "conclusion_head": "Exists",
+      "conclusion_consts": [
+        "Bool",
+        "DivInvMonoid.toDiv",
+        "Eq",
+        "Eq.refl",
+        "Exists",
+        "Fin",
+        "HAdd.hAdd",
+        "HDiv.hDiv",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "IsStrictOrderedRing.toPosMulStrictMono",
+        "IsStrictOrderedRing.toZeroLEOneClass",
+        "LE.le",
+        "LT.lt",
+        "Mathlib.Meta.NormNum.isNat_ofNat",
+        "Mathlib.Meta.Positivity.pos_of_isNat",
+        "Monoid.toNPow",
+        "MulZeroClass.toZero",
+        "NPow.toPow",
+        "Nat",
+        "Nat.ble",
+        "Nat.cast",
+        "Nat.instAddMonoidWithOne",
+        "Nat.instCommSemiring",
+        "Nat.instIsStrictOrderedRing",
+        "Nat.instMonoid",
+        "Nat.instMulZeroClass",
+        "Nat.instNontrivial",
+        "Nat.instPartialOrder",
+        "Nat.instSemiring",
+        "Nat.instStarOrderedRing",
+        "Nat.instStarRing",
+        "Nat.pos_of_ne_zero",
+        "NeZero.mk",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Open100.Open065.UnitRowMat",
+        "Open100.Open065.expectedNormInf",
+        "Open100.Open065.rowNormSq",
+        "Open100.Open065Ext.dyadic_lower_bound._proof_1",
+        "PartialOrder.toPreorder",
+        "Real",
+        "Real.instAdd",
+        "Real.instDivInvMonoid",
+        "Real.instLE",
+        "Real.instMul",
+        "Real.instNatCast",
+        "Real.instOne",
+        "Real.sqrt",
+        "Semiring.toMonoidWithZero",
+        "StarOrderedRing.toIsOrderedRing",
+        "Subtype.val",
+        "Zero.toOfNat0",
+        "instAddNat",
+        "instHAdd",
+        "instHDiv",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instLTNat",
+        "instOfNatNat",
+        "instSubNat",
+        "ne_of_gt",
+        "pow_pos"
+      ],
+      "conclusion": "∃ (A : Open100.Open065.UnitRowMat n),\n  (↑(2 ^ (k + 1) - n) * √↑(k + 1) + ↑(n - 2 ^ k) * √↑(k + 2)) / ↑(2 ^ k) ≤\n    Open100.Open065.expectedNormInf ↑A",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "1 ≤ k",
+          "name": "hk",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "2 ^ k ≤ n",
+          "name": "hlo",
+          "is_prop": true,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "n ≤ 2 ^ (k + 1)",
+          "name": "hhi",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∃ (A : Open100.Open065.UnitRowMat 9), (14 + √5) / 8 ≤ Open100.Open065.expectedNormInf ↑A",
+      "start_line": 421,
+      "short_name": "M9_lower_bound",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "dyadic_lower_bound"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.M9_lower_bound",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 428,
+      "doc": "Corollary at `k = 3, n = 9`: `M_9 ≥ (14 + √5) / 8`.",
+      "decl_line": 422,
+      "conclusion_head": "Exists",
+      "conclusion_consts": [
+        "DivInvMonoid.toDiv",
+        "Eq",
+        "Exists",
+        "Fin",
+        "HAdd.hAdd",
+        "HDiv.hDiv",
+        "LE.le",
+        "Nat",
+        "Nat.instAtLeastTwoHAddOfNat",
+        "Nat.instNeZeroSucc",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Open100.Open065.UnitRowMat",
+        "Open100.Open065.expectedNormInf",
+        "Open100.Open065.rowNormSq",
+        "Real",
+        "Real.instAdd",
+        "Real.instDivInvMonoid",
+        "Real.instLE",
+        "Real.instNatCast",
+        "Real.instOne",
+        "Real.sqrt",
+        "Subtype.val",
+        "instHAdd",
+        "instHDiv",
+        "instOfNatAtLeastTwo",
+        "instOfNatNat"
+      ],
+      "conclusion": "∃ (A : Open100.Open065.UnitRowMat 9), (14 + √5) / 8 ≤ Open100.Open065.expectedNormInf ↑A",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (n r : ℕ) ↦\n  if n % 2 = 0 then\n    have m := n / 2;\n    (∑ k ∈ Finset.Icc (m - r) (m + r), ↑(n.choose k)) / ↑(2 ^ n)\n  else 0",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℕ → ℝ",
+      "start_line": 436,
+      "short_name": "rademacherTailProb",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.rademacherTailProb",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 441,
+      "doc": "`P(|S_n| ≤ 2r)` for even `n = 2m`, where `S_n` is a sum of `n` i.i.d. Rademacher signs.",
+      "decl_line": 437,
+      "conclusion_head": "Real",
+      "conclusion_consts": [
+        "Real"
+      ],
+      "conclusion": "ℝ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "r",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun {n : ℕ} (s : Open100.Open065.SignVec n) ↦ ∑ j : Fin n, Open100.Open065.signInt (s j)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "{n : ℕ} → Open100.Open065.SignVec n → ℤ",
+      "start_line": 443,
+      "short_name": "signVecSumInt",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.signVecSumInt",
+      "kind": "def",
+      "is_private": true,
+      "end_line": 444,
+      "decl_line": 443,
+      "conclusion_head": "Int",
+      "conclusion_consts": [
+        "Int"
+      ],
+      "conclusion": "ℤ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Open100.Open065.SignVec n",
+          "name": "s",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun {n : ℕ} [NeZero n] (v : Fin n → ℤ) ↦ Finset.univ.sup' ⋯ fun (i : Fin n) ↦ (v i).natAbs",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "{n : ℕ} → [NeZero n] → (Fin n → ℤ) → ℕ",
+      "start_line": 446,
+      "short_name": "maxAbsInt",
+      "prop_hypotheses": [
+        "NeZero n"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.maxAbsInt",
+      "kind": "def",
+      "is_private": true,
+      "end_line": 447,
+      "decl_line": 446,
+      "conclusion_head": "Nat",
+      "conclusion_consts": [
+        "Nat"
+      ],
+      "conclusion": "ℕ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "NeZero n",
+          "name": "inst._@.Open100.Open065Ext.3191838532._hygCtx._hyg.5",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "instImplicit"
+        },
+        {
+          "type": "Fin n → ℤ",
+          "name": "v",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "signVecSumInt"
+      ],
+      "type": "∀ {n : ℕ} (s : Open100.Open065.SignVec n),\n  have k := {j : Fin n | s j = true}.card;\n  Open100.Open065Ext.signVecSumInt✝ s = 2 * ↑k - ↑n",
+      "start_line": 449,
+      "short_name": "signVecSumInt_eq",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "signVecSumInt"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.signVecSumInt_eq",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 474,
+      "decl_line": 449,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "HMul.hMul",
+        "HSub.hSub",
+        "Int",
+        "Int.instMul",
+        "Int.instSub",
+        "Nat.cast",
+        "OfNat.ofNat",
+        "_private.Open100.Open065Ext.0.Open100.Open065Ext.signVecSumInt",
+        "instHMul",
+        "instHSub",
+        "instNatCastInt",
+        "instOfNat"
+      ],
+      "conclusion": "Open100.Open065Ext.signVecSumInt✝ s = 2 * ↑k - ↑n",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "Open100.Open065.SignVec n",
+          "name": "s",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (n k : ℕ), {s : Open100.Open065.SignVec n | {j : Fin n | s j = true}.card = k}.card = n.choose k",
+      "start_line": 476,
+      "short_name": "card_signVec_with_k_true",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.card_signVec_with_k_true",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 499,
+      "decl_line": 476,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Bool",
+        "Bool.fintype",
+        "Bool.true",
+        "Eq",
+        "Fin",
+        "Fin.fintype",
+        "Finset.card",
+        "Finset.filter",
+        "Finset.univ",
+        "Nat",
+        "Nat.choose",
+        "Open100.Open065.SignVec",
+        "Pi.instFintype",
+        "instDecidableEqBool",
+        "instDecidableEqFin",
+        "instDecidableEqNat"
+      ],
+      "conclusion": "{s : Open100.Open065.SignVec n | {j : Fin n | s j = true}.card = k}.card = n.choose k",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "signVecSumInt"
+      ],
+      "type": "∀ (m r : ℕ),\n  r ≤ m →\n    (∑ s : Open100.Open065.SignVec (2 * m),\n        if (Open100.Open065Ext.signVecSumInt✝ s).natAbs ≤ 2 * r then 1 else 0) =\n      ∑ k ∈ Finset.Icc (m - r) (m + r), ↑((2 * m).choose k)",
+      "start_line": 501,
+      "short_name": "sum_signVec_tail_indicator",
+      "prop_hypotheses": [
+        "r ≤ m"
+      ],
+      "proof_deps": [
+        "card_signVec_with_k_true",
+        "signVecSumInt",
+        "signVecSumInt_eq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.sum_signVec_tail_indicator",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 527,
+      "decl_line": 501,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Bool",
+        "Bool.fintype",
+        "Eq",
+        "Fin",
+        "Fin.fintype",
+        "Finset.Icc",
+        "Finset.sum",
+        "Finset.univ",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HSub.hSub",
+        "Int.natAbs",
+        "LE.le",
+        "Nat",
+        "Nat.cast",
+        "Nat.choose",
+        "Nat.decLe",
+        "Nat.instLocallyFiniteOrder",
+        "Nat.instPreorder",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Open100.Open065.SignVec",
+        "Pi.instFintype",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instNatCast",
+        "Real.instOne",
+        "Real.instZero",
+        "Zero.toOfNat0",
+        "_private.Open100.Open065Ext.0.Open100.Open065Ext.signVecSumInt",
+        "instAddNat",
+        "instDecidableEqFin",
+        "instHAdd",
+        "instHMul",
+        "instHSub",
+        "instLENat",
+        "instMulNat",
+        "instOfNatNat",
+        "instSubNat",
+        "ite"
+      ],
+      "conclusion": "(∑ s : Open100.Open065.SignVec (2 * m),\n    if (Open100.Open065Ext.signVecSumInt✝ s).natAbs ≤ 2 * r then 1 else 0) =\n  ∑ k ∈ Finset.Icc (m - r) (m + r), ↑((2 * m).choose k)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "r",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "r ≤ m",
+          "name": "hrm",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (n : ℕ) [NeZero n] (M : Fin n → Open100.Open065.SignVec n) (i : Fin n),\n  (Open100.Open065.rowNormSq fun (j : Fin n) ↦ Open100.Open065.signVal (M i j) / √↑n) = 1",
+      "start_line": 529,
+      "short_name": "radMat_unit",
+      "prop_hypotheses": [
+        "NeZero n"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.radMat_unit",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 538,
+      "decl_line": 529,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "DivInvMonoid.toDiv",
+        "Eq",
+        "Fin",
+        "HDiv.hDiv",
+        "Nat.cast",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Open100.Open065.rowNormSq",
+        "Open100.Open065.signVal",
+        "Real",
+        "Real.instDivInvMonoid",
+        "Real.instNatCast",
+        "Real.instOne",
+        "Real.sqrt",
+        "instHDiv"
+      ],
+      "conclusion": "(Open100.Open065.rowNormSq fun (j : Fin n) ↦ Open100.Open065.signVal (M i j) / √↑n) = 1",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "NeZero n",
+          "name": "inst._@.Open100.Open065Ext.1505337682._hygCtx._hyg.5",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "instImplicit"
+        },
+        {
+          "type": "Fin n → Open100.Open065.SignVec n",
+          "name": "M",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "Fin n",
+          "name": "i",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "rademacherTailProb"
+      ],
+      "type": "∀ {m : ℕ} (hm : 1 ≤ m),\n  ∃ (A : Open100.Open065.UnitRowMat (2 * m)),\n    2 / √↑(2 * m) *\n        ∑ r ∈ Finset.range m, (1 - Open100.Open065Ext.rademacherTailProb (2 * m) r ^ (2 * m)) ≤\n      Open100.Open065.expectedNormInf ↑A",
+      "start_line": 540,
+      "short_name": "rademacher_lower_bound",
+      "prop_hypotheses": [
+        "1 ≤ m"
+      ],
+      "proof_deps": [
+        "maxAbsInt",
+        "radMat_unit",
+        "rademacherTailProb",
+        "signVecSumInt",
+        "signVecSumInt_eq",
+        "sum_signVec_tail_indicator"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.rademacher_lower_bound",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 706,
+      "doc": "**General finite-`n` Rademacher lower bound (`prop:rademacher-144`).**\nFor every even `n = 2 * m` (`m ≥ 1`), averaging over all `±1/√n` matrices yields a unit-row\nmatrix `A ∈ U_{2m}` with\n`(2 / √(2m)) * ∑ r < m, (1 - (rademacherTailProb (2m) r)^(2m)) ≤ E‖Aε‖∞`.",
+      "decl_line": 544,
+      "conclusion_head": "Exists",
+      "conclusion_consts": [
+        "DivInvMonoid.toDiv",
+        "Eq",
+        "Exists",
+        "Fin",
+        "Finset.range",
+        "Finset.sum",
+        "HDiv.hDiv",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "LE.le",
+        "Monoid.toNPow",
+        "MulZeroClass.toZero",
+        "NPow.toPow",
+        "Nat",
+        "Nat.cast",
+        "Nat.instAtLeastTwoHAddOfNat",
+        "Nat.instMulZeroClass",
+        "Nat.instNeZeroSucc",
+        "NeZero.mk",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "Open100.Open065.UnitRowMat",
+        "Open100.Open065.expectedNormInf",
+        "Open100.Open065.rowNormSq",
+        "Open100.Open065Ext.rademacherTailProb",
+        "Open100.Open065Ext.rademacher_lower_bound._proof_1",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instDivInvMonoid",
+        "Real.instLE",
+        "Real.instMonoid",
+        "Real.instMul",
+        "Real.instNatCast",
+        "Real.instOne",
+        "Real.instSub",
+        "Real.sqrt",
+        "Subtype.val",
+        "Zero.toOfNat0",
+        "instHDiv",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instMulNat",
+        "instOfNatAtLeastTwo",
+        "instOfNatNat"
+      ],
+      "conclusion": "∃ (A : Open100.Open065.UnitRowMat (2 * m)),\n  2 / √↑(2 * m) *\n      ∑ r ∈ Finset.range m, (1 - Open100.Open065Ext.rademacherTailProb (2 * m) r ^ (2 * m)) ≤\n    Open100.Open065.expectedNormInf ↑A",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "1 ≤ m",
+          "name": "hm",
+          "is_prop": true,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {x₀ : ℝ}, x₀ ≤ 0 → x₀ + ∫ (u : ℝ) in Set.Ioi x₀, min 1 (Real.exp (-u)) = 1",
+      "start_line": 714,
+      "short_name": "bonferroni_integral_identity",
+      "prop_hypotheses": [
+        "x₀ ≤ 0"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open065Ext.bonferroni_integral_identity",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 750,
+      "doc": "**Bonferroni integral identity (`rem:bonferroni`).**\nFor every `x₀ ≤ 0`, `x₀ + ∫ u in (x₀, ∞), min 1 (exp (-u)) = 1`.",
+      "decl_line": 716,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "HAdd.hAdd",
+        "InnerProductSpace.toNormedSpace",
+        "MeasureTheory.Measure.restrict",
+        "MeasureTheory.MeasureSpace.toMeasurableSpace",
+        "MeasureTheory.MeasureSpace.volume",
+        "MeasureTheory.integral",
+        "Min.min",
+        "Neg.neg",
+        "NormedAddCommGroup.toSeminormedAddCommGroup",
+        "OfNat.ofNat",
+        "One.toOfNat1",
+        "RCLike.toInnerProductSpaceReal",
+        "Real",
+        "Real.exp",
+        "Real.instAdd",
+        "Real.instMin",
+        "Real.instNeg",
+        "Real.instOne",
+        "Real.instPreorder",
+        "Real.instRCLike",
+        "Real.measureSpace",
+        "Real.normedAddCommGroup",
+        "Set.Ioi",
+        "instHAdd"
+      ],
+      "conclusion": "x₀ + ∫ (u : ℝ) in Set.Ioi x₀, min 1 (Real.exp (-u)) = 1",
+      "binders": [
+        {
+          "type": "ℝ",
+          "name": "x₀",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "x₀ ≤ 0",
+          "name": "hx₀",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "any_sorry": false,
+  "all_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_path": "lean/Open100/Open065Ext.lean",
+  "source_sha256": "a42e70d7466181caa117bebe85e417d99f5a2eabcf757c75917fb50407ac4107",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+}

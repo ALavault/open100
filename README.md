@@ -1,0 +1,53 @@
+# `open100` — Experimental Formal-to-Prose (`lean2tex`) Mathematical Preprints
+
+This repository is the minimal public archive accompanying a six-preprint experimental batch on **robust formal-to-prose mathematical alignment (`lean2tex`)**, produced by Antoine Lavault (Université Savoie Mont Blanc, LISTIC; ORCID [`0009-0001-9266-786X`](https://orcid.org/0009-0001-9266-786X)).
+
+> **Transparency & review notice.**
+> These preprints were developed under the direction of the human author using AI-assisted proof exploration, exact computation, and Lean 4 formalization (`v4.36.0` + Mathlib `v4.36.0`, zero `sorry`, zero `admit`, zero `native_decide`, standard axioms `propext`, `Classical.choice`, `Quot.sound` only). **No human subject-matter specialist has refereed the prose proofs.** Each manuscript separates kernel-verified Lean 4 declarations from deterministic Python/C verifiers and prose arguments in an explicit verification map.
+>
+> **Repository scope (23 December 2026).** Unreviewed exploratory working notes previously committed during development have been moved to a private repository so that unfinished notes are not cited as published results. This public repository retains only the six archived preprints, their Lean 4 modules and kernel-extracted manifests, and their deterministic verification scripts.
+
+---
+
+## Archived Preprints (Version 2)
+
+| ID | Title | Zenodo Concept DOI | Lean 4 Modules (0 `sorry`, std axioms) | Deterministic Verifiers | Key Prior-Art & Related-Work Credits |
+|---|---|---|---|---|---|
+| **`OPEN-012`** | *Counterexamples to Real-Rootedness of Descent Polynomials of Skew Shapes* | [`10.5281/zenodo.25475138`](https://doi.org/10.5281/zenodo.25475138) | `Open012`, `Open012Ext` | `verify.py`, `verify_ext.py`, `sweep_connected_19.c` | **V. Podoliako** ([`10.5281/zenodo.25422333`](https://doi.org/10.5281/zenodo.25422333), 19 Dec 2026) has priority on the minimal 17-cell counterexample `(15,8)/(6)` (rotated `(15,9)/(7)`), $n \le 17$ connected minimality, and the identification of **Brändén's (2004)** posets $P_{m,n}$ with 2-row ribbons. |
+| **`OPEN-059`** | *Exact Quadratic Logarithmic Growth of Steinerberger's Greedy Torus Exponential Sum* | [`10.5281/zenodo.25440144`](https://doi.org/10.5281/zenodo.25440144) | `Open059` (end-to-end) | — (all main results in Lean 4) | **Pausinger** (2021) for van der Corput structure; **K. B. Denktaş** ([arXiv:2612.03754](https://arxiv.org/abs/2612.03754) / [`10.5281/zenodo.24749508`](https://doi.org/10.5281/zenodo.24749508), 2 Dec 2026) for $O(\log n)$ energy and bounded potential for $B_2$. |
+| **`OPEN-064`** | *The Ball Fails to Minimize the Variance of Euclidean Distances in Dimensions Five and Higher* | [`10.5281/zenodo.25440140`](https://doi.org/10.5281/zenodo.25440140) | `Open064`, `Open064Bridge` (5D Lebesgue integral) | `verify.py` | **ChatGPT & R. Liu** ([`10.5281/zenodo.25130955`](https://doi.org/10.5281/zenodo.25130955), 12 Dec 2026) have priority on the $d = 4 \leftrightarrow 5$ phase transition and global spherical-shell classification for all $d \ge 1$. Our work adds Lean 4 formalization (incl. 5D Lebesgue witness), $d=1$ quantile stability, $\ell \ge 2$ shape Hessian, and $d \to \infty$ asymptotics ($L^* = 3\tanh(L^*/2)$). |
+| **`OPEN-065`** | *Exact Constants in Dimensions 2 to 9, Gaussian Comparison, and Second-Order Asymptotics for Bad Science Matrices* | [`10.5281/zenodo.25475140`](https://doi.org/10.5281/zenodo.25475140) | `Open065`, `Open065Dim8`, `Open065Ext` | `certificate.py`, `verify_dim8.py`, `verify_dim9.py` | **D. Huang** ([`10.5281/zenodo.24620950`](https://doi.org/10.5281/zenodo.24620950), 28 Nov 2026) has priority on $M_8 = 2$ (with Lean 4); **A. K. Malek** (`hexagon:2612.02339v1`, Dec 2026) on $4 \le n \le 8$; **Albors et al.** (2026), **Sinha** (2025), and **Omega Institute** ($n=5$). New here: $M_9 = (14+\sqrt{5})/8$, $M_{144} > D_{144}$, unconditional second-order bounds. |
+| **`OPEN-075`** | *Exact Classification, Unitarily Invariant Norms, Multi-Matrix Breakdown, and Extremal Ratios for Matrix Product Rearrangements* | [`10.5281/zenodo.25475144`](https://doi.org/10.5281/zenodo.25475144) | `Open075`, `Open075Ext` | `verify.py`, `verify_ext.py` | 2-matrix admissibility reformulates **Drury** (2009); extensions cover $O(\log L/\sqrt{L})$ valid fraction, $1/\infty$ dichotomy at $n=3$, $m=3$ counterexamples, and exact $2 \times 2$ extremal ratios. |
+| **`OPEN-076`** | *Tight Projection Complexity for Approximate Solutions of Linear Systems* | [`10.5281/zenodo.25440142`](https://doi.org/10.5281/zenodo.25440142) | `Open076` (end-to-end) | — (all main results in Lean 4) | **Steinerberger** (2023) for randomized Kaczmarz; **Schliserman & Koren** ([arXiv:2610.25469](https://arxiv.org/abs/2610.25469), Oct 2026) for last-iterate randomized Kaczmarz without $\log(1/\varepsilon)$. |
+
+---
+
+## Reproducing the Checks
+
+### Deterministic Python & C/GMP Verifiers
+```bash
+# OPEN-012 (Python stdlib only, zero floats; C/GMP exhaustive connected sweep 1 <= n <= 19)
+python3 -I preprints/OPEN-012/verify.py
+python3 -I preprints/OPEN-012/verify_ext.py
+gcc -O3 -Wall -Wextra -fopenmp preprints/OPEN-012/sweep_connected_19.c -lgmp -o /tmp/sweep_19 && /tmp/sweep_19 19
+
+# OPEN-064
+python3 -I preprints/OPEN-064/verify.py
+
+# OPEN-065
+python3 -I preprints/OPEN-065/certificate.py
+python3 -I preprints/OPEN-065/verify_dim8.py
+python3 -I preprints/OPEN-065/verify_dim9.py
+
+# OPEN-075
+python3 -I preprints/OPEN-075/verify.py
+python3 -I preprints/OPEN-075/verify_ext.py
+```
+
+### Lean 4 Formalizations (`v4.36.0`)
+```bash
+cd lean
+lake exe cache get
+lake build
+```
+Each `lean/manifests/*_manifest.json` records the exact kernel-extracted declaration list, axiom audit (`propext`, `Classical.choice`, `Quot.sound`), `any_sorry: false`, and `source_sha256` matching the corresponding file in `lean/Open100/`.

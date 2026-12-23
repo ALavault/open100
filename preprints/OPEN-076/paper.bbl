@@ -1,0 +1,34 @@
+\begin{thebibliography}{1}
+
+\bibitem{schliserman2026last}
+Matan Schliserman and Tomer Koren.
+\newblock Near-optimal last-iterate convergence of {SGD} in the smooth
+  interpolation regime.
+\newblock Preprint, October 2026,
+  \href{https://arxiv.org/abs/2610.25469}{arXiv:2610.25469}, 2026.
+\newblock Corollary~2.
+
+\bibitem{steinerberger_open}
+Stefan Steinerberger.
+\newblock Some open problems.
+\newblock Unpublished problem collection, Section 52, p. 50,
+  \url{https://faculty.washington.edu/steinerb/openproblems.pdf}.
+\newblock Section ``Approximate Solutions of linear systems''.
+
+\bibitem{steinerberger2023universal}
+Stefan Steinerberger.
+\newblock Approximate solutions of linear systems at a universal rate.
+\newblock {\em SIAM Journal on Matrix Analysis and Applications},
+  44(3):1436--1446, 2023.
+\newblock \href{https://doi.org/10.1137/22M1517196}{doi:10.1137/22M1517196};
+  \href{https://arxiv.org/abs/2207.03388}{arXiv:2207.03388}.
+
+\bibitem{strohmer2009randomized}
+Thomas Strohmer and Roman Vershynin.
+\newblock A randomized {Kaczmarz} algorithm with exponential convergence.
+\newblock {\em Journal of Fourier Analysis and Applications}, 15(2):262--278,
+  2009.
+\newblock
+  \href{https://doi.org/10.1007/s00041-008-9030-4}{doi:10.1007/s00041-008-9030-4}.
+
+\end{thebibliography}

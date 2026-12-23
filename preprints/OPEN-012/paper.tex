@@ -1,0 +1,788 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\SYT}{\mathrm{SYT}}
+\newcommand{\SSYT}{\mathrm{SSYT}}
+\newcommand{\des}{\mathrm{des}}
+\newcommand{\row}{\mathrm{row}}
+
+\title{Counterexamples to Real-Rootedness of Descent Polynomials\\ of Skew Shapes}
+\author{Antoine Lavault\\
+\small Universit\'e Savoie Mont Blanc, LISTIC, F-74940 Annecy, France\\
+\small \href{https://orcid.org/0009-0001-9266-786X}{ORCID: 0009-0001-9266-786X}}
+\date{December 2026 (Version 2; Version 1: 21 December 2026)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study counterexamples and structural properties for the ordinary descent polynomial $W_{\lambda/\mu}(t) = \sum_{T \in \SYT(\lambda/\mu)} t^{\des(T)}$ of skew shapes, whose real-rootedness was listed as open in \emph{The Symmetric Functions Catalog}.
+As observed by V.~Podoliako (19~December~2026, \texttt{doi:10.5281/zenodo.25422333}), Br\"and\'en's $2004$ posets $P_{m,n}$ already give $2$-row ribbons $(m+n-1,n)/(n-1)$ ($22$- and $42$-cell counterexamples), and Podoliako first published the minimal $17$-cell counterexample $(15,8)/(6)$ two days before version~1 of this preprint (21~December~2026), which independently obtained its rotated form $\lambda/\mu = (15, 9)/(7)$ ($b = 2$), with $W_{(15,9)/(7)}(t) = t P(t)$,
+\[
+  P(t) = 9t^7 + 288t^6 + 2352t^5 + 7056t^4 + 8820t^3 + 4704t^2 + 1008t + 56,
+\]
+certified by a rational Tur\'an--Laguerre violation at $t = -3/7$ ($-737345935239/1977326743 < 0$) and an exact Sturm sequence ($P$ squarefree, $5$ real roots).
+Writing $\widehat{W}(t) := t^{-\nu(W)} W(t)$, a bundled zero-float CRT + GMP Sturm program (\texttt{sweep\_connected\_19.c}) certifies that all $86{,}389$ canonical connected shapes ($342{,}908$ total) for $n \le 16$ have only real nonpositive zeros with simple nonzero zeros ($\widehat{W}$ squarefree), confirms uniqueness of $(15, 9)/(7)$ at $n = 17$ ($448{,}847$ connected shapes; no disconnected counterexample for $n \le 17$ via Wagner's theorem), and finds $5$ and $8$ failing connected orbits at $n = 18, 19$ (all $2$-row).
+Using an exact closed form for all connected $2$-row shapes, we prove zero-float infinite families: $(2m - 1, m)/(m - 1)$ ($b = 1$) fail for all $m \ge 11$, $(2m - 2, m)/(m - 2)$ ($b = 2$) fail for all $m \ge 9$, and $(2m - b, m)/(m - b)$ fail for all large $m$ for every fixed $b \ge 1$.
+We further establish:
+(i)~a \emph{complete} classification of all $2$-row ribbons $(p + q - 1, p)/(p - 1)$ ($1 \le p \le q$): real-rooted for all $q \ge p$ when $1 \le p \le 5$, whereas the Laguerre limit $Q_p(x) = (L_p(-x)-1)/x$ fails for every $p \ge 6$, with exact failure thresholds $q_0(6) = 36$, $q_0(7) = 20$, $q_0(8) = 15$, $q_0(9) = 12$, $q_0(10) = 11$, and $q_0(p) = p$ for all $p \ge 11$;
+(ii)~the smallest connected $3$-row counterexamples (with $\ge 3$ columns), via an exact sweep of all $6{,}460$ rotation representatives for $n \le 21$, giving four orbits at $n = 21$ and an exact $2$-term formula yielding infinite families $(q + 4, q + 4, q)/(q + 3, q - 3)$ ($q \ge 17$) and $(q + 3, q + 3, q)/(q + 2, q - 3)$ ($q \ge 37$);
+and (iii)~algebraic proofs of strict ultra-log-concavity of $W$ and $W/t$ for all $b \in \{1, 2\}$ two-row shapes.
+End-to-end Lean~4 formalizations (\texttt{Open100.Open012}, \texttt{Open100.Open012Ext}, Lean \texttt{v4.36.0}, zero \texttt{sorry}, standard axioms only) link directly to $\SYT$ and kernel-verify the $2$-row formula, the $17$-cell disproof, the symmetric infinite families, \texttt{StrictULC} ($b \in \{1, 2\}$), ribbon splitting ($1 \le p \le 5$), ribbon failures ($6 \le p \le 10$), and algebraic $3$-row certificates, while bundled deterministic scripts (\texttt{verify.py}, \texttt{verify\_ext.py}, \texttt{sweep\_connected\_19.c}) check all remaining finite, symbolic, and rational-interval certificates with zero floating-point arithmetic.
+\end{abstract}
+
+\section{Introduction}
+
+For a skew shape $\lambda/\mu$ with $n = |\lambda/\mu|$ boxes (drawn in English notation, rows top-to-bottom), an integer $i \in \{1, \dots, n - 1\}$ is an ordinary \emph{descent} of a standard Young tableau $T \in \SYT(\lambda/\mu)$ if $\row_T(i + 1) > \row_T(i)$.
+The ordinary descent polynomial of $\lambda/\mu$ is
+\[
+  W_{\lambda/\mu}(t) := \sum_{T \in \SYT(\lambda/\mu)} t^{\des(T)} \in \Z[t].
+\]
+The ordinary-descent skew-shape question recorded in \emph{The Symmetric Functions Catalog} \cite{alexandersson_symcat} asks whether $W_{\lambda/\mu}(t)$ has only real zeros for every skew shape $\lambda/\mu$.
+For straight shapes ($\mu = \emptyset$), real-rootedness was established by Brenti \cite{brenti1989}, extending the classical study of unimodality, log-concavity, and P\'olya frequency sequences in combinatorics \cite{stanley1989,branden2015}.
+In a broader context, $W_{\lambda/\mu}(t)$ is the $W$-polynomial of the column-strictly labeled skew Ferrers poset $P_{\lambda/\mu}$.
+The general Neggers--Stanley conjecture asserting real-rootedness for all finite labeled posets was refuted by Br\"and\'en \cite{branden2004} using posets $P_{m,n}$, and the naturally labeled and peak-polynomial variants were refuted by Stembridge \cite{stembridge2007}.
+Note that this question is distinct from the companion problems on natural descents ($\row_T(i + 1) < \row_T(i)$) of straight or skew shapes and on $h^*$-polynomials of dilated skew Schur functions $m \mapsto s_{m\lambda/m\mu}(1^k)$ \cite{alexandersson_symcat}, neither of which is addressed here.
+
+\paragraph{Priority and relation to prior work.}
+As pointed out by V.~Podoliako \cite[Proposition~2.7]{podoliako2026}, Br\"and\'en's posets $P_{m,n}$ have $W$-polynomial $\sum_k \binom{m}{k}\binom{n}{k}t^k - 1$, which coincides with the ordinary-descent polynomial of the $2$-row ribbon $(m + n - 1, n)/(n - 1)$ (the $b = 1$ specialization of Proposition~\ref{prop:2row}); consequently, the non-real-rooted examples $P_{11,11}$ and $P_{36,6}$ of \cite{branden2004} already gave $22$-cell and $42$-cell skew-shape counterexamples in substance, though not under that name.
+Furthermore, Podoliako \cite{podoliako2026} published versions~1 and~2 of his Zenodo preprint on 19~December~2026---two days before version~1 of the present work appeared on Zenodo on 21~December~2026---giving the minimal $17$-cell counterexample $(15, 8)/(6)$ (the $180^\circ$ rotation of $(15, 9)/(7)$), the exact Laguerre check at $t = -3/7$, the Sturm root count of $5$ real roots, and a two-program computer-assisted proof of minimality and uniqueness among connected shapes with $n \le 17$.
+Version~1 of this paper was produced independently on 20--21~December~2026 without knowledge of \cite{podoliako2026}.
+Beyond the shared $17$-cell example and $n \le 17$ connected minimality, the present work contributes: the bundled $n \le 19$ connected sweep and disconnected $n \le 17$ exclusion via Wagner's theorem (Theorem~\ref{thm:minimality}); the symmetric infinite families for $b = 1, 2$ and every fixed $b \ge 1$ (Theorems~\ref{thm:ribbon}--\ref{thm:b2}, Corollary~\ref{cor:fixed-b}); the complete classification of all $2$-row ribbons and general $2$-row limits (Theorem~\ref{thm:ribbon-dichotomy}, Proposition~\ref{prop:R_ab}); the exact $n \le 21$ connected $3$-row minimality sweep and infinite $3$-row families (Proposition~\ref{prop:3row-formula}, Theorem~\ref{thm:3row}); strict ultra-log-concavity for $b \in \{1, 2\}$ (Theorem~\ref{thm:ulc}); and end-to-end Lean~4 formalizations directly from the combinatorial definition of $\SYT$ (\texttt{Open100.Open012} and \texttt{Open100.Open012Ext}).
+
+We show that both $2$-row ribbons (border strips with no $2 \times 2$ square) and connected $3$-row skew shapes with arbitrarily many columns fail real-rootedness systematically, with exact minimum size $n = 17$ across all connected and disconnected skew shapes (Theorem~\ref{thm:minimality}).
+The underlying mechanism is visible once $W_{\lambda/\mu}(t)$ is written in closed form for connected $2$-row skew shapes: the symmetric $b = 1$ ribbon polynomial $P_{m,1}(t) := W_{(2m-1,m)/(m-1)}(t)/t = \sum_{k=1}^m \binom{m}{k}^2 t^{k-1}$ drops the constant term $1$ from the real-rooted hook polynomial $H_{m,m}(t) = \sum_{k=0}^m \binom{m}{k}^2 t^k$ and divides by $t$.
+Under the rescaling $m^{-2} P_{m,1}(-u/m^2)$, this converges to the entire function $(1 - J_0(2\sqrt{u}))/u$, where $J_0$ is the Bessel function of the first kind \cite{watson1944}, which violates the Tur\'an--Laguerre inequality \cite{craven_csordas1989} at $u = 8$.
+In parallel, the asymmetric ribbon polynomial $P_{p,q}(t) := W_{(p+q-1,p)/(p-1)}(t)/t$ rescales as $q^{-1} P_{p,q}(x/q) \to (L_p(-x) - 1)/x$ (equivalently $q^{-1} P_{p,q}(-x/q) \to (1 - L_p(x))/x$), linking the loss of real-rootedness directly to classical Laguerre polynomials \cite{szego1975}.
+
+\subsection{Generating function and symmetries}
+
+By Stanley's theory of $P$-partitions \cite{stanley1972} applied to the column-strict labeling of $P_{\lambda/\mu}$,
+\begin{equation}\label{eq:P-part}
+  \sum_{m \ge 0} s_{\lambda/\mu}(1^{m+1})\, t^m = \frac{W_{\lambda/\mu}(t)}{(1 - t)^{n+1}},
+\end{equation}
+where $s_{\lambda/\mu}(1^m) = |\SSYT(\lambda/\mu, [m])|$ is evaluated by the Jacobi--Trudi identity \cite{stanley1999}
+\begin{equation}\label{eq:JT}
+  s_{\lambda/\mu}(1^m) = \det\!\left[\binom{m - 1 + \lambda_i - \mu_j - i + j}{\lambda_i - \mu_j - i + j}\right]_{1 \le i, j \le \ell(\lambda)},
+\end{equation}
+with the convention $\binom{N}{k} = 0$ for $k < 0$ and $\binom{N}{0} = 1$.
+Two exact symmetries preserve the property of having non-real zeros:
+\begin{itemize}
+  \item $180^\circ$ rotation leaves $W_{\lambda/\mu}(t)$ unchanged;
+  \item conjugation sends $\des(T) \mapsto (n - 1) - \des(T)$, so $W_{\lambda'/\mu'}(t) = t^{n-1} W_{\lambda/\mu}(1/t)$ (replacing every nonzero root $z$ by $1/z$).
+\end{itemize}
+We call a polynomial $p \in \Z[t]$ \emph{real-rooted} if its image in $\R[t]$ splits into linear factors over $\R$.
+For any nonzero polynomial $p \in \Z[t]$, we define its $t$-adic valuation and \emph{reduced polynomial} by
+\[
+  \nu(p) := \min\{k \ge 0 : [t^k] p \ne 0\},
+  \qquad
+  \widehat{p}(t) := t^{-\nu(p)} p(t).
+\]
+Factoring out $t^{\nu(p)}$ preserves real-rootedness and leaves all nonzero roots unchanged; in particular, $\widehat{W}_{\lambda/\mu}$ is squarefree if and only if all nonzero roots of $W_{\lambda/\mu}$ are simple.
+(In contrast, $W_{\lambda/\mu}$ itself often has a repeated root at $0$: for instance, $W_{(1,1,1)}(t) = t^2$ and $W_{(2,2,2)}(t) = t^2 + 3t^3 + t^4$ both have $\nu(W) = 2$.)
+Modern stability and interlacing frameworks \cite{fisk2006,borcea_branden2009} connect real-rootedness to log-concavity and Lorentzian polynomials \cite{branden_huh2020}; Section~\ref{sec:ulc} proves strict ultra-log-concavity of $W$ and $W/t$ for the two-row families with $b = 1, 2$. Every additional counterexample subjected to our finite ULC checks has a strictly ultra-log-concave reduced polynomial $\widehat{W}$.
+
+\subsection{Summary of results}
+
+\begin{itemize}
+  \item \textbf{Proposition~\ref{prop:2row} (Exact $2$-row formula).} Closed form for all connected $2$-row skew shapes $(a + b + c, a + b)/(a)$.
+  \item \textbf{Theorem~\ref{thm:ce17} (Minimal $17$-cell counterexample).} $(15, 9)/(7)$ ($n = 17$, $b = 2$) fails Tur\'an's inequality at $t = -3/7$ and has $5$ of $7$ real roots in $W/t$ (squarefree), yet both $W$ and $W/t$ are strictly ultra-log-concave.
+  \item \textbf{Theorem~\ref{thm:minimality} (Minimality and $n \le 19$ survey).} Using the bundled exact CRT + GMP Sturm program \texttt{sweep\_connected\_19.c} and Wagner's theorem \cite{wagner1992}, every skew shape of size $n \le 16$ has only real nonpositive zeros (and for connected shapes in this range, all nonzero zeros are simple), and $(15, 9)/(7)$ is unique up to symmetry at $n = 17$ (agreeing with \cite[Proposition~2.9]{podoliako2026} for connected shapes with $n \le 17$). At $n = 18, 19$ there are $5$ and $8$ counterexample orbits, all $2$-row shapes.
+  \item \textbf{Theorems~\ref{thm:ribbon}--\ref{thm:b2} and Corollary~\ref{cor:fixed-b} (Symmetric infinite families).} Zero-float proofs that $(2m - 1, m)/(m - 1)$ fail for all $m \ge 11$, $(2m - 2, m)/(m - 2)$ fail for all $m \ge 9$, and $(2m - b, m)/(m - b)$ fail for all sufficiently large $m$ for every fixed $b \ge 1$.
+  \item \textbf{Theorem~\ref{thm:ribbon-dichotomy} and Proposition~\ref{prop:R_ab} (Complete $2$-row ribbon classification and general limits).} For \emph{all} integers $1 \le p \le q$, we completely classify real-rootedness of $W_{(p+q-1,p)/(p-1)}(t)$: real-rooted for all $q \ge p$ when $1 \le p \le 5$; failing for all $q \ge q_0(p)$ with $q_0(6) = 36$, $q_0(7) = 20$, $q_0(8) = 15$, $q_0(9) = 12$, $q_0(10) = 11$, and $q_0(p) = p$ for all $p \ge 11$ (closing $11 \le p \le 249$ by exact shifted integer Tur\'an certificates and $p, q \ge 250$ by the uniform $\alpha$-box); and analyzing the general $2$-row limit $R_{a,b}(x) = L_{a+b}(x) - L_{b-1}(x)$ (proving $R_{1,b}$ is real-rooted for all $b \ge 1$).
+  \item \textbf{Proposition~\ref{prop:3row-formula} and Theorem~\ref{thm:3row} (Connected $3$-row counterexamples with $\ge 3$ columns).} An exact integer Jacobi--Trudi and primitive Sturm sweep in \texttt{verify\_ext.py} checks all $5{,}097$ rotation representatives for $n \le 20$ with zero counterexamples and all $1{,}363$ representatives at $n = 21$ with exactly $4$ failing orbits. An exact $2$-term formula yields infinite connected $3$-row families $(q + 4, q + 4, q)/(q + 3, q - 3)$ failing for all $q \ge 17$ and $(q + 3, q + 3, q)/(q + 2, q - 3)$ failing for all $q \ge 37$.
+  \item \textbf{Theorem~\ref{thm:ulc} (Ultra-log-concavity).} For every $b = 1$ ribbon and every $b = 2$ two-row skew shape, both $W(t)$ and $W(t)/t$ are strictly ultra-log-concave; across our tested general $2$-row and $3$-row ranges, $\widehat{W}$ exhibits zero strict ULC failures.
+\end{itemize}
+
+\paragraph{Changes in version 2.}
+All theorem, proposition, lemma, corollary, and table numbers are unchanged from version~1 (21~December~2026), and the Lean~4 modules \texttt{Open100.Open012} and \texttt{Open100.Open012Ext} are unchanged.
+(1)~Added explicit attribution to Br\"and\'en \cite{branden2004} and Podoliako \cite{podoliako2026}, acknowledging Podoliako's 19~December~2026 priority on the $17$-cell counterexample and $n \le 17$ connected minimality, as well as his identification of Br\"and\'en's posets $P_{m,n}$ with $2$-row ribbons.
+(2)~Replaced the previously unbundled external $n \le 19$ sweep with the self-contained zero-float C/GMP program \texttt{sweep\_connected\_19.c}, archived in the Zenodo source package, which reproduces every count and counterexample orbit of Table~\ref{tab:sweep} and verifies orbit-size sums for all $1 \le n \le 19$.
+(3)~Removed the unexecuted Palomar comparator packaging note from Section~\ref{sec:verify} (archiving the Lean~4 source files, project configuration, and kernel-extracted manifests directly on Zenodo), updated availability to the permanent Zenodo archive \href{https://doi.org/10.5281/zenodo.25475138}{\texttt{doi:10.5281/zenodo.25475138}} and the minimal public repository \url{https://github.com/ALavault/open100} (unreviewed working notes having been moved to a private repository), and stated explicitly that this preprint belongs to an experimental formal-to-prose (\texttt{lean2tex}) batch whose prose proofs have not been read by a human combinatorics specialist.
+
+\section{Exact Two-Row Formula and Tur\'an Necessity}\label{sec:2row}
+
+\begin{lemma}[Tur\'an--Laguerre necessity]\label{lem:turan}
+If $p \in \R[t]$ splits into linear factors over $\R$, then
+\[
+  p'(t)^2 - p(t)p''(t) \ge 0 \qquad (\forall t \in \R).
+\]
+\end{lemma}
+
+\begin{proof}
+Define $\mathcal{T}(p)(t) := p'(t)^2 - p(t)p''(t)$ (the Laguerre inequality of order $1$; see \cite{craven_csordas1989}).
+By the product rule,
+\[
+  \mathcal{T}(pq)(t) = q(t)^2 \mathcal{T}(p)(t) + p(t)^2 \mathcal{T}(q)(t).
+\]
+For any constant $p(t) = c$, $\mathcal{T}(p)(t) = 0$; for any monic linear factor $p(t) = t + a$, $\mathcal{T}(p)(t) = 1 > 0$.
+The inequality follows for all products of constants and linear factors by induction, holding at every $t \in \R$ including the roots of $p$.
+(For a nonconstant polynomial, at non-roots, $\mathcal{T}(p)(t)/p(t)^2 = -\frac{\mathrm{d}^2}{\mathrm{d}t^2}\log|p(t)| = \sum_j (t - r_j)^{-2} > 0$.)
+\end{proof}
+
+\begin{proposition}[Exact $2$-row formula]\label{prop:2row}
+For all integers $a, c \ge 0$ and $b \ge 1$, the connected $2$-row skew shape $\lambda/\mu = (a + b + c,\, a + b)/(a)$ has $n = a + 2b + c$ boxes and
+\begin{equation}\label{eq:2row}
+  W_{(a+b+c,\, a+b)/(a)}(t)
+  = \sum_{k=0}^{\min(a+b,\, b+c)}
+    \left[\binom{b+c}{k}\binom{a+b}{k} - \binom{b-1}{k}\binom{a+b+c+1}{k}\right] t^k.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By the $2 \times 2$ Jacobi--Trudi determinant \eqref{eq:JT},
+\[
+  s_{\lambda/\mu}(1^{m+1})
+  = \binom{m + b + c}{b + c}\binom{m + a + b}{a + b}
+    - \binom{m + a + b + c + 1}{a + b + c + 1}\binom{m + b - 1}{b - 1}.
+\]
+For any integers $p, q \ge 0$, the product $\binom{m+p}{p}\binom{m+q}{q}$ counts pairs of weakly increasing sequences of lengths $p$ and $q$ in $\{1, \dots, m + 1\}$, i.e., semistandard tableaux of the disconnected shape $(p) \sqcup (q)$ (row $1$ of length $p$ strictly above and column-disjoint from row $2$ of length $q$).
+Recording for each $i \in \{1, \dots, p + q\}$ of $T \in \SYT((p) \sqcup (q))$ the letter $A$ if $i$ lies in row $1$ and $B$ if $i$ lies in row $2$ gives a bijection with binary words in $\{A, B\}^{p+q}$ having $p$ letters $A$ and $q$ letters $B$, under which ordinary descents correspond precisely to occurrences of $AB$.
+Every word with exactly $k$ occurrences of $AB$ factors uniquely as
+\[
+  B^{j_0}(A^{i_1}B^{j_1})\cdots(A^{i_k}B^{j_k})A^{i_{k+1}}
+\]
+with $j_0, i_{k+1} \ge 0$ and all remaining exponents $\ge 1$.
+By stars and bars, the number of such words is $\binom{p}{k}\binom{q}{k}$.
+Applying \eqref{eq:P-part} to $(p) \sqcup (q)$ therefore yields
+\[
+  \sum_{m \ge 0} \binom{m + p}{p}\binom{m + q}{q}\, t^m
+  = \frac{\sum_{k=0}^{\min(p, q)} \binom{p}{k}\binom{q}{k}\, t^k}{(1 - t)^{p+q+1}}.
+\]
+Since $(b + c) + (a + b) = (a + b + c + 1) + (b - 1) = n$, both terms share the denominator $(1 - t)^{n+1}$.
+Subtracting and extracting the numerator via \eqref{eq:P-part} gives \eqref{eq:2row}.
+\end{proof}
+
+\begin{remark}
+In \texttt{Open100.Open012}, Proposition~\ref{prop:2row} is proved directly from the combinatorial definition of $\SYT$ without invoking Jacobi--Trudi or $P$-partitions: the equivalence \texttt{syt2RowEquiv} identifies $\SYT(\lambda/\mu)$ with binary words whose prefixes stay above balance $-a$ (with descent preservation proved separately in \texttt{sytToWord\_des\_eq}); Andr\'e's reflection involution \cite{andre1887} (\texttt{reflectFirstAux}) maps invalid words bijectively to words in $\{A, B\}^n$ with $b - 1$ letters $A$ and $a + b + c + 1$ letters $B$, with descent preservation and letter counts proved in \texttt{listDes\_reflectFirstAux} and {\small\texttt{reflectFirstAux\_counts\_of\_invalid}}; and a Pascal induction (\texttt{card\_words\_des}) counts words with $k$ occurrences of $AB$.
+The Lean statement sums over $0 \le k \le b + c$, which agrees with \eqref{eq:2row} because for $k > a + b$ both $\binom{a+b}{k}$ and $\binom{b-1}{k}$ vanish (as $b - 1 < a + b$).
+In \texttt{verify.py}, brute-force $\SYT$ enumeration is compared against \eqref{eq:JT} for all $187$ connected skew shapes with $n \le 7$; within that loop, \eqref{eq:2row} and the $2$-row dynamic program are checked on all $34$ two-row shapes; and the disconnected shape $(3, 2, 1, 1)/(1, 1)$ is checked separately.
+Note also that for $b = 1$, $a = n - 1$, and $c = m - 1$, \eqref{eq:2row} reduces to $\sum_{k \ge 0}\binom{m}{k}\binom{n}{k}t^k - 1$, which is the $W$-polynomial of Br\"and\'en's poset $P_{m,n}$ \cite{branden2004}, as observed in \cite[Proposition~2.7]{podoliako2026}.
+\end{remark}
+
+\section{The Minimal Counterexample \texorpdfstring{$(15, 9)/(7)$}{(15, 9)/(7)}}\label{sec:ce17}
+
+\begin{theorem}[Minimal $17$-cell counterexample]\label{thm:ce17}
+For the $2$-row skew shape $\lambda/\mu = (15, 9)/(7)$ ($a = 7$, $b = 2$, $c = 6$, size $n = 17$), the descent polynomial is $W_{(15,9)/(7)}(t) = t P(t)$, where
+\[
+  P(t) = 9t^7 + 288t^6 + 2352t^5 + 7056t^4 + 8820t^3 + 4704t^2 + 1008t + 56,
+\]
+and $W_{(15,9)/(7)}(t)$ is \textbf{not} real-rooted.
+\end{theorem}
+
+\begin{proof}
+Applying Proposition~\ref{prop:2row} with $a = 7$, $b = 2$, and $c = 6$, the coefficient of $t^0$ is $1 - 1 = 0$, the coefficient of $t^1$ is $8 \cdot 9 - 1 \cdot 16 = 56$, and for $2 \le k \le 8$ we have $\binom{1}{k} = 0$, so $[t^k]W_{(15,9)/(7)} = \binom{8}{k}\binom{9}{k}$:
+\[
+  56,\; 1008,\; 4704,\; 8820,\; 7056,\; 2352,\; 288,\; 9.
+\]
+If $W_{(15,9)/(7)}(t) = t P(t)$ were real-rooted, then $P(t)$ would split over $\R$, so Lemma~\ref{lem:turan} would force $P'(t)^2 - P(t)P''(t) \ge 0$ for all $t \in \R$.
+Evaluating at $t = -3/7$ gives
+\[
+  P\!\left(-\frac{3}{7}\right) = -\frac{403591}{7^7},
+  \qquad
+  P'\!\left(-\frac{3}{7}\right) = -\frac{32589}{7^4},
+  \qquad
+  P''\!\left(-\frac{3}{7}\right) = -\frac{2729562}{7^4},
+\]
+and therefore
+\[
+  P'\!\left(-\frac{3}{7}\right)^2 - P\!\left(-\frac{3}{7}\right)P''\!\left(-\frac{3}{7}\right)
+  = -\frac{737345935239}{7^{11}}
+  = -\frac{737345935239}{1977326743} < 0,
+\]
+a contradiction.
+\end{proof}
+
+\paragraph{Independent Sturm check and root locations.}
+In \texttt{verify.py}, $W_{(15,9)/(7)}(t)$ is independently recomputed by exact $2$-row $\SYT$ dynamic programming and by the $2 \times 2$ Jacobi--Trudi generating function \eqref{eq:P-part}--\eqref{eq:JT}.
+An exact integer primitive Sturm sequence certifies that $P(t)$ is squarefree of degree $7$ with exactly $5$ distinct real roots (and hence one complex conjugate pair).
+Numerically (not certified in Lean or \texttt{verify.py}), the complex pair lies near $-0.4405852433 \pm 0.0263716389\,i$, and the five real roots lie near $-21.4045$, $-5.9269$, $-2.4844$, $-1.2201$, and $-0.0831$.
+
+\paragraph{Strict ultra-log-concavity and symmetry orbit.}
+Writing $P(t) = \sum_{k=0}^7 a_k t^k$, all six normalized Newton ratios $\frac{a_k^2 k(7 - k)}{a_{k-1}a_{k+1}(k + 1)(8 - k)}$ ($k = 1, \dots, 6$) equal $81/49$, $112/81$, $45/32$, $36/25$, $245/162$, and $576/343$ (all strictly above $1$; see Section~\ref{sec:ulc} for the general proof for all $b = 1, 2$ two-row shapes).
+Under $180^\circ$ rotation and conjugation, $(15, 9)/(7)$ generates an orbit of $4$ distinct counterexamples of size $17$: $(15, 9)/(7)$, $(15, 8)/(6)$ (both with $\nu(W) = 1$, so both $W$ and $W/t$ are strictly ULC), and their conjugates $(2^9, 1^6)/(1^7)$, $(2^8, 1^7)/(1^6)$ (both with $\nu(W) = 8$, so $\widehat{W}$ is strictly ULC while $W$ itself is only weakly ULC).
+
+\section{Exact Minimality and Exhaustive Survey (\texorpdfstring{$n \le 19$}{n <= 19})}\label{sec:sweep}
+
+Connected skew shapes of size $n$ are in bijection with sequences of row widths $(w_1, \dots, w_\ell)$ ($w_i \ge 1$, $\sum w_i = n$) together with adjacent column overlaps $(o_1, \dots, o_{\ell-1})$ satisfying $1 \le o_i \le \min(w_i, w_{i+1})$.
+Using two $61$-bit primes,
+\[
+  p_1 = 2^{61} - 1 = 2305843009213693951, \qquad
+  p_2 = 2^{61} - 45 = 2305843009213693907,
+\]
+for exact Chinese Remainder Theorem reconstruction of $s_{\lambda/\mu}(1^{m+1})$ into unsigned 128-bit integers---note that for all $0 \le m \le 19$ and $n \le 19$, $0 \le s_{\lambda/\mu}(1^{m+1}) \le (m+1)^n \le 20^{19} < 5.25 \times 10^{24}$, well below $p_1 p_2 > 5.31 \times 10^{36}$ (with intermediate Jacobi--Trudi arithmetic reduced modulo $p_1$ and $p_2$)---followed by exact primitive GMP Sturm sequences on the reduced polynomial $\widehat{W}(t) = t^{-\nu(W)} W(t)$, our bundled zero-float C/GMP program \texttt{sweep\_connected\_19.c} examines every canonical connected skew shape (modulo conjugation and $180^\circ$ rotation) for $1 \le n \le 19$.
+The program includes runtime self-tests on planted non-real-rooted ($1 + t + t^2$, $(15,9)/(7)$) and non-squarefree ($(1+t)^2$) polynomials, checks that orbit sizes sum to the exact total connected shape count for every $1 \le n \le 19$, and completes the entire $1 \le n \le 19$ sweep in about $25$~seconds on $18$ OpenMP threads.
+For $1 \le n \le 17$, the counts and the unique counterexample orbit agree with the independent two-program connected scan of Podoliako \cite[Proposition~2.9]{podoliako2026}.
+The counts are summarized in Table~\ref{tab:sweep}.
+
+\begin{table}[t]
+\centering
+\caption{Exhaustive exact CRT + GMP Sturm sweep of connected skew shapes for $1 \le n \le 19$ (produced by the bundled program \texttt{sweep\_connected\_19.c}).
+The Sturm routine strips powers of $t$ before testing squarefreeness and counting distinct real roots, so column~4 concerns the reduced polynomial $\widehat{W}(t) = t^{-\nu(W)} W(t)$.
+Per-size canonical counts for $n = 1, \dots, 14$ are $1, 1, 2, 4, 7, 15, 31, 69, 150, 341, 765, 1757, 4004, 9222$.
+Orbit-size sums are verified to equal the total connected counts for every $1 \le n \le 19$.}\label{tab:sweep}
+\smallskip
+\begin{tabular}{@{}r r r r r@{}}
+\toprule
+$n$ & Total connected & Canonical orbits & Non-squarefree $\widehat{W}$ & Counterexample orbits \\
+\midrule
+$1$--$14$ & $64{,}333$ & $16{,}369$ & $0$ & $0$ \\
+$15$ & $84{,}187$ & $21{,}176$ & $0$ & $0$ \\
+$16$ & $194{,}388$ & $48{,}844$ & $0$ & $0$ \\
+$\mathbf{17}$ & $\mathbf{448{,}847}$ & $\mathbf{112{,}509}$ & $\mathbf{0}$ & $\mathbf{1}$ \\
+$18$ & $1{,}036{,}426$ & $259{,}677$ & $0$ & $5$ \\
+$19$ & $2{,}393{,}208$ & $598{,}988$ & $0$ & $8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Exact minimality and uniqueness, computer-assisted]\label{thm:minimality}
+Every skew shape $\lambda/\mu$ (connected or disconnected) with $|\lambda/\mu| \le 16$ has a descent polynomial with only real nonpositive zeros. For connected shapes in this range, all nonzero zeros are simple. At $n = 17$, the shape $(15, 9)/(7)$ is the unique counterexample up to conjugation and $180^\circ$ rotation.
+\end{theorem}
+
+\begin{proof}
+For connected shapes, Table~\ref{tab:sweep} reports that $\widehat{W}_{\lambda/\mu}$ is squarefree and real-rooted for all $1 \le n \le 16$, and identifies the single failing orbit represented by $(15, 9)/(7)$ at $n = 17$.
+Since every descent polynomial has nonnegative coefficients, all real zeros are nonpositive; for these connected shapes, the squarefreeness computation on $\widehat{W}_{\lambda/\mu}$ ensures that all nonzero zeros are simple (repeated zeros occur only at $t = 0$, e.g.\ $W_{(1,1,1)}(t) = t^2$ and $W_{(2,2,2)}(t) = t^2 + 3t^3 + t^4$).
+If $\lambda/\mu = A \sqcup B$ is disconnected with $|\lambda/\mu| \le 17$, then $|A|, |B| \le 16$, so $W_A(t)$ and $W_B(t)$ have nonnegative coefficients and only real nonpositive zeros.
+Because $s_{A \sqcup B}(1^{m+1}) = s_A(1^{m+1}) s_B(1^{m+1})$, Wagner's theorem on Hadamard products \cite[Theorem~0.2]{wagner1992} implies by induction on the number of connected components that $W_{A \sqcup B}(t)$ also has only real nonpositive zeros.
+\end{proof}
+
+All counterexample orbits reported at $n = 18$ and $n = 19$ are $2$-row skew shapes, independently confirmed in \texttt{verify.py} by exact $2$-row $\SYT$ dynamic programming, Proposition~\ref{prop:2row}, and exact integer Sturm sequences.
+All degrees and real-root counts below refer to $W(t)/t$ (each has valuation $\nu(W) = 1$):
+\begin{itemize}
+  \item \textbf{$n = 18$ ($5$ orbits):} $(16, 11)/(9)$ (degree $6$, $4$ real roots; Tur\'an fails at $t = -2/5$), $(16, 10)/(8)$ and $(15, 10)/(7)$ (degree $7$, $5$ real roots), and $(16, 9)/(7)$ (self-symmetric under $180^\circ$ rotation; Tur\'an fails at $t = -1/3$) and $(15, 9)/(6)$ (also self-symmetric under $180^\circ$ rotation; degree $8$, $6$ real roots).
+  \item \textbf{$n = 19$ ($8$ orbits):} $(17, 12)/(10)$ and $(16, 12)/(9)$ (degree $6$, $4$ real roots); $(17, 11)/(9)$, $(16, 11)/(8)$, and $(15, 11)/(7)$ (degree $7$, $5$ real roots); and $(17, 10)/(8)$, $(16, 10)/(7)$, and $(15, 10)/(6)$ (degree $8$, $6$ real roots).
+\end{itemize}
+
+\section{Infinite Symmetric Families and the Bessel Limit}\label{sec:families}
+
+By Proposition~\ref{prop:2row}, for any integers $b \ge 1$ and $m \ge b$, the symmetric $2$-row skew shape $\lambda/\mu = (2m - b,\, m)/(m - b)$ ($a = c = m - b$, size $n = 2m$) satisfies
+\[
+  W_{(2m-b,\, m)/(m-b)}(t) = t\, P_{m,b}(t),
+  \qquad
+  P_{m,b}(t) := \sum_{k=1}^{m} \left[\binom{m}{k}^2 - \binom{b - 1}{k}\binom{2m - b + 1}{k}\right] t^{k-1}.
+\]
+In particular, for $b = 1$ (a $2$-row ribbon), $P_{m,1}(t) = \sum_{k=1}^m \binom{m}{k}^2 t^{k-1} = (H_{m,m}(t) - 1)/t$, and for $b = 2$, $P_{m,2}(t) = P_{m,1}(t) - (2m - 1)$.
+Define the rescaled function $g_{m,b}(u) := m^{-2} P_{m,b}(-u/m^2)$, which satisfies
+\begin{equation}\label{eq:turan-scale}
+  g_{m,b}'(u)^2 - g_{m,b}(u) g_{m,b}''(u)
+  = m^{-8}\Bigl[P_{m,b}'(-u/m^2)^2 - P_{m,b}(-u/m^2) P_{m,b}''(-u/m^2)\Bigr].
+\end{equation}
+
+\begin{lemma}[Uniform elementary product bound]\label{lem:prod-bound}
+For all integers $k \ge 0$, $p \ge 1$, and $q \in \N_{\ge 1} \cup \{\infty\}$, setting $\alpha := \frac{1}{2}(p^{-1} + q^{-1})$ (with $\infty^{-1} := 0$),
+\[
+  0 \le \prod_{j=0}^{k}\left(1 - \frac{j}{p}\right)\left(1 - \frac{j}{q}\right) - \bigl(1 - k(k + 1)\alpha\bigr)
+  \le \frac{k^2(k + 1)^2 \alpha^2}{2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $s := k(k + 1)\alpha = \sum_{j=0}^k (j/p + j/q) \ge 0$.
+If $k \ge \min(p, q)$, the product is $0$, while $s \ge \frac{k(k+1)}{2\min(p,q)} \ge \frac{\min(p,q) + 1}{2} \ge 1$, so $1 - s \le 0$ and $1 - s + s^2/2 = \frac{1}{2}(s - 1)^2 + \frac{1}{2} > 0$.
+If $0 \le k < \min(p, q)$, every factor lies in $(0, 1]$; the lower bound follows from Weierstrass's inequality $\prod_i (1 - y_i) \ge 1 - \sum_i y_i$, and the upper bound follows from $1 - x \le e^{-x}$ together with $e^{-s} \le 1 - s + s^2/2$ for all $s \ge 0$.
+\end{proof}
+
+\begin{lemma}[Uniform $\alpha$-box bound]\label{lem:alpha-box}
+For any $p \in \N_{\ge 1}$ and $q \in \N_{\ge 1} \cup \{\infty\}$, define
+\[
+  G_{p,q}(u) := \sum_{k=0}^{\infty} \frac{(-u)^k}{((k + 1)!)^2} \prod_{j=0}^{k}\left(1 - \frac{j}{p}\right)\left(1 - \frac{j}{q}\right).
+\]
+(Note that $G_{m,m}(u) = g_{m,1}(u)$ for all $m \ge 1$.)
+If $\alpha := \frac{1}{2}(p^{-1} + q^{-1}) \le \frac{1}{250}$, then $G_{p,q}'(8)^2 - G_{p,q}(8) G_{p,q}''(8) < 0$.
+\end{lemma}
+
+\begin{proof}
+Define the entire functions \cite{watson1944}
+\[
+  g(u) := \sum_{k=0}^{\infty} \frac{(-u)^k}{((k + 1)!)^2} = \frac{1 - J_0(2\sqrt{u})}{u},
+  \qquad
+  h(u) := \sum_{k=0}^{\infty} \frac{(-1)^k k(k + 1)\, u^k}{((k + 1)!)^2},
+\]
+and for $r \in \{0, 1, 2\}$ and $u \ge 0$ the majorant series
+\[
+  T_r(u) := \sum_{k=\max(r, 1)}^{\infty} \frac{k^2(k + 1)^2 \frac{k!}{(k - r)!}\, u^{k-r}}{((k + 1)!)^2}
+  = \sum_{k=\max(r, 1)}^{\infty} \frac{k\, u^{k-r}}{(k - 1)!(k - r)!}.
+\]
+(For every fixed $R > 0$, term-by-term differentiation of $G_{p,q}$, $g$, and $h$ is justified by the locally uniform dominating series $\sum_{k \ge r} (1 + k(k + 1))\frac{k!}{(k-r)!}\frac{R^{k-r}}{((k+1)!)^2} < \infty$.)
+Applying Lemma~\ref{lem:prod-bound} term-by-term to the $r$-th derivative for $u \ge 0$ yields
+\[
+  \left|G_{p,q}^{(r)}(u) - \bigl(g^{(r)}(u) - \alpha h^{(r)}(u)\bigr)\right| \le \frac{\alpha^2}{2} T_r(u)
+  \qquad (r = 0, 1, 2).
+\]
+At $u = 8$, consecutive terms $t_{k,r}(8)$ of $T_r(8)$ satisfy $t_{k+1,r}(8)/t_{k,r}(8) = \frac{8(k+1)}{k^2(k+1-r)} < \frac{1}{10}$ for all $k \ge 10$ and $r \in \{0, 1, 2\}$.
+Truncating $g^{(r)}(8)$, $h^{(r)}(8)$, and $T_r(8)$ at $K = 35$ yields exact rational bounds with tail error at most $\frac{10}{9} t_{36,r}(8)$.
+Since $0 < \alpha \le M_0^{-1}$ with $M_0 = 250$, both \texttt{verify.py} and \texttt{verify\_ext.py} certify exact rationals $L_0, L_2, U_1 > 0$ such that
+\[
+  G_{p,q}(8) \ge L_0 \approx 0.11547348, \qquad
+  G_{p,q}''(8) \ge L_2 \approx 0.00937444, \qquad
+  |G_{p,q}'(8)| \le U_1 \approx 0.03123218,
+\]
+giving $G_{p,q}'(8)^2 - G_{p,q}(8) G_{p,q}''(8) \le U_1^2 - L_0 L_2 \approx -1.0705 \times 10^{-4} < 0$.
+\end{proof}
+
+\begin{theorem}[Infinite $2$-row ribbon family, $b = 1$]\label{thm:ribbon}
+For \textbf{every} integer $m \ge 11$, the descent polynomial $W_{(2m-1,\, m)/(m-1)}(t)$ of the $2$-row ribbon $(2m - 1, m)/(m - 1)$ (size $n = 2m$) is \textbf{not} real-rooted.
+\end{theorem}
+
+\begin{proof}
+For $11 \le m \le 249$, exact integer arithmetic in \texttt{verify.py} certifies $P_{m,1}'(-12/m^2)^2 - P_{m,1}(-12/m^2)P_{m,1}''(-12/m^2) < 0$.
+For $m \ge 250$, applying Lemma~\ref{lem:alpha-box} with $p = q = m$ ($\alpha = 1/m \le 1/250$, $G_{m,m} = g_{m,1}$) gives $g_{m,1}'(8)^2 - g_{m,1}(8)g_{m,1}''(8) < 0$, and \eqref{eq:turan-scale} with Lemma~\ref{lem:turan} finishes the proof.
+\end{proof}
+
+\begin{theorem}[Infinite $b = 2$ family]\label{thm:b2}
+For \textbf{every} integer $m \ge 9$, the descent polynomial $W_{(2m-2,\, m)/(m-2)}(t)$ (size $n = 2m$) is \textbf{not} real-rooted.
+\end{theorem}
+
+\begin{proof}
+For $9 \le m \le 45$, exact integer Sturm sequences certify that $P_{m,2}(t)$ is \emph{squarefree} of degree $m - 1$ with strictly fewer than $m - 1$ distinct real roots (squarefreeness is asserted explicitly in \texttt{verify\_ext.py}; \texttt{verify.py} checks the same range but discards the returned squarefreeness flag).
+For $46 \le m \le 249$, exact integer arithmetic in \texttt{verify.py} certifies $P_{m,2}'(-12/m^2)^2 - P_{m,2}(-12/m^2)P_{m,2}''(-12/m^2) < 0$.
+For $m \ge 250$, $P_{m,2}(t) = P_{m,1}(t) - (2m - 1)$ implies $g_{m,2}(8) \ge g_{m,1}(8) - 2/250$ while $g_{m,2}'(8) = g_{m,1}'(8)$ and $g_{m,2}''(8) = g_{m,1}''(8)$; replacing $L_0$ by $L_0' := L_0 - 2/250$ in Lemma~\ref{lem:alpha-box} still gives $U_1^2 - L_0' L_2 \approx -3.205 \times 10^{-5} < 0$.
+\end{proof}
+
+\begin{corollary}[Every fixed overlap width $b \ge 1$]\label{cor:fixed-b}
+For every fixed integer $b \ge 1$, the descent polynomial $W_{(2m-b,\, m)/(m-b)}(t)$ is not real-rooted for all sufficiently large $m$.
+\end{corollary}
+
+\begin{proof}
+For each $1 \le k \le \min(b - 1, m)$, the subtracted term in $g_{m,b}(u)$ is $\binom{b-1}{k} \frac{\binom{2m-b+1}{k}}{m^{2k}}(-u)^{k-1} = O_b(m^{-k}) \to 0$ as $m \to \infty$, along with its first two derivatives.
+Hence $g_{m,b}^{(r)}(8) \to g^{(r)}(8)$ for $r = 0, 1, 2$ (using the dominating series of Lemma~\ref{lem:alpha-box} for $g_{m,1}^{(r)}(8) \to g^{(r)}(8)$), and since $g'(8)^2 - g(8)g''(8) \approx -0.000313 < 0$, \eqref{eq:turan-scale} and Lemma~\ref{lem:turan} conclude the proof.
+\end{proof}
+
+\begin{remark}[Lean~4 tail thresholds]
+In \texttt{Open100.Open012}, finite checks use pure-$\N$ Horner Tur\'an evaluations (\texttt{turanCheckNat\_sound}) for $11 \le m \le 64$ ($b = 1$) and $9 \le m \le 109$ ($b = 2$), while the tails ($m \ge 65$ and $m \ge 110$) use a sharper second-order algebraic product inequality (\texttt{prod\_one\_sub\_quad\_bounds}, \texttt{prod\_sq\_falling\_quad\_bounds}) with $K = 14$ and $u = 8$.
+For Corollary~\ref{cor:fixed-b}, the exported statement of \texttt{not\_realRooted\_fixed\_b} is existential ($\exists M,\, \forall m \ge M,\, \neg\mathrm{RealRooted}(\cdots)$), and its proof body constructs the explicit witness $M = \max(65,\, 10^6 b^3 32^b)$.
+\end{remark}
+
+\section{Complete Two-Row Ribbon Dichotomy and General Limits}\label{sec:dichotomy}
+
+For any $2$-row ribbon $\lambda/\mu = (p + q - 1, p)/(p - 1)$ ($a = p - 1$, $b = 1$, $c = q - 1$, size $n = p + q$, $1 \le p \le q$), Proposition~\ref{prop:2row} yields
+\[
+  W_{(p+q-1,\, p)/(p-1)}(t) = t\, P_{p,q}(t),
+  \qquad
+  P_{p,q}(t) := \sum_{k=1}^{p} \binom{p}{k}\binom{q}{k} t^{k-1}.
+\]
+(Here $P_{p,q}$ denotes the asymmetric $b = 1$ ribbon quotient, distinct from the symmetric $b$-overlap notation $P_{m,b}$ used in Section~\ref{sec:families}.)
+Rescaling by $t = x/q$ gives the limit polynomial
+\[
+  \lim_{q \to \infty} q^{-1} P_{p,q}(x/q)
+  = Q_p(x) := \sum_{k=1}^{p} \binom{p}{k} \frac{x^{k-1}}{k!}
+  = \frac{L_p(-x) - 1}{x},
+\]
+where $L_p(x) = \sum_{k=0}^p \binom{p}{k}(-x)^k/k!$ is the $p$-th Laguerre polynomial \cite{szego1975}.
+
+\begin{theorem}[Complete $2$-row ribbon classification]\label{thm:ribbon-dichotomy}
+Let $1 \le p \le q$ be integers.
+Define the exact failure threshold
+\[
+  q_0(p) := \begin{cases}
+    \infty, & 1 \le p \le 5,\\
+    36, & p = 6,\\
+    20, & p = 7,\\
+    15, & p = 8,\\
+    12, & p = 9,\\
+    11, & p = 10,\\
+    p,  & p \ge 11,
+  \end{cases}
+\]
+where $q_0(p) = \infty$ means every admissible $q \ge p$ is real-rooted.
+Then:
+\begin{enumerate}
+  \item[\emph{(a)}] \textbf{Real-rooted range.} For every $1 \le p \le q < q_0(p)$ (in particular, for all $q \ge p$ when $1 \le p \le 5$), $P_{p,q}(t)$ has $p - 1$ distinct real negative roots.
+  \item[\emph{(b)}] \textbf{Laguerre limit.} For every integer $p \ge 6$, $Q_p(x)$ is \textbf{not} real-rooted (it violates Tur\'an's inequality at $x = -12/p$ for $6 \le p \le 124$, and at $x = -8/p$ for all $p \ge 125$).
+  \item[\emph{(c)}] \textbf{Complete failing range.} For every $p \ge 6$ and \textbf{every} integer $q \ge q_0(p)$, $W_{(p+q-1,p)/(p-1)}(t)$ is \textbf{not} real-rooted. The minimum failing sizes for $p = 6, \dots, 10$ are $n = 42, 27, 23, 21, 21$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All computations below are exact integer or rational polynomial checks carried out in \texttt{verify\_ext.py} with zero floating-point arithmetic.
+
+\emph{(a)} Since all coefficients of $P_{p,q}(t)$ are positive, every real root is negative.
+For $p = 1$, $P_{1,q}(t) = q$ has degree $0$; for $p = 2$, $P_{2,q}(t) = \binom{q}{2}t + 2q$ is linear.
+For $p = 3$, the quadratic discriminant $\Delta_3(q) = \left(3\binom{q}{2}\right)^2 - 4(3q)\binom{q}{3}$ satisfies
+\[
+  \Delta_3(3 + s) = 45 + 57s + \frac{101}{4}s^2 + \frac{9}{2}s^3 + \frac{1}{4}s^4 > 0 \qquad (\forall s \ge 0).
+\]
+For $p = 4$, the cubic discriminant $\Delta_4(q)$ of $P_{4,q}(t) = c_3 t^3 + c_2 t^2 + c_1 t + c_0$ satisfies
+\[
+  \Delta_4(4 + s) = 41984 + 104320s + \frac{341312}{3}s^2 + \dots + \frac{1}{108}s^{10} > 0 \qquad (\forall s \ge 0),
+\]
+with all $11$ coefficients of $\Delta_4(4 + s)$ strictly positive, certifying $3$ distinct real roots for all $q \ge 4$.
+
+For $p = 5$, divide $P_{5,q}(t)$ by $q/120 > 0$ to obtain the quartic $f_q(t) = a t^4 + b t^3 + c t^2 + d t + e$ with
+\begin{align*}
+  a &= (q-1)(q-2)(q-3)(q-4) > 0, & b &= 25(q-1)(q-2)(q-3), \\
+  c &= 200(q-1)(q-2), & d &= 600(q-1), \qquad e = 600.
+\end{align*}
+Setting $t = y - b/(4a)$ yields the depressed quartic $g(y) = y^4 + \tilde{p}y^2 + \tilde{q}y + \tilde{r}$, where $\tilde{p} = P/(8a^2)$, $4\tilde{r} - \tilde{p}^2 = D/(16a^4)$, and $\Delta(g) = \Delta/a^6$ for the classical invariants
+\[
+  P = 8ac - 3b^2,\qquad
+  D = 64a^3 e - 16a^2 bd + 16ab^2 c - 16a^2 c^2 - 3b^4,
+\]
+and the quartic discriminant $\Delta$ of $f_q$.
+In \texttt{verify\_ext.py}, shifting $q = 5 + s$ shows that every coefficient of $P(5 + s)$ is strictly negative, every coefficient of $D(5 + s)$ is strictly negative, and every coefficient of $\Delta(5 + s)$ is strictly positive.
+Thus $\tilde{p} < 0$, $\tilde{p}^2 - 4\tilde{r} > 0$, and $\Delta(g) > 0$ for all $q \ge 5$.
+Ferrari's resolvent cubic $R(z) = z^3 + 2\tilde{p}z^2 + (\tilde{p}^2 - 4\tilde{r})z - \tilde{q}^2$ has discriminant $\Delta(R) = \Delta(g) > 0$, hence $3$ distinct real roots $z_1 < z_2 < z_3$.
+Since $2\tilde{p} < 0$, $\tilde{p}^2 - 4\tilde{r} > 0$, and $-\tilde{q}^2 \le 0$, $R(-z)$ has nonpositive coefficients (strictly negative in positive degrees, and strictly negative constant term when $\tilde{q} \ne 0$), so $R$ has no negative roots by Descartes' rule of signs.
+If $\tilde{q} = 0$, then $\Delta(g) = 16\tilde{r}(\tilde{p}^2 - 4\tilde{r})^2 > 0$ forces $\tilde{r} > 0$, so $g$ is a quadratic in $y^2$ with two distinct positive roots, giving $4$ distinct real roots.
+If $\tilde{q} \ne 0$, then $0 < z_1 < z_2 < z_3$; choose
+\[
+  s_1 := \sqrt{z_1}, \qquad s_2 := \sqrt{z_2}, \qquad s_3 := -\frac{\tilde{q}}{s_1 s_2}.
+\]
+(Note that $\tilde{q}$ can indeed be positive: at $q = 5$, $\tilde{q} = 6425/8 > 0$.)
+By Vieta's relation $z_1 z_2 z_3 = \tilde{q}^2$, we have $s_3^2 = z_3$ and $s_1 s_2 s_3 = -\tilde{q}$, so the four Ferrari roots $\frac{1}{2}(s_1 + s_2 + s_3)$, $\frac{1}{2}(s_1 - s_2 - s_3)$, $\frac{1}{2}(-s_1 + s_2 - s_3)$, and $\frac{1}{2}(-s_1 - s_2 + s_3)$ are real.
+Since $0 < |s_1| < |s_2| < |s_3|$, every pairwise difference $\pm(s_i \pm s_j)$ ($i \ne j$) is nonzero, so all four roots are distinct.
+
+For $p \in \{6, 7, 8, 9, 10\}$ and $p \le q < q_0(p)$, exact integer Sturm sequences in \texttt{verify\_ext.py} certify that $P_{p,q}$ is squarefree with $p - 1$ distinct real roots.
+
+\emph{(b)} For $6 \le p \le 124$, exact integer evaluation in \texttt{verify\_ext.py} certifies $Q_p'(-12/p)^2 - Q_p(-12/p)Q_p''(-12/p) < 0$.
+For $p \ge 125$, note that $p^{-1}Q_p(-u/p) = G_{p,\infty}(u)$ has $\alpha = 1/(2p) \le 1/250$, so Lemma~\ref{lem:alpha-box} certifies $Q_p'(-8/p)^2 - Q_p(-8/p)Q_p''(-8/p) < 0$.
+By Lemma~\ref{lem:turan}, $Q_p$ is not real-rooted for any $p \ge 6$.
+(Exact integer Sturm checks confirm that $Q_p$ is squarefree with $2$ non-real roots for $6 \le p \le 14$ and $4$ non-real roots at $p = 15$.)
+
+\emph{(c)} We partition $p \ge 6$ into three regions:
+\begin{itemize}
+  \item \emph{$6 \le p \le 10$:} Exact integer Sturm sequences verify that $P_{p,q}$ is squarefree with $p - 3$ real roots for $q_0(p) \le q < q_1(p)$, where $(p, q_0, u, q_1)$ are
+  \[
+    (6, 36, 13, 36),\quad (7, 20, 12, 23),\quad (8, 15, 12, 17),\quad (9, 12, 12, 14),\quad (10, 11, 12, 12).
+  \]
+  For $q \ge q_1(p)$, multiplying $\mathcal{T}(P_{p,q})(-u/(pq))$ by $q^{2p-2}$ (via the routine \nolinkurl{ribbon_turan_poly_q} in \texttt{verify\_ext.py}) yields a polynomial $f_p(q) \in \mathbb{Q}[q]$ of degree $2p + 2$; every coefficient of $f_p(q_1 + s)$ is strictly negative (for $p = 6$ and $u = 13$, $q_1 = q_0 = 36$ covers all $q \ge 36$ directly).
+  \item \emph{$11 \le p \le 249$:} Put $d := p - 1$ and $x := -12/(pq)$, and define the integer polynomials
+  \[
+    C_j(q) := \binom{p}{j + 1}\frac{p!}{(j + 1)!}\, p^{d-j}(-12)^j (q)_{\underline{j+1}}\, q^{d-j} \in \Z[q] \qquad (0 \le j \le d),
+  \]
+  where $(q)_{\underline{j+1}} = q(q - 1)\cdots(q - j)$.
+  Setting $A := \sum_{j=0}^d C_j$, $B := \sum_{j=0}^d j C_j$, $C := \sum_{j=0}^d j(j - 1) C_j$, and $K := p!\, p^d q^d > 0$, we have $A = K P_{p,q}(x)$, $B = K x P_{p,q}'(x)$, and $C = K x^2 P_{p,q}''(x)$, so
+  \[
+    B(q)^2 - A(q) C(q) = K^2 x^2\, \mathcal{T}(P_{p,q})\!\left(-\frac{12}{pq}\right).
+  \]
+  Setting $g := \gcd_j |c_j|$ (where $c_j$ is the constant prefactor of $C_j$) and dividing out $g^2$ and the positive factor $(p + s)^2$ under the substitution $q = p + s$, exact integer polynomial arithmetic (Horner construction in $s$ and Kronecker multiplication) in \texttt{verify\_ext.py} certifies that \emph{every} coefficient of $(B^2 - AC)(p + s)/(g^2(p + s)^2)$ is strictly negative for all $239$ values $11 \le p \le 249$.
+  Hence $\mathcal{T}(P_{p,q})(-12/(pq)) < 0$ for every $11 \le p \le 249$ and every integer $q \ge p$.
+  \item \emph{$p, q \ge 250$:} Here $\alpha = \frac{1}{2}(p^{-1} + q^{-1}) \le \frac{1}{250}$, so Lemma~\ref{lem:alpha-box} gives $G_{p,q}'(8)^2 - G_{p,q}(8)G_{p,q}''(8) < 0$, and the scaling identity for $G_{p,q}(u) = (pq)^{-1} P_{p,q}(-u/(pq))$ certifies $\mathcal{T}(P_{p,q})(-8/(pq)) < 0$.
+\end{itemize}
+By Lemma~\ref{lem:turan}, $P_{p,q}(t)$ is not real-rooted for any $p \ge 6$ and $q \ge q_0(p)$.
+(Independently, \texttt{Open100.Open012Ext} kernel-verifies splitting of $W = tP_{p,q}$, i.e., \texttt{RealRooted}, without exporting root distinctness or negativity, for all $1 \le p \le 5$ and $q \ge p$---via constant/linear splitting for $p = 1, 2$, explicit quadratic roots for $p = 3$, and intermediate-value sign-change bracketing for $p = 4, 5$---and proves $\neg\mathrm{RealRooted}$ for all $6 \le p \le 10$ and $q \ge q_0(p)$ via exact rational Tur\'an witnesses at $-1/11$, $-1/9$, and $-1/8$ for the small-$q$ cases and shifted Tur\'an certificates for $q \ge q_1(p)$. The same small-$q$ Tur\'an witnesses are cross-checked in \texttt{verify\_ext.py}, while \texttt{verify\_ext.py}'s exact Sturm sequences certify the $54$ below-threshold cases $p \le q < q_0(p)$ needed for minimality of $q_0$.)
+\end{proof}
+
+\begin{proposition}[General $2$-row limit polynomials]\label{prop:R_ab}
+Fix integers $a \ge 0$ and $b \ge 1$, and set $p := a + b$ and $q := b + c$.
+As $c \to \infty$,
+\[
+  W_{(a+b+c,\, a+b)/(a)}\!\left(-\frac{x}{q}\right)
+  \longrightarrow R_{a,b}(x) := L_{a+b}(x) - L_{b-1}(x)
+  = \sum_{k=1}^{a+b}\left[\binom{a+b}{k} - \binom{b-1}{k}\right]\frac{(-x)^k}{k!}.
+\]
+For $a = 1$, the polynomial $R_{1,b}(x)$ has only real simple roots for \textbf{every} integer $b \ge 1$.
+\end{proposition}
+
+\begin{proof}
+The limit follows directly from Proposition~\ref{prop:2row} because $\binom{q}{k}/q^k \to 1/k!$ and $\binom{q+a+1}{k}/q^k \to 1/k!$ for each fixed $0 \le k \le a + b$.
+For $a = 1$, if $b = 1$, then $R_{1,1}(x) = L_2(x) - L_0(x) = -2x + \frac{1}{2}x^2$ has the two simple real roots $0$ and $4$.
+Assume now $b \ge 2$.
+Pascal's identity gives $\binom{b+1}{k} - \binom{b-1}{k} = \binom{b}{k-1} + \binom{b-1}{k-1}$, and hence
+\[
+  \frac{R_{1,b}(x)}{-x}
+  = \sum_{j=0}^{b} \frac{\binom{b}{j} + \binom{b-1}{j}}{(j + 1)!}(-x)^j
+  = \frac{1}{b + 1} L_b^{(1)}(x) + \frac{1}{b} L_{b-1}^{(1)}(x),
+\]
+where $L_n^{(1)}(x) = \sum_{j=0}^n \binom{n+1}{j+1}\frac{(-x)^j}{j!}$ are the generalized Laguerre polynomials of parameter $1$.
+By orthogonality with respect to $x e^{-x}$ on $(0, \infty)$ \cite{szego1975}, the zeros $0 < \alpha_1 < \dots < \alpha_{b-1}$ of $L_{b-1}^{(1)}$ and $0 < \beta_1 < \dots < \beta_b$ of $L_b^{(1)}$ strictly interlace:
+\[
+  0 < \beta_1 < \alpha_1 < \beta_2 < \dots < \alpha_{b-1} < \beta_b.
+\]
+Since $L_n^{(1)}(0) = n + 1 > 0$, evaluating $F(x) := \frac{1}{b+1}L_b^{(1)}(x) + \frac{1}{b}L_{b-1}^{(1)}(x)$ at the zeros of $L_b^{(1)}$ gives $F(\beta_i) = \frac{1}{b}L_{b-1}^{(1)}(\beta_i)$, whose sign is $(-1)^{i-1}$ for every $1 \le i \le b$ (since $\beta_1 < \alpha_1$, $\alpha_1 < \beta_2 < \alpha_2$, and so forth).
+Meanwhile, the leading term of $F(x)$ is $\frac{(-1)^b}{(b+1)!}x^b$, so $\lim_{x \to +\infty} F(x)$ has sign $(-1)^b$.
+Hence $F$ has strict sign changes on each of the $b$ disjoint intervals $(\beta_1, \beta_2), (\beta_2, \beta_3), \dots, (\beta_{b-1}, \beta_b)$, and $(\beta_b, +\infty)$, giving $b$ distinct strictly positive real roots for a polynomial of degree $b$.
+Together with $x = 0$, $R_{1,b}(x)$ has $b + 1$ distinct real roots.
+\end{proof}
+
+Table~\ref{tab:Rab} reports the exact number of non-real roots of $R_{a,b}(x)$ (certified by integer Sturm in \texttt{verify\_ext.py}) for $0 \le a \le 10$ and $1 \le b \le 8$.
+The boundary is notably non-monotone: for instance, $R_{5,4}$ and $R_{4,5}$ are real-rooted even though $R_{2,4}, R_{3,4}, R_{4,4}$ and $R_{2,5}, R_{3,5}$ all have non-real roots.
+
+\begin{table}[t]
+\centering
+\caption{Exact number of non-real roots of $R_{a,b}(x) = L_{a+b}(x) - L_{b-1}(x)$ (all squarefree, certified by exact integer Sturm in \texttt{verify\_ext.py}). A dot denotes $0$ non-real roots (real-rooted).}\label{tab:Rab}
+\smallskip
+\begin{tabular}{@{}l *{11}{c}@{}}
+\toprule
+ & $a=0$ & $a=1$ & $a=2$ & $a=3$ & $a=4$ & $a=5$ & $a=6$ & $a=7$ & $a=8$ & $a=9$ & $a=10$ \\
+\midrule
+$b=1$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $2$ & $2$ & $2$ & $2$ & $2$ & $2$ \\
+$b=2$ & $\cdot$ & $\cdot$ & $\cdot$ & $2$ & $2$ & $2$ & $2$ & $2$ & $2$ & $4$ & $4$ \\
+$b=3$ & $\cdot$ & $\cdot$ & $\cdot$ & $2$ & $2$ & $2$ & $2$ & $2$ & $4$ & $4$ & $4$ \\
+$b=4$ & $\cdot$ & $\cdot$ & $2$ & $2$ & $2$ & $\cdot$ & $4$ & $4$ & $4$ & $4$ & $4$ \\
+$b=5$ & $\cdot$ & $\cdot$ & $2$ & $2$ & $\cdot$ & $2$ & $4$ & $2$ & $4$ & $4$ & $4$ \\
+$b=6$ & $\cdot$ & $\cdot$ & $2$ & $2$ & $2$ & $2$ & $4$ & $4$ & $4$ & $2$ & $6$ \\
+$b=7$ & $\cdot$ & $\cdot$ & $2$ & $2$ & $2$ & $4$ & $4$ & $2$ & $4$ & $6$ & $6$ \\
+$b=8$ & $\cdot$ & $\cdot$ & $2$ & $\cdot$ & $2$ & $4$ & $2$ & $4$ & $2$ & $6$ & $6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Connected Three-Row Counterexamples with at Least Three Columns}\label{sec:3row}
+
+Every counterexample orbit for $n \le 19$ in Table~\ref{tab:sweep} has two rows (or, up to conjugation, two columns).
+To find counterexamples occupying at least $3$ rows and at least $3$ columns, we first ran an exploratory two-prime CRT and \texttt{long double} Sturm sweep, and then replaced it with an \emph{exact} integer $3 \times 3$ Jacobi--Trudi and primitive Sturm sweep inside \texttt{verify\_ext.py} covering all connected $3$-row skew shapes modulo $180^\circ$ rotation for $n \le 21$ ($6{,}460$ representatives total: $5{,}097$ for $n \le 20$, including $738$ at $n = 18$, $915$ at $n = 19$, and $1{,}122$ at $n = 20$; and $1{,}363$ at $n = 21$).
+Further quotienting by conjugation merges exactly three pairs of $3$-column shapes (at $n = 5, 6, 7$: $(3,3,1)/(2)\leftrightarrow(3,2,2)/(1,1)$, $(3,3,2)/(2)\leftrightarrow(3,2,2)/(1)$, and $(3,3,3)/(2)\leftrightarrow(3,3,3)/(1,1)$), giving $5{,}094$ distinct $3$-row orbits for $n \le 20$.
+Zero counterexamples occur among connected $3$-row shapes with $n \le 20$; at $n = 21$, there are exactly four connected $3$-row counterexample orbits, all certified with rational Tur\'an witnesses in \texttt{verify\_ext.py} (Table~\ref{tab:ce21}).
+
+\begin{table}[t]
+\centering
+\caption{The four connected $3$-row counterexample orbits at $n = 21$ (certified by exact $3 \times 3$ Jacobi--Trudi, integer Sturm, and rational Tur\'an evaluation in \texttt{verify\_ext.py}). All four have valuation $\nu(W) = 1$ (so $\widehat{W} = W/t$), and separate exact checks confirm that both $W$ and $W/t$ are strictly ultra-log-concave; each has at least $16$ columns (and its conjugate has $3$ columns and at least $16$ rows).}\label{tab:ce21}
+\smallskip
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+Shape $\lambda/\mu$ & $(w_1, w_2, w_3)$ & $(o_1, o_2)$ & $\deg(W/t)$ & Real roots & Tur\'an $< 0$ at \\
+\midrule
+$(17, 17, 11)/(16, 8)$ & $(1, 9, 11)$ & $(1, 3)$ & $9$ & $7$ & $-2/3$ \\
+$(16, 16, 11)/(15, 7)$ & $(1, 9, 11)$ & $(1, 4)$ & $9$ & $7$ & $-5/4$ \\
+$(17, 17, 10)/(16, 7)$ & $(1, 10, 10)$ & $(1, 3)$ & $10$ & $8$ & $-2/3$ \\
+$(16, 16, 10)/(15, 6)$ & $(1, 10, 10)$ & $(1, 4)$ & $10$ & $8$ & $-6/5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All four shapes belong to the single-box-capped $3$-row family $\lambda/\mu = (p + q - b,\, p + q - b,\, q)/(p + q - b - 1,\, q - b)$ (row widths $(1, p, q)$ and overlaps $(1, b)$), which admits an exact $2$-term descent polynomial.
+
+\begin{proposition}[Exact $2$-term $3$-row formula]\label{prop:3row-formula}
+For all integers $b \ge 1$, $p \ge b$, and $q \ge b$, the connected $3$-row skew shape $\lambda/\mu = (p + q - b,\, p + q - b,\, q)/(p + q - b - 1,\, q - b)$ has size $n = p + q + 1$ and
+\begin{equation}\label{eq:3row}
+  W_{\lambda/\mu}(t)
+  = \sum_{k=1}^{p+1}
+    \left[p\binom{p}{k-1}\binom{q+1}{k} - (p + q - b + 1)\binom{p + q - b + 1}{k-1}\binom{b}{k}\right] t^k.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The partition conditions $\lambda_1 \ge \lambda_2 \ge \lambda_3$ and $\mu_1 \ge \mu_2 \ge 0$ hold precisely because $p \ge b$ and $q \ge b$.
+In the $3 \times 3$ Jacobi--Trudi matrix \eqref{eq:JT} (using $1$-based indexing) for $s_{\lambda/\mu}(1^{m+1})$, the parameter $k_{i,j} = \lambda_i - \mu_j - i + j$ equals
+\[
+  \begin{pmatrix}
+    1 & p + 1 & p + q - b + 2 \\
+    0 & p     & p + q - b + 1 \\
+    b - p - 1 & b - 1 & q
+  \end{pmatrix}.
+\]
+Because $p \ge b$, we have $k_{3,1} = b - p - 1 < 0$, so the $(3, 1)$ entry vanishes.
+Expanding along the first column gives
+\begin{align*}
+  s_{\lambda/\mu}(1^{m+1})
+  &= (m + 1)\!\left[\binom{m+p}{p}\binom{m+q}{q} - \binom{m+p+q-b+1}{p+q-b+1}\binom{m+b-1}{b-1}\right] \\
+  &\quad - \left[\binom{m+p+1}{p+1}\binom{m+q}{q} - \binom{m+p+q-b+2}{p+q-b+2}\binom{m+b-1}{b-1}\right].
+\end{align*}
+Using the identity $(m + 1)\binom{m + r}{r} = (r + 1)\binom{m + r + 1}{r + 1} - r\binom{m + r}{r}$ with $r = p$ and $r = p + q - b + 1$ simplifies this to
+\begin{align*}
+  s_{\lambda/\mu}(1^{m+1})
+  &= p\binom{m+p+1}{p+1}\binom{m+q}{q} - p\binom{m+p}{p}\binom{m+q}{q} \\
+  &\quad - (p+q-b+1)\binom{m+p+q-b+2}{p+q-b+2}\binom{m+b-1}{b-1} \\
+  &\quad + (p+q-b+1)\binom{m+p+q-b+1}{p+q-b+1}\binom{m+b-1}{b-1}.
+\end{align*}
+Extracting the numerator of $\sum_{m \ge 0} s_{\lambda/\mu}(1^{m+1})t^m$ over $(1 - t)^{n+1}$ ($n = p + q + 1$) via the hook identity $\sum_{m\ge 0}\binom{m+r}{r}\binom{m+s}{s}t^m = H_{r,s}(t)/(1 - t)^{r+s+1}$ from Proposition~\ref{prop:2row} yields
+\[
+  [t^k] W_{\lambda/\mu}
+  = p\bigl[H_{p+1,q} - (1 - t)H_{p,q}\bigr]_k
+    - (p+q-b+1)\bigl[H_{p+q-b+2,b-1} - (1 - t)H_{p+q-b+1,b-1}\bigr]_k.
+\]
+Applying Pascal's identity twice gives $[H_{r+1,s} - (1 - t)H_{r,s}]_k = \binom{r}{k-1}\binom{s+1}{k}$ (with $\binom{r}{-1} := 0$), yielding \eqref{eq:3row}.
+\end{proof}
+
+\begin{theorem}[Infinite connected $3$-row counterexample families]\label{thm:3row}
+\leavevmode
+\begin{enumerate}
+  \item[\emph{(a)}] For \textbf{every} integer $q \ge 17$, the connected $3$-row skew shape $(q + 4, q + 4, q)/(q + 3, q - 3)$ ($p = 7$, $b = 3$, size $n = q + 8$, $q + 4 \ge 21$ columns) has a \textbf{non-real-rooted} descent polynomial.
+  \item[\emph{(b)}] For \textbf{every} integer $q \ge 37$, the connected $3$-row skew shape $(q + 3, q + 3, q)/(q + 2, q - 3)$ ($p = 6$, $b = 3$, size $n = q + 7$, $q + 3 \ge 40$ columns) has a \textbf{non-real-rooted} descent polynomial.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:3row-formula}, $P_{p,q,b}(t) := W_{\lambda/\mu}(t)/t$ is a polynomial of degree $p$ whose coefficients are explicit polynomials in $q$.
+For $(p, b) = (7, 3)$, exact integer Sturm sequences in \texttt{verify\_ext.py} certify that $P_{7,q,3}$ is squarefree with $5$ real roots (degree $7$) for all $17 \le q \le 41$ (while $q = 16$ is real-rooted).
+Clearing denominators in $\mathcal{T}(P_{7,q,3})(-15/(2q))$ yields a polynomial $f_{7,3}(q) \in \mathbb{Q}[q]$ of degree $18$ whose shift $f_{7,3}(42 + s)$ has all $19$ coefficients strictly negative; hence $P_{7,q,3}$ fails Tur\'an's inequality for every $q \ge 42$.
+
+Similarly, for $(p, b) = (6, 3)$, exact integer Sturm certifies that $P_{6,q,3}$ is squarefree with $4$ real roots (degree $6$) for all $37 \le q \le 46$ (while $q = 36$ is real-rooted), and the degree-$16$ numerator of $\mathcal{T}(P_{6,q,3})(-19/(2q))$ shifted by $q = 47 + s$ has all $17$ coefficients strictly negative, certifying failure for every $q \ge 47$.
+\end{proof}
+
+\section{Ultra-Log-Concavity}\label{sec:ulc}
+
+A polynomial $A(t) = \sum_{k=0}^d a_k t^k$ of degree $d$ with nonnegative coefficients is \emph{ultra-log-concave} (ULC) if
+\[
+  \frac{a_k^2}{\binom{d}{k}^2} \ge \frac{a_{k-1} a_{k+1}}{\binom{d}{k-1}\binom{d}{k+1}},
+  \qquad\text{equivalently}\qquad
+  a_k^2\, k(d - k) \ge a_{k-1} a_{k+1}\, (k + 1)(d - k + 1),
+\]
+for every $1 \le k \le d - 1$ (see \cite{stanley1989,branden_huh2020}), and \emph{strictly ULC} if the inequality is strict for every $1 \le k \le d - 1$.
+Note that any polynomial of degree $d \ge 2$ divisible by $t^2$ (i.e., with valuation $\nu(A) \ge 2$) fails strict ULC at $k = 1$ since $a_1^2(d - 1) = 0 = (2d)a_0 a_2$; examples include $W_{(2,2,2)}(t) = t^2 + 3t^3 + t^4$ and the conjugate of $(15, 9)/(7)$ (which has $\nu = 8$).
+It is therefore essential to distinguish strict ULC of $W$ from strict ULC of the reduced polynomial $\widehat{W}(t) = t^{-\nu(W)} W(t)$.
+Despite failing real-rootedness systematically, all $b = 1$ ribbons and all $b = 2$ two-row skew shapes have $\nu(W) = 1$ and satisfy strict ULC for both $W$ and $\widehat{W} = W/t$.
+
+\begin{theorem}[Strict ultra-log-concavity for $b = 1$ and $b = 2$]\label{thm:ulc}
+Let $a, c \ge 0$ be integers, $b \in \{1, 2\}$, and let $\lambda/\mu = (a + b + c,\, a + b)/(a)$.
+Then both $W_{\lambda/\mu}(t)$ (as a polynomial of degree $\min(a + b, b + c)$) and $P(t) := W_{\lambda/\mu}(t)/t$ are strictly ultra-log-concave.
+\end{theorem}
+
+\begin{proof}
+Set $p := a + b$ and $q := b + c$.
+By $180^\circ$ rotation, which exchanges $p$ and $q$ and preserves $W_{\lambda/\mu}(t)$, we may assume $p \le q$.
+If $p \le 2$, the condition is vacuous for $P$ and trivial for $W$ (as $[t^0]W = 0$).
+Assume $p \ge 3$.
+
+For $b = 1$, Proposition~\ref{prop:2row} gives $W(t) = \sum_{k=1}^p w_k t^k$ with $w_0 = 0$ and $w_k = \binom{p}{k}\binom{q}{k}$ for $1 \le k \le p$.
+For $W$ (degree $p$), the inequality at $k = 1$ is $w_1^2 (p - 1) > 0$, which holds trivially.
+For $2 \le k \le p - 1$, using $\binom{r}{k}^2 / (\binom{r}{k-1}\binom{r}{k+1}) = \frac{(k + 1)(r - k + 1)}{k(r - k)}$, the factor for $r = p$ cancels the binomial normalization, leaving
+\[
+  \frac{w_k^2\, k(p - k)}{w_{k-1}w_{k+1}\,(k + 1)(p - k + 1)}
+  = \frac{(k + 1)(q - k + 1)}{k(q - k)} > 1.
+\]
+For $P(t) = \sum_{j=0}^{p-1} a_j t^j$ with $a_j = w_{j+1}$ (degree $d = p - 1$), for every $1 \le j \le p - 2$,
+\[
+  \frac{a_j^2\, j(d - j)}{a_{j-1}a_{j+1}\,(j + 1)(d - j + 1)}
+  = \frac{j(j + 2)^2}{(j + 1)^3} \cdot \frac{q - j}{q - j - 1}
+  = \left(1 + \frac{j^2 + j - 1}{(j + 1)^3}\right)\frac{q - j}{q - j - 1} > 1,
+\]
+since $j^2 + j - 1 \ge 1$ for all $j \ge 1$ and $q - j > q - j - 1 \ge 1$.
+
+For $b = 2$, Proposition~\ref{prop:2row} gives $w_0 = 0$, $w_1 = pq - (p + q - 1) = (p - 1)(q - 1) \in (0, pq)$, and $w_k = \binom{p}{k}\binom{q}{k}$ for $2 \le k \le p$.
+Compared with $b = 1$, replacing $w_1 = pq$ by the strictly smaller positive integer $(p - 1)(q - 1)$ strictly increases the ratio at $k = 2$ (for $W$) and $j = 1$ (for $P$), leaves $k = 1$ (for $W$) strictly satisfied, and leaves all other ratios unchanged.
+\end{proof}
+
+Beyond $b \in \{1, 2\}$, exact integer checks in \texttt{verify\_ext.py} find \textbf{zero} strict ULC failures for the \emph{reduced} polynomial $\widehat{W}(t) = t^{-\nu(W)} W(t)$ across:
+all $2$-row skew shapes $(a + b + c, a + b)/(a)$ with $0 \le a, c \le 15$ and $1 \le b \le 15$;
+all $5{,}097$ connected $3$-row rotation representatives with $n \le 20$, where the exact minimum normalized ratio is
+\[
+  \min \frac{a_k^2\, k(d - k)}{a_{k-1} a_{k+1}\, (k + 1)(d - k + 1)}
+  = \frac{1701}{1360} \approx 1.250735,
+\]
+attained at $(16, 16, 14)/(13, 13)$ ($n = 20$, valuation $\nu = 2$, $\widehat{W}$ degree $d = 4$, reduced index $k = 3$);
+all four $n = 21$ counterexamples in Table~\ref{tab:ce21} (each has $\nu = 1$, so $\widehat{W} = W/t$, and both $W$ and $W/t$ are verified strictly ULC separately);
+and both infinite $3$-row families of Theorem~\ref{thm:3row} for $q \le 60$.
+
+\section{Formal Verification and Reproducibility}\label{sec:verify}
+
+The results in Sections~\ref{sec:2row}--\ref{sec:ulc} are supported by five archived verification artifacts, mapped in Table~\ref{tab:lean}.
+These artifacts play distinct roles: Lean~4 kernel-checks the core disproof, symmetric families, and extension theorems listed in Table~\ref{tab:lean}; the Python scripts verify exact finite, symbolic, and rational-interval certificates used inside the prose proofs of universal results; and the C/GMP program verifies the exhaustive connected sweep for $1 \le n \le 19$.
+
+\begin{enumerate}
+  \item \textbf{Lean~4 formalization (\texttt{Open100.Open012}, Lean \texttt{v4.36.0} with Mathlib).}
+  The kernel-extracted manifest \texttt{Open012\_manifest.json} records $114$ declarations ($82$ theorems: $64$ public and $18$ private; $2$ structures; $30$ definitions; $0$ axiom declarations), no declaration using \texttt{sorry}, and only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+  Source inspection also finds no use of \texttt{admit} or \texttt{native\_decide}.
+  The headline disproof and family theorems link directly to the combinatorial definition $\sum_{T \in \SYT(s)} X^{\des(T)}$ (\texttt{descentPoly}); other declarations include general polynomial inequalities, product bounds, private helpers, and generated structural theorems.
+  \item \textbf{Companion Lean~4 extension module (\texttt{Open100.Open012Ext}, $995$ lines).}
+  Imports \texttt{Open100.Open012} without modifying it (keeping \texttt{Open012\_manifest.json}'s SHA-256 locked).
+  The kernel-extracted manifest \texttt{Open012Ext\_manifest.json} records $83$ declarations ($60$ theorems: $20$ public and $40$ private; $23$ definitions; $0$ axiom declarations), zero \texttt{sorry}, and only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); source inspection also confirms zero operative \texttt{admit} or \texttt{native\_decide}.
+  Directly against \texttt{Open100.Open012.descentPoly}, it proves the degree-parameterized \texttt{StrictULC} inequalities for both $W$ and any quotient $P$ with $W = XP$ for all $b \in \{1, 2\}$ two-row shapes (\texttt{strictULC\_descentPoly\_skew2Row\_b12}, \texttt{strictULC\_skew2RowQuot\_b12}; exact degree and coefficient positivity follow from Proposition~\ref{prop:2row}), splitting of $W$ (\texttt{RealRooted}, without exporting root distinctness/negativity) for all $2$-row ribbons with $1 \le p \le 5$ and $q \ge p$ (\texttt{realRooted\_ribbon\_le\_5}), and non-real-rootedness for every $q \ge q_0(p)$ ($6 \le p \le 10$, with zero gaps above $q_0(p)$: \texttt{not\_realRooted\_ribbon\_6}--\texttt{not\_realRooted\_ribbon\_10}, using shifted Tur\'an certificates and exact rational Tur\'an points for the small-$q$ cases; exact minimality of $q_0(p)$ additionally relies on the $54$ below-threshold Sturm checks in \texttt{verify\_ext.py}).
+  For the $3$-row algebraic formula \texttt{W3Formula} (without formalizing the $3 \times 3$ Jacobi--Trudi bridge to \texttt{SYT}), it proves non-real-rootedness of $(17,17,11)/(16,8)$ (\texttt{not\_realRooted\_W3\_17\_17\_11}) and the shifted Tur\'an tails $q \ge 42$ for $(p,b)=(7,3)$ (\texttt{not\_realRooted\_W3\_7\_3}) and $q \ge 47$ for $(p,b)=(6,3)$ (\texttt{not\_realRooted\_W3\_6\_3}).
+  It intentionally omits the $54$ below-threshold real-rootedness Sturm checks ($6 \le p \le 10$, $p \le q < q_0(p)$), the Laguerre limit $Q_p$ ($p \ge 6$), Proposition~\ref{prop:R_ab} ($R_{a,b}$ table and $a = 1$ interlacing), the $11 \le p \le 249$ strip, the $p, q \ge 250$ $\alpha$-box, the $6{,}460$-shape $n \le 21$ sweep, the $3 \times 3$ Jacobi--Trudi bridge to \texttt{SYT}, and the small-$q$ $3$-row Sturm cases.
+  \item \textbf{Exhaustive connected $n \le 19$ C/GMP verifier (\texttt{sweep\_connected\_19.c}).}
+  Self-contained zero-float C/OpenMP/GMP program (compiled with \texttt{gcc -O3 -Wall -Wextra -fopenmp} \texttt{sweep\_connected\_19.c -lgmp}) performing two-prime CRT Jacobi--Trudi reconstruction and exact positive-multiplier primitive GMP Sturm sequences for all $1{,}016{,}743$ canonical connected skew shapes ($4{,}167{,}828$ total) with $1 \le n \le 19$, with built-in self-tests and full orbit-sum checks.
+  \item \textbf{Deterministic Python verifier (\texttt{verify.py}).}
+  Running \texttt{verify.py} under \texttt{python3 -I} exits with status $0$ using only integer and rational arithmetic (\path{fractions.Fraction}, \path{math.comb}, \path{math.factorial}).
+  It compares brute-force $\SYT$ enumeration against Jacobi--Trudi for all $187$ connected skew shapes with $n \le 7$, checks \eqref{eq:2row} and the $2$-row DP on the $34$ two-row shapes among them, and checks the disconnected shape $(3, 2, 1, 1)/(1, 1)$ separately; verifies $(15, 9)/(7)$ and its $4$-element orbit; certifies all $n = 18, 19$ counterexample orbits; and checks Theorems~\ref{thm:ribbon}--\ref{thm:b2} (with squarefreeness of $P_{m,2}$ for $9 \le m \le 45$ additionally asserted in \texttt{verify\_ext.py}).
+  Note that \nolinkurl{sturm_count_real} in \texttt{verify.py} strips initial zero coefficients (factors of $t$) and thus evaluates the reduced polynomial $\widehat{p}(t)$, as documented in both scripts.
+  \item \textbf{Extension verifier (\texttt{verify\_ext.py}).}
+  Running \texttt{verify\_ext.py} under \texttt{python3 -I} exits with status $0$ using only the Python standard library and zero floating-point arithmetic.
+  It checks the exact certificates underlying Theorem~\ref{thm:ribbon-dichotomy} (including the entire $11 \le p \le 249$ strip by exact shifted integer Kronecker Tur\'an polynomials), Proposition~\ref{prop:R_ab} and Table~\ref{tab:Rab}, the exact exhaustive $3$-row sweep for $n \le 21$ ($6{,}460$ rotation representatives), Proposition~\ref{prop:3row-formula} (including $p = b$ boundary cases), Table~\ref{tab:ce21}, Theorem~\ref{thm:3row}, squarefreeness of $P_{m,2}$ for $9 \le m \le 45$, and the strict ULC checks of Section~\ref{sec:ulc} (including the exact minimum ratio $1701/1360$).
+\end{enumerate}
+
+\paragraph{Provenance, AI disclosure, and availability.}
+This preprint belongs to an experimental batch on robust formal-to-prose (\texttt{lean2tex}) mathematical alignment, developed under the direction of the human author using AI-assisted proof exploration, symbolic computation, and Lean~4 formalization with \emph{Gemini Neon}, \emph{Gemini Helium}, and \emph{Claude Opus}.
+Round~1 read-only adversarial auditing was performed by \emph{Codex Astra} (\texttt{gpt-6.3-astra}) and an independent AI reviewer; their audit caught the repeated-root normalization ($\widehat{W}$), the domain and $(3,1)$ matrix entry in Proposition~\ref{prop:3row-formula}, the Ferrari sign choice, the strict ULC normalization, and the missing exact $3$-row sweep, and led to closing the remaining $11 \le p \le 249$ ribbon strip.
+No human combinatorics specialist has read or refereed the prose proofs; verification rests on the Lean~4 kernel for the formalized statements mapped in Table~\ref{tab:lean} and on the bundled deterministic programs (\texttt{verify.py}, \texttt{verify\_ext.py}, and \texttt{sweep\_connected\_19.c}) for the remaining computational certificates.
+The human author takes full responsibility for the mathematical statements, exposition, and editorial integrity of the manuscript.
+The LaTeX sources, C/GMP and Python verifiers, Lean~4 modules, project files, and kernel-extracted manifests are archived permanently on Zenodo at \href{https://doi.org/10.5281/zenodo.25475138}{\texttt{doi:10.5281/zenodo.25475138}} and mirrored in the minimal public repository \url{https://github.com/ALavault/open100} (unreviewed working notes are kept in a separate private repository).
+
+\begin{table}[t]
+\centering
+\caption{Verification map for \texttt{Open100.Open012} ($114$ decls, $82$ thms) and \texttt{Open100.Open012Ext} ($83$ decls, $60$ thms; Lean \texttt{v4.36.0}, zero \texttt{sorry}, standard axioms only), \texttt{verify.py}, \texttt{verify\_ext.py}, and \texttt{sweep\_connected\_19.c}.}\label{tab:lean}
+\smallskip
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{6.2cm} >{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+Result & Kernel-verified in Lean~4 & Prose proof / \texttt{verify*.py} / C/GMP \\
+\midrule
+Lemma~\ref{lem:turan} (Tur\'an) &
+\texttt{turan}, \texttt{turan\_mul}, \texttt{turan\_nonneg\_of\_splits}, \texttt{not\_realRooted\_of\_X\_mul\_turan\_neg} &
+Logarithmic derivative remark for nonconstant polynomials \\
+\addlinespace[2.5pt]
+Prop.~\ref{prop:2row} ($2$-row) &
+\texttt{SkewShape}, \texttt{SYT}, \texttt{descentPoly}, \texttt{skew2Row}, \texttt{syt2RowEquiv}, \texttt{sytToWord\_des\_eq}, \texttt{reflectFirstAux}, \texttt{listDes\_reflectFirstAux}, \texttt{reflectFirstAux\_counts\_of\_invalid}, \texttt{card\_words\_des}, \texttt{card\_valid\_words\_des}, \texttt{coeff\_descentPoly\_skew2Row}, \texttt{descentPoly\_skew2Row\_eq} &
+Generating function \eqref{eq:P-part}--\eqref{eq:JT}; $187$ connected (BF vs.\ JT), $34$ two-row (closed form + DP), and $1$ disconnected shape ($n \le 7$, \texttt{verify.py}) \\
+\addlinespace[2.5pt]
+Thm.~\ref{thm:ce17} ($(15,9)/(7)$) &
+\texttt{P\_15\_9\_7}, \texttt{skew\_15\_9\_7\_size}, \texttt{descentPoly\_15\_9\_7}, \texttt{P\_15\_9\_7\_eval\_neg\_3\_7}, \texttt{P\_15\_9\_7\_deriv\_eval\_neg\_3\_7}, \texttt{P\_15\_9\_7\_deriv2\_eval\_neg\_3\_7}, \texttt{turan\_15\_9\_7\_eq}, \texttt{not\_realRooted\_15\_9\_7} &
+Exact Sturm ($5$ of $7$ real roots), strict ULC of $W/t$ (\texttt{verify.py}; both $W$ and $W/t$ in \texttt{verify\_ext.py} and \texttt{Open012Ext}), $4$-element orbit (\texttt{verify.py}); numerical root locations \\
+\addlinespace[2.5pt]
+Thm.~\ref{thm:minimality} ($n \le 19$) &
+None (not formalized in Lean) &
+Bundled C/GMP sweep (\texttt{sweep\_connected\_19.c}) + Wagner \cite[Thm.~0.2]{wagner1992}; $n \le 17$ agrees with \cite[Prop.~2.9]{podoliako2026}; $n = 18, 19$ orbits also checked in \texttt{verify.py} \\
+\addlinespace[2.5pt]
+Thm.~\ref{thm:ribbon} ($b = 1$) &
+\texttt{descentPoly\_ribbon}, \texttt{turanCheckNat\_sound}, \texttt{prod\_one\_sub\_quad\_bounds}, \texttt{prod\_sq\_falling\_quad\_bounds}, \texttt{gRibbonDeriv\_quad\_bounds}, \texttt{gRibbonDeriv\_65\_bounds}, \texttt{not\_realRooted\_ribbon} ($m \ge 11$) &
+Lemmas~\ref{lem:prod-bound}--\ref{lem:alpha-box}, $11 \le m \le 249$ at $-12/m^2$, $m \ge 250$ box in \texttt{verify.py} \\
+\addlinespace[2.5pt]
+Thm.~\ref{thm:b2} ($b = 2$) &
+\texttt{descentPoly\_b2}, \texttt{gRibbonDeriv\_quad\_bounds}, \texttt{not\_realRooted\_b2} ($m \ge 9$) &
+Sturm ($9 \le m \le 45$; sqf.\ asserted in \texttt{verify\_ext.py}), $-12/m^2$ ($46 \le m \le 249$), $m \ge 250$ box in \texttt{verify.py} \\
+\addlinespace[2.5pt]
+Cor.~\ref{cor:fixed-b} (fixed $b$) &
+\texttt{not\_realRooted\_fixed\_b} (existential; proof body constructs witness $M = \max(65, 10^6 b^3 32^b)$) &
+Bessel limit $(1 - J_0(2\sqrt{u}))/u$ at $u = 8$ \\
+\addlinespace[2.5pt]
+Thm.~\ref{thm:ribbon-dichotomy}, Prop.~\ref{prop:R_ab} &
+\texttt{Open012Ext}: \texttt{realRooted\_ribbon\_1}--\texttt{5}, \texttt{realRooted\_ribbon\_le\_5} (splitting of $W$ for $1 \le p \le 5, q \ge p$), \texttt{not\_realRooted\_ribbon\_6}--\texttt{10} ($\neg\mathrm{RealRooted}$ for $q \ge 36, 20, 15, 12, 11$) &
+$p = 6$--$10$ real-rooted for $p \le q < q_0(p)$ ($54$ Sturm checks), Laguerre limit $Q_p$ for $p \ge 6$ (Sturm $p \le 15$, Tur\'an $-12/p$ for $6 \le p \le 124$, $\alpha$-box $p \ge 125$), shifted invariants ($p \le 5$), Sturm ($q_0 \le q < q_1$) and small-$q$ Tur\'an witnesses, $11 \le p \le 249$ Kronecker strip, $p, q \ge 250$ $\alpha$-box, $R_{a,b}$ table, and $a = 1$ Laguerre identity (\texttt{verify\_ext.py}) \\
+\addlinespace[2.5pt]
+Prop.~\ref{prop:3row-formula}, Thm.~\ref{thm:3row} &
+\texttt{Open012Ext} (on \texttt{W3Formula}, no \texttt{SYT} bridge): \texttt{not\_realRooted\_W3\_17\_17\_11}, \texttt{not\_realRooted\_W3\_7\_3} ($q \ge 42$), \texttt{not\_realRooted\_W3\_6\_3} ($q \ge 47$) &
+Exact $n \le 21$ $3$-row sweep ($6{,}460$ reps), $3 \times 3$ JT, $p=b$ boundary, $n=21$ orbits, small-$q$ Sturm ($17 \le q \le 41$, $37 \le q \le 46$; \texttt{verify\_ext.py}) \\
+\addlinespace[2.5pt]
+Thm.~\ref{thm:ulc} (ULC) &
+\texttt{Open012Ext}: \texttt{strictULC\_descentPoly\_skew2Row\_b12}, \texttt{strictULC\_skew2RowQuot\_b12} (degree-parameterized \texttt{StrictULC} predicate; quotient assumes $W = XP$) &
+Degree/positivity from Prop.~\ref{prop:2row}; finite $2$-row and $3$-row $\widehat{W}$ sweeps, min ratio $1701/1360$, and families (\texttt{verify\_ext.py}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Remaining Open Questions}\label{sec:open}
+
+Following these extensions, four questions remain open:
+\begin{enumerate}
+  \item \textbf{General $2$-row classification ($b \ge 2$).}
+  Theorem~\ref{thm:ribbon-dichotomy} completely classifies all $2$-row ribbons ($b = 1$) for all integers $1 \le p \le q$.
+  For general $2$-row skew shapes $(a + b + c, a + b)/(a)$ with $b \ge 2$, Proposition~\ref{prop:R_ab} proves that the $c \to \infty$ limit $R_{1,b}$ is real-rooted for all $b \ge 1$; does $W_{(b+c+1, b+1)/(1)}(t)$ remain real-rooted for \emph{all} integers $b \ge 1$ and $c \ge 0$?
+  \item \textbf{Minimum size over all shapes with $\ge 3$ rows and $\ge 3$ columns.}
+  Our exact $3$-row sweep shows that $n = 21$ is minimal among all connected $3$-row skew shapes (and Table~\ref{tab:sweep} excludes $n \le 19$ for all connected heights).
+  Checking whether any connected skew shape of size $n = 20$ with at least $4$ rows and at least $3$ columns fails real-rootedness remains open; note also that Wagner's theorem excludes disconnected counterexamples for $n \le 17$, while at $n = 18, 19, 20$ one can also form disconnected shapes containing known failing $2$-row components of size $17, 18, 19$ (which have at least $3$ rows and at least $3$ columns as skew shapes). Adjoining a disconnected component can, however, restore real-rootedness: for example, $(15, 9)/(7) \sqcup \square$ yields a size-$18$ polynomial whose reduced degree-$8$ factor is squarefree with $8$ real roots.
+  \item \textbf{Universal ultra-log-concavity and unimodality.}
+  Theorem~\ref{thm:ulc} establishes strict ULC of both $W$ and $W/t$ for all $b = 1$ and $b = 2$ two-row shapes, and all shapes subjected to our bundled strict ULC checks ($2$-row shapes $a, c \le 15, b \le 15$; all $5{,}097$ connected $3$-row rotation representatives with $n \le 20$; the four $n = 21$ counterexamples; and both Theorem~\ref{thm:3row} families for $q \le 60$) have strictly ULC reduced polynomials $\widehat{W}$ (while $W$ itself cannot be strictly ULC whenever $\nu(W) \ge 2$).
+  Do ordinary descent polynomials of \emph{all} skew shapes satisfy strict ULC for $\widehat{W}$, or weak ULC, log-concavity, or unimodality for $W$?
+  \item \textbf{Kernel-verified minimality and remaining extensions.}
+  While \texttt{Open100.Open012Ext} now kernel-verifies the \texttt{StrictULC} inequalities for Theorem~\ref{thm:ulc}, splitting of $W$ for $1 \le p \le 5, q \ge p$ and $\neg\mathrm{RealRooted}$ for $6 \le p \le 10, q \ge q_0(p)$ in Theorem~\ref{thm:ribbon-dichotomy}, and the algebraic \texttt{W3Formula} certificates \texttt{not\_realRooted\_W3\_17\_17\_11}, \texttt{not\_realRooted\_W3\_7\_3} ($q \ge 42$), and \texttt{not\_realRooted\_W3\_6\_3} ($q \ge 47$), formalizing the $n \le 16$ non-existence and $n = 17$ uniqueness of Theorem~\ref{thm:minimality}---as well as root distinctness/negativity for $1 \le p \le 5$, the $54$ below-threshold cases $6 \le p \le 10, p \le q < q_0(p)$, the Laguerre limit $Q_p$ ($p \ge 6$), Proposition~\ref{prop:R_ab}, the asymmetric $p \ge 11, q > p$ ribbon strip (the diagonal $q = p$ is already proved in \texttt{Open100.Open012.not\_realRooted\_ribbon}), the $p, q \ge 250$ $\alpha$-box, the $6{,}460$-shape $n \le 21$ sweep and the other three $n = 21$ orbits, the $3 \times 3$ Jacobi--Trudi bridge to \texttt{SYT}, and the small-$q$ $3$-row Sturm cases---inside Lean~4 remains open.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

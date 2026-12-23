@@ -1,0 +1,928 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Unif}{\operatorname{Unif}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ip}[2]{\left\langle #1, #2 \right\rangle}
+
+\title{The Ball Fails to Minimize the Variance of Euclidean Distances\\ in Dimensions Five and Higher}
+\author{Antoine Lavault\\
+\small Universit\'e Savoie Mont Blanc, LISTIC, F-74940 Annecy, France\\
+\small \href{https://orcid.org/0009-0001-9266-786X}{ORCID: 0009-0001-9266-786X}}
+\date{December 2026 (Version 2; Version 1: 20 December 2026)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the problem, raised by Stefan Steinerberger in Section~31 of \emph{Some Open Problems}, of minimizing the variance $\Var(\|X - Y\|_2)$ of the Euclidean distance between two independent uniform points in a measurable set $\Omega \subset \R^d$ of fixed Lebesgue measure $|\Omega| = |B_d|$.
+(In an earlier independent preprint of 12~December~2026, \texttt{doi:10.5281/zenodo.25130955}, ChatGPT and R.~Liu gave a prose proof of global optimality of the ball for $1 \le d \le 4$ and of a unique spherical shell for every $d \ge 5$, which version~1 of the present work on 20~December~2026 missed; we explicitly acknowledge their priority on the global classification and phase transition.)
+Here we establish five complementary and machine-checked results grouped into four themes.
+First, in dimension $d = 1$, intervals uniquely minimize the variance ($\Var \ge \frac{1}{18}$ for $|\Omega| = 1$, $\frac{2}{9}$ for $|\Omega| = |B_1| = 2$) via an exact quantitative stability identity expressed through the left-continuous quantile function and its Lebesgue--Stieltjes measure.
+Second, we derive closed-form Gamma expressions for the boundary values and moments of $B_d$, establish $\Phi_d'(1) > 0$ and unimodality for all $d \ge 1$, and prove the phase transition $\Phi_d(0) < \Phi_d(1)$ for $d \le 4$ vs.\ $\Phi_d(0) > \Phi_d(1)$ for all $d \ge 5$ ($\Phi_5(0) - \Phi_5(1) = \frac{31}{3969}$), yielding the explicit 5D witness $A_5(1/4, R)$ beating $B_5$ by $\Delta \approx -2.2688068301 \times 10^{-6}$ (formally proved from the 5D Lebesgue integral definition in Lean~4).
+Third, using Schoenberg's conditional negativity of $\|\cdot\|_2$, we prove strict local $L^1$ optimality of $B_d$ for $d \in \{2, 3, 4\}$ and prove that the second variation of variance is strictly positive in every spherical harmonic volume-preserving boundary mode of degree $\ell \ge 2$ for all $d \ge 2$; for $d \ge 5$, $B_d$ is therefore a saddle point linearly stable under smooth boundary ripples yet unstable under interior cavitation.
+Fourth, as $d \to \infty$, we prove $\Var(B_d) = \frac{1}{2d} + \frac{7}{16d^2} + O(d^{-3})$ and show that among fixed bounded measurable radial profiles $\Omega_S$ of volume $|B_d|$, the $d^{-2}$ coefficient is uniquely minimized (up to translation of $S$ and null sets) by the single spherical annulus corresponding to $S = [0, L^*]$, where $L^* \approx 2.575678909920331$ solves $L = 3\tanh(L/2)$, reducing the $d^{-2}$ coefficient from $\frac{7}{16} = 0.4375$ to approximately $0.137344760025$.
+A Lean~4 formalization (\texttt{v4.36.0}, zero \texttt{sorry}, standard axioms only) checks the algebraic, Gamma-function, phase-transition, 5D Lebesgue-integral witness, exact shape-mode, and high-dimensional bathtub components, complemented by deterministic Python verification.
+\end{abstract}
+
+\section{Introduction}
+
+In Section~31 (\emph{Geometric Probability}, p.~33) of \emph{Some Open Problems} \cite{steinerberger2025}, Stefan Steinerberger states:
+\begin{quote}
+Let $\Omega \subset \R^d$ be a domain with finite volume. Suppose $X, Y$ are two i.i.d.\ random variables that are uniformly distributed in $\Omega$. It is clear by scaling that
+\[
+  \E\|X - Y\|_{\ell^2(\R^d)} \ge c_d |\Omega|^{1/d}.
+\]
+An old result of Blaschke shows that the sharp constant $c_d$ is given by the ball. \dots{}
+\emph{Problem.} One would naturally expect an inequality of the flavor
+\[
+  \mathbb{V}\|X - Y\|_{\ell^2(\R^d)} \ge c_d |\Omega|^{2/d}.
+\]
+Which domain minimizes the variance, which gives the smallest constant $c_d$? Is it even clear that the extremal domain is convex?
+\end{quote}
+
+For the mean distance $\E\|X - Y\|_2$ (following the classical geometric probability tradition going back to Blaschke \cite{blaschke1917}; see also Bonnet, Gusakova, Th{\"a}le, and Zaporozhets \cite{bonnet2021} for sharp bounds relating mean distance and intrinsic volumes), symmetric decreasing rearrangement yields the ball as the unique minimizer in every dimension.
+The second moment $\E\|X - Y\|_2^2 = 2\E\|X - \E X\|_2^2$ is also uniquely minimized by the ball.
+Variance, however, equals $\E\|X - Y\|_2^2 - (\E\|X - Y\|_2)^2$, so moving mass outward from the origin raises both terms.
+This competition creates a dimensional transition: the ball remains globally optimal in $d = 1$ and strictly locally optimal in $L^1$ for $d \in \{2, 3, 4\}$, then becomes unstable under interior cavitation for all $d \ge 5$.
+
+Non-convex spherical shells also arise as energy minimizers in attractive-repulsive particle interaction models.
+Lim and McCann \cite{lim2021} analyze power-law interactions connecting isodiametry, variance, and regular simplices, and Davies, Lim, and McCann \cite{davies2022} prove that on the frontier $\beta = 2 < \alpha < 4$ the unique ground state is a spherical shell.
+The distance variance functional exhibits an analogous mechanism: for $d \ge 5$, removing a small ball around the origin lowers the variance because the gain in $(\E\|X - Y\|_2)^2$ outweighs the increase in $\E\|X - Y\|_2^2$, while every spherical harmonic boundary mode of degree $\ell \ge 2$ has strictly positive second variation in every dimension $d \ge 2$.
+
+\paragraph{Priority and relation to prior work.}
+Eight days before version~1 of this preprint appeared on Zenodo (20~December~2026), ChatGPT and Ruoshui Liu \cite{liu2026} (12~December~2026, \texttt{doi:10.5281/zenodo.25130955}) published a prose solution to the full global minimization problem in every dimension $d \ge 1$: they reduce general measurable regions for $d \ge 3$ to concentric spherical shells via concavity of the radial distance potential, prove global optimality of the ball for $1 \le d \le 4$, show that the ball loses optimality for every $d \ge 5$, and prove uniqueness of the minimizing spherical shell for all $d \ge 5$ via dimension-uniform derivative estimates ($d \ge 11$) and exact polynomial certificates ($5 \le d \le 10$).
+Version~1 of the present work was carried out independently without knowledge of \cite{liu2026} (we have not independently refereed \cite{liu2026}, and we fully acknowledge its 12~December priority on the $d = 4 \leftrightarrow 5$ transition and global shell classification).
+Our paper complements \cite{liu2026} in four respects not treated there:
+(i)~machine-checked Lean~4 formalizations (\texttt{Open100.Open064} and the direct 5D Lebesgue-integral witness \texttt{Open064.annulus5\_beats\_unit\_ball});
+(ii)~the exact $d = 1$ quantitative stability identity in terms of the quantile displacement measure $\mu_h$ (Theorem~\ref{thm:d1});
+(iii)~the explicit shape Hessian on all spherical harmonic boundary modes of degree $\ell \ge 2$ for every $d \ge 2$ (Theorem~\ref{thm:hessian}), showing why $B_d$ ($d \ge 5$) is a saddle point stable under boundary deformations;
+and (iv)~the second-order high-dimensional asymptotic expansion $\Var(B_d) = \frac{1}{2d} + \frac{7}{16d^2} + O(d^{-3})$ and the exact limiting radial profile equation $L^* = 3\tanh(L^*/2)$ (Theorem~\ref{thm:asymp}).
+
+\paragraph{Changes in version 2.}
+All theorem, lemma, and table numbers and all Lean~4 modules remain unchanged from version~1 (20~December~2026).
+Version~2 adds explicit citation and priority attribution to \cite{liu2026}, updates Section~\ref{sec:open} accordingly, clarifies that this preprint belongs to an experimental formal-to-prose (\texttt{lean2tex}) batch whose prose proofs have not been refereed by a human specialist, and links the minimal public repository alongside the Zenodo concept DOI.
+
+\subsection{Notation}
+
+Let $d \ge 1$ be an integer and let $\Omega \subset \R^d$ be a measurable set with Lebesgue measure $0 < |\Omega| < \infty$.
+We write $\|\cdot\| = \|\cdot\|_2$ for the Euclidean norm, $B_d := \{x \in \R^d : \|x\| \le 1\}$ for the closed unit ball, $S^{d-1} := \partial B_d$ for the unit sphere equipped with its rotationally invariant probability measure $\sigma$ ($\sigma(S^{d-1}) = 1$), and $\mu := |B_d|^{-1}\ind_{B_d}\dd x$ for the uniform probability measure on $B_d$.
+Whenever $\int_\Omega \|x\|\dd x < \infty$, define
+\[
+  E_1(\Omega) := \frac{1}{|\Omega|^2}\iint_{\Omega \times \Omega} \|x - y\|\dd x\dd y,
+  \qquad
+  E_2(\Omega) := \frac{1}{|\Omega|^2}\iint_{\Omega \times \Omega} \|x - y\|^2\dd x\dd y,
+\]
+and $\Var(\Omega) := E_2(\Omega) - E_1(\Omega)^2 \in [0, \infty]$ (setting $\Var(\Omega) = +\infty$ whenever the distance random variable $\|X - Y\|$ is not square-integrable, i.e., when $\int_\Omega \|x\|^2\dd x = \infty$).
+Variance is translation invariant, $\Var(\Omega + v) = \Var(\Omega)$, and homogeneous of degree $2$, $\Var(c\Omega) = c^2\Var(\Omega)$ for $c > 0$.
+If $\Omega$ has barycenter $0$ ($\int_\Omega x\dd x = 0$), then $E_2(\Omega) = 2|\Omega|^{-1}\int_\Omega \|x\|^2\dd x$.
+
+For the unit ball $B_d$ and $r, s \ge 0$, define the radial distance potential, its shifted version, and the spherical mean by
+\begin{gather*}
+  g_d(r) := \int_{B_d} \|r e_1 - y\|\dd\mu(y),
+  \qquad
+  \Phi_d(r) := r^2 - 2E_1(B_d)g_d(r),\\
+  M_d(r, s) := \int_{S^{d-1}} \|r e_1 - s\omega\|\dd\sigma(\omega),
+\end{gather*}
+where $e_1 = (1, 0, \dots, 0) \in \R^d$.
+We use the Pochhammer symbol $(a)_k := \prod_{j=0}^{k-1}(a + j)$ with $(a)_0 := 1$.
+For $0 < r < R$, we write $A_d(r, R) := \{x \in \R^d : r \le \|x\| \le R\}$.
+
+\subsection{Summary of results}
+
+\begin{itemize}
+  \item \textbf{Theorem~\ref{thm:d1} ($d = 1$).} For every measurable $\Omega \subset \R$ with $|\Omega| = 1$ and $\int_\Omega x^2\dd x < \infty$, the displacement $h(u) = Q(u) - u$ of the left-continuous quantile $Q$ induces a positive Borel measure $\mu_h$ on $(0, 1)$ satisfying
+  \[
+    \Var(\Omega) = \frac{1}{18} + \frac{2}{3}\int_{(0,1)} t(1 - t)\dd\mu_h(t) + \Var\bigl(|h(U) - h(V)|\bigr) \ge \frac{1}{18},
+  \]
+  with equality if and only if $\Omega$ is an interval up to a null set. Scaling gives $\Var(\Omega) \ge \frac{2}{9}$ for $|\Omega| = |B_1| = 2$.
+  \item \textbf{Theorem~\ref{thm:phase} (Exact formulas and phase transition $d = 4 \leftrightarrow 5$).} Closed-form Gamma expressions determine $g_d(0)$, $g_d(1)$, $E_1(B_d)$, $M_d(1,1)$, $g_d'(1)$, and $E_2(B_d)$. We prove $\Phi_d'(1) > 0$ and unimodality of $\Phi_d$ for all $d \ge 1$, together with $\Phi_d(0) < \Phi_d(1)$ for $d \in \{1, 2, 3, 4\}$ and $\Phi_d(0) > \Phi_d(1)$ for all $d \ge 5$ (with $\Phi_5(0) - \Phi_5(1) = \frac{31}{3969}$). Thus, for every $d \ge 5$, the equal-volume annulus $A_d(r, (1 + r^d)^{1/d})$ has strictly smaller variance than $B_d$ for small $r > 0$. At $d = 5$ and $r = \frac{1}{4}$, the numerically evaluated difference (whose negative sign is certified in Lean) is $\Delta \approx -2.2688068301 \times 10^{-6}$.
+  \item \textbf{Theorem~\ref{thm:local} and Theorem~\ref{thm:hessian} (Stability).} Using Schoenberg's conditional negativity of $\|\cdot\|$ (Lemma~\ref{lem:schoenberg}), we prove strict local $L^1$ optimality of $B_d$ for $d \in \{2, 3, 4\}$ among centered equal-volume sets with small symmetric difference (Theorem~\ref{thm:local}). For every $d \ge 2$ and every smooth volume-preserving boundary perturbation generated by a spherical harmonic of degree $\ell \ge 2$, the shape Hessian is strictly positive (Theorem~\ref{thm:hessian}). Thus $B_d$ ($d \ge 5$) is a saddle point linearly stable under smooth boundary ripples ($\ell \ge 2$) yet unstable under interior cavitation.
+  \item \textbf{Theorem~\ref{thm:asymp} (Asymptotics $d \to \infty$).} We prove $\Var(B_d) = \frac{1}{2d} + \frac{7}{16d^2} + O(d^{-3})$ and expand $\Var(\Omega_S)$ for fixed bounded measurable radial profiles $S \subset [0, \infty)$ to order $d^{-2}$ via $F(S) = -\ln Z_S - \E[T_S] + \Var(T_S)$. A global bathtub inequality reduces $F$ to intervals; the function $\Psi$ has a unique minimizing length $L^* > 0$ solving $L = 3\tanh(L/2)$ ($L^* \approx 2.575678909920331$), and the minimizing profiles for $F$ are precisely the translates of $[0, L^*]$ up to null sets, yielding $F([0, L^*]) \approx -0.300155239974928$.
+\end{itemize}
+
+Section~\ref{sec:verify} maps each result to its proof status across the paper, the Lean~4 formalization \texttt{Open100.Open064}, and the deterministic verification script \texttt{verify.py}.
+Section~\ref{sec:open} states the three remaining finite-dimensional global questions.
+
+\section{Global Optimality and Stability in Dimension One}\label{sec:d1}
+
+\begin{theorem}[Global optimality and exact stability in $d = 1$]\label{thm:d1}
+Let $\Omega \subset \R$ be measurable with $|\Omega| = 1$ and $\int_\Omega x^2\dd x < \infty$.
+Define the cumulative distribution function $F_\Omega(x) := |\Omega \cap (-\infty, x]|$, the left-continuous quantile $Q(u) := \inf\{x \in \R : F_\Omega(x) \ge u\}$ for $u \in (0, 1)$, and $h(u) := Q(u) - u$.
+\begin{enumerate}
+  \item The function $h$ is nondecreasing and left-continuous on $(0, 1)$, so it defines a unique positive Borel measure $\mu_h$ on $(0, 1)$ satisfying $\mu_h([u, v)) = h(v) - h(u)$ for all $0 < u \le v < 1$.
+  \item For $U, V \stackrel{\mathrm{i.i.d.}}{\sim} \Unif(0, 1)$, the pair $(Q(U), Q(V))$ has the law of two independent uniform points on $\Omega$, and
+  \begin{equation}\label{eq:d1-stab}
+    \Var(\Omega) = \frac{1}{18} + \frac{2}{3}\int_{(0,1)} t(1 - t)\dd\mu_h(t) + \Var\bigl(|h(U) - h(V)|\bigr) \ge \frac{1}{18}.
+  \end{equation}
+  \item Equality $\Var(\Omega) = \frac{1}{18}$ holds if and only if $\Omega$ agrees with an interval up to a Lebesgue null set.
+  By scaling, every measurable $\Omega \subset \R$ with $|\Omega| = |B_1| = 2$ and $\int_\Omega x^2\dd x < \infty$ satisfies $\Var(\Omega) \ge \frac{2}{9}$, with equality if and only if $\Omega$ is an interval up to a null set.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+If $\int_\Omega |x|\dd x < \infty$ and $\int_\Omega x^2\dd x = \infty$, then $E_1(\Omega) \le 2\int_\Omega |x|\dd x < \infty$ whereas $E_2(\Omega) = 2\int_\Omega (x - \E X)^2\dd x = \infty$, so $\Var(\Omega) = \infty > \frac{1}{18}$.
+\end{remark}
+
+\begin{proof}
+\emph{Step 1: Regularity of $F_\Omega$, $Q$, and $h$.}
+For all $a \le b$, since $\ind_\Omega \in \{0, 1\}$,
+\begin{equation}\label{eq:d1-lip}
+  0 \le F_\Omega(b) - F_\Omega(a) = \int_a^b \ind_\Omega(x)\dd x \le b - a.
+\end{equation}
+Hence $F_\Omega$ is nondecreasing and $1$-Lipschitz, with $\lim_{x \to -\infty} F_\Omega(x) = 0$ and $\lim_{x \to +\infty} F_\Omega(x) = 1$ by dominated convergence.
+For each $u \in (0, 1)$, the set $E_u := \{x \in \R : F_\Omega(x) \ge u\}$ is nonempty, bounded below, and closed by continuity of $F_\Omega$, so $Q(u) = \inf E_u \in E_u$ satisfies $F_\Omega(Q(u)) \ge u$.
+If $F_\Omega(Q(u)) > u$, continuity of $F_\Omega$ yields $\delta > 0$ with $F_\Omega(Q(u) - \delta) \ge u$, contradicting the definition of $Q(u)$.
+Thus $F_\Omega(Q(u)) = u$ for all $u \in (0, 1)$.
+
+For $0 < u \le v < 1$, we have $E_v \subseteq E_u$ and hence $Q(u) \le Q(v)$.
+Applying \eqref{eq:d1-lip} to $a = Q(u)$ and $b = Q(v)$ gives
+\[
+  v - u = F_\Omega(Q(v)) - F_\Omega(Q(u)) \le Q(v) - Q(u),
+\]
+so $h(v) - h(u) \ge 0$ and $h$ is nondecreasing on $(0, 1)$.
+To check left-continuity, take a sequence $u_n \uparrow u$ in $(0, u)$.
+Then $Q(u_n)$ increases to a limit $\ell \le Q(u)$.
+By continuity of $F_\Omega$, $F_\Omega(\ell) = \lim_{n\to\infty} F_\Omega(Q(u_n)) = \lim_{n\to\infty} u_n = u$, so $\ell \in E_u$ and $Q(u) \le \ell$.
+Therefore $\ell = Q(u)$, so $Q$ and $h$ are left-continuous on $(0, 1)$.
+By the Lebesgue--Stieltjes theorem, $h$ defines a unique $\sigma$-finite positive Borel measure $\mu_h$ on $(0, 1)$ with $\mu_h([u, v)) = h(v) - h(u)$ for all $0 < u \le v < 1$.
+
+\emph{Step 2: Quantile coupling and Stieltjes representation.}
+For any $x \in \R$ and $u \in (0, 1)$, we have $Q(u) \le x \iff u \le F_\Omega(x)$: the forward direction follows from $u = F_\Omega(Q(u)) \le F_\Omega(x)$, and the reverse from $x \in E_u$.
+Hence $Q(U) \sim \Unif(\Omega)$ when $U \sim \Unif(0, 1)$.
+Let $U, V \stackrel{\mathrm{i.i.d.}}{\sim} \Unif(0, 1)$.
+Because $u \mapsto u$ and $h$ are both nondecreasing, $u - v$ and $h(u) - h(v)$ share the same weak sign, so
+\[
+  |Q(U) - Q(V)| = |U - V| + |h(U) - h(V)|.
+\]
+Set $A := |U - V|$, $B := |h(U) - h(V)|$, and $I_t := \ind_{\{\min(U, V) \le t < \max(U, V)\}}$ for $t \in (0, 1)$.
+Because $h$ is nondecreasing and left-continuous,
+\[
+  |h(u) - h(v)| = \mu_h\bigl([\min(u, v), \max(u, v))\bigr) = \int_{(0,1)} \ind_{\{\min(u, v) \le t < \max(u, v)\}}\dd\mu_h(t)
+\]
+for all $u, v \in (0, 1)$.
+In particular, jumps of $h$ (corresponding to gaps in $\Omega$) produce atoms of $\mu_h$ handled without approximation.
+Since $0 \le B \le |Q(U) - Q(V)|$ and $\int_\Omega x^2\dd x < \infty$, both $A$ and $B$ lie in $L^2$.
+
+\emph{Step 3: Moment computation.}
+Direct integration gives $\E[A] = 2\int_0^1 \int_u^1 (v - u)\dd v\dd u = \frac{1}{3}$, $\E[A^2] = 2\int_0^1 \int_u^1 (v - u)^2\dd v\dd u = \frac{1}{6}$, and $\Var(A) = \frac{1}{6} - \frac{1}{9} = \frac{1}{18}$.
+For every $t \in (0, 1)$, symmetry between $U$ and $V$ and $\Prob(U = t) = 0$ give
+\[
+  \E[I_t] = 2\Prob(U \le t < V) = 2t(1 - t)
+\]
+and
+\[
+  \E[A I_t] = 2\int_0^t \int_t^1 (v - u)\dd v\dd u
+  = 2\left(t\frac{1 - t^2}{2} - (1 - t)\frac{t^2}{2}\right)
+  = t(1 - t).
+\]
+Since $I_t \ge 0$, $A I_t \ge 0$, and $\mu_h$ is $\sigma$-finite, Tonelli's theorem gives
+\[
+  \E[B] = 2\int_{(0,1)} t(1 - t)\dd\mu_h(t) < \infty,
+  \qquad
+  \E[AB] = \int_{(0,1)} t(1 - t)\dd\mu_h(t) < \infty.
+\]
+Hence
+\[
+  \Cov(A, B) = \E[AB] - \E[A]\E[B] = \left(1 - \frac{2}{3}\right)\int_{(0,1)} t(1 - t)\dd\mu_h(t) = \frac{1}{3}\int_{(0,1)} t(1 - t)\dd\mu_h(t).
+\]
+Expanding $\Var(A + B) = \Var(A) + 2\Cov(A, B) + \Var(B)$ yields \eqref{eq:d1-stab}.
+
+\emph{Step 4: Equality case and scaling.}
+Since $t(1 - t) > 0$ on $(0, 1)$ and $\Var(B) \ge 0$, equality $\Var(\Omega) = \frac{1}{18}$ holds if and only if $\int_{(0,1)} t(1 - t)\dd\mu_h(t) = 0$, equivalently $\mu_h((0, 1)) = 0$.
+That happens if and only if $h$ is constant on $(0, 1)$, i.e., $Q(u) = u + c$ for some $c \in \R$ and all $u \in (0, 1)$.
+Then $\Unif(\Omega) = \mathrm{Law}(Q(U)) = \Unif(c, c + 1)$, so $|\Omega \triangle (c, c + 1)| = 0$.
+Conversely, any unit-length interval has constant $h$ and variance $\frac{1}{18}$.
+Finally, for $|\Omega| = 2$, applying \eqref{eq:d1-stab} to $\frac{1}{2}\Omega$ yields $\Var(\Omega) = 4\Var(\frac{1}{2}\Omega) \ge \frac{4}{18} = \frac{2}{9}$.
+\end{proof}
+
+As a concrete check for a disconnected set with jumps, consider $\Omega = [0, \frac{1}{5}] \cup [\frac{7}{10}, 1] \cup [2, \frac{5}{2}]$, which has $|\Omega| = 1$ and quantile jumps $(t_1, g_1) = (\frac{1}{5}, \frac{1}{2})$ and $(t_2, g_2) = (\frac{1}{2}, 1)$.
+Direct computation gives $\frac{2}{3}\sum_k g_k t_k(1 - t_k) = \frac{11}{50}$, $\Var(B) = \frac{861}{2500}$, and $\Var(\Omega) = \frac{13949}{22500} = \frac{1}{18} + \frac{11}{50} + \frac{861}{2500}$.
+
+\section{Exact Formulas and the Phase Transition Between \texorpdfstring{$d = 4$}{d = 4} and \texorpdfstring{$d = 5$}{d = 5}}\label{sec:phase}
+
+\subsection{Hypergeometric spherical mean}
+
+\begin{lemma}\label{lem:hypergeom}
+For every integer $d \ge 2$ and all $r, s \ge 0$ with $M := \max(r, s) > 0$ and $m := \min(r, s)$,
+\begin{equation}\label{eq:Md-hyp}
+  M_d(r, s) = M\,{}_2F_1\!\left(-\frac{1}{2},\, \frac{1 - d}{2};\, \frac{d}{2};\, \frac{m^2}{M^2}\right).
+\end{equation}
+The hypergeometric series converges absolutely and uniformly on $m^2/M^2 \in [0, 1]$ and terminates as a polynomial when $d$ is odd.
+\end{lemma}
+
+\begin{proof}
+By symmetry in $(r, s)$ and rotational invariance, $M_d(r, s) = M F_d(x)$ where $x := m/M \in [0, 1]$ and
+\[
+  F_d(x) := \int_{S^{d-1}} \sqrt{1 - 2x\omega_1 + x^2}\dd\sigma(\omega)
+  = \frac{\int_{-1}^1 (1 - t^2)^{(d-3)/2}\sqrt{1 - 2xt + x^2}\dd t}{\int_{-1}^1 (1 - t^2)^{(d-3)/2}\dd t}.
+\]
+(For $d = 2$, writing $\omega_1 = \cos\theta$ gives $\dd\theta/\pi = \dd t/(\pi\sqrt{1 - t^2})$.)
+Substituting $u = t^2$ evaluates the even moments of $\omega_1$ for every integer $j \ge 0$:
+\begin{equation}\label{eq:sphere-moments}
+  \int_{S^{d-1}} \omega_1^{2j}\dd\sigma(\omega)
+  = \frac{B\!\left(j + \frac{1}{2}, \frac{d-1}{2}\right)}{B\!\left(\frac{1}{2}, \frac{d-1}{2}\right)}
+  = \frac{\Gamma\!\left(j + \frac{1}{2}\right)\Gamma\!\left(\frac{d}{2}\right)}{\Gamma\!\left(\frac{1}{2}\right)\Gamma\!\left(j + \frac{d}{2}\right)}
+  = \frac{(1/2)_j}{(d/2)_j},
+\end{equation}
+while odd moments vanish by parity.
+
+For $0 \le x < \sqrt{2} - 1$, we have $|x^2 - 2xt| \le x^2 + 2x < 1$ uniformly for $t \in [-1, 1]$.
+The binomial expansion $\sqrt{1 + z} = \sum_{n=0}^\infty \binom{1/2}{n} z^n$ therefore converges absolutely and uniformly in $t \in [-1, 1]$.
+Integrating term by term and collecting powers of $x$ (only even powers $x^{2k}$ survive, with $n = k + j$ and $0 \le j \le k$) yields the coefficient
+\[
+  a_{2k} = \sum_{j=0}^k \binom{1/2}{k+j}\binom{k+j}{2j}(-2)^{2j}\frac{(1/2)_j}{(d/2)_j}.
+\]
+Using the identities $\binom{1/2}{k+j} = (-1)^{k+j}(-1/2)_{k+j}/(k+j)!$, $(-1/2)_{k+j} = (-1/2)_k (k - 1/2)_j$, $4^j (1/2)_j / (2j)! = 1/j!$, and $1/(k - j)! = (-1)^j (-k)_j / k!$, we obtain
+\[
+  a_{2k} = (-1)^k \frac{(-1/2)_k}{k!}\sum_{j=0}^k \frac{(-k)_j (k - 1/2)_j}{(d/2)_j\,j!}
+  = (-1)^k \frac{(-1/2)_k}{k!}\,{}_2F_1\!\left(-k,\, k - \frac{1}{2};\, \frac{d}{2};\, 1\right).
+\]
+By the Chu--Vandermonde identity ${}_2F_1(-k, b; c; 1) = (c - b)_k / (c)_k$ with $c - b = \frac{d+1}{2} - k$,
+\[
+  (-1)^k \left(\frac{d+1}{2} - k\right)_k
+  = \prod_{j=0}^{k-1}\left(k - j - \frac{d+1}{2}\right)
+  = \prod_{\ell=0}^{k-1}\left(\frac{1 - d}{2} + \ell\right)
+  = \left(\frac{1 - d}{2}\right)_k.
+\]
+Thus $a_{2k} = \frac{(-1/2)_k ((1-d)/2)_k}{(d/2)_k k!}$ for all $k \ge 0$, proving \eqref{eq:Md-hyp} on $[0, \sqrt{2} - 1)$.
+
+For $H_d(z) := {}_2F_1(-\frac{1}{2}, \frac{1-d}{2}; \frac{d}{2}; z)$, Gauss's convergence parameter is $c - a - b = \frac{d}{2} + \frac{1}{2} + \frac{d-1}{2} = d \ge 2 > 0$.
+When $d$ is odd, the series terminates at $k = \frac{d-1}{2}$; when $d$ is even, $a_{2k+2}/a_{2k} = 1 - \frac{d+1}{k} + O(k^{-2})$, so $|a_{2k}| = O(k^{-d-1})$ and $\sum_{k=0}^\infty |a_{2k}| < \infty$.
+Hence $H_d(x^2)$ is real-analytic on $(-1, 1)$ and continuous on $[0, 1]$.
+Because $1 - 2xt + x^2 \ge (1 - |x|)^2 > 0$ uniformly in $t \in [-1, 1]$ for $|x| < 1$, $F_d(x)$ is also real-analytic on $(-1, 1)$ and continuous on $[0, 1]$.
+Identity \eqref{eq:Md-hyp} follows on $(-1, 1)$ by analytic continuation and on $[0, 1]$ by continuity at $x = 1$.
+\end{proof}
+
+\subsection{Exact formulas, unimodality, and refutation for \texorpdfstring{$d \ge 5$}{d >= 5}}
+
+\begin{theorem}[Exact formulas and phase transition $d = 4 \leftrightarrow 5$]\label{thm:phase}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Exact formulas.} For every integer $d \ge 1$,
+  \begin{equation}\label{eq:exact-1}
+    g_d(0) = \frac{d}{d+1}, \qquad
+    g_d(1) = \frac{\Gamma\!\left(\frac{d+2}{2}\right)\Gamma(d+1)}{\Gamma\!\left(\frac{d+3}{2}\right)\Gamma\!\left(d + \frac{1}{2}\right)}, \qquad
+    E_1(B_d) = \frac{2d}{2d+1}\,g_d(1),
+  \end{equation}
+  \begin{equation}\label{eq:exact-2}
+    M_d(1, 1) = \frac{\Gamma\!\left(\frac{d}{2}\right)\Gamma(d)}{\Gamma\!\left(\frac{d+1}{2}\right)\Gamma\!\left(d - \frac{1}{2}\right)} \quad (d \ge 2), \qquad
+    g_d'(1) = \frac{d+1}{2d}\,g_d(1), \qquad
+    E_2(B_d) = \frac{2d}{d+2}.
+  \end{equation}
+  The functions $g_d$ and $\Phi_d$ are continuous on $[0, \infty)$ and $C^1$ on $(0, \infty)$.
+  \item \emph{Universal positivity of $\Phi_d'(1)$.} For every $d \ge 1$,
+  \[
+    \Phi_d'(1) = 2(1 - u_d) > 0, \qquad u_d := \frac{d+1}{2d+1}\,g_d(1)^2,
+  \]
+  with $u_{d+2} > u_d$ for all $d \ge 1$ and $\lim_{d\to\infty} u_d = 1$.
+  \item \emph{Unimodality.} For every $d \ge 1$, we have $\Phi_d(r) > \Phi_d(1)$ for all $r > 1$, and
+  \[
+    \bigl(\forall r \in [0, 1),\; \Phi_d(r) < \Phi_d(1)\bigr) \iff \Phi_d(0) < \Phi_d(1).
+  \]
+  \item \emph{Phase transition.} We have $\Phi_d(0) < \Phi_d(1)$ for $d \in \{1, 2, 3, 4\}$ and $\Phi_d(0) > \Phi_d(1)$ for every integer $d \ge 5$.
+  \item \emph{Refutation for $d \ge 5$.} For every $d \ge 5$ and $r \in (0, 1)$, let $R := (1 + r^d)^{1/d}$ so that $|A_d(r, R)| = |B_d|$. As $r \to 0^+$,
+  \begin{equation}\label{eq:cavitation}
+    \Var\bigl(A_d(r, R)\bigr) = \Var(B_d) - 2\bigl(\Phi_d(0) - \Phi_d(1)\bigr) r^d + o(r^d) < \Var(B_d).
+  \end{equation}
+  In particular, for $d = 5$ and $r = \frac{1}{4}$, $R = (1 + 4^{-5})^{1/5}$, we have $\Var(A_5(1/4, R)) - \Var(B_5) = -2.2688068301\dots \times 10^{-6} < 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part 1.}
+For $d = 1$, $B_1 = [-1, 1]$ gives $g_1(r) = \frac{1+r^2}{2}$ for $r \in [0, 1]$ and $g_1(r) = r$ for $r \ge 1$, so $g_1(0) = \frac{1}{2}$, $g_1(1) = 1$, $g_1'(1) = 1$, $E_1(B_1) = \frac{2}{3}$, and $E_2(B_1) = \frac{2}{3}$, matching \eqref{eq:exact-1}--\eqref{eq:exact-2}.
+
+Assume now $d \ge 2$.
+In polar coordinates, the radial density of $\mu$ is $d s^{d-1}\dd s$ on $[0, 1]$.
+Directly, $g_d(0) = d\int_0^1 s^d\dd s = \frac{d}{d+1}$ and $E_2(B_d) = 2d\int_0^1 s^{d+1}\dd s = \frac{2d}{d+2}$.
+By Lemma~\ref{lem:hypergeom} and dominated convergence (since $\sum_{k=0}^\infty |a_{2k}| < \infty$),
+\begin{align*}
+  g_d(1)
+  &= d\int_0^1 s^{d-1}\sum_{k=0}^\infty a_{2k} s^{2k}\dd s
+   = \sum_{k=0}^\infty a_{2k}\frac{d}{d + 2k}\\
+  &= \sum_{k=0}^\infty \frac{(-1/2)_k ((1-d)/2)_k}{(d/2 + 1)_k\,k!}
+   = {}_2F_1\!\left(-\frac{1}{2},\, \frac{1 - d}{2};\, \frac{d}{2} + 1;\, 1\right).
+\end{align*}
+Gauss's summation theorem applies since $(\frac{d}{2} + 1) - (-\frac{1}{2}) - \frac{1-d}{2} = d + 1 > 0$, yielding the formula for $g_d(1)$ in \eqref{eq:exact-1}.
+The same theorem applied to $M_d(1, 1) = {}_2F_1(-\frac{1}{2}, \frac{1-d}{2}; \frac{d}{2}; 1)$ yields $M_d(1, 1)$ in \eqref{eq:exact-2}.
+Applying $\Gamma(z + 1) = z\Gamma(z)$ gives the ratio
+\begin{equation}\label{eq:g-over-M}
+  \frac{g_d(1)}{M_d(1, 1)} = \frac{2d^2}{(d + 1)(2d - 1)}.
+\end{equation}
+For $E_1(B_d)$, symmetry in $(x, y)$ and the substitution $r = s u$ ($u \in [0, 1]$) yield
+\begin{align*}
+  E_1(B_d)
+  &= 2d^2\int_0^1 s^{d-1}\!\left(\int_0^s r^{d-1} s F_d(r/s)\dd r\right)\dd s\\
+  &= 2d\left(\int_0^1 s^{2d}\dd s\right)\!\left(d\int_0^1 u^{d-1} F_d(u)\dd u\right)
+   = \frac{2d}{2d+1}\,g_d(1).
+\end{align*}
+For $r > 0$, substituting $y = r z$ gives $g_d(r) = d r^{d+1}\int_0^{1/r} s^{d-1} M_d(1, s)\dd s$.
+Because $s \mapsto s^{d-1} M_d(1, s)$ is continuous on $(0, \infty)$ by Lemma~\ref{lem:hypergeom}, the fundamental theorem of calculus implies $g_d \in C^1((0, \infty))$ with
+\[
+  g_d'(r) = (d + 1)\frac{g_d(r)}{r} - d M_d\!\left(1, \frac{1}{r}\right) = (d + 1)\frac{g_d(r)}{r} - \frac{d}{r}M_d(r, 1).
+\]
+Evaluating at $r = 1$ and substituting \eqref{eq:g-over-M} yields $g_d'(1) = \frac{d+1}{2d}g_d(1)$.
+Continuity at $r = 0$ follows from $|g_d(r) - g_d(0)| \le r$.
+
+\emph{Part 2.}
+From \eqref{eq:exact-1}--\eqref{eq:exact-2}, $\Phi_d'(1) = 2 - 2E_1(B_d)g_d'(1) = 2(1 - u_d)$.
+Using $\Gamma(z + 1) = z\Gamma(z)$ gives the step-$2$ recurrence
+\[
+  \frac{g_{d+2}(1)}{g_d(1)} = \frac{4(d+2)^2(d+1)}{(d+3)(2d+3)(2d+1)},
+\]
+and therefore
+\begin{equation}\label{eq:u-step2}
+  \frac{u_{d+2}}{u_d} = \frac{16(d+2)^4(d+1)}{(d+3)(2d+5)(2d+3)^2(2d+1)} =: \frac{N(d)}{D(d)}.
+\end{equation}
+Expanding both polynomials gives
+\[
+  N(d) - D(d) = 24d^3 + 128d^2 + 219d + 121 > 0 \qquad (\forall d \ge 0),
+\]
+so $u_{d+2} > u_d$ for all $d \ge 1$.
+For the limit, applying Cauchy--Schwarz to the Gamma integral yields, for every $x > 0$,
+\begin{align*}
+  \Gamma\!\left(x + \frac{1}{2}\right)^2 &\le \Gamma(x)\Gamma(x + 1) = x\Gamma(x)^2,\\
+  \Gamma(x + 1)^2 &\le \Gamma\!\left(x + \frac{1}{2}\right)\Gamma\!\left(x + \frac{3}{2}\right) = \left(x + \frac{1}{2}\right)\Gamma\!\left(x + \frac{1}{2}\right)^2,
+\end{align*}
+so $\sqrt{x} \le \Gamma(x + 1)/\Gamma(x + \frac{1}{2}) \le \sqrt{x + \frac{1}{2}}$.
+Applying this bound at $x = d$ and $x = \frac{d+1}{2}$ gives
+\[
+  \sqrt{\frac{2d}{d + 2}} \le g_d(1) \le \sqrt{\frac{2d + 1}{d + 1}},
+\]
+so $\frac{2d(d+1)}{(d+2)(2d+1)} \le u_d \le 1$ and $\lim_{d\to\infty} u_d = 1$.
+Since $u_d$ increases strictly along both even and odd subsequences toward $1$, we conclude $u_d < 1$ and $\Phi_d'(1) > 0$ for all $d \ge 1$.
+
+\emph{Part 3.}
+For $d = 1$, $\Phi_1(r) = \frac{1}{3}r^2 - \frac{2}{3}$ on $[0, 1]$ and $\Phi_1(r) = r^2 - \frac{4}{3}r$ on $[1, \infty)$, so $\Phi_1'(r) > 0$ for all $r > 0$.
+
+Assume $d \ge 2$.
+For $x \neq 0$, $\Delta\|x\| = \frac{d-1}{\|x\|}$.
+Since $\|x\|^{-1} \in L^1_{\mathrm{loc}}(\R^d)$ for $d \ge 2$, Green's identity on $\R^d \setminus B_d(0, \delta)$ against any $\varphi \in C_c^\infty(\R^d)$ has boundary integral of order $\delta^{d-1} \to 0$ as $\delta \to 0^+$.
+Thus $\Delta\|x\| = \frac{d-1}{\|x\|}$ in the sense of distributions on $\R^d$.
+Convolving with $\mu$ yields $\Delta g_d(x) = (d - 1)V_{\mathrm{Newt}}(\|x\|)$ distributionally, where
+\[
+  V_{\mathrm{Newt}}(r) := \frac{1}{|B_d|}\int_{B_d} \|r e_1 - y\|^{-1}\dd y.
+\]
+Splitting $\|z\|^{-1} = \|z\|^{-1}\ind_{\|z\|\le 1} + \|z\|^{-1}\ind_{\|z\|>1} \in L^1 + L^\infty$ shows that $V_{\mathrm{Newt}}$ is continuous on $[0, \infty)$.
+We show that $V_{\mathrm{Newt}}$ is strictly decreasing on $[0, \infty)$.
+Using $\|x\|^{-1} = \int_0^\infty \ind_{\{\|x\| < t\}} t^{-2}\dd t$ and Tonelli's theorem,
+\[
+  V_{\mathrm{Newt}}(r) = \frac{1}{|B_d|}\int_0^\infty |B_d(0, 1) \cap B_d(r e_1, t)|\,t^{-2}\dd t.
+\]
+Write $y = (y_1, y') \in \R \times \R^{d-1}$.
+For $\|y'\| < 1$ and $t > \|y'\|$, the one-dimensional slice of $B_d(0, 1) \cap B_d(r e_1, t)$ is $[-a, a] \cap [r - b, r + b]$ with $a = \sqrt{1 - \|y'\|^2} > 0$ and $b = \sqrt{t^2 - \|y'\|^2} > 0$, whose length for $r \ge 0$ is
+\[
+  \ell(r; a, b) = \max\bigl(0,\, \min(2a, 2b, a + b - r)\bigr).
+\]
+This length is nonincreasing in $r \ge 0$ for all $a, b > 0$, and strictly decreasing in $r$ on $(|a - b|, a + b)$.
+For any $0 \le r_1 < r_2$, fix $y'$ with $\|y'\| < 1$ (so $a > 0$) and set $b_0 := \max(a, r_1)$ and $t_0 := \sqrt{b_0^2 + \|y'\|^2}$.
+If $r_1 > 0$, then $|a - b_0| < r_1 < a + b_0$ strictly; if $r_1 = 0$, then $b_0 = a$ and $|a - b_0| = 0 < \min(r_2, 2a)$.
+By continuity of $a$ and $b$ in $(y', t)$, there is a nonempty open subset of $\R^{d-1} \times (0, \infty)$ of positive measure on which $\ell(r_2; a, b) < \ell(r_1; a, b)$.
+Thus $V_{\mathrm{Newt}}(r_2) < V_{\mathrm{Newt}}(r_1)$.
+Note also $V_{\mathrm{Newt}}(0) = \frac{d}{d-1}$ and $0 < V_{\mathrm{Newt}}(r) \le (r - 1)^{-1}$ for $r > 1$, so $V_{\mathrm{Newt}}(r) \to 0$ as $r \to \infty$.
+
+Define $H(r) := 2d - 2E_1(B_d)(d - 1)V_{\mathrm{Newt}}(r)$.
+Then $H$ is continuous and strictly increasing from $H(0) = 2d(1 - E_1(B_d))$ to $2d > 0$.
+Since $\frac{\dd}{\dd r}(r^{d-1}\Phi_d'(r)) = r^{d-1} H(r)$ distributionally on $(0, \infty)$ and $\lim_{s\to 0^+} s^{d-1}\Phi_d'(s) = 0$ (as $g_d$ is $1$-Lipschitz and $d \ge 2$), integrating yields
+\[
+  r^{d-1}\Phi_d'(r) = \int_0^r s^{d-1} H(s)\dd s \qquad (\forall r > 0).
+\]
+If $H(0) \ge 0$ (as for $d = 2$, where $E_1(B_2) = \frac{128}{45\pi} < 1$), then $\Phi_d'(r) > 0$ for all $r > 0$.
+If $H(0) < 0$ (for $d \ge 3$, where $E_1(B_d) > 1$), then $H$ has a unique zero $r_0 > 0$; hence $r^{d-1}\Phi_d'(r)$ decreases strictly on $(0, r_0]$, then increases strictly to $+\infty$ on $[r_0, \infty)$, so it vanishes at a unique $r_* > r_0$, is negative on $(0, r_*)$, and is positive on $(r_*, \infty)$.
+Because $\Phi_d'(1) > 0$ by Part~2, we have $r_* \in (0, 1)$ (in the second case) and $\Phi_d'(r) > 0$ for all $r \ge 1$.
+Thus $\Phi_d(r) > \Phi_d(1)$ for all $r > 1$; moreover, $\Phi_d(r) < \Phi_d(1)$ for every $r \in [0, 1)$ if and only if $\Phi_d(0) < \Phi_d(1)$.
+
+\emph{Part 4.}
+Put $\delta_d := \Phi_d(0) - \Phi_d(1) = 2E_1(B_d)(g_d(1) - \frac{d}{d+1}) - 1$.
+Table~\ref{tab:d1to8} lists exact values for $1 \le d \le 8$, establishing $\delta_d < 0$ for $d \in \{1, 2, 3, 4\}$ and $\delta_d > 0$ for $d \in \{5, 6, 7, 8\}$ (the signs for even $d$ follow immediately from $3.14159 < \pi < 3.14160$).
+
+\begin{table}[t]
+\centering
+\caption{Exact values of $g_d(1)$, $E_1(B_d)$, and $\delta_d = \Phi_d(0) - \Phi_d(1)$ for $1 \le d \le 8$.
+For $d = 5$, note $\frac{31}{3969} = \frac{341}{43659}$.}\label{tab:d1to8}
+\smallskip
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}c l l l r@{}}
+\toprule
+$d$ & $g_d(1)$ & $E_1(B_d)$ & $\delta_d = \Phi_d(0) - \Phi_d(1)$ & Decimal \\
+\midrule
+$1$ & $1$ & $\frac{2}{3}$ & $-\frac{1}{3}$ & $-0.33333333$ \\
+$2$ & $\frac{32}{9\pi}$ & $\frac{128}{45\pi}$ & $\frac{8192}{405\pi^2} - \frac{512}{135\pi} - 1$ & $-0.15777987$ \\
+$3$ & $\frac{6}{5}$ & $\frac{36}{35}$ & $-\frac{13}{175}$ & $-0.07428571$ \\
+$4$ & $\frac{2048}{525\pi}$ & $\frac{16384}{4725\pi}$ & $\frac{67108864}{2480625\pi^2} - \frac{131072}{23625\pi} - 1$ & $-0.02492693$ \\
+$5$ & $\frac{80}{63}$ & $\frac{800}{693}$ & $\frac{31}{3969}$ & $+0.00781053$ \\
+$6$ & $\frac{32768}{8085\pi}$ & $\frac{131072}{35035\pi}$ & $\frac{8589934592}{283257975\pi^2} - \frac{1572864}{245245\pi} - 1$ & $+0.03115248$ \\
+$7$ & $\frac{560}{429}$ & $\frac{1568}{1287}$ & $\frac{26861}{552123}$ & $+0.04865039$ \\
+$8$ & $\frac{8388608}{2027025\pi}$ & $\frac{134217728}{34459425\pi}$ & $\frac{2251799813685248}{69850115960625\pi^2} - \frac{2147483648}{310134825\pi} - 1$ & $+0.06226070$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To prove $\delta_d > 0$ for all $d \ge 9$, compare $u_d$ with $L_d := \frac{d}{d+1}$.
+From \eqref{eq:u-step2},
+\[
+  \frac{L_{d+2}}{L_d} - \frac{u_{d+2}}{u_d} = \frac{D(d)(d+2)(d+1) - N(d)d(d+3)}{d(d+3)D(d)},
+\]
+and expanding the numerator gives
+\[
+  D(d)(d+2)(d+1) - N(d)d(d+3) = 8d^5 + 88d^4 + 373d^3 + 758d^2 + 735d + 270 > 0 \qquad (\forall d \ge 0).
+\]
+Hence $u_{d+2}/L_{d+2} < u_d/L_d$ for all $d \ge 1$.
+Because $\lim_{d\to\infty} u_d/L_d = 1$, both even and odd subsequences of $u_d/L_d$ decrease strictly to $1$, giving $u_d > \frac{d}{d+1}$ for all $d \ge 1$.
+
+Setting $s := \sqrt{u_d}$ so that $g_d(1) = \sqrt{\frac{2d+1}{d+1}}\,s$, we rewrite
+\[
+  \delta_d = \frac{4d}{d+1}s^2 - \frac{4d^2}{(d+1)\sqrt{(d+1)(2d+1)}}s - 1.
+\]
+This quadratic in $s$ increases strictly for $s \ge \frac{d}{2\sqrt{(d+1)(2d+1)}}$.
+Since $\frac{d}{2\sqrt{(d+1)(2d+1)}} < \sqrt{\frac{d}{d+1}} < s$ for all $d \ge 1$, evaluating at $s_0 := \sqrt{\frac{d}{d+1}}$ gives
+\[
+  \delta_d > \frac{3d^2 - 2d - 1 - 4d^{5/2}/\sqrt{2d+1}}{(d+1)^2}.
+\]
+For $d \ge 9$, write $d = k + 9$ with $k \ge 0$.
+Then $3d^2 - 2d - 1 > 0$ and
+\[
+  (3d^2 - 2d - 1)^2(2d + 1) - 16d^5 = 2k^5 + 75k^4 + 1064k^3 + 6864k^2 + 18096k + 8560 > 0.
+\]
+Therefore $\delta_d > 0$ for all $d \ge 9$, and hence for all $d \ge 5$.
+(As $d \to \infty$, $\delta_d \to 3 - 2\sqrt{2} \approx 0.17157 > 0$.)
+
+\emph{Part 5.}
+For $r \in (0, 1)$ and $R = (1 + r^d)^{1/d}$, the annulus $A_d(r, R)$ has volume $|B_d|$ and barycenter $0$.
+Its second moment is
+\[
+  E_2\bigl(A_d(r, R)\bigr) = \frac{2d}{d+2}(R^{d+2} - r^{d+2}) = E_2(B_d)\left(1 + \frac{d+2}{d}r^d + o(r^d)\right) = E_2(B_d) + 2r^d + o(r^d).
+\]
+Writing $\ind_{A_d(r, R)} = \ind_{B_d(0, R)} - \ind_{B_d(0, r)}$ almost everywhere and defining $G_d(t) := d\int_0^t s^{d-1} g_d(s)\dd s$ for $t \in [0, 1]$, scaling yields the exact identity
+\begin{equation}\label{eq:annulus-E1}
+  E_1\bigl(A_d(r, R)\bigr) = R^{2d+1}E_1(B_d) - 2R^{2d+1}G_d\!\left(\frac{r}{R}\right) + r^{2d+1}E_1(B_d).
+\end{equation}
+As $r \to 0^+$, $R^{2d+1} = 1 + \frac{2d+1}{d}r^d + o(r^d)$, $r^{2d+1} = o(r^d)$, and $G_d(r/R) = g_d(0)r^d + o(r^d)$ by continuity of $g_d$ at $0$.
+Since $\frac{2d+1}{d}E_1(B_d) = 2g_d(1)$, this gives $E_1(A_d(r, R)) = E_1(B_d) + 2(g_d(1) - g_d(0))r^d + o(r^d)$, and hence
+\[
+  \Var\bigl(A_d(r, R)\bigr) - \Var(B_d) = 2r^d - 4E_1(B_d)\bigl(g_d(1) - g_d(0)\bigr)r^d + o(r^d) = -2\delta_d r^d + o(r^d),
+\]
+proving \eqref{eq:cavitation}.
+\end{proof}
+
+\subsection{Explicit polynomials for \texorpdfstring{$d = 3, 5$}{d = 3, 5} and certified 5D witness}
+
+For odd $d$, the series in Lemma~\ref{lem:hypergeom} terminates at $k = \frac{d-1}{2}$.
+In $d = 3$, ${}_2F_1(-\frac{1}{2}, -1; \frac{3}{2}; z) = 1 + \frac{1}{3}z$ yields
+\[
+  g_3(r) = \begin{cases}
+    \frac{3}{4} + \frac{1}{2}r^2 - \frac{1}{20}r^4, & 0 \le r \le 1,\\
+    r + \frac{1}{5r}, & r \ge 1.
+  \end{cases}
+\]
+In $d = 5$, ${}_2F_1(-\frac{1}{2}, -2; \frac{5}{2}; z) = 1 + \frac{2}{5}z - \frac{1}{35}z^2$ yields, upon integrating over $[0, r]$ and $[r, 1]$,
+\[
+  g_5(r) = \begin{cases}
+    \frac{5}{6} + \frac{1}{2}r^2 - \frac{1}{14}r^4 + \frac{1}{126}r^6, & 0 \le r \le 1,\\
+    r + \frac{2}{7r} - \frac{1}{63r^3}, & r \ge 1,
+  \end{cases}
+\]
+and
+\[
+  G_5(t) = 5\int_0^t s^4 g_5(s)\dd s = \frac{5}{6}t^5 + \frac{5}{14}t^7 - \frac{5}{126}t^9 + \frac{5}{1386}t^{11} \qquad (0 \le t \le 1).
+\]
+One verifies $g_5(1) = \frac{80}{63}$, $g_5'(1^-) = g_5'(1^+) = \frac{16}{21} = \frac{6}{10}g_5(1)$, and $G_5(1) = \frac{800}{693} = E_1(B_5)$.
+Plugging $r = \frac{1}{4}$ and $R = (1 + 4^{-5})^{1/5} \approx 1.00019523625072763472$ into \eqref{eq:annulus-E1} and evaluating in 60-digit Decimal arithmetic yields the following approximations (the strict inequality $\Var(A_5(1/4, R)) < \Var(B_5)$ is independently certified in Lean via the rational bracket $R \in [1.000195236, 1.000195237]$):
+\begin{gather*}
+  \Var(B_5) = \frac{46070}{480249} \approx 0.09592940328871064802,\\
+  \Var\bigl(A_5(\tfrac{1}{4}, R)\bigr) \approx 0.09592713448188050777,
+\end{gather*}
+so
+\[
+  \Var\bigl(A_5(\tfrac{1}{4}, R)\bigr) - \Var(B_5) \approx -2.2688068301402456 \times 10^{-6} < 0.
+\]
+The leading asymptotic term in \eqref{eq:cavitation} is $-\frac{31}{2032128} \approx -1.52549 \times 10^{-5}$; the factor-of-$7$ reduction at $r = \frac{1}{4}$ reflects the positive $r^7$ contribution.
+
+\section{Local \texorpdfstring{$L^1$}{L1} Optimality and Spectral Boundary Stability}\label{sec:stability}
+
+\subsection{Perturbation identity and Schoenberg's conditional negativity}
+
+Let $d \ge 2$ and let $\Omega \subset \R^d$ be measurable with $|\Omega| = |B_d|$, barycenter $0$, and $\int_\Omega \|x\|^2\dd x < \infty$.
+Define the signed measure $\nu := |B_d|^{-1}(\ind_\Omega - \ind_{B_d})\dd x = \nu_+ - \nu_-$, where $\nu_+ := |B_d|^{-1}\ind_{\Omega \setminus B_d}\dd x$ and $\nu_- := |B_d|^{-1}\ind_{B_d \setminus \Omega}\dd x$.
+Then $\nu_+(\R^d) = \nu_-(\R^d) = \epsilon := \frac{|\Omega \triangle B_d|}{2|B_d|} \in [0, 1]$, $|\nu|(\R^d) = 2\epsilon$, and $\int_{\R^d} \dd\nu = 0$.
+Expanding $\mu_\Omega = \mu + \nu$ (using $\|x - y\| \le \|x\| + \|y\|$ to justify Fubini's theorem) gives
+\[
+  E_2(\Omega) - E_2(B_d) = 2\int_{\R^d} \|x\|^2\dd\nu(x),
+  \qquad
+  E_1(\Omega) - E_1(B_d) = A(\nu) + Q(\nu),
+\]
+where
+\[
+  A(\nu) := 2\int_{\R^d} g_d(\|x\|)\dd\nu(x),
+  \qquad
+  Q(\nu) := \iint_{\R^d \times \R^d} \|x - y\|\dd\nu(x)\dd\nu(y).
+\]
+Expanding $E_1(\Omega)^2 - E_1(B_d)^2$ and subtracting the constant $\Phi_d(1)$ using $\int \dd\nu = 0$ yields the exact identity
+\begin{equation}\label{eq:perturb}
+  \Var(\Omega) - \Var(B_d) = 2D(\nu) - 2E_1(B_d)Q(\nu) - \bigl(A(\nu) + Q(\nu)\bigr)^2,
+\end{equation}
+where $D(\nu) := \int_{\R^d} (\Phi_d(\|x\|) - \Phi_d(1))\dd\nu(x)$.
+
+\begin{lemma}[Schoenberg's conditional negativity \cite{schoenberg1938}]\label{lem:schoenberg}
+Let $d \ge 1$ and let $\nu$ be a finite signed Borel measure on $\R^d$ with $\int_{\R^d} \dd\nu = 0$ and $\int_{\R^d} \|x\|\dd|\nu|(x) < \infty$.
+Then $Q(\nu) \le 0$.
+\end{lemma}
+
+\begin{proof}
+Set $I_d := \int_{\R^d} \frac{1 - \cos\xi_1}{\|\xi\|^{d+1}}\dd\xi$.
+This integral is finite and strictly positive: for $\|\xi\| \le 1$, $0 \le 1 - \cos\xi_1 \le \frac{1}{2}\|\xi\|^2$ gives an integrable bound $\frac{1}{2}\|\xi\|^{1-d}$; for $\|\xi\| \ge 1$, $0 \le 1 - \cos\xi_1 \le 2$ gives $2\|\xi\|^{-d-1}$.
+For any $z \in \R^d \setminus \{0\}$, pick an orthogonal matrix $O$ with $O^\top z = \|z\|e_1$ and substitute $\eta = \|z\| O^{-1}\xi$:
+\[
+  \frac{1}{I_d}\int_{\R^d} \frac{1 - \cos\ip{\xi}{z}}{\|\xi\|^{d+1}}\dd\xi
+  = \frac{\|z\|}{I_d}\int_{\R^d} \frac{1 - \cos\eta_1}{\|\eta\|^{d+1}}\dd\eta
+  = \|z\|.
+\]
+The formula also holds trivially at $z = 0$.
+Applying it to $z = x - y$, Tonelli's theorem yields
+\begin{align*}
+  \iint_{\R^d \times \R^d}\int_{\R^d} \frac{1 - \cos\ip{\xi}{x - y}}{\|\xi\|^{d+1}}\dd\xi\dd|\nu|(x)\dd|\nu|(y)
+  &= I_d \iint \|x - y\|\dd|\nu|(x)\dd|\nu|(y)\\
+  &\le 2I_d |\nu|(\R^d)\int \|x\|\dd|\nu|(x) < \infty.
+\end{align*}
+Fubini's theorem therefore applies to $\nu \otimes \nu$.
+Since $\int \dd\nu = 0$, the constant $1$ integrates to $0$ and writing $\cos\ip{\xi}{x - y} = \operatorname{Re}(e^{i\ip{\xi}{x}} e^{-i\ip{\xi}{y}})$ gives
+\[
+  Q(\nu) = -\frac{1}{I_d}\int_{\R^d} \frac{|\widehat{\nu}(\xi)|^2}{\|\xi\|^{d+1}}\dd\xi \le 0,
+\]
+where $\widehat{\nu}(\xi) := \int_{\R^d} e^{i\ip{\xi}{x}}\dd\nu(x)$.
+\end{proof}
+
+\subsection{Strict local \texorpdfstring{$L^1$}{L1} optimality for \texorpdfstring{$d \in \{2, 3, 4\}$}{d in \{2, 3, 4\}}}
+
+For $d \in \{2, 3, 4\}$, we extend $D$ to measurable competitors with finite first moment by
+\[
+  D(\nu) := \int_{\R^d} |\Phi_d(\|x\|) - \Phi_d(1)|\dd|\nu|(x) \in [0, \infty],
+\]
+which agrees with the preceding definition when $\int_\Omega \|x\|^2\dd x < \infty$ by Theorem~\ref{thm:phase}.
+
+\begin{theorem}[Local $L^1$ optimality for $d \in \{2, 3, 4\}$]\label{thm:local}
+For each $d \in \{2, 3, 4\}$, there exist constants $\epsilon_0(d) > 0$ and $c_0(d) > 0$ such that every measurable set $\Omega \subset \R^d$ with $|\Omega| = |B_d|$, barycenter $0$, $\int_\Omega \|x\|\dd x < \infty$, and $0 < \epsilon := \frac{|\Omega \triangle B_d|}{2|B_d|} \le \epsilon_0(d)$ satisfies
+\[
+  \Var(\Omega) - \Var(B_d) \ge D(\nu) \ge c_0(d)\epsilon^2 > 0.
+\]
+\end{theorem}
+
+\begin{proof}
+If $\int_\Omega \|x\|^2\dd x = \infty$, then both $\Var(\Omega)$ and $D(\nu)$ equal $+\infty$ (since $\Phi_d(r) \sim r^2$ as $r \to \infty$), and the claim holds trivially.
+Assume $\int_\Omega \|x\|^2\dd x < \infty$, so \eqref{eq:perturb} applies.
+
+By Theorem~\ref{thm:phase}, for $d \in \{2, 3, 4\}$, the function $\psi_d(r) := |\Phi_d(r) - \Phi_d(1)|$ satisfies:
+$\Phi_d(r) - \Phi_d(1) > 0$ for all $r > 1$, $\Phi_d(1) - \Phi_d(r) > 0$ for all $r \in [0, 1)$, $\lim_{r \to 1} \psi_d(r)/|r - 1| = \Phi_d'(1) > 0$, and $\lim_{r \to 0^+} \psi_d(r)/|r - 1| = \Phi_d(1) - \Phi_d(0) > 0$.
+In particular, $D(\nu) = \int_{\R^d} \psi_d(\|x\|)\dd|\nu|(x) > 0$ whenever $\epsilon > 0$.
+As $r \to \infty$, the triangle inequality gives $r - 1 \le g_d(r) \le r + 1$, so $\Phi_d(r) - \Phi_d(1) \sim r^2$ and $g_d(r) - g_d(1) \sim r$.
+Continuity and these boundary limits guarantee finite constants $m_d, K_d, L_d > 0$ such that:
+\begin{enumerate}
+  \item $\psi_d(r) \ge m_d |r - 1|$ for all $r \ge 0$;
+  \item $(g_d(r) - g_d(1))^2 \le K_d \psi_d(r)$ for all $r \ge 0$;
+  \item $(r - 1)^2 \le L_d (\Phi_d(r) - \Phi_d(1))$ for all $r \ge 1$.
+\end{enumerate}
+
+First, let $R_\epsilon := (1 + \epsilon)^{1/d}$, so the shell $C_\epsilon := B_d(0, R_\epsilon) \setminus B_d$ has volume $\epsilon|B_d| = |\Omega \setminus B_d|$.
+Setting $E := \Omega \setminus B_d$, we have $|E \setminus C_\epsilon| = |C_\epsilon \setminus E|$ with $\|x\| - 1 \ge R_\epsilon - 1$ on $E \setminus C_\epsilon$ and $\|x\| - 1 \le R_\epsilon - 1$ on $C_\epsilon \setminus E$.
+Hence
+\[
+  \int_{\R^d} (\|x\| - 1)\dd\nu_+(x)
+  \ge \frac{1}{|B_d|}\int_{C_\epsilon} (\|x\| - 1)\dd x
+  = d\int_1^{R_\epsilon} r^{d-1}(r - 1)\dd r
+  \ge \frac{d}{2}(R_\epsilon - 1)^2.
+\]
+For $\epsilon \in (0, 1]$, the mean value theorem gives $R_\epsilon - 1 \ge \frac{\epsilon}{d}(1 + \epsilon)^{1/d - 1} \ge \frac{\epsilon}{2d}$.
+Property~(1) yields the bathtub lower bound
+\begin{equation}\label{eq:D-lb}
+  D(\nu) \ge m_d \int_{\R^d} (\|x\| - 1)\dd\nu_+(x) \ge \frac{m_d}{8d}\epsilon^2 =: c_0(d)\epsilon^2.
+\end{equation}
+
+Second, since $\int \dd\nu = 0$, $A(\nu) = 2\int (g_d(\|x\|) - g_d(1))\dd\nu(x)$.
+Cauchy--Schwarz with $|\nu|(\R^d) = 2\epsilon$ and property~(2) give
+\begin{equation}\label{eq:A-ub}
+  A(\nu)^2 \le 4|\nu|(\R^d)\int_{\R^d} \bigl(g_d(\|x\|) - g_d(1)\bigr)^2\dd|\nu|(x) \le 8K_d \epsilon D(\nu).
+\end{equation}
+
+Third, put $M_+ := \int (\|x\| - 1)\dd\nu_+(x)$ and $S_+ := \int (\|x\| - 1)^2\dd\nu_+(x)$.
+By Lemma~\ref{lem:schoenberg}, $Q(\nu) \le 0$.
+Expanding $\nu = \nu_+ - \nu_-$, using $Q(\nu_\pm) \ge 0$, $\|x - y\| \le \|x\| + \|y\|$, $\nu_\pm(\R^d) = \epsilon$, and $\|y\| \le 1$ on $\supp(\nu_-) \subseteq B_d$, we get
+\[
+  0 \le -Q(\nu) \le 2\iint (\|x\| + \|y\|)\dd\nu_+(x)\dd\nu_-(y) \le 4\epsilon^2 + 2\epsilon M_+.
+\]
+By Cauchy--Schwarz on $\nu_+$ and property~(3), $M_+^2 \le \epsilon S_+ \le \epsilon L_d D(\nu)$.
+Using $(u + v)^2 \le 2u^2 + 2v^2$ gives
+\begin{equation}\label{eq:Q-ub}
+  Q(\nu)^2 \le 32\epsilon^4 + 8\epsilon^2 M_+^2 \le 32\epsilon^4 + 8L_d \epsilon^3 D(\nu).
+\end{equation}
+
+Combining $-Q(\nu) \ge 0$, $(A + Q)^2 \le 2A^2 + 2Q^2$, \eqref{eq:D-lb}, \eqref{eq:A-ub}, and \eqref{eq:Q-ub} inside \eqref{eq:perturb} yields
+\[
+  \Var(\Omega) - \Var(B_d)
+  \ge \left(2 - 16K_d\epsilon - \frac{64}{c_0(d)}\epsilon^2 - 16L_d\epsilon^3\right) D(\nu).
+\]
+Choosing $\epsilon_0(d) \in (0, 1]$ so that $16K_d\epsilon_0 + \frac{64}{c_0(d)}\epsilon_0^2 + 16L_d\epsilon_0^3 \le 1$ gives $\Var(\Omega) - \Var(B_d) \ge D(\nu) \ge c_0(d)\epsilon^2 > 0$.
+\end{proof}
+
+\subsection{Spectral boundary stability for all \texorpdfstring{$d \ge 2$}{d >= 2}}
+
+\begin{theorem}[Shape Hessian on smooth boundary deformations]\label{thm:hessian}
+Let $d \ge 2$ and let $u \in C^\infty(S^{d-1})$ be a nonzero spherical harmonic of degree $\ell \ge 2$.
+For small real $\varepsilon$, consider the star-shaped domain of exact volume $|B_d|$:
+\begin{gather*}
+  \Omega_\varepsilon := \{r\theta : \theta \in S^{d-1},\; 0 \le r \le R_\varepsilon(\theta)\},\\
+  R_\varepsilon(\theta) := (1 + d\varepsilon u(\theta))^{1/d} = 1 + \varepsilon u(\theta) - \frac{d-1}{2}\varepsilon^2 u(\theta)^2 + O(\varepsilon^3).
+\end{gather*}
+Then $\left.\frac{\dd}{\dd\varepsilon}\right|_{\varepsilon=0} \Var(\Omega_\varepsilon) = 0$ and the second-order Peano derivative satisfies
+\begin{equation}\label{eq:hessian}
+  \frac{1}{2}\left.\frac{\dd^2}{\dd\varepsilon^2}\right|_{\varepsilon=0} \Var(\Omega_\varepsilon)
+  = \bigl(d\Phi_d'(1) - 2E_1(B_d)d^2\kappa_\ell(d)\bigr)\|u\|_{L^2(\sigma)}^2 > 0,
+\end{equation}
+where $\kappa_\ell(d)$ is the Funk--Hecke eigenvalue of $\|\theta - \varphi\|$ on $S^{d-1}$, given by
+\begin{equation}\label{eq:kappa}
+  \kappa_\ell(d) = M_d(1, 1)\,\frac{(-1/2)_\ell}{(d - 1/2)_\ell}
+  = \frac{\Gamma\!\left(\frac{d}{2}\right)\Gamma(d)}{\Gamma\!\left(\frac{d+1}{2}\right)\Gamma\!\left(d - \frac{1}{2}\right)}\,\frac{(-1/2)_\ell}{(d - 1/2)_\ell} < 0
+  \qquad (\forall \ell \ge 1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Volume and barycenter.}
+Since $u$ is a spherical harmonic of degree $\ell \ge 2$, it is orthogonal to degrees $0$ and $1$: $\int_{S^{d-1}} u\dd\sigma = 0$ and $\int_{S^{d-1}} \theta u(\theta)\dd\sigma(\theta) = 0$.
+Thus $|\Omega_\varepsilon|/|B_d| = \int_{S^{d-1}} (1 + d\varepsilon u(\theta))\dd\sigma(\theta) = 1$.
+For any uncentered competitor $\Omega$ with barycenter $\bar{x}$, the second-moment formula gives $E_2(\Omega) - E_2(B_d) = 2\int \|x\|^2\dd\nu(x) - 2\|\bar{x}\|^2$, so \eqref{eq:perturb} acquires the barycenter correction term $-2\|\bar{x}\|^2$:
+\[
+  \Var(\Omega) - \Var(B_d) = 2D(\nu) - 2E_1(B_d)Q(\nu) - \bigl(A(\nu) + Q(\nu)\bigr)^2 - 2\|\bar{x}\|^2.
+\]
+Here $\bar{x}_\varepsilon = \frac{d}{d+1}\int_{S^{d-1}} \theta R_\varepsilon(\theta)^{d+1}\dd\sigma(\theta) = O(\varepsilon^2)$, so $-2\|\bar{x}_\varepsilon\|^2 = O(\varepsilon^4)$.
+
+\emph{Step 2: Asymptotics of the three terms.}
+Let $\nu_\varepsilon := |B_d|^{-1}(\ind_{\Omega_\varepsilon} - \ind_{B_d})\dd x$.
+For any continuous function $f$ near $S^{d-1}$, $\int_{\R^d} f(x)\dd\nu_\varepsilon(x) = d\int_{S^{d-1}}\int_1^{R_\varepsilon(\theta)} r^{d-1}f(r\theta)\dd r\dd\sigma(\theta)$.
+\begin{itemize}
+  \item Since $\Phi_d$ is $C^1$ near $r = 1$, $r^{d-1}(\Phi_d(r) - \Phi_d(1)) = \Phi_d'(1)(r - 1) + o(|r - 1|)$ uniformly near $1$. Integrating from $1$ to $R_\varepsilon(\theta) = 1 + \varepsilon u(\theta) + O(\varepsilon^2)$ yields $2D(\nu_\varepsilon) = d\Phi_d'(1)\varepsilon^2\|u\|_{L^2(\sigma)}^2 + o(\varepsilon^2)$.
+  \item Uniform continuity of $(r, \theta, s, \varphi) \mapsto \|r\theta - s\varphi\|$ on $[\frac{1}{2}, \frac{3}{2}] \times S^{d-1} \times [\frac{1}{2}, \frac{3}{2}] \times S^{d-1}$ and dominated convergence imply
+  \[
+    \frac{Q(\nu_\varepsilon)}{\varepsilon^2} \longrightarrow d^2\iint_{S^{d-1} \times S^{d-1}} \|\theta - \varphi\|\,u(\theta)u(\varphi)\dd\sigma(\theta)\dd\sigma(\varphi) = d^2\kappa_\ell(d)\|u\|_{L^2(\sigma)}^2
+  \]
+  as $\varepsilon \to 0$, by the Funk--Hecke formula.
+  \item Similarly, $A(\nu_\varepsilon)/\varepsilon \to 2d g_d(1)\int_{S^{d-1}} u\dd\sigma = 0$, so $A(\nu_\varepsilon) = o(\varepsilon)$ and $(A(\nu_\varepsilon) + Q(\nu_\varepsilon))^2 = o(\varepsilon^2)$.
+\end{itemize}
+Substituting into \eqref{eq:perturb} yields $\Var(\Omega_\varepsilon) = \Var(B_d) + (d\Phi_d'(1) - 2E_1(B_d)d^2\kappa_\ell(d))\|u\|_{L^2(\sigma)}^2\varepsilon^2 + o(\varepsilon^2)$, proving \eqref{eq:hessian} once we establish $\kappa_\ell(d) < 0$.
+
+\emph{Step 3: Exact evaluation of $\kappa_\ell(d)$.}
+Set $J_d := \int_{-1}^1 (1 - t^2)^{(d-3)/2}\dd t = 2^{d-2}\Gamma(\frac{d-1}{2})^2/\Gamma(d - 1)$.
+By Funk--Hecke,
+\[
+  \kappa_\ell(d) = \frac{1}{J_d}\int_{-1}^1 (2 - 2t)^{1/2} P_\ell^{(d)}(t)(1 - t^2)^{(d-3)/2}\dd t,
+\]
+where $P_\ell^{(d)}$ is the ultraspherical polynomial normalized by $P_\ell^{(d)}(1) = 1$, given by Rodrigues' formula:
+\[
+  P_\ell^{(d)}(t) = \frac{(-1)^\ell}{2^\ell (\frac{d-1}{2})_\ell}(1 - t^2)^{-(d-3)/2}\frac{\dd^\ell}{\dd t^\ell}\!\left[(1 - t^2)^{\ell + (d-3)/2}\right].
+\]
+Put $f(t) := (2 - 2t)^{1/2}$.
+Integrating by parts $\ell$ times on $[-1 + \delta, 1 - \delta]$ produces boundary terms of order $\delta^{d/2}$ near $1$ and $\delta^{(d-1)/2 + j}$ near $-1$ ($0 \le j \le \ell - 1$), all vanishing as $\delta \to 0^+$ since $d \ge 2$.
+Because $f^{(\ell)}(t) = \sqrt{2}(-1/2)_\ell (1 - t)^{1/2 - \ell}$, the factors $(-1)^\ell$ cancel and
+\[
+  \kappa_\ell(d) = \frac{\sqrt{2}(-1/2)_\ell}{2^\ell J_d (\frac{d-1}{2})_\ell}\int_{-1}^1 (1 - t)^{(d-2)/2}(1 + t)^{\ell + (d-3)/2}\dd t.
+\]
+Setting $t = 2v - 1$ evaluates the integral to $2^{\ell + d - 3/2}\Gamma(\ell + \frac{d-1}{2})\Gamma(\frac{d}{2})/\Gamma(\ell + d - \frac{1}{2})$.
+Simplifying with $\Gamma(\ell + \frac{d-1}{2})/(\frac{d-1}{2})_\ell = \Gamma(\frac{d-1}{2})$ and $2\Gamma(d - 1)/\Gamma(\frac{d-1}{2}) = \Gamma(d)/\Gamma(\frac{d+1}{2})$ yields \eqref{eq:kappa}.
+For every $\ell \ge 1$, $(-1/2)_\ell = -\frac{1}{2}(1/2)_{\ell-1} < 0$ and $(d - 1/2)_\ell > 0$, so $\kappa_\ell(d) < 0$.
+Since $\Phi_d'(1) > 0$ by Theorem~\ref{thm:phase}, the coefficient in \eqref{eq:hessian} exceeds $d\Phi_d'(1) > 0$.
+\end{proof}
+
+Two exact checks confirm \eqref{eq:hessian} and \eqref{eq:kappa}:
+\begin{enumerate}
+  \item \emph{Translation mode ($\ell = 1$).} For $u(\theta) = \theta_1$, we have $\|u\|_{L^2(\sigma)}^2 = \frac{1}{d}$ and $\bar{x}_\varepsilon = \varepsilon e_1 + O(\varepsilon^2)$, so the barycenter term contributes $-2\|\bar{x}_\varepsilon\|^2 = -2d\varepsilon^2\|u\|_{L^2(\sigma)}^2 + o(\varepsilon^2)$. From \eqref{eq:kappa} and \eqref{eq:g-over-M}, $\kappa_1(d) = -M_d(1, 1)/(2d - 1) = -g_d'(1)/d$, giving $d\Phi_d'(1) - 2E_1(B_d)d^2\kappa_1(d) = 2d$, which cancels $-2d$ identically for every $d \ge 2$.
+  \item \emph{Area-preserving ellipse ($d = 2$, $\ell = 2$).} The ellipse with semi-axes $e^\varepsilon$ and $e^{-\varepsilon}$ has $u(\theta) = \cos(2\theta)$, $\|u\|_{L^2(\sigma)}^2 = \frac{1}{2}$, and $\kappa_2(2) = -\frac{4}{15\pi}$. Equation~\eqref{eq:hessian} gives
+  \[
+    \frac{1}{2}\left.\frac{\dd^2}{\dd\varepsilon^2}\right|_{\varepsilon=0} \Var(\Omega_\varepsilon) = 2 - \frac{3}{2}E_1(B_2)^2 = 2 - \frac{3}{2}\left(\frac{128}{45\pi}\right)^2 \approx 0.7703360942,
+  \]
+  matching the direct expansion $E_2 = \cosh(2\varepsilon) = 1 + 2\varepsilon^2 + O(\varepsilon^4)$ and
+  \[
+    E_1 = E_1(B_2)\frac{1}{2\pi}\int_0^{2\pi}\sqrt{e^{2\varepsilon}\cos^2 t + e^{-2\varepsilon}\sin^2 t}\dd t
+    = E_1(B_2)\left(1 + \frac{3}{4}\varepsilon^2 + O(\varepsilon^4)\right).
+  \]
+\end{enumerate}
+
+For every $d \ge 5$, Theorems~\ref{thm:phase} and~\ref{thm:hessian} characterize $B_d$ as a saddle point: with strictly positive second variation in every spherical harmonic boundary mode of degree $\ell \ge 2$ (bounded below by $d\Phi_d'(1)\|u\|_{L^2(\sigma)}^2$), yet unstable under interior cavitation.
+
+\section{High-Dimensional Asymptotics and the Optimal Radial Annulus}\label{sec:asymp}
+
+\begin{theorem}[Asymptotics as $d \to \infty$]\label{thm:asymp}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Unit ball.} As $d \to \infty$,
+  \begin{equation}\label{eq:var-Bd-asymp}
+    \Var(B_d) = \frac{1}{2d} + \frac{7}{16d^2} + O(d^{-3}).
+  \end{equation}
+  \item \emph{General bounded radial sets.} Let $S \subset [0, \infty)$ be bounded and measurable with positive Lebesgue measure. Put $Z_S := \int_S e^{-t}\dd t \in (0, 1]$, $R_S := Z_S^{-1/d}$, and $\Omega_S := \{R_S e^{-t/d}\theta : t \in S,\; \theta \in S^{d-1}\}$ (so $|\Omega_S| = |B_d|$). Let $T_S$ be a random variable with density $Z_S^{-1} e^{-t}\ind_S(t)$. Then, as $d \to \infty$,
+  \begin{equation}\label{eq:var-radial}
+    \Var(\Omega_S) = \frac{1}{2d} + \frac{\frac{7}{16} + F(S)}{d^2} + O_S(d^{-3}),
+    \qquad
+    F(S) := -\ln Z_S - \E[T_S] + \Var(T_S).
+  \end{equation}
+  For the spherical annulus $S = [0, L]$ ($L > 0$),
+  \begin{equation}\label{eq:Psi-def}
+    F([0, L]) = \Psi(L) := -\ln(1 - e^{-L}) + \frac{L e^{-L}}{1 - e^{-L}} - \frac{L^2 e^{-L}}{(1 - e^{-L})^2}.
+  \end{equation}
+  \item \emph{Unique radial minimizer.} For every measurable $S \subset \R$ with $0 < Z_S := \int_S e^{-t}\dd t < \infty$ and $\E[T_S^2] < \infty$ (automatic for any measurable $S \subset [0, \infty)$ with $Z_S > 0$), there exists a bounded closed interval $I = [a, b] \subset \R$ with $Z_I = Z_S$ such that
+  \begin{equation}\label{eq:bathtub}
+    F(S) - F(I) \ge \bigl(\E[T_I] - \E[T_S]\bigr)^2 \ge 0,
+  \end{equation}
+  with equality if and only if $|S \triangle I| = 0$.
+  In addition, $F(I) = \Psi(b - a)$, and $\Psi$ attains a unique global minimum on $(0, \infty)$ at the unique positive root $L^*$ of $L = 3\tanh(L/2)$:
+  \[
+    L^* \approx 2.575678909920331, \qquad
+    \alpha^* = e^{-L^*} \approx 0.076102138759230,
+  \]
+  \[
+    \Psi(L^*) = -\ln(1 - e^{-L^*}) + \frac{(L^*)^2 - 2L^* - 3}{4} \approx -0.300155239974928,
+  \]
+  lowering the $d^{-2}$ coefficient from $\frac{7}{16} = 0.4375$ to $\frac{7}{16} + \Psi(L^*) \approx 0.137344760025072$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part 1.}
+From Stirling's expansion $\ln\Gamma(z) = (z - \frac{1}{2})\ln z - z + \frac{1}{2}\ln(2\pi) + \frac{1}{12z} + O(z^{-3})$, we obtain for any fixed $a, b \in \R$ and $x \to \infty$,
+\[
+  \ln\frac{\Gamma(x + a)}{\Gamma(x + b)}
+  = (a - b)\ln x + \frac{a(a - 1) - b(b - 1)}{2x} - \frac{a(a - 1)(2a - 1) - b(b - 1)(2b - 1)}{12x^2} + O(x^{-3}).
+\]
+Applying this to the two ratios in \eqref{eq:exact-1} (with $(a, b, x) = (1, \frac{3}{2}, \frac{d}{2})$ and $(1, \frac{1}{2}, d)$) gives $\ln(g_d(1)/\sqrt{2}) = -\frac{5}{8d} + \frac{1}{2d^2} + O(d^{-3})$.
+Adding $\ln(\frac{2d}{2d+1})^2 = -\frac{1}{d} + \frac{1}{4d^2} + O(d^{-3})$ yields $\ln(E_1(B_d)^2/2) = -\frac{9}{4d} + \frac{5}{4d^2} + O(d^{-3})$.
+Exponentiating gives
+\[
+  \frac{E_1(B_d)^2}{2} = 1 - \frac{9}{4d} + \left(\frac{5}{4} + \frac{81}{32}\right)\frac{1}{d^2} + O(d^{-3}) = 1 - \frac{9}{4d} + \frac{121}{32d^2} + O(d^{-3}).
+\]
+Subtracting from $\frac{E_2(B_d)}{2} = \frac{d}{d+2} = 1 - \frac{2}{d} + \frac{128}{32d^2} + O(d^{-3})$ and multiplying by $2$ yields \eqref{eq:var-Bd-asymp}.
+
+\emph{Part 2.}
+Under $r = R_S e^{-t/d}$, the radial volume element is $d r^{d-1}|\dd r| = Z_S^{-1} e^{-t}\dd t$, so $|\Omega_S| = |B_d|$.
+If $X, Y \stackrel{\mathrm{i.i.d.}}{\sim} \Unif(\Omega_S)$, write $X = e^{a/d}U_1$ and $Y = e^{b/d}U_2$, where $a = M - T_1$, $b = M - T_2$ with $M := -\ln Z_S$ and $T_1, T_2$ i.i.d.\ copies of $T_S$, independent of $U_1, U_2 \stackrel{\mathrm{i.i.d.}}{\sim} \Unif(S^{d-1})$.
+Set $m := \E[a] = M - \E[T_S]$, $V := \Var(a) = \Var(T_S)$, and $t := \ip{U_1}{U_2}$.
+Since $S$ is bounded, $|a|, |b| \le B$ almost surely for some $B = B(S) < \infty$.
+
+For the second moment, symmetry gives
+\begin{equation}\label{eq:rad-E2}
+  \frac{E_2(\Omega_S)}{2} = \E[e^{2a/d}] = 1 + \frac{2m}{d} + \frac{2(m^2 + V)}{d^2} + O_S(d^{-3}).
+\end{equation}
+For the first moment, write $\|X - Y\|^2 = 2e^{(a+b)/d}(1 - t + \delta)$ where $\delta := \cosh((a - b)/d) - 1 = \frac{(a-b)^2}{2d^2} + O_B(d^{-4})$.
+By \eqref{eq:sphere-moments}, the odd moments of $t$ vanish and the even moments satisfy $\E[t^2] = \frac{1}{d}$, $\E[t^4] = \frac{3}{d(d+2)} = \frac{3}{d^2} + O(d^{-3})$, $\E[t^6] = O(d^{-3})$, and $\E[t^8] = O(d^{-4})$.
+By Markov's inequality, $\Prob(|t| > \frac{1}{2}) \le 2^8\E[t^8] = O(d^{-4})$.
+Let $P_5(u) := 1 + \frac{1}{2}u - \frac{1}{8}u^2 + \frac{1}{16}u^3 - \frac{5}{128}u^4 + \frac{7}{256}u^5$ be the degree-$5$ Taylor polynomial of $\sqrt{1 + u}$ at $0$.
+For $d$ large enough that $0 \le \delta \le \frac{1}{4}$, on $\{|t| \le \frac{1}{2}\}$ we have $|-t + \delta| \le \frac{3}{4}$ and $|\sqrt{1 - t + \delta} - P_5(-t + \delta)| \le C(t^6 + \delta^6)$ with expectation $O_B(d^{-3})$, while the tail $\{|t| > \frac{1}{2}\}$ contributes $O_B(d^{-4})$.
+Expanding $P_5(-t + \delta)$ gives, uniformly in $a, b \in [-B, B]$,
+\[
+  \E\bigl[\sqrt{1 - t + \delta} \mid a, b\bigr]
+  = 1 - \frac{1}{8}\E[t^2] - \frac{5}{128}\E[t^4] + \frac{1}{2}\delta + O_B(d^{-3})
+  = 1 - \frac{1}{8d} - \frac{15}{128d^2} + \frac{(a - b)^2}{4d^2} + O_B(d^{-3}).
+\]
+Multiplying by $e^{(a+b)/(2d)} = 1 + \frac{a+b}{2d} + \frac{(a+b)^2}{8d^2} + O_B(d^{-3})$ and taking expectations using $\E[a + b] = 2m$, $\E[(a + b)^2] = 4m^2 + 2V$, and $\E[(a - b)^2] = 2V$ yields
+\[
+  \frac{E_1(\Omega_S)}{\sqrt{2}} = 1 + \frac{m - \frac{1}{8}}{d} + \frac{\frac{1}{2}m^2 - \frac{1}{8}m + \frac{3}{4}V - \frac{15}{128}}{d^2} + O_S(d^{-3}).
+\]
+Squaring gives
+\begin{equation}\label{eq:rad-E1sq}
+  \frac{E_1(\Omega_S)^2}{2} = 1 + \frac{2m - \frac{1}{4}}{d} + \frac{2m^2 - \frac{1}{2}m + \frac{3}{2}V - \frac{7}{32}}{d^2} + O_S(d^{-3}).
+\end{equation}
+Subtracting \eqref{eq:rad-E1sq} from \eqref{eq:rad-E2} and multiplying by $2$ cancels both $m^2$ and $m/d$, yielding \eqref{eq:var-radial}.
+For $S = [0, L]$, elementary integration gives $Z_{[0,L]} = 1 - e^{-L}$, $\E[T_{[0,L]}] = 1 - \frac{L e^{-L}}{1 - e^{-L}}$, and $\Var(T_{[0,L]}) = 1 - \frac{L^2 e^{-L}}{(1 - e^{-L})^2}$, which yields \eqref{eq:Psi-def}.
+
+\emph{Part 3.}
+The functional $F$ is translation invariant: for any $c \in \R$, $Z_{S+c} = e^{-c}Z_S$, $\E[T_{S+c}] = \E[T_S] + c$, and $\Var(T_{S+c}) = \Var(T_S)$, so $F(S + c) = F(S)$.
+
+Let $S \subset \R$ be measurable with $0 < Z_S < \infty$ and $\E[T_S^2] < \infty$.
+Set $\mu := \E[T_S]$ and consider the strictly convex quadratic
+\[
+  q_\mu(t) := (t - \mu)^2 - t = \left(t - \mu - \frac{1}{2}\right)^2 - \mu - \frac{1}{4}.
+\]
+For $h \ge 0$, the sublevel set $I_h := \{t \in \R : q_\mu(t) \le h - \mu - \frac{1}{4}\}$ is the closed interval $[\mu + \frac{1}{2} - \sqrt{h},\, \mu + \frac{1}{2} + \sqrt{h}]$.
+Because $h \mapsto Z_{I_h}$ increases continuously and strictly from $0$ to $\infty$, there is a unique $h_0 > 0$ such that $I := I_{h_0} = [a, b]$ satisfies $Z_I = Z_S$.
+Put $c_0 := h_0 - \mu - \frac{1}{4}$.
+Then $\int_{S\setminus I} e^{-t}\dd t = \int_{I\setminus S} e^{-t}\dd t$, with $q_\mu(t) > c_0$ on $S \setminus I$ and $q_\mu(t) < c_0$ on $(a, b) \setminus S$.
+Thus
+\[
+  \int_S q_\mu(t) e^{-t}\dd t - \int_I q_\mu(t) e^{-t}\dd t
+  = \int_{S\setminus I} (q_\mu(t) - c_0)e^{-t}\dd t + \int_{I\setminus S} (c_0 - q_\mu(t))e^{-t}\dd t \ge 0,
+\]
+with equality if and only if $|S \triangle I| = 0$.
+Dividing by $Z_S = Z_I$ gives $\E[q_\mu(T_S)] \ge \E[q_\mu(T_I)]$.
+Since $\E[q_\mu(T_S)] = \Var(T_S) - \E[T_S]$ and $\E[q_\mu(T_I)] = \Var(T_I) + (\E[T_I] - \mu)^2 - \E[T_I]$, adding $-\ln Z_I = -\ln Z_S$ yields \eqref{eq:bathtub}.
+
+By translation invariance, $F(I) = F([0, b - a]) = \Psi(b - a)$.
+Differentiating \eqref{eq:Psi-def} (writing $e = e^{-L}$) gives
+\[
+  \Psi'(L) = -\frac{L e}{(1 - e)^2} - \frac{2L e}{(1 - e)^2} + \frac{L^2 e(1 + e)}{(1 - e)^3}
+  = \frac{L e^{-L}(1 + e^{-L})}{(1 - e^{-L})^3}\,\gamma(L),
+\]
+where $\gamma(L) := L - 3\tanh(L/2)$.
+We have $\gamma(0) = 0$ and $\gamma'(L) = 1 - \frac{3}{2}\operatorname{sech}^2(L/2)$, which increases strictly from $-\frac{1}{2}$ to $1$ on $[0, \infty)$ with a unique zero $L_0 > 0$.
+Consequently, $\gamma$ decreases strictly (remaining negative) on $(0, L_0]$, then increases strictly to $+\infty$ on $[L_0, \infty)$.
+It therefore has a unique positive root $L^* \in (L_0, \infty)$, with $\Psi'(L) < 0$ on $(0, L^*)$ and $\Psi'(L) > 0$ on $(L^*, \infty)$, so $L^*$ is the unique global minimizer of $\Psi$ on $(0, \infty)$.
+At $L^*$, substituting $\tanh(L^*/2) = L^*/3$ gives $\frac{e^{-L^*}}{1 - e^{-L^*}} = \frac{3 - L^*}{2L^*}$ and $\frac{1}{1 - e^{-L^*}} = \frac{3 + L^*}{2L^*}$, so
+\[
+  \Psi(L^*) = -\ln(1 - e^{-L^*}) + \frac{3 - L^*}{2} - \frac{(3 - L^*)(3 + L^*)}{4}
+  = -\ln(1 - e^{-L^*}) + \frac{(L^*)^2 - 2L^* - 3}{4}.
+\]
+Newton iteration in \texttt{verify.py} (at 60-digit working precision, alongside a sign-change check) produces the stated numerical approximations.
+\end{proof}
+
+\section{Formal Verification and Reproducibility}\label{sec:verify}
+
+All results in Sections~\ref{sec:d1}--\ref{sec:asymp} are proved in full mathematical prose above, and their computational and algebraic cores are checked by three artifacts:
+
+\begin{enumerate}
+  \item \textbf{Lean~4 formalization (\texttt{Open100.Open064}, Lean \texttt{v4.36.0} with Mathlib).}
+  The module contains $83$ declarations ($59$ public theorems, $1$ private helper lemma, $23$ definitions), compiles with zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{axiom} declarations, and zero \texttt{native\_decide}, and depends solely on the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+  Table~\ref{tab:lean} summarizes the exact scope of the formal proofs relative to the prose proofs.
+  \item \textbf{Palomar 5D integral-bridge bundle (\texttt{Open064.annulus5\_beats\_unit\_ball}).}
+  A standalone companion module (\texttt{Open100.Open064Bridge}, packaged as \texttt{Challenge.lean} and \texttt{Solution.lean} under Lean \texttt{v4.36.0} with Mathlib) proves directly from the 5D Lebesgue integral definition of $\Var(\Omega)$ on \texttt{EuclideanSpace} $\R$ (\texttt{Fin 5}) that $A_5(1/4, R)$ with $R = (1 + 4^{-5})^{1/5}$ satisfies $\mathrm{vol}(A_5(1/4, R)) = \mathrm{vol}(B_5(1))$ and $\Var(A_5(1/4, R)) < \Var(B_5(1))$.
+  The proof uses volume-preserving slicing $\R^5 \simeq \R \times \R^4$, explicit Householder reflections, radial integration on $\R^4$, and the polynomial witness \texttt{witness\_A5\_lt\_B5}; \texttt{Solution.lean} compiles with zero \texttt{sorry}, zero \texttt{native\_decide}, and only the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The package includes \texttt{comparator.json} (\texttt{enable\_nanoda: true}), configured for kernel equivalence checking against \texttt{Challenge.lean}.
+  \item \textbf{Deterministic Python verifier (\texttt{verify.py}).}
+  Running \texttt{python3 -I verify.py} exits with status $0$ and checks exact rational identities (using \texttt{fractions.Fraction}), transcendental brackets and 60-digit working-precision constants (using \texttt{decimal.Decimal}), and independent numerical quadratures for $g_3$, $g_5$, $G_5$, $A_5(1/4, R)$, $\kappa_\ell(d)$, the ellipse Hessian, radial asymptotics at $d = 41, 81$ for $S = [0, 2]$, and the bathtub inequality on a disconnected 3-component set.
+\end{enumerate}
+
+\paragraph{Provenance and availability.}
+This preprint belongs to an experimental batch on robust formal-to-prose (\texttt{lean2tex}) mathematical alignment, developed under the author's direction using AI-assisted proof exploration, symbolic checking, and Lean~4 formalization (\emph{Gemini Neon} and \emph{Opus~5.5}) together with adversarial read-only AI review (\emph{Codex Astra~6.3}).
+No human subject-matter specialist has refereed the prose proofs; confidence rests on the Lean~4 kernel for the formalized statements mapped in Table~\ref{tab:lean} and on the deterministic script \texttt{verify.py} for the numerical checks.
+The author takes full responsibility for the mathematical statements, citations, and exposition.
+The Lean~4 modules, standalone Palomar bundle, companion LaTeX sources, and \texttt{verify.py} are archived permanently on Zenodo at \href{https://doi.org/10.5281/zenodo.25440140}{doi:10.5281/zenodo.25440140} and mirrored in the minimal public repository \url{https://github.com/ALavault/open100}.
+
+\begin{table}[t]
+\centering
+\caption{Verification map for \texttt{Open100.Open064}, \texttt{Open100.Open064Bridge}, and the standalone Palomar namespace \texttt{Open064} (Lean \texttt{v4.36.0}, standard axioms only).
+Analytic steps proved in prose and checked in \texttt{verify.py} are indicated explicitly.}\label{tab:lean}
+\smallskip
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{6.0cm} >{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+Result & Kernel-verified in Lean~4 & Prose proof + \texttt{verify.py} \\
+\midrule
+Thm.~\ref{thm:d1} ($d = 1$) &
+\texttt{E\_abs\_diff}, \texttt{E\_sq\_diff}, \texttt{Var\_abs\_diff}, \texttt{Var\_scale\_two}, \texttt{E\_indGap}, \texttt{E\_abs\_diff\_mul\_indGap}, \texttt{theorem1\_stability\_identity}, \texttt{theorem1\_var\_ge\_and\_eq\_iff} (finite-jump algebra conditional on \texttt{hvarB}), \texttt{theorem1\_witness\_three\_intervals} &
+General measurable $\Omega$ via quantile coupling and Lebesgue--Stieltjes measure $\mu_h$ \\
+\addlinespace[3pt]
+Thm.~\ref{thm:phase} ($B_d$, $d \ge 5$) &
+\texttt{g\_div\_M\_eq}, \texttt{g\_d\_prime\_1\_eq}, \texttt{u\_d\_step2}, \texttt{u\_d\_lt\_step2}, \texttt{gamma\_ratio\_bounds}, \texttt{tendsto\_u\_d\_one}, \texttt{Phi\_d\_prime\_1\_pos}, \texttt{u\_d\_gt\_L}, \texttt{delta\_odd\_exact}, \texttt{delta\_even\_signs}, \texttt{delta\_d\_pos\_of\_ge\_five}, \texttt{phase\_transition\_4\_5}, \texttt{g3\_g5\_values\_at\_one}, \texttt{hasDerivAt\_G5\_in}, \texttt{g5\_derivs\_match\_at\_one}, \texttt{witness\_A5\_lt\_B5}, \texttt{Open064.annulus5\_beats\_unit\_ball} (5D Lebesgue bridge) &
+Lemma~\ref{lem:hypergeom}, integral formulas \eqref{eq:exact-1}--\eqref{eq:exact-2} for general $d$, unimodality via $V_{\mathrm{Newt}}$, asymptotic expansion \eqref{eq:cavitation} \\
+\addlinespace[3pt]
+Thms.~\ref{thm:local}--\ref{thm:hessian} &
+\texttt{translation\_mode\_identity} ($\ell = 1$, all $d \ge 2$), \texttt{ellipse\_hessian\_d2} ($d = 2, \ell = 2$) &
+Lemma~\ref{lem:schoenberg}, strict local $L^1$ optimality ($d \in \{2,3,4\}$), Funk--Hecke and Rodrigues derivation of \eqref{eq:hessian}--\eqref{eq:kappa} \\
+\addlinespace[3pt]
+Thm.~\ref{thm:asymp} ($d \to \infty$) &
+\texttt{stirling\_coeffs\_exact}, \texttt{radial\_asymptotic\_algebra}, \texttt{Ffunc\_Icc\_eq\_}$\Psi$, \texttt{Ffunc\_translate}, \texttt{bathtub\_inequality} (inequality only), \texttt{hasDerivAt\_}$\Psi$, \texttt{exists\_unique\_L\_star} (bracketed in $[2, 3]$), $\Psi$\texttt{\_strict\_min\_at\_L\_star}, $\Psi$\texttt{\_at\_L\_star\_simplified} &
+Full Stirling and spherical-moment $O(d^{-3})$ error bounds, bathtub equality characterization $|S \triangle I| = 0$, Newton approximations to $L^*$, $\alpha^*$, and $\Psi(L^*)$ at 60-digit working precision \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Open Questions}\label{sec:open}
+
+Following \cite{liu2026} (whose prose proof resolves the finite-dimensional global optimality of $B_d$ for $1 \le d \le 4$ and of a unique spherical shell $A_d(r_*(d), R_*(d))$ for every $d \ge 5$), two concrete directions remain open from the perspective of this work:
+\begin{enumerate}
+  \item \textbf{High-dimensional convergence of finite-$d$ optimal shell radii.}
+  Theorem~\ref{thm:asymp} identifies the optimal radial profile among fixed bounded measurable profiles in the limit $d \to \infty$ at order $d^{-2}$: the constructed annuli with radii $R_d^{\mathrm{prof}} = (1 - e^{-L^*})^{-1/d}$ and $r_d^{\mathrm{prof}} = R_d^{\mathrm{prof}} e^{-L^*/d}$ satisfy $-d\log(r_d^{\mathrm{prof}}/R_d^{\mathrm{prof}}) = L^*$ identically (so $\rho_d^{\mathrm{prof}} := r_d^{\mathrm{prof}}/R_d^{\mathrm{prof}}$ obeys $d(1 - \rho_d^{\mathrm{prof}}) \to L^*$ and $(\rho_d^{\mathrm{prof}})^d \to \alpha^* = e^{-L^*}$).
+  Proving rigorously that the finite-dimensional minimizing shell radii $(r_*(d), R_*(d))$ characterized in \cite{liu2026} satisfy $-d\log(r_*(d)/R_*(d)) \to L^*$ as $d \to \infty$ (and establishing the sharp $d^{-2}$ asymptotic of $\inf_{|\Omega|=|B_d|}\Var(\Omega)$ unconditionally) remains open.
+  \item \textbf{Full Lean~4 formalization of the global classification.}
+  While \texttt{Open100.Open064} and \texttt{Open100.Open064Bridge} formalize the $d = 4 \leftrightarrow 5$ phase transition, the explicit 5D Lebesgue-integral counterexample \texttt{annulus5\_beats\_unit\_ball}, and the high-dimensional bathtub reduction to $L^*$, formally verifying the global shell reduction and global optimality theorems of \cite{liu2026} for all $d \ge 1$ inside Lean~4 remains open.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

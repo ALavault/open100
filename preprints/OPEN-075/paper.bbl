@@ -1,0 +1,127 @@
+\begin{thebibliography}{10}
+
+\bibitem{alaifari2020}
+Rima Alaifari, Xiuyuan Cheng, Lillian~B. Pierce, and Stefan Steinerberger.
+\newblock On matrix rearrangement inequalities.
+\newblock {\em Proc. Amer. Math. Soc.}, 148(5):1835--1848, 2020.
+\newblock \href{https://doi.org/10.1090/proc/14831}{doi:10.1090/proc/14831}.
+
+\bibitem{araki1990}
+Huzihiro Araki.
+\newblock On an inequality of {L}ieb and {T}hirring.
+\newblock {\em Lett. Math. Phys.}, 19(2):167--170, 1990.
+\newblock \href{https://doi.org/10.1007/BF01045887}{doi:10.1007/BF01045887}.
+
+\bibitem{audenaert2008}
+Koenraad M.~R. Audenaert.
+\newblock On the {A}raki--{L}ieb--{T}hirring inequality.
+\newblock {\em Int. J. Inf. Syst. Sci.}, 4(1):78--83, 2008.
+
+\bibitem{bhatia1997}
+Rajendra Bhatia.
+\newblock {\em Matrix Analysis}, volume 169 of {\em Graduate Texts in
+  Mathematics}.
+\newblock Springer, New York, 1997.
+\newblock
+  \href{https://doi.org/10.1007/978-1-4612-0653-8}{doi:10.1007/978-1-4612-0653-8}.
+
+\bibitem{bhatia2007}
+Rajendra Bhatia.
+\newblock {\em Positive Definite Matrices}.
+\newblock Princeton Series in Applied Mathematics. Princeton University Press,
+  Princeton, NJ, 2007.
+\newblock ISBN 978-0-691-12918-1.
+
+\bibitem{bourin2011}
+Jean-Christophe Bourin and Fumio Hiai.
+\newblock Norm and anti-norm inequalities for positive semi-definite matrices.
+\newblock {\em Int. J. Math.}, 22(8):1121--1138, 2011.
+\newblock
+  \href{https://doi.org/10.1142/S0129167X1100715X}{doi:10.1142/S0129167X1100715X}.
+
+\bibitem{cordes1987}
+Heinz~Otto Cordes.
+\newblock {\em Spectral Theory of Linear Differential Operators and Comparison
+  Algebras}, volume~76 of {\em London Mathematical Society Lecture Note
+  Series}.
+\newblock Cambridge University Press, Cambridge, 1987.
+\newblock Exact theorem/page locator not independently verified against a print
+  copy.
+
+\bibitem{drury2009}
+Stephen~W. Drury.
+\newblock Operator norms of words formed from positive-definite matrices.
+\newblock {\em Electron. J. Linear Algebra}, 18:13--20, 2009.
+\newblock
+  \href{https://doi.org/10.13001/1081-3810.1290}{doi:10.13001/1081-3810.1290}.
+
+\bibitem{golden1965}
+Sidney Golden.
+\newblock Lower bounds for the {H}elmholtz function.
+\newblock {\em Phys. Rev.}, 137(4B):B1127--B1128, 1965.
+\newblock
+  \href{https://doi.org/10.1103/PhysRev.137.B1127}{doi:10.1103/PhysRev.137.B1127}.
+
+\bibitem{hiai2010}
+Fumio Hiai.
+\newblock Matrix analysis: matrix monotone functions, matrix means, and
+  majorization.
+\newblock {\em Interdiscip. Inf. Sci.}, 16(2):139--248, 2010.
+\newblock
+  \href{https://doi.org/10.4036/iis.2010.139}{doi:10.4036/iis.2010.139}.
+
+\bibitem{horn2013}
+Roger~A. Horn and Charles~R. Johnson.
+\newblock {\em Matrix Analysis}.
+\newblock Cambridge University Press, Cambridge, 2nd edition, 2013.
+\newblock ISBN 978-0-521-83940-2.
+
+\bibitem{lai2020}
+Zehua Lai and Lek-Heng Lim.
+\newblock Recht--{R}{\'e} noncommutative arithmetic-geometric mean conjecture
+  is false.
+\newblock In {\em Proceedings of the 37th International Conference on Machine
+  Learning (ICML 2020)}, volume 119 of {\em Proc. Mach. Learn. Res. (PMLR)},
+  pages 5608--5617, 2020.
+\newblock \href{https://arxiv.org/abs/2006.01510}{arXiv:2006.01510}.
+
+\bibitem{lieb1976}
+Elliott~H. Lieb and Walter~E. Thirring.
+\newblock Inequalities for the moments of the eigenvalues of the
+  {S}chr{\"o}dinger {H}amiltonian and their relation to {S}obolev inequalities.
+\newblock In E.~H. Lieb, B.~Simon, and A.~S. Wightman, editors, {\em Studies in
+  Mathematical Physics: Essays in Honor of Valentine Bargmann}, pages 269--303.
+  Princeton University Press, Princeton, NJ, 1976.
+
+\bibitem{recht2012}
+Benjamin Recht and Christopher R{\'e}.
+\newblock Toward a noncommutative arithmetic-geometric mean inequality:
+  conjectures, case-studies, and consequences.
+\newblock In {\em Proceedings of the 25th Annual Conference on Learning Theory
+  (COLT 2012)}, volume~23 of {\em Proc. Mach. Learn. Res. (PMLR)}, pages
+  11.1--11.24, 2012.
+\newblock \href{https://arxiv.org/abs/1202.4184}{arXiv:1202.4184}.
+
+\bibitem{steinerberger2025}
+Stefan Steinerberger.
+\newblock Some open problems.
+\newblock Unpublished problem list; pinned local archive copy dated January~6,
+  2025, Section~57 (Matrix products), p.~53 (mutable live URL may be updated or
+  renumbered); \url{https://faculty.washington.edu/steinerb/openproblems.pdf},
+  2025.
+
+\bibitem{thompson1965}
+Colin~J. Thompson.
+\newblock Inequality with applications in statistical mechanics.
+\newblock {\em J. Math. Phys.}, 6(11):1812--1813, 1965.
+\newblock \href{https://doi.org/10.1063/1.1704727}{doi:10.1063/1.1704727}.
+
+\bibitem{vonneumann1937}
+John von Neumann.
+\newblock Some matrix-inequalities and metrization of matric-space.
+\newblock {\em Tomsk. Univ. Rev.}, 1:286--300, 1937.
+\newblock Reprint cited as \emph{John von Neumann Collected Works}, Vol.~IV,
+  Pergamon Press, 1962, pp.~205--218 (reprint pagination not independently
+  verified against a print copy).
+
+\end{thebibliography}

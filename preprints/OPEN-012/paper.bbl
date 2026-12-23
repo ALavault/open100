@@ -1,0 +1,121 @@
+\begin{thebibliography}{10}
+
+\bibitem{alexandersson_symcat}
+Per Alexandersson.
+\newblock The {S}ymmetric {F}unctions {C}atalog: Real-rooted polynomials ---
+  open problems.
+\newblock Online catalog,
+  \url{https://www.symmetricfunctions.com/realRootedOpenProblems.htm}.
+\newblock Consulted December 2026.
+
+\bibitem{andre1887}
+D\'esir\'e Andr\'e.
+\newblock Solution directe du probl\`eme r\'esolu par {M}.~{B}ertrand.
+\newblock {\em C. R. Acad. Sci. Paris}, 105:436--437, 1887.
+
+\bibitem{borcea_branden2009}
+Julius Borcea and Petter Br\"and\'en.
+\newblock The {L}ee--{Y}ang and {P}\'olya--{S}chur programs. {I}. {L}inear
+  operators preserving stability.
+\newblock {\em Invent. Math.}, 177(3):541--569, 2009.
+\newblock
+  \href{https://doi.org/10.1007/s00222-009-0189-3}{doi:10.1007/s00222-009-0189-3}.
+
+\bibitem{branden2004}
+Petter Br\"and\'en.
+\newblock Counterexamples to the {N}eggers--{S}tanley conjecture.
+\newblock {\em Electron. Res. Announc. Amer. Math. Soc.}, 10:155--158, 2004.
+\newblock
+  \href{https://doi.org/10.1090/S1079-6762-04-00140-4}{doi:10.1090/S1079-6762-04-00140-4}.
+
+\bibitem{branden2015}
+Petter Br\"and\'en.
+\newblock Unimodality, log-concavity, real-rootedness and beyond.
+\newblock In Mikl\'os B\'ona, editor, {\em Handbook of Enumerative
+  Combinatorics}, pages 437--483. CRC Press, Boca Raton, FL, 2015.
+\newblock \href{https://arxiv.org/abs/1410.6601}{arXiv:1410.6601}.
+
+\bibitem{branden_huh2020}
+Petter Br\"and\'en and June Huh.
+\newblock Lorentzian polynomials.
+\newblock {\em Ann. of Math. (2)}, 192(3):821--891, 2020.
+\newblock
+  \href{https://doi.org/10.4007/annals.2020.192.3.4}{doi:10.4007/annals.2020.192.3.4}.
+
+\bibitem{brenti1989}
+Francesco Brenti.
+\newblock {\em Unimodal, Log-Concave and {P}\'olya Frequency Sequences in
+  Combinatorics}, volume 81, no.~413 of {\em Memoirs of the American
+  Mathematical Society}.
+\newblock American Mathematical Society, Providence, RI, 1989.
+
+\bibitem{craven_csordas1989}
+Thomas Craven and George Csordas.
+\newblock Jensen polynomials and the {T}ur\'an and {L}aguerre inequalities.
+\newblock {\em Pacific J. Math.}, 136(2):241--260, 1989.
+\newblock
+  \href{https://doi.org/10.2140/pjm.1989.136.241}{doi:10.2140/pjm.1989.136.241}.
+
+\bibitem{fisk2006}
+Steve Fisk.
+\newblock Polynomials, roots, and interlacing.
+\newblock Preprint,
+  \href{https://arxiv.org/abs/math/0612833}{arXiv:math/0612833}, 2006.
+
+\bibitem{podoliako2026}
+Vlad Podoliako.
+\newblock A $17$-cell skew shape with a non-real-rooted descent polynomial, and
+  exact tests of eight real-rootedness conjectures and questions.
+\newblock Zenodo, Version~1--2 (19~December) and Version~3 (22~December), 2026.
+\newblock
+  \href{https://doi.org/10.5281/zenodo.25422333}{doi:10.5281/zenodo.25422333}
+  (v1: \href{https://doi.org/10.5281/zenodo.25422334}{zenodo.25422334}, v3:
+  \href{https://doi.org/10.5281/zenodo.25545859}{zenodo.25545859}).
+
+\bibitem{stanley1972}
+Richard~P. Stanley.
+\newblock {\em Ordered Structures and Partitions}.
+\newblock Number 119 in Memoirs of the American Mathematical Society. American
+  Mathematical Society, Providence, RI, 1972.
+
+\bibitem{stanley1989}
+Richard~P. Stanley.
+\newblock Log-concave and unimodal sequences in algebra, combinatorics, and
+  geometry.
+\newblock {\em Ann. New York Acad. Sci.}, 576:500--535, 1989.
+\newblock
+  \href{https://doi.org/10.1111/j.1749-6632.1989.tb16434.x}{doi:10.1111/j.1749-6632.1989.tb16434.x}.
+
+\bibitem{stanley1999}
+Richard~P. Stanley.
+\newblock {\em Enumerative Combinatorics}, volume~2 of {\em Cambridge Studies
+  in Advanced Mathematics, vol.~62}.
+\newblock Cambridge University Press, Cambridge, 1999.
+
+\bibitem{stembridge2007}
+John~R. Stembridge.
+\newblock Counterexamples to the poset conjectures of {N}eggers, {S}tanley, and
+  {S}tembridge.
+\newblock {\em Trans. Amer. Math. Soc.}, 359(3):1115--1128, 2007.
+\newblock
+  \href{https://doi.org/10.1090/S0002-9947-06-04271-1}{doi:10.1090/S0002-9947-06-04271-1}.
+
+\bibitem{szego1975}
+G\'abor Szeg\H{o}.
+\newblock {\em Orthogonal Polynomials}, volume~23 of {\em Amer. Math. Soc.
+  Colloq. Publ.}
+\newblock American Mathematical Society, Providence, RI, 4th edition, 1975.
+
+\bibitem{wagner1992}
+David~G. Wagner.
+\newblock Total positivity of {H}adamard products.
+\newblock {\em J. Math. Anal. Appl.}, 163(2):459--483, 1992.
+\newblock
+  \href{https://doi.org/10.1016/0022-247X(92)90261-B}{doi:10.1016/0022-247X(92)90261-B}.
+
+\bibitem{watson1944}
+G.~N. Watson.
+\newblock {\em A Treatise on the Theory of {B}essel Functions}.
+\newblock Cambridge University Press, Cambridge, 2nd edition, 1944.
+
+\end{thebibliography}

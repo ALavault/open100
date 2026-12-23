@@ -1,0 +1,1292 @@
+{
+  "total_declarations": 46,
+  "num_theorems": 39,
+  "num_structures": 0,
+  "num_public_theorems": 29,
+  "num_private_theorems": 10,
+  "num_inductives": 0,
+  "num_defs": 7,
+  "num_axioms_decl": 0,
+  "nonstandard_axioms": [],
+  "module": "Open100.Open064Bridge",
+  "lean_version": "4.36.0",
+  "declarations": [
+    {
+      "value": "EuclideanSpace ℝ (Fin 5)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "Type",
+      "start_line": 29,
+      "short_name": "E5",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.E5",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 30,
+      "doc": "Espace euclidien de dimension `5`.",
+      "decl_line": 30,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "EuclideanSpace ℝ (Fin 4)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "Type",
+      "start_line": 32,
+      "short_name": "E4",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.E4",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 33,
+      "doc": "Espace euclidien de dimension `4`.",
+      "decl_line": 33,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (R : ℝ) ↦ {x : Open100.Open064Bridge.E5 | ‖x‖ ≤ R}",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5"
+      ],
+      "type": "ℝ → Set Open100.Open064Bridge.E5",
+      "start_line": 35,
+      "short_name": "ball5",
+      "proof_deps": [
+        "E5"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.ball5",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 36,
+      "doc": "Boule euclidienne fermée de rayon `R` en dimension `5`.",
+      "decl_line": 36,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (r R : ℝ) ↦ {x : Open100.Open064Bridge.E5 | r ≤ ‖x‖ ∧ ‖x‖ ≤ R}",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5"
+      ],
+      "type": "ℝ → ℝ → Set Open100.Open064Bridge.E5",
+      "start_line": 38,
+      "short_name": "annulus5",
+      "proof_deps": [
+        "E5"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.annulus5",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 39,
+      "doc": "Couronne euclidienne fermée de rayons `r` et `R` en dimension `5`.",
+      "decl_line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (Ω : Set Open100.Open064Bridge.E5) ↦\n  have vol := (MeasureTheory.volume Ω).toReal;\n  ((vol ^ 2)⁻¹ *\n      ∫ (x : Open100.Open064Bridge.E5) (y : Open100.Open064Bridge.E5) in Ω, ‖x - y‖ ^ 2) -\n    ((vol ^ 2)⁻¹ * ∫ (x : Open100.Open064Bridge.E5) (y : Open100.Open064Bridge.E5) in Ω, ‖x - y‖) ^\n      2",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5"
+      ],
+      "type": "Set Open100.Open064Bridge.E5 → ℝ",
+      "start_line": 41,
+      "short_name": "distVar5",
+      "proof_deps": [
+        "E5"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.distVar5",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 45,
+      "doc": "Variance des distances euclidiennes sur un domaine `Ω ⊂ ℝ^5`.",
+      "decl_line": 42,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (R : ℝ) ↦ {u : Open100.Open064Bridge.E4 | ‖u‖ ≤ R}",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E4"
+      ],
+      "type": "ℝ → Set Open100.Open064Bridge.E4",
+      "start_line": 47,
+      "short_name": "ball4",
+      "proof_deps": [
+        "E4"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.ball4",
+      "kind": "def",
+      "is_private": true,
+      "end_line": 47,
+      "decl_line": 47,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "ball5"
+      ],
+      "type": "∀ (R : ℝ), Open100.Open064Bridge.ball5 R = Metric.closedBall 0 R",
+      "start_line": 49,
+      "short_name": "ball5_eq_closedBall",
+      "proof_deps": [
+        "E5",
+        "ball5"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.ball5_eq_closedBall",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 50,
+      "decl_line": 49,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E4",
+        "ball4"
+      ],
+      "type": "∀ (R : ℝ), Open100.Open064Bridge.ball4✝ R = Metric.closedBall 0 R",
+      "start_line": 52,
+      "short_name": "ball4_eq_closedBall",
+      "proof_deps": [
+        "E4",
+        "ball4"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.ball4_eq_closedBall",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 53,
+      "decl_line": 52,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "ball5"
+      ],
+      "type": "∀ (R : ℝ), MeasurableSet (Open100.Open064Bridge.ball5 R)",
+      "start_line": 55,
+      "short_name": "measurableSet_ball5",
+      "proof_deps": [
+        "E5",
+        "ball5",
+        "ball5_eq_closedBall"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.measurableSet_ball5",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 56,
+      "decl_line": 55,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E4",
+        "ball4"
+      ],
+      "type": "∀ (R : ℝ), MeasurableSet (Open100.Open064Bridge.ball4✝ R)",
+      "start_line": 58,
+      "short_name": "measurableSet_ball4",
+      "proof_deps": [
+        "E4",
+        "ball4",
+        "ball4_eq_closedBall"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.measurableSet_ball4",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 59,
+      "decl_line": 58,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "annulus5"
+      ],
+      "type": "∀ (r R : ℝ), MeasurableSet (Open100.Open064Bridge.annulus5 r R)",
+      "start_line": 61,
+      "short_name": "measurableSet_annulus5",
+      "proof_deps": [
+        "E5",
+        "annulus5"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.measurableSet_annulus5",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 65,
+      "decl_line": 61,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "ball5"
+      ],
+      "type": "∀ {R : ℝ} {x : Open100.Open064Bridge.E5},\n  -x ∈ Open100.Open064Bridge.ball5 R ↔ x ∈ Open100.Open064Bridge.ball5 R",
+      "start_line": 67,
+      "short_name": "neg_mem_ball5",
+      "proof_deps": [
+        "E5",
+        "ball5"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.neg_mem_ball5",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 68,
+      "decl_line": 67,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "annulus5"
+      ],
+      "type": "∀ {r R : ℝ} {x : Open100.Open064Bridge.E5},\n  -x ∈ Open100.Open064Bridge.annulus5 r R ↔ x ∈ Open100.Open064Bridge.annulus5 r R",
+      "start_line": 70,
+      "short_name": "neg_mem_annulus5",
+      "proof_deps": [
+        "E5",
+        "annulus5"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.neg_mem_annulus5",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 71,
+      "decl_line": 70,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (n : ℕ) {R : ℝ},\n  0 ≤ R →\n    MeasureTheory.volume (Metric.closedBall 0 R) =\n      ENNReal.ofReal (R ^ n) * MeasureTheory.volume (Metric.closedBall 0 1)",
+      "start_line": 75,
+      "short_name": "volume_closedBall_euclidean",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.volume_closedBall_euclidean",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 99,
+      "decl_line": 75,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (n : ℕ) {R : ℝ},\n  0 ≤ R →\n    (MeasureTheory.volume (Metric.closedBall 0 R)).toReal =\n      R ^ n * (MeasureTheory.volume (Metric.closedBall 0 1)).toReal",
+      "start_line": 101,
+      "short_name": "volume_closedBall_toReal",
+      "proof_deps": [
+        "volume_closedBall_euclidean"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.volume_closedBall_toReal",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 105,
+      "decl_line": 101,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (n : ℕ) (R : ℝ), MeasureTheory.volume (Metric.closedBall 0 R) < ⊤",
+      "start_line": 107,
+      "short_name": "volume_closedBall_lt_top",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.volume_closedBall_lt_top",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 109,
+      "decl_line": 107,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (n : ℕ) {R : ℝ}, 0 < R → 0 < MeasureTheory.volume (Metric.closedBall 0 R)",
+      "start_line": 111,
+      "short_name": "volume_closedBall_pos",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.volume_closedBall_pos",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 114,
+      "decl_line": 111,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "ball5"
+      ],
+      "type": "∀ (R : ℝ),\n  0 ≤ R →\n    MeasureTheory.volume (Open100.Open064Bridge.ball5 R) =\n      ENNReal.ofReal (R ^ 5) * MeasureTheory.volume (Open100.Open064Bridge.ball5 1)",
+      "start_line": 116,
+      "short_name": "volume_ball5_eq",
+      "proof_deps": [
+        "E5",
+        "ball5",
+        "ball5_eq_closedBall",
+        "volume_closedBall_euclidean"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.volume_ball5_eq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 118,
+      "decl_line": 116,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "ball5"
+      ],
+      "type": "0 < (MeasureTheory.volume (Open100.Open064Bridge.ball5 1)).toReal",
+      "start_line": 120,
+      "short_name": "volume_ball5_pos",
+      "proof_deps": [
+        "E5",
+        "ball5",
+        "ball5_eq_closedBall",
+        "volume_closedBall_lt_top",
+        "volume_closedBall_pos"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.volume_ball5_pos",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 123,
+      "decl_line": 120,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E4",
+        "ball4"
+      ],
+      "type": "0 < (MeasureTheory.volume (Open100.Open064Bridge.ball4✝ 1)).toReal",
+      "start_line": 125,
+      "short_name": "volume_ball4_pos",
+      "proof_deps": [
+        "E4",
+        "ball4",
+        "ball4_eq_closedBall",
+        "volume_closedBall_lt_top",
+        "volume_closedBall_pos"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.volume_ball4_pos",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 128,
+      "decl_line": 125,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "ball5"
+      ],
+      "type": "∀ (R : ℝ), MeasureTheory.volume (Open100.Open064Bridge.ball5 R) < ⊤",
+      "start_line": 130,
+      "short_name": "volume_ball5_lt_top",
+      "proof_deps": [
+        "E5",
+        "ball5",
+        "ball5_eq_closedBall",
+        "volume_closedBall_lt_top"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.volume_ball5_lt_top",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 131,
+      "decl_line": 130,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E4",
+        "ball4"
+      ],
+      "type": "∀ (R : ℝ), MeasureTheory.volume (Open100.Open064Bridge.ball4✝ R) < ⊤",
+      "start_line": 133,
+      "short_name": "volume_ball4_lt_top",
+      "proof_deps": [
+        "E4",
+        "ball4",
+        "ball4_eq_closedBall",
+        "volume_closedBall_lt_top"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.volume_ball4_lt_top",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 134,
+      "decl_line": 133,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (n : ℕ),\n  1 ≤ n → ∀ {R : ℝ}, 0 ≤ R → MeasureTheory.volume {x : EuclideanSpace ℝ (Fin n) | ‖x‖ = R} = 0",
+      "start_line": 136,
+      "short_name": "volume_sphere_zero",
+      "proof_deps": [
+        "volume_closedBall_euclidean",
+        "volume_closedBall_lt_top"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.volume_sphere_zero",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 200,
+      "decl_line": 136,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "annulus5",
+        "ball5"
+      ],
+      "type": "∀ {r R : ℝ},\n  0 ≤ r →\n    r ≤ R →\n      MeasureTheory.volume (Open100.Open064Bridge.annulus5 r R) =\n        ENNReal.ofReal (R ^ 5 - r ^ 5) * MeasureTheory.volume (Open100.Open064Bridge.ball5 1)",
+      "start_line": 202,
+      "short_name": "volume_annulus5_eq",
+      "proof_deps": [
+        "E5",
+        "annulus5",
+        "ball5",
+        "measurableSet_ball5",
+        "volume_ball5_eq",
+        "volume_ball5_lt_top",
+        "volume_sphere_zero"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.volume_annulus5_eq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 227,
+      "decl_line": 202,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "annulus5",
+        "ball5"
+      ],
+      "type": "have r := 1 / 4;\nhave R := (1 + r ^ 5) ^ (1 / 5);\nMeasureTheory.volume (Open100.Open064Bridge.annulus5 r R) =\n  MeasureTheory.volume (Open100.Open064Bridge.ball5 1)",
+      "start_line": 229,
+      "short_name": "volume_annulus5_witness",
+      "proof_deps": [
+        "E5",
+        "annulus5",
+        "ball5",
+        "volume_annulus5_eq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.volume_annulus5_witness",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 246,
+      "doc": "**Théorème 1** : la couronne `A_5(1/4, (1 + (1/4)^5)^(1/5))` a le même volume que `B_5(1)`.",
+      "decl_line": 230,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (n : ℕ),\n  1 ≤ n →\n    ∀ {R : ℝ},\n      0 ≤ R →\n        ∀ (φ φ' : ℝ → ℝ),\n          ContinuousOn φ (Set.Icc 0 R) →\n            ContinuousOn φ' (Set.Icc 0 R) →\n              (∀ ρ ∈ Set.Ioo 0 R, HasDerivAt φ (φ' ρ) ρ) →\n                (∀ ρ ∈ Set.Icc 0 R, 0 ≤ φ' ρ) →\n                  ∫ (x : EuclideanSpace ℝ (Fin n)) in Metric.closedBall 0 R, φ ‖x‖ =\n                    ↑n * (MeasureTheory.volume (Metric.closedBall 0 1)).toReal *\n                      ∫ (ρ : ℝ) in 0..R, ρ ^ (n - 1) * φ ρ",
+      "start_line": 250,
+      "short_name": "integral_radial_closedBall",
+      "proof_deps": [
+        "volume_closedBall_euclidean",
+        "volume_closedBall_lt_top",
+        "volume_closedBall_toReal"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.integral_radial_closedBall",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 399,
+      "decl_line": 250,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "(MeasurableEquiv.toLp 2 (Fin 5 → ℝ)).symm.trans\n  ((MeasurableEquiv.piFinSuccAbove (fun (x : Fin 5) ↦ ℝ) 0).trans\n    ((MeasurableEquiv.refl ℝ).prodCongr (MeasurableEquiv.toLp 2 (Fin 4 → ℝ))))",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E4",
+        "E5"
+      ],
+      "type": "Open100.Open064Bridge.E5 ≃ᵐ ℝ × Open100.Open064Bridge.E4",
+      "start_line": 403,
+      "short_name": "e54",
+      "proof_deps": [
+        "E4"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.e54",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 407,
+      "doc": "Équivalence mesurable préservant le volume `E5 ≃ᵐ ℝ × E4`.",
+      "decl_line": 404,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E4",
+        "E5",
+        "e54"
+      ],
+      "type": "MeasureTheory.MeasurePreserving (⇑Open100.Open064Bridge.e54) MeasureTheory.volume\n  MeasureTheory.volume",
+      "start_line": 409,
+      "short_name": "measurePreserving_e54",
+      "proof_deps": [
+        "E4",
+        "E5",
+        "e54"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.measurePreserving_e54",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 414,
+      "decl_line": 409,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E4",
+        "E5",
+        "e54"
+      ],
+      "type": "∀ (t : ℝ) (u : Open100.Open064Bridge.E4),\n  ‖Open100.Open064Bridge.e54.symm (t, u)‖ ^ 2 = t ^ 2 + ‖u‖ ^ 2",
+      "start_line": 416,
+      "short_name": "e54_symm_norm_sq",
+      "proof_deps": [
+        "E4",
+        "E5",
+        "e54"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.e54_symm_norm_sq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 423,
+      "decl_line": 416,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E4",
+        "E5",
+        "e54"
+      ],
+      "type": "∀ (r t : ℝ) (u : Open100.Open064Bridge.E4),\n  ‖r • EuclideanSpace.single 0 1 - Open100.Open064Bridge.e54.symm (t, u)‖ ^ 2 =\n    (r - t) ^ 2 + ‖u‖ ^ 2",
+      "start_line": 425,
+      "short_name": "e54_symm_sub_e0_norm_sq",
+      "proof_deps": [
+        "E4",
+        "E5",
+        "e54"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.e54_symm_sub_e0_norm_sq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 438,
+      "decl_line": 425,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E4",
+        "E5",
+        "ball4",
+        "ball5",
+        "e54"
+      ],
+      "type": "∀ {R : ℝ},\n  0 ≤ R →\n    ∀ {f : Open100.Open064Bridge.E5 → ℝ},\n      MeasureTheory.IntegrableOn f (Open100.Open064Bridge.ball5 R) MeasureTheory.volume →\n        ∫ (x : Open100.Open064Bridge.E5) in Open100.Open064Bridge.ball5 R, f x =\n          ∫ (t : ℝ) in Set.Icc (-R) R,\n            ∫ (u : Open100.Open064Bridge.E4) in Open100.Open064Bridge.ball4✝ √(R ^ 2 - t ^ 2),\n              f (Open100.Open064Bridge.e54.symm (t, u))",
+      "start_line": 440,
+      "short_name": "integral_ball5_slice",
+      "proof_deps": [
+        "E4",
+        "E5",
+        "ball4",
+        "ball5",
+        "e54",
+        "e54_symm_norm_sq",
+        "measurableSet_ball4",
+        "measurableSet_ball5",
+        "measurePreserving_e54"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.integral_ball5_slice",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 492,
+      "decl_line": 440,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E4",
+        "E5",
+        "ball4",
+        "ball5"
+      ],
+      "type": "(MeasureTheory.volume (Open100.Open064Bridge.ball5 1)).toReal =\n  16 / 15 * (MeasureTheory.volume (Open100.Open064Bridge.ball4✝ 1)).toReal",
+      "start_line": 494,
+      "short_name": "volume_ball5_eq_vol_ball4",
+      "proof_deps": [
+        "E4",
+        "E5",
+        "ball4",
+        "ball4_eq_closedBall",
+        "ball5",
+        "integral_ball5_slice",
+        "volume_ball5_lt_top",
+        "volume_closedBall_toReal"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.volume_ball5_eq_vol_ball4",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 528,
+      "doc": "Relation exacte entre les volumes des boules unités 4D et 5D :\n`vol(B_5(1)) = (16 / 15) * vol(B_4(1))`.",
+      "decl_line": 496,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5"
+      ],
+      "type": "∀ (x : Open100.Open064Bridge.E5),\n  ∃ (L : Open100.Open064Bridge.E5 ≃ₗᵢ[ℝ] Open100.Open064Bridge.E5),\n    L x = ‖x‖ • EuclideanSpace.single 0 1",
+      "start_line": 532,
+      "short_name": "exists_isometry_to_e0",
+      "proof_deps": [
+        "E5"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.exists_isometry_to_e0",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 586,
+      "decl_line": 532,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "ball5"
+      ],
+      "type": "∀ (R : ℝ) (x : Open100.Open064Bridge.E5),\n  ∫ (y : Open100.Open064Bridge.E5) in Open100.Open064Bridge.ball5 R, ‖x - y‖ =\n    ∫ (y : Open100.Open064Bridge.E5) in Open100.Open064Bridge.ball5 R,\n      ‖‖x‖ • EuclideanSpace.single 0 1 - y‖",
+      "start_line": 588,
+      "short_name": "integral_ball5_norm_sub_eq_e0",
+      "proof_deps": [
+        "E5",
+        "ball5",
+        "exists_isometry_to_e0",
+        "measurableSet_ball5"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.integral_ball5_norm_sub_eq_e0",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 606,
+      "decl_line": 588,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E4",
+        "ball4"
+      ],
+      "type": "∀ (a : ℝ) {s : ℝ},\n  0 ≤ s →\n    ∫ (u : Open100.Open064Bridge.E4) in Open100.Open064Bridge.ball4✝ s, √(a ^ 2 + ‖u‖ ^ 2) =\n      (MeasureTheory.volume (Open100.Open064Bridge.ball4✝ 1)).toReal *\n        (4 / 5 * (a ^ 2 + s ^ 2) ^ 2 * √(a ^ 2 + s ^ 2) -\n            4 / 3 * a ^ 2 * (a ^ 2 + s ^ 2) * √(a ^ 2 + s ^ 2) +\n          8 / 15 * |a| ^ 5)",
+      "start_line": 610,
+      "short_name": "integral_ball4_sqrt",
+      "proof_deps": [
+        "E4",
+        "ball4",
+        "ball4_eq_closedBall",
+        "integral_radial_closedBall"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.integral_ball4_sqrt",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 700,
+      "decl_line": 610,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "ball5"
+      ],
+      "type": "∀ {R : ℝ},\n  0 < R →\n    ∀ {x : Open100.Open064Bridge.E5},\n      ‖x‖ ≤ R →\n        ∫ (y : Open100.Open064Bridge.E5) in Open100.Open064Bridge.ball5 R, ‖x - y‖ =\n          (MeasureTheory.volume (Open100.Open064Bridge.ball5 1)).toReal * R ^ 6 *\n            Open100.Open064.g5_in (‖x‖ / R)",
+      "start_line": 702,
+      "short_name": "integral_ball5_norm_sub",
+      "proof_deps": [
+        "E4",
+        "E5",
+        "ball4",
+        "ball5",
+        "ball5_eq_closedBall",
+        "e54",
+        "e54_symm_sub_e0_norm_sq",
+        "integral_ball4_sqrt",
+        "integral_ball5_norm_sub_eq_e0",
+        "integral_ball5_slice",
+        "volume_ball5_eq_vol_ball4"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.integral_ball5_norm_sub",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 853,
+      "doc": "**Théorème 2** : potentiel exact de la boule 5D :\n`∫ y in ball5 R, ‖x - y‖ = vol(B_5(1)) * R^6 * g5_in (‖x‖ / R)`.",
+      "decl_line": 704,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "ball5"
+      ],
+      "type": "∀ {r R : ℝ},\n  0 ≤ r →\n    r ≤ R →\n      0 < R →\n        ∫ (x : Open100.Open064Bridge.E5) in Open100.Open064Bridge.ball5 r,\n            ∫ (y : Open100.Open064Bridge.E5) in Open100.Open064Bridge.ball5 R, ‖x - y‖ =\n          (MeasureTheory.volume (Open100.Open064Bridge.ball5 1)).toReal ^ 2 * R ^ 11 *\n            Open100.Open064.G5_in (r / R)",
+      "start_line": 857,
+      "short_name": "integral_ball5_cross_norm_sub",
+      "proof_deps": [
+        "E5",
+        "ball5",
+        "ball5_eq_closedBall",
+        "integral_ball5_norm_sub",
+        "integral_radial_closedBall",
+        "measurableSet_ball5"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.integral_ball5_cross_norm_sub",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 915,
+      "decl_line": 857,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "ball5"
+      ],
+      "type": "∀ {R : ℝ},\n  0 < R →\n    ∫ (x : Open100.Open064Bridge.E5) (y : Open100.Open064Bridge.E5) in\n        Open100.Open064Bridge.ball5 R, ‖x - y‖ =\n      (MeasureTheory.volume (Open100.Open064Bridge.ball5 1)).toReal ^ 2 * R ^ 11 * (800 / 693)",
+      "start_line": 917,
+      "short_name": "integral_ball5_double_norm_sub",
+      "proof_deps": [
+        "E5",
+        "ball5",
+        "integral_ball5_cross_norm_sub"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.integral_ball5_double_norm_sub",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 922,
+      "decl_line": 917,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "annulus5",
+        "ball5"
+      ],
+      "type": "∀ {r R : ℝ},\n  0 ≤ r →\n    r ≤ R →\n      ∀ {f : Open100.Open064Bridge.E5 → ℝ},\n        MeasureTheory.IntegrableOn f (Open100.Open064Bridge.ball5 R) MeasureTheory.volume →\n          ∫ (x : Open100.Open064Bridge.E5) in Open100.Open064Bridge.ball5 R, f x =\n            (∫ (x : Open100.Open064Bridge.E5) in Open100.Open064Bridge.ball5 r, f x) +\n              ∫ (x : Open100.Open064Bridge.E5) in Open100.Open064Bridge.annulus5 r R, f x",
+      "start_line": 924,
+      "short_name": "setIntegral_ball5_eq_add_annulus",
+      "proof_deps": [
+        "E5",
+        "annulus5",
+        "ball5",
+        "measurableSet_annulus5",
+        "volume_sphere_zero"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.setIntegral_ball5_eq_add_annulus",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 942,
+      "decl_line": 924,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "annulus5",
+        "ball5"
+      ],
+      "type": "∀ {r R : ℝ},\n  0 < r →\n    r ≤ R →\n      ∫ (x : Open100.Open064Bridge.E5) (y : Open100.Open064Bridge.E5) in\n          Open100.Open064Bridge.annulus5 r R, ‖x - y‖ =\n        (MeasureTheory.volume (Open100.Open064Bridge.ball5 1)).toReal ^ 2 *\n          (R ^ 11 * (800 / 693) - 2 * R ^ 11 * Open100.Open064.G5_in (r / R) + r ^ 11 * (800 / 693))",
+      "start_line": 944,
+      "short_name": "integral_annulus5_double_norm_sub",
+      "proof_deps": [
+        "E5",
+        "annulus5",
+        "ball5",
+        "ball5_eq_closedBall",
+        "integral_ball5_cross_norm_sub",
+        "integral_ball5_double_norm_sub",
+        "measurableSet_annulus5",
+        "measurableSet_ball5",
+        "setIntegral_ball5_eq_add_annulus"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.integral_annulus5_double_norm_sub",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1025,
+      "decl_line": 944,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5"
+      ],
+      "type": "∀ {Ω : Set Open100.Open064Bridge.E5},\n  MeasurableSet Ω →\n    MeasureTheory.volume Ω < ⊤ →\n      (∃ (M : ℝ), ∀ x ∈ Ω, ‖x‖ ≤ M) →\n        (∀ (x : Open100.Open064Bridge.E5), -x ∈ Ω ↔ x ∈ Ω) →\n          ∫ (x : Open100.Open064Bridge.E5) (y : Open100.Open064Bridge.E5) in Ω, ‖x - y‖ ^ 2 =\n            2 * (MeasureTheory.volume Ω).toReal * ∫ (x : Open100.Open064Bridge.E5) in Ω, ‖x‖ ^ 2",
+      "start_line": 1029,
+      "short_name": "integral_norm_sub_sq_of_neg_inv",
+      "proof_deps": [
+        "E5"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.integral_norm_sub_sq_of_neg_inv",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1086,
+      "decl_line": 1029,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "ball5"
+      ],
+      "type": "∀ {R : ℝ},\n  ∫ (x : Open100.Open064Bridge.E5) (y : Open100.Open064Bridge.E5) in Open100.Open064Bridge.ball5 R,\n      ‖x - y‖ ^ 2 =\n    2 * (MeasureTheory.volume (Open100.Open064Bridge.ball5 R)).toReal *\n      ∫ (x : Open100.Open064Bridge.E5) in Open100.Open064Bridge.ball5 R, ‖x‖ ^ 2",
+      "start_line": 1088,
+      "short_name": "integral_ball5_norm_sub_sq",
+      "proof_deps": [
+        "E5",
+        "ball5",
+        "integral_norm_sub_sq_of_neg_inv",
+        "measurableSet_ball5",
+        "neg_mem_ball5",
+        "volume_ball5_lt_top"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.integral_ball5_norm_sub_sq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1092,
+      "decl_line": 1088,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "annulus5"
+      ],
+      "type": "∀ {r R : ℝ},\n  ∫ (x : Open100.Open064Bridge.E5) (y : Open100.Open064Bridge.E5) in\n      Open100.Open064Bridge.annulus5 r R, ‖x - y‖ ^ 2 =\n    2 * (MeasureTheory.volume (Open100.Open064Bridge.annulus5 r R)).toReal *\n      ∫ (x : Open100.Open064Bridge.E5) in Open100.Open064Bridge.annulus5 r R, ‖x‖ ^ 2",
+      "start_line": 1094,
+      "short_name": "integral_annulus5_norm_sub_sq",
+      "proof_deps": [
+        "E5",
+        "annulus5",
+        "ball5",
+        "integral_norm_sub_sq_of_neg_inv",
+        "measurableSet_annulus5",
+        "neg_mem_annulus5",
+        "volume_ball5_lt_top"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.integral_annulus5_norm_sub_sq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1099,
+      "decl_line": 1094,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "ball5"
+      ],
+      "type": "∀ {R : ℝ},\n  0 ≤ R →\n    ∫ (x : Open100.Open064Bridge.E5) in Open100.Open064Bridge.ball5 R, ‖x‖ ^ 2 =\n      5 / 7 * (MeasureTheory.volume (Open100.Open064Bridge.ball5 1)).toReal * R ^ 7",
+      "start_line": 1101,
+      "short_name": "integral_norm_sq_ball5",
+      "proof_deps": [
+        "E5",
+        "ball5",
+        "ball5_eq_closedBall",
+        "integral_radial_closedBall"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.integral_norm_sq_ball5",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1116,
+      "decl_line": 1101,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "annulus5",
+        "ball5"
+      ],
+      "type": "∀ {r R : ℝ},\n  0 ≤ r →\n    r ≤ R →\n      ∫ (x : Open100.Open064Bridge.E5) in Open100.Open064Bridge.annulus5 r R, ‖x‖ ^ 2 =\n        5 / 7 * (MeasureTheory.volume (Open100.Open064Bridge.ball5 1)).toReal * (R ^ 7 - r ^ 7)",
+      "start_line": 1118,
+      "short_name": "integral_norm_sq_annulus5",
+      "proof_deps": [
+        "E5",
+        "annulus5",
+        "ball5",
+        "ball5_eq_closedBall",
+        "integral_norm_sq_ball5",
+        "setIntegral_ball5_eq_add_annulus"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.integral_norm_sq_annulus5",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1127,
+      "decl_line": 1118,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E5",
+        "annulus5",
+        "ball5",
+        "distVar5"
+      ],
+      "type": "have r := 1 / 4;\nhave R := (1 + r ^ 5) ^ (1 / 5);\nMeasureTheory.volume (Open100.Open064Bridge.annulus5 r R) =\n    MeasureTheory.volume (Open100.Open064Bridge.ball5 1) ∧\n  Open100.Open064Bridge.distVar5 (Open100.Open064Bridge.annulus5 r R) <\n    Open100.Open064Bridge.distVar5 (Open100.Open064Bridge.ball5 1)",
+      "start_line": 1131,
+      "short_name": "annulus5_beats_unit_ball",
+      "proof_deps": [
+        "E5",
+        "annulus5",
+        "ball5",
+        "distVar5",
+        "integral_annulus5_double_norm_sub",
+        "integral_annulus5_norm_sub_sq",
+        "integral_ball5_double_norm_sub",
+        "integral_ball5_norm_sub_sq",
+        "integral_norm_sq_annulus5",
+        "integral_norm_sq_ball5",
+        "volume_annulus5_witness",
+        "volume_ball5_pos"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064Bridge.annulus5_beats_unit_ball",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1191,
+      "doc": "**Théorème final (OPEN-064)** :\nEn dimension `5`, la couronne `A_5(1/4, (1 + (1/4)^5)^(1/5))` a exactement le même\nvolume de Lebesgue que la boule unité `B_5(1)` et une variance des distances\nstrictement inférieure.",
+      "decl_line": 1135,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "any_sorry": false,
+  "all_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_path": "lean/Open100/Open064Bridge.lean",
+  "source_sha256": "453ce00c11f7dcfff6ce2ba339e215422a2f282e096ff9500f7de3abdb34e2d2",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+}

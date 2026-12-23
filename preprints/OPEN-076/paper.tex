@@ -1,0 +1,376 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\normF}[1]{\|#1\|_F}
+\newcommand{\inner}[2]{\langle #1, #2 \rangle}
+
+\title{Tight Projection Complexity for Approximate Solutions of Linear Systems}
+\author{Antoine Lavault\\
+\small Universit\'e Savoie Mont Blanc, LISTIC, F-74940 Annecy, France\\
+\small \href{https://orcid.org/0009-0001-9266-786X}{ORCID: 0009-0001-9266-786X}}
+\date{December 2026 (Version 2; Version 1: 20 December 2026)}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Let $A \in \R^{n \times n}$ be invertible, let $x \in \R^n$ be unknown, and let $b = Ax$ be given.
+For $0 < \varepsilon < 1$, Steinerberger proved via a probabilistic analysis of the randomized Kaczmarz method that a sequence of at most $\lceil 2 \log(1/\varepsilon)\, n/\varepsilon^2 \rceil$ (explicitly stated as $2 \log(1/\varepsilon)\, n/\varepsilon^2$, understood with integer rounding) orthogonal projections onto the row hyperplanes $\{z \in \R^n : \inner{a_i}{z} = b_i\}$ maps the origin to a vector $y \in \R^n$ satisfying $\norm{Ay - Ax} \le \varepsilon \norm{A} \norm{x}$, independent of the condition number of $A$, and asked in Section~52 (p.~50) of \emph{Some Open Problems} whether the logarithmic factor can be removed.
+We answer that question affirmatively and establish matching bounds up to absolute constants.
+Define $K(n,\varepsilon)$ as the worst-case minimum number of row-hyperplane projections starting from $y_0 = 0$ required to achieve $\norm{Ay - Ax} \le \varepsilon \norm{A} \norm{x}$.
+For every $n \ge 1$ and every $0 < \varepsilon < 1$, a deterministic greedy projection rule yields $K(n,\varepsilon) < n/\varepsilon^2$ (and in fact fewer than $\normF{A}^2 / (\varepsilon^2 \norm{A}^2)$ steps for each matrix $A$), while maintaining $\norm{y} \le 2\norm{x}$.
+Conversely, for every $n \ge 2$ and every $0 < \varepsilon \le 1/4$, an explicit block-diagonal instance satisfies that every sequence of projections reaching $\norm{Ay - Ax} \le \varepsilon \norm{A} \norm{x}$ has length at least $(\log 4 / 96)\, n/\varepsilon^2$.
+We formalize the combined upper and lower bounds in Lean~4 (v4.36.0) with Mathlib (v4.36.0) using zero \texttt{sorry}s and only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+\end{abstract}
+
+\section{Introduction}
+
+Consider an invertible linear system $Ax = b$ with $A \in \R^{n \times n}$ and rows $a_1^\top, \dots, a_n^\top$.
+Throughout this paper, $\norm{v}$ denotes the Euclidean norm on $\R^n$, $\norm{A} = \sup_{\norm{v}=1} \norm{Av}$ denotes the spectral (Euclidean operator) norm, and $\normF{A} = (\sum_{i=1}^n \norm{a_i}^2)^{1/2}$ denotes the Frobenius norm.
+Because $A$ is invertible, every row $a_i$ is nonzero and defines an affine hyperplane
+\[
+  H_i = \{ z \in \R^n : \inner{a_i}{z} = b_i \}.
+\]
+The orthogonal projection of $y \in \R^n$ onto $H_i$ is
+\begin{equation}\label{eq:proj}
+  P_i(y) = y - \frac{\inner{a_i}{y} - b_i}{\norm{a_i}^2}\, a_i.
+\end{equation}
+
+Classical convergence guarantees for iterative projection methods such as randomized Kaczmarz~\cite{strohmer2009randomized} yield linear convergence in the error $\norm{y - x}$, at a rate controlled by the scaled condition number $\normF{A}^2 \norm{A^{-1}}^2$.
+Steinerberger~\cite{steinerberger2023universal} shifted attention to a condition-number-free residual criterion: given $0 < \varepsilon < 1$, find $y \in \R^n$ reachable from $y_0 = 0$ by a sequence of projections~\eqref{eq:proj} such that
+\begin{equation}\label{eq:criterion}
+  \norm{Ay - Ax} \le \varepsilon \norm{A} \norm{x}.
+\end{equation}
+Using a probabilistic analysis of the randomized Kaczmarz method, Steinerberger proved that for every invertible $A \in \R^{n \times n}$, every $x \in \R^n$, and every $0 < \varepsilon < 1$, there exists a sequence of at most
+\[
+  2 \log\!\left(\frac{1}{\varepsilon}\right) \frac{n}{\varepsilon^2}
+\]
+projections (explicit bound in~\cite{steinerberger2023universal}, understood with integer rounding) mapping $0$ to a vector $y$ satisfying~\eqref{eq:criterion} and the stability bound $\norm{y} \le 2\norm{x}$.
+In the section \emph{Approximate Solutions of linear systems} of \emph{Some Open Problems}~\cite{steinerberger_open} (Section~52, p.~50), Steinerberger asked directly whether this logarithmic factor is necessary.
+
+\subsection{Main result}
+
+For any integer $n \ge 1$ and any $\varepsilon \in (0, 1)$, let $K(n,\varepsilon)$ denote the smallest integer $k$ such that for every invertible $A \in \R^{n \times n}$ and every $x \in \R^n$, there exists a sequence $i_1, \dots, i_j \in \{1, \dots, n\}$ with $j \le k$ such that $y = P_{i_j} \cdots P_{i_1}(0)$ satisfies~\eqref{eq:criterion}.
+
+\begin{theorem}[Optimal projection count up to constants]\label{thm:main}
+The worst-case projection count $K(n,\varepsilon)$ satisfies the following bounds.
+\begin{enumerate}
+  \item \emph{Upper bound.} For every $n \ge 1$ and every $0 < \varepsilon < 1$,
+  \[
+    K(n,\varepsilon) < \frac{n}{\varepsilon^2}.
+  \]
+  More sharply, for each invertible $A \in \R^{n \times n}$ and each $x \in \R^n$, the greedy strategy of Section~\ref{sec:upper} produces a prefix of length
+  \[
+    j < \frac{\normF{A}^2}{\varepsilon^2 \norm{A}^2} \le \frac{n}{\varepsilon^2}
+  \]
+  satisfying both~\eqref{eq:criterion} and $\norm{y_j} \le 2\norm{x}$.
+  \item \emph{Lower bound.} For every $n \ge 2$ and every $0 < \varepsilon \le 1/4$, there exist an invertible matrix $A \in \R^{n \times n}$ and a vector $x \in \R^n$ such that every sequence of projections $P_{i_1}, \dots, P_{i_k}$ for which $y = P_{i_k} \cdots P_{i_1}(0)$ satisfies~\eqref{eq:criterion} must obey
+  \[
+    k \ge \frac{\log 4}{96}\, \frac{n}{\varepsilon^2}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+The upper bound holds for every $\varepsilon > 0$, though the range $\varepsilon \ge 1$ is trivial since $y_0 = 0$ already satisfies $\norm{A(0) - Ax} = \norm{Ax} \le \norm{A}\norm{x}$.
+The lower bound fails at $n = 1$, where a single projection onto the unique row hyperplane recovers $x$ exactly.
+Numerically, $\log 4 / 96 \approx 0.01444$, leaving a multiplicative gap of $96/\log 4 \approx 69.25$ between the explicit constants.
+
+The upper bound does not rely on randomness or on knowledge of $x$.
+It replaces the logarithmic decay argument with a single telescoping sum of squared distances to $x$, selecting the iterate with the smallest observed residual $\norm{Ay_j - b}$.
+The lower bound shows that this $\Theta(n/\varepsilon^2)$ scaling cannot be improved by any adaptive or non-adaptive choice of projection order, even when the strategy knows both $A$ and $x$.
+
+\section{Deterministic Greedy Upper Bound}\label{sec:upper}
+
+Let $A \in \R^{n \times n}$ be invertible, $x \in \R^n$, and $b = Ax$.
+Starting from $y_0 = 0$, define the iterates recursively.
+Given $y_j$, compute the Euclidean distance from $y_j$ to each hyperplane $H_i$,
+\[
+  d_i(y_j) = \frac{|\inner{a_i}{y_j} - b_i|}{\norm{a_i}},
+\]
+pick any index $i_j \in \{1, \dots, n\}$ maximizing $d_i(y_j)$, and set $y_{j+1} = P_{i_j}(y_j)$.
+
+\begin{lemma}[One-step Pythagorean progress]\label{lem:pythagoras}
+For every $y \in \R^n$ and every $i \in \{1, \dots, n\}$,
+\[
+  \norm{y - x}^2 - \norm{P_i(y) - x}^2 = \frac{(\inner{a_i}{y} - b_i)^2}{\norm{a_i}^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $r = \inner{a_i}{y} - b_i$ and $s = r / \norm{a_i}^2$, so that $P_i(y) - x = (y - x) - s a_i$.
+Because $b_i = \inner{a_i}{x}$, we have $\inner{y - x}{a_i} = \inner{a_i}{y} - \inner{a_i}{x} = r$.
+Expanding the squared Euclidean norm yields
+\[
+  \norm{P_i(y) - x}^2 = \norm{y - x}^2 - 2s \inner{y - x}{a_i} + s^2 \norm{a_i}^2
+  = \norm{y - x}^2 - \frac{r^2}{\norm{a_i}^2}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Telescoping residual bound]\label{lem:telescope}
+For every integer $T \ge 1$, the greedy sequence satisfies
+\[
+  \min_{0 \le j < T} \norm{Ay_j - b}^2 \le \frac{\normF{A}^2 \norm{x}^2}{T}.
+\]
+\end{lemma}
+
+\begin{proof}
+At any iterate $y_j$, the chosen row $i_j$ maximizes $d_i(y_j)^2$.
+Weighting the inequalities $d_i(y_j)^2 \le d_{i_j}(y_j)^2$ by $\norm{a_i}^2$ and summing over $i = 1, \dots, n$ gives
+\[
+  \norm{Ay_j - b}^2
+  = \sum_{i=1}^n (\inner{a_i}{y_j} - b_i)^2
+  = \sum_{i=1}^n \norm{a_i}^2 d_i(y_j)^2
+  \le \left(\sum_{i=1}^n \norm{a_i}^2\right) d_{i_j}(y_j)^2
+  = \normF{A}^2 d_{i_j}(y_j)^2.
+\]
+Combining this estimate with Lemma~\ref{lem:pythagoras} yields
+\[
+  \norm{Ay_j - b}^2 \le \normF{A}^2 \bigl(\norm{y_j - x}^2 - \norm{y_{j+1} - x}^2\bigr).
+\]
+Summing over $j = 0, \dots, T-1$ telescopes the right-hand side:
+\[
+  \sum_{j=0}^{T-1} \norm{Ay_j - b}^2
+  \le \normF{A}^2 \bigl(\norm{y_0 - x}^2 - \norm{y_T - x}^2\bigr)
+  \le \normF{A}^2 \norm{x}^2,
+\]
+since $y_0 = 0$ and $\norm{y_T - x}^2 \ge 0$.
+The minimum of $T$ real numbers cannot exceed their average, so
+\[
+  \min_{0 \le j < T} \norm{Ay_j - b}^2 \le \frac{1}{T} \sum_{j=0}^{T-1} \norm{Ay_j - b}^2 \le \frac{\normF{A}^2 \norm{x}^2}{T}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, Part~1]
+Let $M > 0$ be any upper bound on $\norm{A}$ (in particular $M = \norm{A}$).
+Since $A$ is invertible and $n \ge 1$, we have $\normF{A}^2 > 0$.
+Let $e_1, \dots, e_n$ be the standard basis of $\R^n$. Then
+\begin{equation}\label{eq:frob_op}
+  \normF{A}^2 = \sum_{j=1}^n \norm{Ae_j}^2 \le \sum_{j=1}^n M^2 \norm{e_j}^2 = n M^2.
+\end{equation}
+For any $\varepsilon > 0$, set $r = \normF{A}^2 / (\varepsilon^2 M^2) > 0$ and $T = \lceil r \rceil \ge 1$.
+Lemma~\ref{lem:telescope} provides an index $j \in \{0, \dots, T-1\}$ such that
+\[
+  \norm{Ay_j - b}^2 \le \frac{\normF{A}^2 \norm{x}^2}{T} \le \frac{\normF{A}^2 \norm{x}^2}{r} = \varepsilon^2 M^2 \norm{x}^2.
+\]
+Taking square roots yields $\norm{Ay_j - Ax} \le \varepsilon M \norm{x}$.
+Because $T = \lceil r \rceil < r + 1$, the index $j \le T - 1$ obeys
+\[
+  j < r = \frac{\normF{A}^2}{\varepsilon^2 M^2} \le \frac{n}{\varepsilon^2},
+\]
+using~\eqref{eq:frob_op}.
+Choosing the minimizing index $j$ requires only the residuals $Ay_j - b$, not $x$ itself, and only the prefix of length $j$ enters the composition $y_j = P_{i_{j-1}} \cdots P_{i_0}(0)$.
+Finally, Lemma~\ref{lem:pythagoras} implies $\norm{y_j - x} \le \norm{y_0 - x} = \norm{x}$, so the triangle inequality gives $\norm{y_j} \le \norm{y_j - x} + \norm{x} \le 2\norm{x}$.
+(For $x = 0$, the index $j = 0$ achieves zero residual immediately, and $0 < n/\varepsilon^2$.)
+\end{proof}
+
+\begin{remark}
+Running the greedy rule for the fixed budget $T = \lceil n/\varepsilon^2 \rceil$ works uniformly without computing $\normF{A}$ or $\norm{A}$: one generates $y_0, \dots, y_{T-1}$ and outputs the iterate minimizing $\norm{Ay_j - b}$.
+The algorithm tracks the residual directly, so no knowledge of $\norm{x}$ is needed.
+On the other hand, our theorem counts projections, not arithmetic operations.
+Finding $\arg\max_i d_i(y_j)$ at every step inspects all rows (costing $O(n^2)$ operations for a dense matrix), whereas randomized Kaczmarz~\cite{strohmer2009randomized} samples each row at $O(1)$ amortized cost after preprocessing row norms.
+\end{remark}
+
+\section{Adversarial Lower Bound for All Strategies}\label{sec:lower}
+
+We now fix $n \ge 2$ and $0 < \varepsilon \le 1/4$.
+Set $m = \lfloor n/2 \rfloor \ge 1$ and define
+\[
+  c = 1 - 8\varepsilon^2, \qquad p = \sqrt{\frac{1+c}{2}}, \qquad q = \sqrt{\frac{1-c}{2}}.
+\]
+Because $0 < \varepsilon \le 1/4$, we have $c \in [1/2, 1)$, $p > 0$, $q > 0$, $p^2 + q^2 = 1$, and $p^2 - q^2 = c$.
+
+Define the $2 \times 2$ matrix
+\[
+  B = \begin{pmatrix} p & q \\ p & -q \end{pmatrix}.
+\]
+Let $A \in \R^{n \times n}$ be the block-diagonal matrix consisting of $m$ copies of $B$, followed by a $1 \times 1$ block $[1]$ if $n$ is odd.
+Let $x \in \R^n$ equal $(0, 1)^\top$ on each $2 \times 2$ block, and $0$ on the last coordinate if $n$ is odd.
+
+\begin{lemma}[Spectral properties of the hard instance]\label{lem:hard_props}
+The matrix $A$ is invertible, satisfies $\norm{A}^2 = 1 + c$, and $\norm{x}^2 = m$.
+\end{lemma}
+
+\begin{proof}
+Because $p > 0$ and $q > 0$, the matrix $B$ has the explicit inverse
+\[
+  B^{-1} = \frac{1}{2}\begin{pmatrix} 1/p & 1/p \\ 1/q & -1/q \end{pmatrix},
+\]
+as verified directly by $BB^{-1} = I_2$.
+Hence $A$ is invertible (with inverse given blockwise by $B^{-1}$ and, if $n$ is odd, $[1]$).
+
+For any $(u, v) \in \R^2$,
+\[
+  \norm{B(u,v)}^2 = (pu + qv)^2 + (pu - qv)^2 = 2p^2 u^2 + 2q^2 v^2 = (1+c)u^2 + (1-c)v^2.
+\]
+Since $0 \le 1 - c \le 1 + c$ and $1 \le 1 + c$, summing over the $m$ blocks (and the optional $[1]$ block) gives $\norm{Aw}^2 \le (1+c)\norm{w}^2$ for all $w \in \R^n$.
+Evaluating at the first standard basis vector $e_1$ gives $\norm{Ae_1}^2 = 2p^2 = 1+c = (1+c)\norm{e_1}^2$, so $\norm{A}^2 = 1+c$.
+Finally, each $2 \times 2$ block of $x$ has squared norm $0^2 + 1^2 = 1$ and any leftover coordinate is $0$, so $\norm{x}^2 = m$.
+\end{proof}
+
+\begin{lemma}[Exact block error invariant]\label{lem:block_inv}
+Consider a single $2 \times 2$ block with matrix $B$, target $(0, 1)^\top$, and initial error $e^{(0)} = (0, -1)^\top$.
+For $k \ge 0$, let $e^{(k)} = (e_0, e_1)$ be the error vector after applying $k$ arbitrary projections onto the two row hyperplanes of $B$.
+Then:
+\begin{itemize}
+  \item if $k = 0$, $e^{(0)} = (0, -1)$;
+  \item if $k \ge 1$, there exists $t \in \R$ with $|t| \ge p c^{k-1}$ such that either $e^{(k)} = (-qt, pt)$ or $e^{(k)} = (qt, pt)$.
+\end{itemize}
+In both cases, the squared residual on the block satisfies
+\begin{equation}\label{eq:block_res}
+  \norm{B e^{(k)}}^2 \ge (1 - c) c^{2k}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each row of $B$ has unit Euclidean norm because $p^2 + q^2 = 1$.
+In error coordinates $e = y_{\mathrm{blk}} - (0, 1)^\top$, projecting onto row $0$ (vector $(p, q)$) or row $1$ (vector $(p, -q)$) maps $e$ to
+\[
+  e' = e - \alpha (p, sq), \qquad \alpha = p e_0 + sq e_1,
+\]
+where $s = 1$ for row $0$ and $s = -1$ for row $1$.
+
+We prove the structural invariant by induction on $k$.
+The base case $k = 0$ holds by definition.
+For the first projection ($k = 0 \to 1$) from $e^{(0)} = (0, -1)$:
+\begin{itemize}
+  \item If $s = 1$, then $\alpha = -q$, so $e' = (pq, q^2 - 1) = (pq, -p^2) = (-q(-p),\, p(-p))$.
+  \item If $s = -1$, then $\alpha = q$, so $e' = (-pq, q^2 - 1) = (-pq, -p^2) = (q(-p),\, p(-p))$.
+\end{itemize}
+In either case the invariant holds with $t = -p$ and $|t| = p = p c^0$.
+
+For the inductive step ($k \ge 1 \to k+1$), suppose $e^{(k)} = (\sigma q t, p t)$ with $\sigma \in \{-1, 1\}$ and $|t| \ge p c^{k-1}$.
+Observe that the two lines $\mathrm{span}(-q, p)$ and $\mathrm{span}(q, p)$ are orthogonal to $(p, q)$ and $(p, -q)$, respectively.
+\begin{itemize}
+  \item If $s = -\sigma$ (same line), then $\alpha = p(\sigma q t) + (-\sigma q)(pt) = 0$, so $e' = e^{(k)}$. Since $c < 1$, we have $|t| \ge p c^{k-1} \ge p c^k$.
+  \item If $s = \sigma$ (switch line), then $\alpha = 2\sigma pq t$, and using $2p^2 - 1 = 1 - 2q^2 = c$ we obtain
+  \[
+    e' = \bigl(\sigma q t - 2\sigma p^2 q t,\; pt - 2 q^2 p t\bigr)
+       = \bigl(-\sigma q (ct),\; p(ct)\bigr).
+  \]
+  Thus the error switches to the other line with parameter $t' = ct$, satisfying $|t'| = c|t| \ge p c^k$.
+\end{itemize}
+This completes the induction.
+
+To verify~\eqref{eq:block_res}, consider first $k = 0$: $\norm{B(0, -1)}^2 = (-q)^2 + q^2 = 2q^2 = 1 - c = (1-c)c^0$.
+For $k \ge 1$, either choice of sign $\sigma \in \{-1, 1\}$ yields
+\[
+  \norm{B e^{(k)}}^2 = (p\sigma qt + qpt)^2 + (p\sigma qt - qpt)^2 = 4 p^2 q^2 t^2.
+\]
+Using $|t| \ge p c^{k-1}$, $p^2 = (1+c)/2$, and $q^2 = (1-c)/2$, we obtain
+\[
+  \norm{B e^{(k)}}^2
+  \ge 4 p^4 q^2 c^{2(k-1)}
+  = (1 - c) \frac{(1+c)^2}{2} c^{2(k-1)}.
+\]
+Since $(1+c)^2 - 2c^2 = 1 + 2c - c^2 \ge 0$ for all $c \in [0, 1]$, we have $(1+c)^2/2 \ge c^2$, and therefore $\norm{B e^{(k)}}^2 \ge (1 - c) c^{2k}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, Part~2]
+Take the matrix $A$ and vector $x$ constructed above.
+Let $i_1, \dots, i_k \in \{1, \dots, n\}$ be any sequence of row indices such that $y = P_{i_k} \cdots P_{i_1}(0)$ satisfies $\norm{Ay - Ax} \le \varepsilon \norm{A} \norm{x}$.
+Because $A$ is block diagonal, each projection acts on a single block and leaves all other blocks unchanged.
+Let $k_b \ge 0$ denote the number of indices in the sequence targeting the $b$-th $2 \times 2$ block, for $b = 1, \dots, m$.
+Then $\sum_{b=1}^m k_b \le k$ (the inequality accounts for projections onto the leftover odd coordinate when $n$ is odd).
+
+Discarding any nonnegative contribution from the odd coordinate and applying Lemma~\ref{lem:block_inv} to each $2 \times 2$ block yields
+\[
+  \norm{Ay - Ax}^2 \ge \sum_{b=1}^m (1 - c) c^{2k_b}.
+\]
+The function $t \mapsto c^{2t} = \exp(2t \log c)$ is convex on $\R$ and decreasing since $\log c < 0$.
+Applying Jensen's inequality with uniform weights $1/m$ and then monotonicity with $\frac{1}{m}\sum_{b=1}^m k_b \le k/m$ gives
+\[
+  \norm{Ay - Ax}^2
+  \ge m(1 - c) c^{(2/m)\sum_{b=1}^m k_b}
+  \ge m(1 - c) c^{2k/m}.
+\]
+On the other hand, Lemma~\ref{lem:hard_props} and~\eqref{eq:criterion} give
+\[
+  \norm{Ay - Ax}^2 \le \varepsilon^2 \norm{A}^2 \norm{x}^2 = \varepsilon^2 (1 + c) m.
+\]
+Combining both inequalities and substituting $1 - c = 8\varepsilon^2 > 0$, we cancel $m > 0$ and obtain
+\[
+  c^{2k/m} \le \frac{1 + c}{8} \le \frac{1}{4},
+\]
+since $c < 1$.
+Taking natural logarithms gives $(2k/m)\log c \le -\log 4$.
+Because $-\log c > 0$, we can rearrange this to
+\begin{equation}\label{eq:k_log}
+  k \ge \frac{m \log 4}{2(-\log c)}.
+\end{equation}
+By the standard inequality $\log u \le u - 1$ applied to $u = 1/c > 0$, and using $c \ge 1/2$, we have
+\[
+  -\log c = \log\!\left(\frac{1}{c}\right) \le \frac{1}{c} - 1 = \frac{1 - c}{c} \le 2(1 - c) = 16\varepsilon^2.
+\]
+Moreover, $m = \lfloor n/2 \rfloor \ge n/3$ holds for every integer $n \ge 2$ (directly for $n = 2, 3$, and for $n \ge 4$ because $(n-1)/2 \ge n/3 \iff n \ge 3$).
+Substituting both estimates into~\eqref{eq:k_log} yields
+\[
+  k \ge \frac{(n/3)\log 4}{2(16\varepsilon^2)} = \frac{\log 4}{96}\, \frac{n}{\varepsilon^2}. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Structure of the hard instance]
+Each block $B$ has orthogonal columns (it is not symmetric since $p \neq q$) and satisfies $B^\top B = \operatorname{diag}(1+c, 1-c)$.
+Its singular values are $\sqrt{1+c} = \Theta(1)$ and $\sqrt{1-c} = 2\sqrt{2}\,\varepsilon$, so its condition number is $\Theta(1/\varepsilon)$.
+The target vector $x = (0, 1)^\top$ aligns with the small singular direction of $B$.
+The two error lines are separated by angle $\arccos(c) = \Theta(\varepsilon)$, so reducing an individual block's residual by a fixed factor requires $\Theta(1/\varepsilon^2)$ alternations.
+\end{remark}
+
+\section{Formal Verification and Reproducibility}
+
+We formalized Theorem~\ref{thm:main} in Lean~4 (\texttt{v4.36.0}) with Mathlib (\texttt{v4.36.0}) as a standalone Palomar package (\nolinkurl{Challenge.lean}, \nolinkurl{Solution.lean}, \nolinkurl{comparator.json}, and \nolinkurl{formalization.yaml}), archived permanently together with the companion LaTeX sources on Zenodo at \href{https://doi.org/10.5281/zenodo.25440142}{doi:10.5281/zenodo.25440142} and mirrored in the minimal public repository \url{https://github.com/ALavault/open100}.
+
+The verified headline theorem is \texttt{Open076.optimal\_projection\_bounds}.
+Its six core definitions (\texttt{dot}, \texttt{normSq}, \texttt{matVec}, \texttt{IsOpNormBound}, \texttt{projStep}, and \texttt{applySeq} in namespace \texttt{Open076}) contain no \texttt{sorry}, and \texttt{comparator.json} (\texttt{enable\_nanoda: true}) is configured for kernel equivalence checking between \texttt{Challenge.lean} and \texttt{Solution.lean}.
+The file \texttt{Solution.lean} proves this theorem with zero \texttt{sorry}, zero \texttt{admit}, zero custom axioms, and zero \texttt{native\_decide}.
+Checking its dependencies with \texttt{\#print axioms} reports only the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+To avoid unnecessary operator-norm boilerplate from continuous linear maps, the Lean statement quantifies over any real bound $M$ satisfying \texttt{IsOpNormBound A M}, meaning $0 \le M$ and $\norm{Av}^2 \le M^2 \norm{v}^2$ for all $v \in \R^n$.
+This formulation implies the exact spectral-norm statement in both directions: the upper bound holds for every such $M$ (in particular $M = \norm{A}$), and the lower bound witness achieves equality $M = \norm{A} = \sqrt{1+c}$, proved separately in \texttt{Solution.lean} via \texttt{Open076.hardMatrix\_opNormBound} and \texttt{Open076.hardMatrix\_opNorm\_exact}.
+\texttt{Solution.lean} also proves the sharper Frobenius upper bound $j < \normF{A}^2 / (\varepsilon^2 M^2)$ for all $n \ge 1$ and $\varepsilon > 0$ (\texttt{Open076.greedy\_upper\_bound\_frob}).
+The elementary corollary $\norm{y_j} \le 2\norm{x}$ noted in the proof of Theorem~\ref{thm:main} is proved in this paper only and is not included in the statement of \texttt{Open076.optimal\_projection\_bounds}.
+
+\paragraph{Provenance and changes in version 2.}
+This preprint belongs to an experimental batch on robust formal-to-prose (\texttt{lean2tex}) mathematical alignment.
+The proof draft and Lean~4 formalization were directed by the author using AI-assisted proof engineering and drafting (\emph{Gemini Neon} and \emph{Opus~5.5}) together with adversarial read-only AI review (\emph{Codex Astra~6.3}).
+No human subject-matter specialist has refereed the prose exposition; Theorem~\ref{thm:main} rests on the end-to-end Lean~4 kernel verification of \texttt{Open076.optimal\_projection\_bounds}.
+Version~2 (all theorems and Lean~4 files unchanged from version~1, 20~December~2026) adds this formal-to-prose provenance and human-review disclosure and links the Zenodo concept DOI alongside the minimal public repository.
+
+\section{Discussion}
+
+This result settles the asymptotic projection complexity of the universal residual criterion~\eqref{eq:criterion}: the optimal number of projections is $\Theta(n/\varepsilon^2)$ for $n \ge 2$ and $0 < \varepsilon \le 1/4$, removing the logarithmic factor in~\cite{steinerberger2023universal,steinerberger_open}.
+
+Two natural questions remain.
+First, the numerical constants differ by a factor of $96/\log 4 \approx 69.25$.
+Tightening the block-diagonal lower bound or analyzing higher-dimensional constructions (or a sharper greedy analysis) could narrow the gap between $\log 4 / 96$ and $1$.
+Second, regarding computational cost per projection, our deterministic greedy rule inspects all $n$ row residuals at every step ($O(n^2)$ arithmetic operations for a dense matrix).
+For randomized Kaczmarz~\cite{strohmer2009randomized} (which samples row $i$ with probability $\norm{a_i}^2/\normF{A}^2$), taking expectations in Lemma~\ref{lem:pythagoras} gives $\mathbb{E}[\norm{Ay_j - b}^2] = \normF{A}^2(\mathbb{E}[\norm{y_j - x}^2] - \mathbb{E}[\norm{y_{j+1} - x}^2])$; telescoping over $T = \lceil 2n/\varepsilon^2 \rceil$ steps and picking a stopping index $J \in \{0, \dots, T-1\}$ uniformly at random and independently of the row draws yields $\mathbb{E}[\norm{Ay_J - b}^2] \le \frac{1}{2}\varepsilon^2\norm{A}^2\norm{x}^2$, hence~\eqref{eq:criterion} with probability at least $1/2$ by Markov's inequality (and with probability $1$ when $x = 0$).
+Furthermore, for a fixed confidence level $\delta \in (0, 1)$, let $L = \lceil 2n/\varepsilon^2 \rceil$, $s = \lceil \log_2(1/\delta) \rceil$, and $N = sL$. Running a single uninterrupted trajectory of $N$ steps in $s$ blocks of length $L$ and keeping the best-residual candidate among $y_0, \dots, y_N$ (inclusive of the endpoint) achieves failure probability at most $2^{-s} \le \delta$ in $N = O((n/\varepsilon^2)\log(2/\delta))$ steps (this dependence on $\delta$ is tight as $n \to \infty$ for $A = \operatorname{diag}(2\varepsilon, 1, \dots, 1)$, $x = e_1$, where $\Pr(\text{failure}) = (1 - 4\varepsilon^2/(n - 1 + 4\varepsilon^2))^N$).
+For the \emph{last iterate} $y_T$ itself, Schliserman and Koren~\cite{schliserman2026last} (Corollary~2) recently established $\mathbb{E}[\norm{Ay_T - b}^2] \le 9\normF{A}^2\norm{x}^2/(T+1)$, which yields~\eqref{eq:criterion} with constant probability at $T = \lceil 18n/\varepsilon^2 \rceil$ without any logarithmic factor in $1/\varepsilon$ (our greedy construction gives a deterministic guarantee with leading constant one, and our adversarial construction establishes the matching order of growth).
+It remains open whether a \emph{deterministic} projection rule using $o(n)$ row-residual evaluations and $o(n^2)$ arithmetic operations per step as $n \to \infty$, after $O(\operatorname{nnz}(A))$ preprocessing of $A$ independent of $b$ and $\varepsilon$, can achieve $O(n/\varepsilon^2)$ projections without the $\log(1/\varepsilon)$ factor.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

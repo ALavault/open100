@@ -1,0 +1,841 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Spec}{\operatorname{spec}}
+\newcommand{\Spp}{\mathcal{S}_n^{++}(\R)}
+\newcommand{\Hpp}{\mathcal{H}_n^{++}(\C)}
+\newcommand{\Hp}{\mathcal{H}_n^{+}(\C)}
+\newcommand{\Sp}{\mathcal{S}_n^{+}(\R)}
+\newcommand{\uin}[1]{\left\vert\kern-0.25ex\left\vert\kern-0.25ex\left\vert #1 \right\vert\kern-0.25ex\right\vert\kern-0.25ex\right\vert}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ip}[2]{\left\langle #1, #2 \right\rangle}
+
+\title{Exact Classification, Unitarily Invariant Norms,\\ Multi-Matrix Breakdown, and Extremal Ratios\\ for Matrix Product Rearrangements}
+\author{Antoine Lavault\\
+\small Universit\'e Savoie Mont Blanc, LISTIC, F-74940 Annecy, France\\
+\small \href{https://orcid.org/0009-0001-9266-786X}{ORCID: 0009-0001-9266-786X}}
+\date{December 2026 (Version 2; Version 1: 21 December 2026)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We revisit Steinerberger's matrix product rearrangement problem (\emph{Some Open Problems}, Jan.~6, 2025, Section~57): given positive-definite $A, B$ and an alternating word $w(A, B) = X_1^{e_1} \cdots X_m^{e_m}$ ($e_k > 0$, degrees $p$ in $A$, $q$ in $B$), when does $\|w(A, B)\| \le \|A^p B^q\|$ hold universally?
+Reformulating Drury's (2009) classification in normalized form via block weights $w_k$, alternating partial sums $D_k = \sum_{r=1}^k (-1)^{r-1} w_r$ (condition~$(\mathrm{D})$), and a path independent-set bound $\max_S \sum_{k \in S} w_k \le 1$, we give a self-contained proof and establish a sharp dichotomy: every valid word holds for all $n \ge 1$ and $A, B \in \Hpp$ (extending to $\Hp$), while every invalid word diverges in $\|w(A, B)\|/\|A^p B^q\|$ already for $n = 3$ over $\Spp$, with explicit quantitative growth.
+We classify all $59$ canonical non-trivial words of lengths $L = 3$--$7$ ($46$ valid, $13$ invalid; shortest $A^2BAB$), certify all $13$ counterexamples and printed $4$-decimal bounds via exact rational Sylvester--Rayleigh tests, and refute the uniform-binary-word interpretation of Steinerberger's heuristic by proving the valid fraction in $\{A, B\}^L$ is $O(\log L / \sqrt{L})$.
+
+We prove three extensions:
+(i) \emph{Hermitian cone and unitarily invariant norms:} via $\wedge^k$, $(\mathrm{D})$ is equivalent to $s(w(A, B)) \prec_{\log} s(A^p B^q)$ and to $\uin{w(A, B)} \le \uin{A^p B^q}$ for every unitarily invariant norm (all Schatten $p \in [1, \infty]$ and Ky Fan $k$-norms); invalid words diverge in every such norm for $n \ge 3$, though a fixed witness separates $\|\cdot\|_\infty, \|\cdot\|_4$ from $\|\cdot\|_F$ (and naive Cordes fails for $p < \infty$, $k \ge 2$).
+(ii) \emph{Multi-matrix breakdown ($m \ge 3$):} the outer-split bound $\uin{A_1^{a_1} M A_1^{a_2}} \le \max(\uin{A_1^{a_1+a_2} M}, \uin{M A_1^{a_1+a_2}})$ and trace invariance of $ABC$ over $\Spp$ persist; however, cyclic norm invariance fails ($> 72\times$ in $\|\cdot\|_F^2$ at $n = 2$), traces can be non-real ($\mathcal{H}_2^{++}$) or negative ($\mathcal{S}_2^{++}$), a single $\mathcal{S}_2^{++}(\Z)$ triple refutes $(ABC)^2$, $ABCCBA$, and $ABACBC$ against $A^2B^2C^2$ in every UIN and against all six ordered traces, and $A^2CBCB$ beats \emph{all six} ordered products unboundedly for $n \ge 3$ ($> 1.37\times$ for distinct matrices in $\mathcal{S}_3^{++}(\Q)$).
+(iii) \emph{Exact $2 \times 2$ extremal ratios:} a closed-form envelope $\Phi(\kappa_1, \kappa_2)$ gives tight minima $\min \tr(ABAB)/\tr(A^2 B^2) = \Phi(\kappa_1, \kappa_2)$ and $\min \|ABA\|_F/\|A^2 B\|_F = \sqrt{\Phi(\kappa_1^2, \kappa_2)}$ over $\mathcal{H}_2^{++}(\C)$, with asymptotics $(4 + 2\sqrt{2})/\kappa$ and $2/\sqrt{\kappa}$.
+Lean~4 (\texttt{Open100.Open075}, $58$ declarations, $35$ public theorems; and companion \texttt{Open100.Open075Ext}, $53$ declarations, $37$ theorems including $34$ user-authored public theorems; \texttt{v4.36.0}, zero \texttt{sorry}, standard axioms only; source inspection confirms zero operative \texttt{admit} or \texttt{native\_decide}) kernel-verifies the combinatorial equivalences (including palindrome reduction and Drury's suffix correspondence), peeling preservation, Sylvester soundness, exact target-dependent quadratic-form inequalities for all $13$ four-decimal thresholds of Table~\ref{tab:certs13} (yielding the strict operator-norm bounds via unit-sphere attainment), witness positivity and scalar divergence, a conditional symmetric eigenvalue bound, the exact SPD/determinant/trace/squared-Frobenius certificates for the real $m = 3$ counterexamples (and the uniform quadratic-form certificate for distinct degree-$(2,2,2)$ ratio $> 137/100$), the $2 \times 2$ extremal ratio algebraic identities and envelopes, and the central binomial bound.
+Python scripts verify finite classifications, exact rational certificates, and finite consistency checks (\texttt{verify.py}: float search plus exact \texttt{Fraction} checks; \texttt{verify\_ext.py}: strictly zero-float exact rational and Gaussian-rational arithmetic with \texttt{isqrt} enclosures), while universal analytic arguments remain prose proofs (Table~\ref{tab:vmap}).
+\end{abstract}
+
+\section{Introduction}
+
+In Section~57 of \emph{Some Open Problems} \cite{steinerberger2025}, Stefan Steinerberger asks the following question: for real symmetric positive-definite matrices $A, B \in \Spp$, under what exact circumstances is an ``ordered'' product at least as large in operator norm as an ``unordered'' product with the same multiplicities---for instance,
+\[
+  \|AABABA\| \le \|AAAABB\|?
+\]
+Three foundational facts frame the question: in dimension $n = 2$, Alaifari, Cheng, Pierce, and Steinerberger \cite{alaifari2020} proved that every such word inequality holds; for general $n$, certain words remain valid universally; and Drury \cite{drury2009} showed that other words fail for all $n \ge 3$ and characterized admissible exponents via his ``monotonicity trick.''
+This problem sits within the broader literature on noncommutative inequalities for positive-definite matrices---including the Golden--Thompson trace inequality \cite{golden1965,thompson1965}, the Lieb--Thirring and Araki--Lieb--Thirring inequalities \cite{lieb1976,araki1990,audenaert2008}, Cordes' norm inequality \cite{cordes1987}, matrix monotonicity and majorization \cite{bhatia1997,bhatia2007,horn2013,hiai2010}, and unitarily invariant norms \cite{vonneumann1937,bourin2011}.
+It should be distinguished from the related but separate noncommutative arithmetic-geometric mean conjecture of Recht and R\'e \cite{recht2012} (which compares norms of averaged noncommutative products sampled without and with replacement and was refuted in general by Lai and Lim \cite{lai2020}).
+
+Our work provides a self-contained normalized reformulation and quantitative strengthening of Drury's 2009 classification \cite{drury2009} (noting that the $2$-matrix admissibility criterion itself is equivalent to Drury's, and the exterior-compound passage to unitarily invariant norms follows standard multilinear techniques \cite{bhatia1997,hiai2010}), together with three main quantitative and multi-matrix extensions:
+\begin{enumerate}
+  \item \textbf{Exact classification and sharp dichotomy (Theorem~\ref{thm:class}).}
+  For any alternating word $w(A, B) = X_1^{e_1} \cdots X_m^{e_m}$ with strictly positive real exponents summing to $p$ in $A$ and $q$ in $B$, six statements are equivalent: universal real validity, universal complex Hermitian validity, validity in dimension $n = 3$, uniform boundedness of $\|w(A, B)\|/\|A^p B^q\|$ in dimension $n = 3$, the alternating partial-sum condition~$(\mathrm{D})$, and the path independent-set bound $\max_S \sum_{k \in S} w_k \le 1$.
+  Thus the optimal constant is either $1$ or $+\infty$ already at $n = 3$.
+  \item \textbf{Exhaustive small-word classification and asymptotic refutation (Section~\ref{sec:small} and Theorem~\ref{thm:asymp}).}
+  We classify all $59$ canonical non-trivial integer words of lengths $L = 3$ to $7$ ($46$ valid, $13$ invalid), give exact rational Sylvester--Rayleigh certificates for all $13$ false words (the shortest being $A^2BAB$ of length $5$), and verify Steinerberger's example $A^2BABA \le A^4B^2$ in one peeling step.
+  Refuting the natural uniform-binary-word interpretation of Steinerberger's heuristic that longer products should yield fewer counterexamples \cite{steinerberger2025}, the fraction of valid words in $\{A, B\}^L$ tends to $0$ as $O(\log L / \sqrt{L})$.
+  \item \textbf{Three extensions (Sections~\ref{sec:uin}--\ref{sec:ratios}).}
+  \begin{itemize}
+    \item \emph{Complex Hermitian cone and general unitarily invariant norms (Theorem~\ref{thm:uin}):} via the standard exterior compound functor $\wedge^k$, condition~$(\mathrm{D})$ characterizes exact singular-value log-majorization $s(w(A, B)) \prec_{\log} s(A^p B^q)$ and universal validity across every unitarily invariant norm (all Schatten $p$-norms $p \in [1, \infty]$ and all Ky Fan $k$-norms), while violating~$(\mathrm{D})$ causes unbounded divergence in every such norm for $n \ge 3$ (even though individual pairs separate operator and Schatten-$4$ norms from Frobenius, and naive Cordes fails for $p < \infty$ and $k \ge 2$).
+    \item \emph{Multi-matrix breakdown for $m \ge 3$ (Section~\ref{sec:multi}):} we separate the properties that persist (outer-split sandwich inequality for all unitarily invariant norms; trace equality of all permutations of $ABC$ over $\mathcal{S}_n^{++}(\R)$) from those that collapse immediately at $m = 3$ with explicit exact rational and Gaussian-rational counterexamples (including simultaneous failure of $(ABC)^2$, $ABCCBA$, $ABACBC$, and trace at $n = 2$, negative traces over $\mathcal{S}_2^{++}(\Q)$, non-real traces over $\mathcal{H}_2^{++}(\C)$, and order-independent failure against all six ordered products already at degree $(2, 2, 2)$ in $\mathcal{S}_3^{++}(\Q)$, even for pairwise distinct matrices).
+    \item \emph{Exact $2 \times 2$ extremal ratios (Theorem~\ref{thm:ratios}):} we derive a closed-form two-parameter envelope $\Phi(\kappa_1, \kappa_2)$ giving exact minima of $\tr(ABAB)/\tr(A^2 B^2)$ and $\|ABA\|_F/\|A^2 B\|_F$ over all $A, B \in \mathcal{H}_2^{++}(\C)$ with condition numbers $\kappa_1, \kappa_2$, prove sharp global envelopes and asymptotics, and verify tightness on a finite rational Pythagorean rotation grid.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Methodology and AI-assisted development}
+
+\begin{quote}
+\textbf{AI disclaimer and changes in version 2.}
+This preprint belongs to an experimental batch on robust formal-to-prose (\texttt{lean2tex}) mathematical alignment, developed under the direction of the human author using AI-assisted proof exploration, symbolic and exact rational computation, and Lean~4 formalization, and subsequently audited in adversarial read-only AI review rounds (Round~1: \texttt{REVISE}, $0$ blocker, $9$ major, $12$ minor; Round~2: \texttt{REVISE}, $0$ blocker, $2$ major, $8$ minor; and a separate independent AI review in Round~2: \texttt{APPROVE}, $0$ blocker, $0$ major, $3$ minor).
+No human subject-matter specialist has refereed the prose proofs; the human author remains solely responsible for the mathematical statements, exposition, citations, and editorial integrity of the manuscript.
+To separate verified results from unverified model output, every formalized claim in \texttt{Open100.Open075} and \texttt{Open100.Open075Ext} is checked by the Lean~4 kernel (\texttt{v4.36.0}, zero \texttt{sorry}, standard axioms only), and finite classifications, exact counterexample certificates, and finite consistency checks are run by deterministic Python scripts (\texttt{verify.py}, combining floating-point witness search with exact rational validation, and the strictly zero-float \texttt{verify\_ext.py}); Section~\ref{sec:verify} and Table~\ref{tab:vmap} map each result explicitly to its verification layer.
+Version~2 (all theorem numbers and Lean~4 modules unchanged from version~1, 21~December~2026) clarifies the relation to Drury \cite{drury2009} in the abstract and introduction, states explicitly that no human specialist has refereed the prose proofs, removes internal repository commit notes and the standalone Palomar item from Section~\ref{sec:verify}, and links the permanent Zenodo concept DOI \href{https://doi.org/10.5281/zenodo.25475144}{\texttt{doi:10.5281/zenodo.25475144}} alongside the minimal public repository.
+\end{quote}
+
+\subsection{Notation and symmetries}
+
+For an integer $n \ge 1$, let $\Spp$ and $\Hpp$ denote the open cones of $n \times n$ real symmetric and complex Hermitian positive-definite matrices, respectively, and let $\Sp$ and $\Hp$ denote their positive-semidefinite closures.
+The L\"owner partial order is written $X \preceq Y$ when $Y - X \in \Hp$, and $X \succ 0$ when $X \in \Hpp$.
+For $M \in M_n(\C)$, we write $s_1(M) \ge \dots \ge s_n(M) \ge 0$ for its singular values, $\|M\| = \|M\|_\infty = s_1(M)$ for the operator (spectral) norm, $\|M\|_p = (\sum_{j=1}^n s_j(M)^p)^{1/p}$ for the Schatten $p$-norm ($p \in [1, \infty)$, with $\|M\|_F = \|M\|_2$ the Frobenius norm), $\|M\|_{(k)} = \sum_{j=1}^k s_j(M)$ for the Ky Fan $k$-norm ($1 \le k \le n$), and $\uin{\cdot}$ for a general unitarily invariant norm on $M_n(\C)$ (satisfying $\uin{UMV} = \uin{M}$ for all unitary $U, V \in U(n)$) \cite{bhatia1997,horn2013}.
+We write $x \prec_{\log} y$ (exact log-majorization) for decreasing vectors $x, y \in \R_{>0}^n$ when $\prod_{j=1}^k x_j \le \prod_{j=1}^k y_j$ for all $1 \le k \le n$ with equality at $k = n$, $x \prec_{w\log} y$ (weak log-majorization) for decreasing vectors $x, y \in \R_{\ge 0}^n$ when $\prod_{j=1}^k x_j \le \prod_{j=1}^k y_j$ for all $1 \le k \le n$, and $x \prec_w y$ (weak majorization) when $\sum_{j=1}^k x_j \le \sum_{j=1}^k y_j$ for all $1 \le k \le n$.
+
+An \emph{alternating word} with strictly positive real exponents is a formal product
+\[
+  w(A, B) = X_1^{e_1} X_2^{e_2} \cdots X_m^{e_m},
+\]
+where $m \ge 2$, $X_k \in \{A, B\}$, $X_k \neq X_{k+1}$ for $1 \le k \le m - 1$, and $e_k > 0$ for all $k$.
+Set $p = \sum_{X_k = A} e_k > 0$ and $q = \sum_{X_k = B} e_k > 0$, and define the \emph{normalized block weights}
+\[
+  w_k = \begin{cases}
+    e_k / p & \text{if } X_k = A, \\
+    e_k / q & \text{if } X_k = B,
+  \end{cases}
+\]
+so that $w_k > 0$ and $\sum_{k \text{ odd}} w_k = \sum_{k \text{ even}} w_k = 1$.
+Define the \emph{alternating partial sums}
+\[
+  D_0 = 0, \qquad D_k = \sum_{r=1}^k (-1)^{r-1} w_r \quad (1 \le k \le m),
+\]
+noting that $D_m = 1 - 1 = 0$.
+Two elementary symmetries preserve the norm inequality $\uin{w(A, B)} \le \uin{A^p B^q}$ (for every unitarily invariant norm), the weight sequence up to reversal, and all combinatorial conditions below:
+\begin{enumerate}
+  \item \emph{Swap $A \leftrightarrow B$:} replacing $(A, B)$ by $(B, A)$ in the word of degrees $(p, q)$ gives $\uin{w(B, A)} \le \uin{B^p A^q} = \uin{(A^q B^p)^*} = \uin{A^q B^p}$, preserving the universally quantified inequality after swapping the degree labels $(p, q) \leftrightarrow (q, p)$.
+  \item \emph{Reversal $w \mapsto w^{\mathrm{rev}} = X_m^{e_m} \cdots X_1^{e_1}$:} since $A, B$ are Hermitian, $w^{\mathrm{rev}}(A, B) = w(A, B)^*$, so $\uin{w^{\mathrm{rev}}(A, B)} = \uin{w(A, B)}$.
+\end{enumerate}
+Hence we assume without loss of generality that $X_1 = A$ (odd blocks carry $A$, even blocks carry $B$).
+(The degenerate cases $m = 1$, i.e.\ monochromatic words, and $m = 2$ satisfy $\uin{w(A, B)} = \uin{A^p B^q}$ identically and are automatically valid.)
+For integer words $w \in \{A, B\}^L$, we call $w$ \emph{canonical} if it is lexicographically minimal ($A < B$) in its orbit under swap and reversal, and \emph{non-trivial} if $m \ge 3$.
+
+\section{Exact Classification Theorem and Self-Contained Proof}\label{sec:class}
+
+\begin{theorem}[Exact classification and sharp dichotomy]\label{thm:class}
+Let $w(A, B) = X_1^{e_1} \cdots X_m^{e_m}$ ($m \ge 2$, $X_k \neq X_{k+1}$, $e_k > 0$) be an alternating word with total degrees $p, q > 0$, normalized weights $(w_1, \dots, w_m)$, and alternating partial sums $(D_k)_{0 \le k \le m}$.
+The following six statements are equivalent:
+\begin{enumerate}
+  \item[\emph{(1)}] \emph{(Universal real validity)} For all $n \ge 1$ and all $A, B \in \Spp$, $\|w(A, B)\| \le \|A^p B^q\|$.
+  \item[\emph{(2)}] \emph{(Universal complex validity)} For all $n \ge 1$ and all $A, B \in \Hpp$, $\|w(A, B)\| \le \|A^p B^q\|$.
+  \item[\emph{(3)}] \emph{(Validity at $n = 3$)} For all $A, B \in \mathcal{S}_3^{++}(\R)$, $\|w(A, B)\| \le \|A^p B^q\|$.
+  \item[\emph{(4)}] \emph{(Uniform bound at $n = 3$)} $\sup_{A, B \in \mathcal{S}_3^{++}(\R)} \|w(A, B)\| / \|A^p B^q\| < +\infty$.
+  \item[\emph{(5)}] \emph{(Condition~$(\mathrm{D})$)} For every $k \in \{1, \dots, m - 1\}$, $D_k \ge 0$ if $k$ is odd and $D_k \le 0$ if $k$ is even.
+  \item[\emph{(6)}] \emph{(Path independent-set condition)} For every independent set $S \subset \{1, \dots, m\}$ of the path graph $P_m$ (containing no two consecutive integers), $\sum_{k \in S} w_k \le 1$.
+\end{enumerate}
+Moreover, when these conditions hold, $\|w(A, B)\| \le \|A^p B^q\|$ extends by density to all $A, B \in \Hp$ (and $\Sp$).
+When they fail, for every $n \ge 3$,
+\[
+  \sup_{A, B \in \Spp} \frac{\|w(A, B)\|}{\|A^p B^q\|} = +\infty.
+\]
+\end{theorem}
+
+\begin{remark}
+Equivalence $(1) \Leftrightarrow (2)$ shows that no word separates $\Spp$ from $\Hpp$, and $(3) \Leftrightarrow (4)$ yields a sharp dichotomy: the optimal constant is either $1$ or $+\infty$ as soon as $n \ge 3$.
+Condition~$(\mathrm{D})$ expresses the admissibility criterion in $O(m)$ arithmetic operations, while $(6)$ identifies the combinatorial obstruction driving divergence.
+\end{remark}
+
+\begin{proposition}[Relation to Drury's 2009 classification]\label{prop:drury}
+Let $w(A, B) = X_1^{e_1} \cdots X_m^{e_m}$ ($X_1 = A$, $e_k > 0$) have total degrees $p, q > 0$ and normalized weights $w_k$.
+Set $X = A^p$, $Y = B^q$, $\alpha_i = e_{2i-1}/p = w_{2i-1}$, and $\beta_i = e_{2i}/q = w_{2i}$.
+Then $\sum_i \alpha_i = \sum_i \beta_i = 1$, and the inequality $\|w(A, B)\| \le \|A^p B^q\|$ takes the normalized ($s = 1$) form studied by Drury \cite{drury2009}:
+\begin{itemize}
+  \item If $m = 2r$ is even, $w(A, B) = X^{\alpha_1} Y^{\beta_1} \cdots X^{\alpha_r} Y^{\beta_r}$ and $A^p B^q = XY$, matching the setting of \cite[Theorem~2.1]{drury2009} with $s = 1$.
+  \item If $m = 2r - 1$ is odd, $w(A, B) = X^{\alpha_1} Y^{\beta_1} \cdots Y^{\beta_{r-1}} X^{\alpha_r}$ and $A^p B^q = XY$, matching the setting of \cite[Theorem~3.1]{drury2009} with $s = 1$.
+\end{itemize}
+Write $P_j = \sum_{i=1}^j \alpha_i$, $Q_j = \sum_{i=1}^j \beta_i$, and $Q_0 = 0$.
+In both parities, condition~$(\mathrm{D})$ writes out the prefix inequalities $P_j \ge Q_{j-1}$ and $P_j \le Q_j$ over the exact index ranges:
+for $m = 2r$, $1 \le j \le r$ (odd) and $1 \le j < r$ (even);
+for $m = 2r - 1$, $1 \le j < r$ (odd) and $1 \le j < r$ (even).
+Since $\sum_i \alpha_i = \sum_i \beta_i = 1$, these convert directly to the alternating suffix-sum inequalities tabulated by Drury (Tables~1 and~2 of \cite{drury2009}) via the identities
+\[
+  P_j - Q_{j-1} = \sum_{i \ge j} \beta_i - \sum_{i > j} \alpha_i,
+  \qquad
+  Q_j - P_j = \sum_{i > j} \alpha_i - \sum_{i > j} \beta_i,
+\]
+where each sum runs up to its corresponding last available index (and upper bounds by $1$ are automatic from positivity and normalization).
+Thus the equivalence $(1) \Leftrightarrow (5)$, the $O(p)$ ordered-product bound, and the use of small-parameter $3 \times 3$ positive-semidefinite witnesses with individual nonnegative terms and explicit small-parameter exponents are already due to Drury \cite[pp.~16--17]{drury2009}; what is new in the present paper is the path independent-set equivalence $(5) \Leftrightarrow (6)$, the explicit independent-set-dependent quantitative divergence constant $C(w, S)/C_0(q) \cdot \varepsilon^{-q(\sigma - 1)}$ in a unified construction, the uniform-binary-word asymptotic bound (Theorem~\ref{thm:asymp}), the exact rational certificates and Lean~4 formalization (Sections~\ref{sec:small} and~\ref{sec:verify}), and the extensions in Sections~\ref{sec:uin}--\ref{sec:ratios}.
+\end{proposition}
+
+\subsection{Self-contained analytic lemmas}
+
+\begin{lemma}[Hadamard three-lines, equal boundary bounds]\label{lem:hadamard}
+Let $f$ be continuous and bounded on the closed strip $\mathcal{B} = \{z \in \C : 0 \le \operatorname{Re} z \le 1\}$ and holomorphic on its interior.
+If $|f(it)| \le M$ and $|f(1 + it)| \le M$ for all $t \in \R$, then $|f(z)| \le M$ for all $z \in \mathcal{B}$.
+\end{lemma}
+
+\begin{proof}
+Assume first that $M > 0$.
+Let $K = \sup_{z \in \mathcal{B}} |f(z)| < \infty$.
+For any $\varepsilon > 0$, set $g_\varepsilon(z) = f(z) e^{\varepsilon(z^2 - 1)}$.
+For $z = x + iy \in \mathcal{B}$, $\operatorname{Re}(z^2 - 1) = x^2 - y^2 - 1 \le -y^2$, so $|g_\varepsilon(x + iy)| \le K e^{-\varepsilon y^2}$, while $|g_\varepsilon(it)| \le M e^{-\varepsilon(t^2+1)} \le M$ and $|g_\varepsilon(1 + it)| \le M e^{-\varepsilon t^2} \le M$.
+Choosing $R > 0$ with $K e^{-\varepsilon R^2} \le M$ and applying the maximum modulus principle on $[0, 1] \times [-R, R]$ gives $|g_\varepsilon(z)| \le M$ on $\mathcal{B}$ as $R \to \infty$; letting $\varepsilon \to 0^+$ yields $|f(z)| \le M$.
+If $M = 0$, applying the positive-bound case to every $\delta > 0$ gives $|f(z)| \le \delta$, and letting $\delta \downarrow 0$ yields $f \equiv 0$.
+\end{proof}
+
+\begin{lemma}[L\"owner--Heinz inequality]\label{lem:lh}
+If $U, V \in \Hpp$ satisfy $U \preceq V$, then \emph{(1)} $V^{-1} \preceq U^{-1}$, and \emph{(2)} $U^\theta \preceq V^\theta$ for every $\theta \in [0, 1]$.
+\end{lemma}
+
+\begin{proof}
+For (1), congruence by $U^{-1/2}$ gives $I_n \preceq U^{-1/2} V U^{-1/2}$; inverting this positive-definite Hermitian matrix yields $U^{1/2} V^{-1} U^{1/2} \preceq I_n$, and conjugating again by $U^{-1/2}$ gives $V^{-1} \preceq U^{-1}$.
+For (2), assume $\theta \in (0, 1)$ (the endpoints are trivial).
+Using Euler's reflection formula $\Gamma(\theta)\Gamma(1 - \theta) = \pi/\sin(\pi\theta)$, the spectral representation (cf.\ \cite{bhatia1997,hiai2010}) gives, for every $X \in \Hpp$,
+\[
+  X^\theta = \frac{\sin(\pi\theta)}{\pi} \int_0^\infty \lambda^{\theta - 1} \bigl(I_n - \lambda(X + \lambda I_n)^{-1}\bigr)\,d\lambda,
+\]
+converging absolutely in operator norm since $\|I_n - \lambda(X + \lambda I_n)^{-1}\| \le \min(1, \|X\|/\lambda)$.
+For every $\lambda > 0$, $0 \prec U + \lambda I_n \preceq V + \lambda I_n$ implies $(V + \lambda I_n)^{-1} \preceq (U + \lambda I_n)^{-1}$ by (1), so the integrand is operator-monotone in $X$; integrating against the positive measure $\frac{\sin(\pi\theta)}{\pi}\lambda^{\theta - 1}\,d\lambda$ gives $U^\theta \preceq V^\theta$.
+\end{proof}
+
+\begin{lemma}[Cordes' inequality \cite{cordes1987}]\label{lem:cordes}
+For all $X, Y \in \Hpp$ and all $s \in [0, 1]$, $\|X^s Y^s\| \le \|XY\|^s$.
+\end{lemma}
+
+\begin{proof}
+Let $c = \|XY\| > 0$.
+Then $Y X^2 Y = (XY)^*(XY) \preceq c^2 I_n$, so congruence by $Y^{-1}$ gives $X^2 \preceq c^2 Y^{-2}$.
+Applying Lemma~\ref{lem:lh}(2) with exponent $s$ yields $X^{2s} \preceq c^{2s} Y^{-2s}$, and congruence by $Y^s$ gives $(X^s Y^s)^*(X^s Y^s) = Y^s X^{2s} Y^s \preceq c^{2s} I_n$, i.e., $\|X^s Y^s\| \le c^s$.
+\end{proof}
+
+\begin{lemma}[Left peeling]\label{lem:peel}
+Let $A, B \in \Hpp$ and let $w = A^{e_1} v$ be an alternating word of total degrees $(p, q)$ where $v$ begins with $B^{e_2}$ ($e_1, e_2 > 0$).
+If $\theta := e_1 / p \le e_2 / q$ (and $\theta \le 1$), then the reduced word $w' = B^{-\theta q} v$ has only nonnegative exponents and satisfies $\|w\| \le \|A^p B^q\|^\theta \|w'\|$.
+\end{lemma}
+
+\begin{proof}
+Let $c = \|A^p B^q\| > 0$.
+From $(A^p B^q)(A^p B^q)^* = A^p B^{2q} A^p \preceq c^2 I_n$, congruence by $A^{-p}$ gives $B^{2q} \preceq c^2 A^{-2p}$.
+Applying Lemma~\ref{lem:lh}(1) yields $A^{2p} \preceq c^2 B^{-2q}$, and applying Lemma~\ref{lem:lh}(2) with exponent $\theta \in (0, 1]$ gives $A^{2e_1} \preceq c^{2\theta} B^{-2\theta q}$.
+Congruence by $v$ gives $w^* w = v^* A^{2e_1} v \preceq c^{2\theta} (w')^* w'$, and taking the square root of the largest eigenvalue finishes the proof.
+Because $\theta q \le e_2$, the leading exponent $e_2 - \theta q$ of $w'$ is nonnegative.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:class}}
+
+Assume without loss of generality that $X_1 = A$.
+
+\paragraph{$(5) \Rightarrow (2)$.}
+We induct strongly on the number of blocks $m \ge 2$ over all positive real exponents, all $n \ge 1$, and all $A, B \in \Hpp$.
+For $m = 2$, $w = A^p B^q$ gives equality.
+For $m = 3$, $w = A^{e_1} B^{e_2} A^{e_3}$ with $e_1 + e_3 = p$ and $e_2 = q$; applying Lemma~\ref{lem:hadamard} to the holomorphic scalar function $f(z) = x^* A^{pz} B^q A^{p(1-z)} y$ for unit vectors $x, y \in \C^n$ (using unitarity of $A^{ipt}$ on the lines $\operatorname{Re} z = 0, 1$ and $\|B^q A^p\| = \|A^p B^q\|$) gives $\|A^{e_1} B^{e_2} A^{e_3}\| \le \|A^p B^q\|$ at $z = e_1/p$.
+
+For $m \ge 4$, assume $w$ satisfies~$(\mathrm{D})$.
+Since $w_3 > 0$, we have $\theta := w_1 = e_1/p \le 1 - w_3 < 1$, and $D_2 = w_1 - w_2 \le 0$ gives $w_1 \le w_2 = e_2/q$.
+Lemma~\ref{lem:peel} yields $\|w(A, B)\| \le \|A^p B^q\|^\theta \|w'(A, B)\|$, where $w' = B^{e_2 - \theta q} X_3^{e_3} \cdots X_m^{e_m}$ has total degrees $p' = (1 - \theta)p > 0$ and $q' = (1 - \theta)q > 0$.
+Two cases arise:
+\begin{itemize}
+  \item If $w_1 < w_2$, then $w'$ is an alternating word of $m - 1$ blocks (starting with $B$) whose normalized weights are $w'_1 = (w_2 - w_1)/(1 - \theta)$ and $w'_r = w_{r+1}/(1 - \theta)$ for $2 \le r \le m - 1$.
+  Its alternating partial sums satisfy $D'_r = -D_{r+1}/(1 - \theta)$ for $1 \le r \le m - 2$, preserving the required signs because $r$ and $r + 1$ have opposite parity (combinatorial preservation formalized as \texttt{left\_peel\_lt}).
+  \item If $w_1 = w_2$, then $e_2 - \theta q = 0$ and $D_2 = 0$, so the leading $B$-block vanishes and $w'$ has $m - 2$ blocks (starting with $A$) with weights $w''_r = w_{r+2}/(1 - \theta)$.
+  Its alternating partial sums satisfy $D''_r = (D_{r+2} - D_2)/(1 - \theta) = D_{r+2}/(1 - \theta)$ for $1 \le r \le m - 3$, again preserving~$(\mathrm{D})$ (combinatorial preservation formalized as \texttt{left\_peel\_eq}).
+\end{itemize}
+By the induction hypothesis (swapping $A \leftrightarrow B$ in the first case) and Lemma~\ref{lem:cordes} with $s = 1 - \theta \in (0, 1)$,
+\[
+  \|w'(A, B)\| \le \|A^{(1-\theta)p} B^{(1-\theta)q}\| = \|(A^p)^{1-\theta}(B^q)^{1-\theta}\| \le \|A^p B^q\|^{1-\theta}.
+\]
+Multiplying by $\|A^p B^q\|^\theta$ closes the induction.
+(Conversely, define \emph{successful left peeling} on normalized weights by rejecting if $w_1 > w_2$ and otherwise applying the strict or equality reduction above until $m \le 3$.
+Since $D_1 = w_1 > 0$ and $D_2 = w_1 - w_2 \le 0$ whenever $w_1 \le w_2$, the same partial-sum identities $D'_r = -D_{r+1}/(1 - w_1)$ and $D''_r = D_{r+2}/(1 - w_1)$ imply by induction on $m$ that left peeling terminates successfully \emph{if and only if} $w$ satisfies~$(\mathrm{D})$.)
+Density of $\Hpp$ in $\Hp$ (replacing $A, B$ by $A + \delta I_n, B + \delta I_n$ and letting $\delta \to 0^+$) extends the bound to $\Hp$.
+
+\paragraph{$(2) \Rightarrow (1) \Rightarrow (3) \Rightarrow (4)$.}
+Immediate by restriction to $\Spp \subset \Hpp$ and $n = 3$.
+
+\paragraph{$(5) \Leftrightarrow (6)$.}
+Given any subset $S \subset \{1, \dots, m\}$, set $s_k = (-1)^{k-1} w_k$ (so $D_k = \sum_{r=1}^k s_r$ and $D_0 = D_m = 0$), and define $f : \{1, \dots, m + 1\} \to \{0, 1\}$ by $f(m + 1) = 0$ and $f(k) = 1$ if either ($k$ is odd and $k \in S$) or ($k$ is even and $k \notin S$), and $f(k) = 0$ otherwise.
+Checking the four cases gives $\mathbf{1}_{k \in S} w_k - \mathbf{1}_{k \text{ odd}} w_k = -(1 - f(k)) s_k$.
+Since $\sum_{k \text{ odd}} w_k = 1$ and $\sum_{k=1}^m s_k = 0$, Abel summation by parts (\texttt{abel\_indep\_identity}) yields
+\[
+  \sum_{k \in S} w_k - 1 = \sum_{k=1}^m f(k)(D_k - D_{k-1}) = \sum_{k=1}^{m-1} \bigl(f(k) - f(k + 1)\bigr) D_k.
+\]
+If $S$ is independent on $P_m$, then $k$ and $k + 1$ cannot both belong to $S$, so $f(k) - f(k + 1) \in \{-1, 0\}$ for odd $k$ and $f(k) - f(k + 1) \in \{0, +1\}$ for even $k$.
+Hence $(5) \Rightarrow (6)$ immediately, as every summand is nonpositive.
+Conversely, for even $k = 2i \in \{1, \dots, m - 1\}$, the independent set $S = \{1, 3, \dots, 2i - 1\} \cup (\{2i + 2, 2i + 4, \dots\} \cap \{1, \dots, m\})$ yields $1 + D_{2i} = \sum_{r \in S} w_r \le 1$, so $D_{2i} \le 0$; for odd $k = 2j + 1$, taking $S = \{2, 4, \dots, 2j\} \cup (\{2j + 3, 2j + 5, \dots\} \cap \{1, \dots, m\})$ yields $1 - D_{2j+1} \le 1$, so $D_{2j+1} \ge 0$ (\texttt{condD\_iff\_condIndep}).
+
+\paragraph{Non-$(6) \Rightarrow$ Non-$(4)$ (divergence in $n \ge 3$).}
+Suppose an independent set $S \subset \{1, \dots, m\}$ satisfies $\sigma := \sum_{k \in S} w_k > 1$.
+Consider the three pairwise orthogonal vectors in $\R^3$:
+\[
+  u = (0, 1, 1)^{\mathsf T}, \qquad w_0 = (1, 1, -1)^{\mathsf T}, \qquad v_0 = (-2, 1, -1)^{\mathsf T},
+\]
+with squared norms $2$, $3$, and $6$, respectively (\texttt{triple\_orth\_and\_norms}).
+For $\varepsilon \in (0, 1]$ and $\delta, \eta > 0$, define
+\[
+  A_{\varepsilon,\delta} = \diag\bigl(1,\, \varepsilon^{q/p},\, \delta\bigr), \qquad
+  B_{\varepsilon,\eta} = u u^{\mathsf T} + \varepsilon w_0 w_0^{\mathsf T} + \eta v_0 v_0^{\mathsf T},
+\]
+both lying in $\mathcal{S}_3^{++}(\R)$ (quadratic-form positivity formalized in \texttt{Aeps\_Beps\_posDef}) with positive eigenvalues $\{1, \varepsilon^{q/p}, \delta\}$ and $\{2, 3\varepsilon, 6\eta\}$.
+Let $A_0 = \lim_{\delta \to 0^+} A_{\varepsilon,\delta}$ and $B_0 = \lim_{\eta \to 0^+} B_{\varepsilon,\eta}$.
+Orthogonality of $u$ and $w_0$ gives $A_0^e = e_1 e_1^{\mathsf T} + \varepsilon^{eq/p} e_2 e_2^{\mathsf T}$ and $B_0^e = 2^{e-1} u u^{\mathsf T} + 3^{e-1} \varepsilon^e w_0 w_0^{\mathsf T}$ for all $e > 0$.
+
+Using $\ip{e_1}{u} = 0$ and $\ip{e_1}{w_0} = \ip{e_2}{u} = \ip{e_2}{w_0} = 1$, we obtain
+\[
+  A_0^p B_0^q = 3^{q-1}\varepsilon^q (e_1 w_0^{\mathsf T}) + 2^{q-1}\varepsilon^q (e_2 u^{\mathsf T}) + 3^{q-1}\varepsilon^{2q} (e_2 w_0^{\mathsf T}),
+\]
+and therefore $\|A_0^p B_0^q\| \le C_0(q)\,\varepsilon^q$ for $\varepsilon \in (0, 1]$, where $C_0(q) = 2 \cdot 3^{q - 1/2} + 2^{q - 1/2}$.
+
+For the lower bound, let $P_{12} : \R^3 \to \R^2$ be the coordinate projection onto the first two entries ($\|P_{12}\| = 1$).
+Because $A_0^e$ annihilates the third coordinate and no two $B$-blocks are adjacent, $P_{12} w(A_0, B_0) P_{12}^{\mathsf T} = M_1 \cdots M_m$, where every $M_k = P_{12} X_k^{e_k} P_{12}^{\mathsf T} \in M_2(\R)$ is entrywise nonnegative:
+\[
+  M_k = \begin{cases}
+    e_1 e_1^{\mathsf T} + \varepsilon^{w_k q} e_2 e_2^{\mathsf T} & (k \text{ odd}), \\
+    2^{e_k - 1} e_2 e_2^{\mathsf T} + 3^{e_k - 1}\varepsilon^{w_k q}\mathbf{1}\mathbf{1}^{\mathsf T} & (k \text{ even}),
+  \end{cases}
+  \qquad \mathbf{1} = (1, 1)^{\mathsf T}.
+\]
+Select from each $M_k$ the rank-$1$ term $c_k z_k z_k^{\mathsf T} \le M_k$ (entrywise) given by:
+$(1, e_1)$ if $k \in S$ is odd; $(\varepsilon^{w_k q}, e_2)$ if $k \notin S$ is odd; $(2^{e_k - 1}, e_2)$ if $k \in S$ is even; and $(3^{e_k - 1}\varepsilon^{w_k q}, \mathbf{1})$ if $k \notin S$ is even.
+Since $S$ is independent, $(z_k, z_{k+1})$ never equals $(e_1, e_2)$ or $(e_2, e_1)$, and all remaining consecutive inner products equal $1$: $\ip{e_1}{\mathbf{1}} = \ip{e_2}{e_2} = \ip{e_2}{\mathbf{1}} = 1$.
+By entrywise nonnegativity and $\sum_{k \notin S} w_k = 2 - \sigma$,
+\[
+  \|w(A_0, B_0)\| \ge \|M_1 \cdots M_m\| \ge C(w, S)\,\varepsilon^{q(2 - \sigma)} \|z_1\|\|z_m\| \ge C(w, S)\,\varepsilon^{q(2 - \sigma)},
+\]
+where $C(w, S) = \bigl(\prod_{k \in S \text{ even}} 2^{e_k - 1}\bigr)\bigl(\prod_{k \notin S \text{ even}} 3^{e_k - 1}\bigr) > 0$.
+Taking $(\delta, \eta) \to (0^+, 0^+)$ gives
+\[
+  \lim_{\delta,\eta \to 0^+} \frac{\|w(A_{\varepsilon,\delta}, B_{\varepsilon,\eta})\|}{\|A_{\varepsilon,\delta}^p B_{\varepsilon,\eta}^q\|}
+  \ge \frac{C(w, S)}{C_0(q)}\,\varepsilon^{-q(\sigma - 1)} \xrightarrow{\varepsilon \to 0^+} +\infty
+\]
+since $q(\sigma - 1) > 0$ (the concluding scalar inequality $\forall M\,\exists\varepsilon\in(0,1],\, M C_0 \varepsilon^q < C_w \varepsilon^{q(2-\sigma)}$ is formalized as \texttt{unbounded\_ratio\_divergence}; the spectral formulas, matrix bounds, projection identity, and limit argument are prose).
+For any $n > 3$, padding $A_{\varepsilon,\delta}$ and $B_{\varepsilon,\eta}$ with diagonal blocks $\gamma I_{n-3}$ and letting $\gamma \to 0^+$ preserves positive definiteness and the same limiting ratio. \hfill$\square$
+
+\subsection{Classic word families}
+
+Condition~$(\mathrm{D})$ immediately classifies standard families (formalized across \texttt{Open100.Open075} and \texttt{Open100.Open075Ext}):
+\begin{itemize}
+  \item \emph{$3$-block words:} $w = A^a B^b A^c$ ($a, b, c > 0$) has $D_1 = a/(a + c) > 0$ and $D_2 = -c/(a + c) < 0$, so it is always valid (\texttt{three\_block\_condD}).
+  \item \emph{Periodic words:} $w = (A^a B^b)^k$ ($k \ge 1$) has constant weights $1/k$, so $D_{2i} = 0$ and $D_{2j+1} = 1/k > 0$, hence always valid (\texttt{periodic\_condD}).
+  \item \emph{$4$-block words:} $w = A^a B^b A^c B^d$ ($a, b, c, d > 0$) has $D_2 = (ad - bc)/((a + c)(b + d))$, so it is universally valid if and only if $ad \le bc$ (\texttt{four\_block\_condD\_iff}).
+  Thus $ABA^2B \le A^3B^2$ and $A^2B^2AB \le A^3B^3$ hold, whereas $A^2BAB \le A^3B^2$ (length $5$) and $A^2BAB^2 \le A^3B^3$ (length $6$) fail unboundedly for all $n \ge 3$.
+  \item \emph{Steinerberger's example \cite{steinerberger2025}:} $w = A^2BABA$ ($p = 4, q = 2$) has alternating sums $(D_1, \dots, D_4) = (1/2, 0, 1/4, -1/4)$, so it is valid (Lean: \texttt{steinerberger\_AABABA\_condD}), with the one-line proof
+  \[
+    \|A^2BABA\| \le \|A^4B^2\|^{1/2}\|ABA\| \le \|A^4B^2\|^{1/2}\|A^2B\| \le \|A^4B^2\|.
+  \]
+  \item \emph{Palindromes:} consider a palindrome $w = u X^c u^*$ ($X \in \{A, B\}$, $c > 0$), where $u$ has $k \ge 1$ alternating blocks and its last block is distinct from $X$.
+  Let $(w_1, \dots, w_k, w_{k+1})$ and $(D_r)_{0 \le r \le k+1}$ be the normalized weights and alternating partial sums of the half-word $u X^{c/2}$ (so $D_k = (-1)^{k-1} w_{k+1}$).
+  Then $w$ has $2k + 1$ blocks, doubled degrees, and normalized weights $\widetilde w = (w_1/2, \dots, w_k/2, w_{k+1}, w_k/2, \dots, w_1/2)$.
+  Its alternating partial sums satisfy $\widetilde D_r = D_r/2$ ($1 \le r \le k$), $\widetilde D_{k+1} = (-1)^k w_{k+1}/2$ (automatically of the required sign), and by reversal symmetry $\widetilde D_{2k+1-r} = -\widetilde D_r$ ($1 \le r \le k - 1$, where $2k + 1 - r$ and $r$ have opposite parity).
+  Hence $u X^c u^*$ satisfies~$(\mathrm{D})$ \emph{if and only if} $u X^{c/2}$ satisfies~$(\mathrm{D})$ (\texttt{Open100.Open075Ext.palindrome\_condD\_iff}).
+  (For the ``if'' direction directly via norms, $\|u X^c u^*\| = \|u X^{c/2}\|^2 \le \|A^{p/2} B^{q/2}\|^2 \le \|A^p B^q\|$ by Lemma~\ref{lem:cordes}.)
+  Thus $ABABA$ and $A^2BABA^2$ are valid, while $A^3BABABA^3$ ($\widetilde D_2 = 3/8 - 1/3 = 1/24 > 0$, matching $D_2 = 1/12 > 0$ for the half-word $A^3BAB^{1/2}$) fails unboundedly for all $n \ge 3$.
+\end{itemize}
+
+\section{Small-Word Classification and Asymptotic Refutation}\label{sec:small}
+
+\subsection{Complete classification of canonical words of length \texorpdfstring{$L = 3$ to $7$}{L = 3 to 7}}
+
+There are exactly $59$ canonical non-trivial integer words of lengths $3 \le L \le 7$: $46$ satisfy~$(\mathrm{D})$ and $13$ violate~$(\mathrm{D})$.
+By length $(L : \text{total} = \text{valid} + \text{invalid})$, the counts are $(3 : 1 = 1 + 0)$, $(4 : 3 = 3 + 0)$, $(5 : 7 = 6 + 1)$, $(6 : 16 = 14 + 2)$, and $(7 : 32 = 22 + 10)$.
+The unique canonical invalid word of length $L \le 5$ is $A^2BAB$ ($D_2 = 1/6$); at $L = 6$ the two invalid words are $A^3BAB$ ($D_2 = 1/4$) and $A^2BAB^2$ ($D_2 = 1/3$).
+
+For every invalid canonical word of length $L \le 7$, we construct explicit $3 \times 3$ rational SPD matrices $(A, B)$ from a rational three-parameter generalization of the divergence family of Theorem~\ref{thm:class}: $M_1 = \diag(1, \lambda, \delta)$ and $M_2 = u u^{\mathsf T} + \varepsilon w_0 w_0^{\mathsf T} + \delta v_0 v_0^{\mathsf T}$, where $\lambda > 0$ is chosen independently of $\varepsilon$ (with $(A, B) = (M_2, M_1)$ when \emph{swap} = Yes).
+Positive definiteness of $A$, $B$, and $c^2 I_3 - (A^p B^q)^{\mathsf T}(A^p B^q)$ is certified by Sylvester's principal minors (proved by completing the square in \texttt{sylvester\_3x3\_posDef}), while $\|w(A, B)v\|^2 > c^2 \|v\|^2$ is certified by an explicit rational test vector $v$ (\texttt{certValid\_sound}).
+Table~\ref{tab:certs13} lists all $13$ certificates.
+The Lean~4 module \texttt{Open100.Open075} (integer-scaled with zero \texttt{native\_decide}) kernel-checks $13$ integer-scaled quadratic-form certificates (\texttt{certValid\_sound}, \texttt{cert\_A2BAB}--\texttt{cert\_ABAB3A}) whose standard operator-norm interpretation yields strict counterexamples $\|w(A, B)\|/\|A^p B^q\| > 1$ (without encoding decimal target parameters inside \texttt{CertValid}).
+Companion module \texttt{Open100.Open075Ext} (\texttt{certTargetValid\_sound}, \texttt{cert\_t\_A2BAB}--\texttt{cert\_t\_ABAB3A}) kernel-verifies the exact target-dependent quadratic-form inequalities $(\|Wv\|^2/(t^2 \|v\|^2)) I_3 - O^{\mathsf T}O \succ 0$ for all $13$ printed $4$-decimal thresholds $t$ in Table~\ref{tab:certs13} (whose finite-dimensional operator-norm interpretation, via attainment on the compact Euclidean unit sphere, yields the strict bounds $\|w(A, B)\|/\|A^p B^q\| > t$), independently cross-checked in exact \texttt{Fraction} arithmetic by \texttt{verify\_ext.py} (independently of the downward-truncated bisection bounds reported by \texttt{verify.py}).
+
+\begin{table}[t]
+\centering
+\caption{Exact $3 \times 3$ rational SPD certificates for all $13$ invalid canonical words of lengths $L = 5, 6, 7$.
+Lean~4 (\texttt{Open100.Open075}, \texttt{certValid\_sound} and \texttt{cert\_A2BAB}--\texttt{cert\_ABAB3A}) kernel-checks strict quadratic-form violations (yielding $\|w(A, B)\|/\|A^p B^q\| > 1$ via unit-sphere attainment); companion \texttt{Open100.Open075Ext} (\texttt{certTargetValid\_sound}, \texttt{cert\_t\_A2BAB}--\texttt{cert\_t\_ABAB3A}) kernel-verifies the exact target-dependent quadratic-form inequalities for all $13$ printed $4$-decimal thresholds (independently certified in \texttt{verify\_ext.py}; \texttt{verify.py}'s bisection independently checks strict violation $> 1$ at downward-truncated lower bounds).}\label{tab:certs13}
+\smallskip
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l c c c c c l c@{}}
+\toprule
+Word $w$ & $A^p B^q$ & Swap & $\varepsilon$ & $\lambda$ & $\delta$ & Witness $S$ ($\sigma$) & Cert.\ $\|w\|/\|A^p B^q\|$ \\
+\midrule
+$A^2BAB$     & $A^3B^2$ & No  & $1/50$    & $1/10$   & $10^{-3}$ & $\{1,4\}$ ($7/6$)   & $> 1.0682$ \\
+$A^3BAB$     & $A^4B^2$ & No  & $1/20$    & $1/4$    & $10^{-3}$ & $\{1,4\}$ ($5/4$)   & $> 1.4412$ \\
+$A^2BAB^2$   & $A^3B^3$ & No  & $1/5$     & $1/3$    & $10^{-3}$ & $\{1,4\}$ ($4/3$)   & $> 1.1034$ \\
+$A^4BAB$     & $A^5B^2$ & No  & $1/20$    & $1/3$    & $10^{-3}$ & $\{1,4\}$ ($13/10$) & $> 1.8568$ \\
+$A^3BA^2B$   & $A^5B^2$ & No  & $1/500$   & $1/10$   & $10^{-4}$ & $\{1,4\}$ ($11/10$) & $> 1.0634$ \\
+$A^3BABA$    & $A^5B^2$ & No  & $1/5000$  & $1/30$   & $10^{-6}$ & $\{1,4\}$ ($11/10$) & $> 1.1023$ \\
+$A^3BAB^2$   & $A^4B^3$ & No  & $1/5$     & $1/3$    & $10^{-3}$ & $\{1,4\}$ ($17/12$) & $> 1.5935$ \\
+$A^3B^2AB$   & $A^4B^3$ & No  & $1/200$   & $1/40$   & $10^{-3}$ & $\{1,4\}$ ($13/12$) & $> 1.1706$ \\
+$A^2BA^2B^2$ & $A^4B^3$ & No  & $1/20$    & $1/8$    & $10^{-3}$ & $\{1,4\}$ ($7/6$)   & $> 1.2022$ \\
+$A^2BABAB$   & $A^4B^3$ & No  & $1/50$    & $1/15$   & $10^{-3}$ & $\{1,4,6\}$ ($7/6$) & $> 1.2857$ \\
+$A^2BAB^2A$  & $A^4B^3$ & No  & $1/50$    & $1/15$   & $10^{-3}$ & $\{1,4\}$ ($7/6$)   & $> 1.3430$ \\
+$ABA^2BAB$   & $A^4B^3$ & No  & $1/50000$ & $1/3000$ & $10^{-8}$ & $\{1,3,6\}$ ($13/12$) & $> 1.5321$ \\
+$ABAB^3A$    & $A^3B^4$ & Yes & $1/5000$  & $1/500$  & $10^{-5}$ & $\{1,4\}$ ($13/12$) & $> 1.4629$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Asymptotic density of valid words}
+
+In Section~57 (p.~53) of the January~6, 2025 version of \cite{steinerberger2025}, Steinerberger conjectured: \emph{``Moreover, one would assume that, as the products gets longer, there should be less and less counterexamples.''}
+The next theorem refutes the natural \emph{uniform-binary-word interpretation} of this heuristic (it does not address failure probabilities for random matrix pairs or other word ensembles).
+For completeness, monochromatic words ($m = 1$, i.e.\ $A^L$ and $B^L$) are declared automatically valid so that condition~$(\mathrm{D})$ is defined on all $2^L$ words in $\{A, B\}^L$.
+
+\begin{theorem}[Vanishing fraction of valid words]\label{thm:asymp}
+For every integer $L \ge 64$, the proportion of words $w \in \{A, B\}^L$ satisfying condition~$(\mathrm{D})$ obeys
+\[
+  \Prob_{w \in \{A, B\}^L}\bigl(w \text{ satisfies } (\mathrm{D})\bigr)
+  \le \frac{24\log_2 L + 5}{\sqrt{\lfloor L/2 \rfloor + 1}} + \frac{4}{L} + \frac{3\log_2 L + 2}{L^3}
+  \xrightarrow{L \to \infty} 0.
+\]
+\end{theorem}
+
+\begin{proof}
+For a uniform word $w = (w_1, \dots, w_L) \in \{A, B\}^L$, let $p = \#\{i : w_i = A\}$, $q = L - p$, and $S_t = \#\{i \le t : w_i = A\} - \#\{i \le t : w_i = B\}$ (a simple symmetric random walk with $S_L = p - q$).
+Set $t_0 = \lfloor L/2 \rfloor$, $R = \lceil 3\log_2 L \rceil$, and let $\tau \in [t_0, L]$ be the ending index of the block $k_0$ containing $t_0$.
+For $L \ge 64$, $1 \le t_0 - R$ and $t_0 + R \le L$ (since $L/2 - 3\log_2 L - 2$ is positive at $L = 64$ and strictly increasing for $L > 9$).
+
+Let $E_1 = \{\min(p, q) < L/4\} = \{|S_L| > L/2\}$ and $E_2 = \{\text{length of block } k_0 > R\}$.
+By Chebyshev's inequality, $\Prob(E_1) \le \operatorname{Var}(S_L)/(L/2)^2 = 4/L$.
+If $E_2$ occurs, some $s \in \{t_0 - R, \dots, t_0\}$ starts a constant run of length $R + 1$; a union bound gives $\Prob(E_2) \le (R + 1) 2^{-R} \le (3\log_2 L + 2)/L^3$.
+
+Suppose $w$ satisfies~$(\mathrm{D})$ and neither $E_1$ nor $E_2$ holds.
+Because $(D_k)$ alternates sign at every block, $|D_{k_0}| \le |D_{k_0} - D_{k_0 - 1}| = w_{k_0} \le R/\min(p, q) \le 4R/L$.
+Using $|D_{k_0}| = |L S_\tau - \tau S_L|/(2pq)$ and $2pq \le L^2/2$, we get $|S_\tau - (\tau/L)S_L| \le 2R$.
+Since $0 \le \tau - t_0 \le R - 1$, both $|S_\tau - S_{t_0}|$ and $|(\tau - t_0)S_L/L|$ are at most $R - 1$, so the triangle inequality yields
+\[
+  \abs{\frac{L - t_0}{L} S_{t_0} - \frac{t_0}{L} T} = \abs{S_{t_0} - \frac{t_0}{L} S_L} \le 4R - 2,
+\]
+where $T = S_L - S_{t_0}$ is independent of $S_{t_0}$.
+Conditioned on $T$, since $(L - t_0)/L \ge 1/2$, $S_{t_0}$ lies in an interval of length at most $16R - 8$; parity forces consecutive admissible values to differ by $2$, leaving at most $8R - 3 < 24\log_2 L + 5$ values.
+The elementary central binomial bound $2^{-t}\binom{t}{\lfloor t/2 \rfloor} \le (t + 1)^{-1/2}$ (formalized for all $t \in \N$ as \texttt{central\_binomial\_le}) yields $\max_k \Prob(S_{t_0} = k) \le (\lfloor L/2 \rfloor + 1)^{-1/2}$.
+Summing the three probabilities completes the proof.
+\end{proof}
+
+Table~\ref{tab:counts} gives the exact counts verified in \texttt{verify.py} for $L = 3$ to $16$ (canonical words for $L \le 12$, all non-trivial words for $L \le 16$).
+The valid fraction drops from $100\%$ at $L = 3, 4$ to $20.30\%$ at $L = 16$, with a mild parity oscillation favoring even $L$ (heuristically reflecting that balanced blocks allow $D_{2i} = 0$).
+
+\begin{table}[t]
+\centering
+\caption{Exact counts of valid words satisfying condition~$(\mathrm{D})$ verified in \texttt{verify.py}.
+In \texttt{verify\_ext.py}, the independent $3$-way Boolean equivalence between~$(\mathrm{D})$, path independent-set weight $\le 1$, and a standalone Boolean left-peeling predicate is checked exhaustively on all $2{,}094$ non-trivial canonical words ($L = 3$--$12$, $m \ge 3$).
+In \texttt{verify.py}, $(\mathrm{D}) \Leftrightarrow (\mathrm{MIS} \le 1)$ is checked on all $5{,}000$ deterministic random rational-exponent words ($m = 3..14$), and positive left peeling is run on the $871$ valid ones.}\label{tab:counts}
+\smallskip
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}r r r r r r r@{}}
+\toprule
+$L$ & Canonical & Valid & Invalid & All non-trivial & Valid (all) & Valid (\%) \\
+\midrule
+$3$  & $1$     & $1$   & $0$   & $2$      & $2$      & $100.00\%$ \\
+$4$  & $3$     & $3$   & $0$   & $8$      & $8$      & $100.00\%$ \\
+$5$  & $7$     & $6$   & $1$   & $22$     & $18$     & $81.82\%$ \\
+$6$  & $16$    & $14$  & $2$   & $52$     & $46$     & $88.46\%$ \\
+$7$  & $32$    & $22$  & $10$  & $114$    & $74$     & $64.91\%$ \\
+$8$  & $67$    & $46$  & $21$  & $240$    & $160$    & $66.67\%$ \\
+$9$  & $131$   & $75$  & $56$  & $494$    & $272$    & $55.06\%$ \\
+$10$ & $266$   & $143$ & $123$ & $1{,}004$ & $530$   & $52.79\%$ \\
+$11$ & $522$   & $195$ & $327$ & $2{,}026$ & $728$   & $35.93\%$ \\
+$12$ & $1{,}049$ & $452$ & $597$ & $4{,}072$ & $1{,}718$ & $42.19\%$ \\
+$14$ & ---     & ---   & ---   & $16{,}356$ & $4{,}622$ & $28.26\%$ \\
+$16$ & ---     & ---   & ---   & $65{,}504$ & $13{,}300$ & $20.30\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Extension I: Complex Hermitian Cone and Unitarily Invariant Norms}\label{sec:uin}
+
+A natural question is whether replacing the operator norm $\|\cdot\|_\infty$ by a Schatten $p$-norm ($p \in [1, \infty)$), a Ky Fan $k$-norm, or a general unitarily invariant norm $\uin{\cdot}$ changes the classification, or whether replacing $\Spp$ by $\Hpp$ introduces new counterexamples.
+Using the standard exterior compound functor $\wedge^k$ and classical majorization theory \cite{bhatia1997,horn2013}, we obtain a complete and surprisingly uniform answer.
+
+\begin{theorem}[Log-majorization and all unitarily invariant norms]\label{thm:uin}
+Let $w(A, B) = X_1^{e_1} \cdots X_m^{e_m}$ ($m \ge 2$, $X_k \neq X_{k+1}$, $e_k > 0$) be an alternating word of total degrees $p, q > 0$.
+The following statements are equivalent:
+\begin{enumerate}
+  \item[\emph{(1)}] $w$ satisfies condition~$(\mathrm{D})$ (equivalently, $\max_S \sum_{k \in S} w_k \le 1$).
+  \item[\emph{(2)}] For every $n \ge 1$ and all $A, B \in \Hpp$, exact singular-value log-majorization holds:
+  \[
+    s\bigl(w(A, B)\bigr) \prec_{\log} s(A^p B^q),
+  \]
+  and by density, weak log-majorization holds for all $A, B \in \Hp$.
+  \item[\emph{(3)}] For every $n \ge 1$, all $A, B \in \Hpp$, and \textbf{every} unitarily invariant norm $\uin{\cdot}$ on $M_n(\C)$ (in particular, every Schatten $p$-norm $p \in [1, \infty]$ and every Ky Fan $k$-norm $1 \le k \le n$),
+  \[
+    \uin{w(A, B)} \le \uin{A^p B^q}.
+  \]
+  \item[\emph{(4)}] For some (equivalently every) $n \ge 3$ and some (equivalently every) nonzero unitarily invariant norm $\uin{\cdot}$ on $M_n(\C)$,
+  \[
+    \sup_{A, B \in \Spp} \frac{\uin{w(A, B)}}{\uin{A^p B^q}} < +\infty.
+  \]
+\end{enumerate}
+In particular, whenever $w$ violates~$(\mathrm{D})$, the ratio $\uin{w(A, B)}/\uin{A^p B^q}$ is unbounded on $\Spp^2$ for every $n \ge 3$ and every unitarily invariant norm $\uin{\cdot}$.
+\end{theorem}
+
+\begin{proof}
+\emph{$(1) \Rightarrow (2)$.}
+For any $1 \le k \le n$, consider the $k$-th exterior compound matrix $\wedge^k : M_n(\C) \to M_{\binom{n}{k}}(\C)$ \cite{horn2013}.
+By the Cauchy--Binet formula and functoriality of $\wedge^k$, $\wedge^k(XY) = (\wedge^k X)(\wedge^k Y)$ and $(\wedge^k X)^* = \wedge^k(X^*)$.
+If $X \in \Hpp$ has eigenvalues $\lambda_1 \ge \dots \ge \lambda_n > 0$, then $\wedge^k X \in \mathcal{H}_{\binom{n}{k}}^{++}(\C)$ has eigenvalues $\lambda_{i_1} \cdots \lambda_{i_k} > 0$ ($1 \le i_1 < \dots < i_k \le n$), so spectral decomposition yields $\wedge^k(X^e) = (\wedge^k X)^e$ for every real $e \in \R$.
+Consequently,
+\[
+  \wedge^k\bigl(w(A, B)\bigr) = w(\wedge^k A, \wedge^k B) \qquad\text{and}\qquad \wedge^k(A^p B^q) = (\wedge^k A)^p (\wedge^k B)^q.
+\]
+Since $\|\wedge^k M\|_\infty = \prod_{j=1}^k s_j(M)$ for every $M \in M_n(\C)$, applying Theorem~\ref{thm:class} (which holds in \emph{every} dimension, hence in dimension $\binom{n}{k}$, and over $\Hpp$) to $(\wedge^k A, \wedge^k B)$ gives
+\[
+  \prod_{j=1}^k s_j\bigl(w(A, B)\bigr)
+  = \|w(\wedge^k A, \wedge^k B)\|_\infty
+  \le \|(\wedge^k A)^p (\wedge^k B)^q\|_\infty
+  = \prod_{j=1}^k s_j(A^p B^q)
+\]
+for every $1 \le k \le n$.
+At $k = n$, equality holds because $\det(w(A, B)) = (\det A)^p(\det B)^q = \det(A^p B^q)$.
+Thus $s(w(A, B)) \prec_{\log} s(A^p B^q)$, and continuity extends weak log-majorization to $\Hp$.
+
+\emph{$(2) \Rightarrow (3)$.}
+By Weyl's inequality (log-majorization implies weak majorization \cite{bhatia1997}), $(2)$ yields $\sum_{j=1}^k s_j(w(A, B)) \le \sum_{j=1}^k s_j(A^p B^q)$ for all $1 \le k \le n$.
+Ky Fan's dominance theorem \cite[Theorem~IV.2.2]{bhatia1997} converts this directly into $\uin{w(A, B)} \le \uin{A^p B^q}$ for every unitarily invariant norm $\uin{\cdot}$.
+(Lifting an all-dimensional operator-norm inequality to every unitarily invariant norm via $\wedge^k$ is a standard matrix-analysis argument.)
+
+\emph{$(3) \Rightarrow (4)$.}
+Immediate by restriction to $\Spp \subset \Hpp$.
+
+\emph{$(4) \Rightarrow (1)$.}
+Let $\uin{\cdot}$ be any nonzero unitarily invariant norm on $M_n(\C)$ ($n \ge 3$), and set $\alpha = \uin{E_{11}} > 0$ and $\beta = \uin{I_n} > 0$.
+Since $s_1(M) E_{11} \prec_w M \prec_w s_1(M) I_n$ for every $M \in M_n(\C)$, Ky Fan's dominance theorem \cite[Theorem~IV.2.2]{bhatia1997} gives $\alpha \|M\|_\infty \le \uin{M} \le \beta \|M\|_\infty$.
+(For Schatten $p$-norms, $\alpha = 1$ and $\beta = n^{1/p}$; for Ky Fan $k$-norms, $\alpha = 1$ and $\beta = k$.)
+Hence
+\[
+  \frac{\uin{w(A, B)}}{\uin{A^p B^q}} \ge \frac{\alpha}{\beta} \cdot \frac{\|w(A, B)\|_\infty}{\|A^p B^q\|_\infty}.
+\]
+If~$(\mathrm{D})$ fails, Theorem~\ref{thm:class} makes the right-hand side unbounded on $\Spp^2$, so $(4)$ fails as well.
+\end{proof}
+
+\begin{remark}[Subtle distinctions across norms and dimensions]
+Theorem~\ref{thm:uin} masks three important finite-parameter phenomena, all certified with zero floating-point arithmetic in \texttt{verify\_ext.py}:
+\begin{enumerate}
+  \item \emph{Failure of naive Cordes for $p < \infty$ and $k \ge 2$.}
+  Although the operator-norm Cordes inequality $\|X^s Y^s\|_\infty \le \|XY\|_\infty^s$ (Lemma~\ref{lem:cordes}) lifts to weak log-majorization $s(X^s Y^s) \prec_{w\log} s(XY)^s$ via $\wedge^k$ (cf.\ \cite{araki1990,audenaert2008,bourin2011}), the naive unnormalized norm inequality $\uin{X^s Y^s} \le \uin{XY}^s$ fails for every finite Schatten norm ($p < \infty$) and every Ky Fan $k$-norm with $k \ge 2$: for any $n \ge k$, $X = Y = I_n$, and $0 < s < 1$, we have $\|I_n\|_p = n^{1/p} > n^{s/p} = \|I_n\|_p^s$ and $\|I_n\|_{(k)} = k > k^s = \|I_n\|_{(k)}^s$.
+  (This is a normalization obstruction; \texttt{verify\_ext.py} checks the exact Frobenius and Ky Fan instances for $k = 2, 3, 4$, $s = 1/2$.)
+  \item \emph{Fixed-pair norm separation.}
+  Although every invalid word diverges in every unitarily invariant norm as $\varepsilon \to 0^+$, a single matrix pair can violate some Schatten norms while obeying others.
+  On the $A^2BAB$ vs.\ $A^3B^2$ pair with $(\varepsilon, \lambda, \delta) = (1/50, 1/10, 10^{-3})$, \texttt{verify\_ext.py} certifies a norm-class separation (operator and Schatten-$4$ norms violate the inequality while Frobenius satisfies it; printed $4$-decimal values below are truncated):
+  \[
+    \frac{\|W\|_\infty}{\|O\|_\infty} > 1.02, \qquad
+    \frac{\|W\|_4^4}{\|O\|_4^4} \approx 1.0085 > 1, \qquad
+    \frac{\|W\|_F^2}{\|O\|_F^2} \approx 0.7540 < 1.
+  \]
+  At $(\varepsilon, \lambda, \delta) = (1/500, 1/50, 10^{-5})$, all three fail simultaneously: $\|W\|_\infty/\|O\|_\infty > 2.000$, $\|W\|_F^2/\|O\|_F^2 \approx 3.5103$, and $\|W\|_4^4/\|O\|_4^4 \approx 24.4403$.
+  \item \emph{Complex Hermitian equivalence in $n = 2$ and all norms.}
+  In dimension $n = 2$, any pair $A, B \in \mathcal{H}_2^{++}(\C)$ is simultaneously unitarily congruent to a real symmetric pair (diagonalize $A = U D_A U^*$, then conjugate by $\diag(1, e^{i\phi})$ to make the off-diagonal entry of $U^* B U$ real).
+  Moreover, for any $M_1, M_2 \in M_2(\C)$ with equal positive determinant $|\det M_1| = |\det M_2| = D > 0$, writing their singular values as $(t_i, D/t_i)$ with $t_i \ge \sqrt{D}$ gives $(s_1 + s_2)^2 = \|M\|_F^2 + 2D$ and $(s_1 - s_2)^2 = \|M\|_F^2 - 2D$.
+  Because $t \mapsto t + D/t$ is strictly increasing on $[\sqrt{D}, \infty)$, we have
+  \[
+    \|M_1\|_\infty \le \|M_2\|_\infty \iff \|M_1\|_F \le \|M_2\|_F \iff s(M_1) \prec_{\log} s(M_2) \iff \uin{M_1} \le \uin{M_2}
+  \]
+  for every nonzero unitarily invariant norm $\uin{\cdot}$.
+  Crucially, the inequality is also \emph{strict} for every nonzero unitarily invariant norm: if $t_2 > t_1$, then $c := \min\bigl(t_2/t_1,\; (t_2 + D/t_2)/(t_1 + D/t_1)\bigr) > 1$ satisfies $c\,s(M_1) \prec_w s(M_2)$, so Ky Fan's dominance theorem \cite[Theorem~IV.2.2]{bhatia1997} gives $c\,\uin{M_1} \le \uin{M_2}$, hence $\uin{M_1} < \uin{M_2}$.
+  (In the rank-deficient case $D = 0$, $s_2(M_1) = s_2(M_2) = 0$, so the same equivalence holds with $\prec_{w\log}$ in place of $\prec_{\log}$.)
+  Finally, to lift the integer-exponent theorem of Alaifari, Cheng, Pierce, and Steinerberger \cite{alaifari2020} to arbitrary positive real exponents: for rational exponents $e_j = a_j/N$ ($a_j, N \in \N_{>0}$), apply the integer-word theorem to $(A^{1/N}, B^{1/N}) \in \mathcal{S}_2^{++}(\R)^2$; approximating any positive real exponent vector by positive rational vectors and invoking spectral continuity yields the real-exponent case for all $A, B \in \mathcal{H}_2^{++}(\C)$ and all unitarily invariant norms.
+\end{enumerate}
+\end{remark}
+
+In \texttt{verify\_ext.py}, we also perform finite exact consistency checks on three distinct matrix pairs:
+(i) over Gaussian rationals $\mathcal{H}_3^{++}(\Q[i])$, conjugating the $A^2BAB$ witness by the unitary block $\bigl(\begin{smallmatrix} 3/5 & 4i/5 \\ 4i/5 & 3/5 \end{smallmatrix}\bigr)$ gives non-real off-diagonal entries with $\|A^2BAB\|_\infty / \|A^3B^2\|_\infty > 1.02$;
+(ii) on a second, genuinely complex Hermitian pair in $\mathcal{H}_3^{++}(\Q[i])$, the valid words $A^2BABA$, $ABA^2B$, and $ABA$ satisfy $\|W\|_F \le \|O\|_F$ and $\|W\|_4 \le \|O\|_4$; and
+(iii) on a third, real rational pair in $\mathcal{S}_3^{++}(\Q)$, the exterior compound matrix satisfies $\wedge^2(ABA) = (\wedge^2 A)(\wedge^2 B)(\wedge^2 A)$ and $\|\wedge^2(ABA)\|_F^2 \le \|\wedge^2(A^2 B)\|_F^2$.
+
+\section{Extension II: Breakdown for \texorpdfstring{$m \ge 3$}{m >= 3} Positive-Definite Matrices}\label{sec:multi}
+
+Passing from two matrices $(A, B)$ to $m \ge 3$ positive-definite matrices $(A_1, \dots, A_m)$ destroys virtually every structural property of the $m = 2$ theory---even in dimension $n = 2$---while leaving only a small core intact.
+
+\begin{proposition}[What persists for $m \ge 3$]\label{prop:m3-persist}
+Let $m \ge 3$, $n \ge 1$, and $A_1, \dots, A_m \in \Hpp$.
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{(Outer-split sandwich inequality)} For every matrix $M \in M_n(\C)$ (in particular, any word in $A_2, \dots, A_m$), all $a_1, a_2 > 0$, and every unitarily invariant norm $\uin{\cdot}$ on $M_n(\C)$,
+  \[
+    \uin{A_1^{a_1} M A_1^{a_2}} \le \max\bigl(\uin{A_1^{a_1 + a_2} M},\; \uin{M A_1^{a_1 + a_2}}\bigr).
+  \]
+  If $M$ is Hermitian (e.g., a palindrome in $A_2, \dots, A_m$), the two boundary norms coincide and $\uin{A_1^{a_1} M A_1^{a_2}} \le \uin{A_1^{a_1 + a_2} M}$.
+  \item[\emph{(b)}] \emph{(Trace symmetry for $m = 3$, $p = q = r = 1$)} For all $A, B, C \in \Spp$, all six permutations of $ABC$ have the same real trace.
+  For all $A, B, C \in \Hpp$, all six permutations share the same real part $\operatorname{Re}\tr$ and modulus $|\tr|$, while reversal conjugates the trace ($\tr(CBA) = \overline{\tr(ABC)}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (a), let $\uin{\cdot}_*$ be the dual unitarily invariant norm \cite{bhatia1997}, put $p = a_1 + a_2$, and for any $X \in M_n(\C)$ with $\uin{X}_* \le 1$, consider $f_X(z) = \tr(X^* A_1^{pz} M A_1^{p(1-z)})$.
+This function is entire and bounded on $0 \le \operatorname{Re} z \le 1$; by unitarity of $A_1^{ipt}$ and unitary invariance, $|f_X(it)| \le \uin{M A_1^p}$ and $|f_X(1 + it)| \le \uin{A_1^p M}$.
+Lemma~\ref{lem:hadamard} at $z = a_1/p$ and duality yield (a).
+Part (b) follows directly from cyclicity $\tr(XY) = \tr(YX)$ and transpose/adjoint invariance $\tr(X^*) = \overline{\tr(X)}$.
+\end{proof}
+
+\begin{theorem}[Exact counterexamples for $m = 3$]\label{thm:m3-fail}
+{\raggedright All finite numerical certificates below are verified with zero floating-point arithmetic in \texttt{verify\_ext.py}. The exact SPD, determinant, trace, and squared Frobenius certificates underlying parts~\emph{(a)}, \emph{(c)}, and~\emph{(d)} (with rational bound $2660861/36461 > 72$ in~\emph{(a)}) are also kernel-verified in \texttt{Open100.Open075Ext} (\texttt{m3\_perm\_norm\_fail}, \texttt{m3\_negative\_trace}, \texttt{m3\_deg222\_s2\_fail}), while the sharper $> 72.97$ and operator-norm bounds in~\emph{(a)} are certified in \texttt{verify\_ext.py} and the all-UIN conclusion in~\emph{(d)} follows from the equal-determinant argument above:\par}
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{Cyclic norm failure for $p = q = r = 1$ in $\mathcal{S}_2^{++}(\Z)$.}
+  For
+  \[
+    A = \begin{pmatrix} 1 & 0 \\ 0 & 10 \end{pmatrix}, \qquad
+    B = \begin{pmatrix} 10 & 9 \\ 9 & 10 \end{pmatrix}, \qquad
+    C = \begin{pmatrix} 10 & -9 \\ -9 & 10 \end{pmatrix},
+  \]
+  all six permutations share $\tr = 209$, yet $\|ABC\|_F^2 = \|CBA\|_F^2 = \|BCA\|_F^2 = \|ACB\|_F^2 = 36{,}461$ whereas $\|CAB\|_F^2 = \|BAC\|_F^2 = 2{,}660{,}861$, giving $\|CAB\|_F^2/\|ABC\|_F^2 > 72.97$ and $\|CAB\|_\infty^2/\|ABC\|_\infty^2 > 72$.
+  \item[\emph{(b)}] \emph{Non-real trace for $p = q = r = 1$ in $\mathcal{H}_2^{++}(\Z[i])$.}
+  For $A = \diag(2, 1)$, $B = \bigl(\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\bigr)$, and $C = \bigl(\begin{smallmatrix} 2 & i \\ -i & 2 \end{smallmatrix}\bigr)$, we have $\tr(ABC) = 12 - i$ and $\tr(CBA) = 12 + i$ (while $\operatorname{Re}\tr = 12$ and $|\tr|^2 = 145$ across all six permutations).
+  \item[\emph{(c)}] \emph{Strictly negative traces in $\mathcal{S}_2^{++}(\Q)$.}
+  Taking $A = v_1 v_1^{\mathsf T} + \frac{1}{10} I_2$, $B = v_2 v_2^{\mathsf T} + \frac{1}{10} I_2$, $C = v_3 v_3^{\mathsf T} + \frac{1}{10} I_2$ with $v_1 = (1, 0)^{\mathsf T}$, $v_2 = (1, 1)^{\mathsf T}$, $v_3 = (-1, 2)^{\mathsf T}$ yields $\tr(ABC) = -309/500 < 0$ and $\tr(A^2 B^2 C^2) = -6{,}760{,}819/500{,}000 < 0$ (whereas $\tr(A^p B^q) = \tr(A^{p/2} B^q A^{p/2}) > 0$ always for $m = 2$).
+  \item[\emph{(d)}] \emph{Simultaneous breakdown at $p = q = r = 2$ in $\mathcal{S}_2^{++}(\Z)$.}
+  For the single integer triple ($\det = 4, 16, 9$)
+  \[
+    A = \begin{pmatrix} 5 & 1 \\ 1 & 1 \end{pmatrix}, \qquad
+    B = \begin{pmatrix} 4 & 2 \\ 2 & 5 \end{pmatrix}, \qquad
+    C = \begin{pmatrix} 5 & -4 \\ -4 & 5 \end{pmatrix},
+  \]
+  all six ordered products of $(A^2, B^2, C^2)$ share trace $634$, and $\|A^2 B^2 C^2\|_F^2 = 1{,}829{,}320$.
+  Yet the periodic word $(ABC)^2$, the palindrome $ABCCBA$, and $ABACBC$ satisfy
+  \begin{align*}
+    \tr\bigl((ABC)^2\bigr) &= 2{,}569, & \|(ABC)^2\|_F^2 &= 6{,}773{,}434, \\
+    \tr(ABCCBA) &= 2{,}794, & \|ABCCBA\|_F^2 &= 7{,}142{,}884, \\
+    \tr(ABACBC) &= 6{,}665, & \|ABACBC\|_F^2 &= 157{,}032{,}122.
+  \end{align*}
+  By equal-determinant equivalence in $M_2(\C)$, all three strictly exceed $A^2 B^2 C^2$ in \textbf{every} unitarily invariant norm (and exceed \textbf{all six} ordered products in trace).
+  \item[\emph{(e)}] \emph{Order-independent norm failure at degree $(3, 2, 2)$ in $\mathcal{S}_3^{++}(\Q)$.}
+  Taking $(A, B)$ from the $A^2BAB$ certificate and $C = I_3$, the word $A^2 B A B C^2$ exceeds \textbf{all six} ordered products $A_{\pi(1)}^{p_{\pi(1)}} A_{\pi(2)}^{p_{\pi(2)}} A_{\pi(3)}^{p_{\pi(3)}}$ in operator norm by a certified factor $> 1.02$ (and by continuity, the strict failure persists for pairwise distinct $C \in \mathcal{S}_3^{++}(\R)$ sufficiently close to $I_3$).
+\end{enumerate}
+\end{theorem}
+
+In fact, order-independent failure against all six ordered products already occurs at degree $(2, 2, 2)$, and with unbounded ratio in every unitarily invariant norm:
+
+\begin{corollary}[Best-ordering failure at degree $(2, 2, 2)$]\label{cor:deg222}
+For $W(A, B, C) = A^2 C B C B$ of degree $(2, 2, 2)$:
+\begin{enumerate}
+  \item[\emph{(a)}] For every $n \ge 3$ and every nonzero unitarily invariant norm $\uin{\cdot}$ on $M_n(\C)$,
+  \[
+    \sup_{\substack{A, B, C \in \Spp \\ \text{pairwise distinct}}}
+    \frac{\uin{A^2 C B C B}}{\displaystyle\max_{\pi \in S_3} \uin{A_{\pi(1)}^2 A_{\pi(2)}^2 A_{\pi(3)}^2}}
+    = +\infty.
+  \]
+  \item[\emph{(b)}] Explicitly, the pairwise distinct rational SPD matrices
+  \[
+    A = \diag\!\left(1, \frac{1}{4}, \frac{1}{1000}\right), \quad
+    B = \frac{1}{1000}\begin{pmatrix} 54 & 48 & -48 \\ 48 & 1051 & 949 \\ -48 & 949 & 1051 \end{pmatrix}, \quad
+    C = \diag\!\left(1, \frac{1}{4}, \frac{1}{500}\right)
+  \]
+  {\raggedright satisfy $\|A^2 C B C B\|_\infty / \max_{\pi \in S_3} \|A_{\pi(1)}^2 A_{\pi(2)}^2 A_{\pi(3)}^2\|_\infty > 1.37$, certified with $v = (0, 1, 1)^{\mathsf T}$ in \texttt{verify\_ext.py}; \texttt{Open100.Open075Ext} (\texttt{cor\_deg222\_distinct}, \texttt{cor\_deg222\_distinct\_sound}) kernel-verifies pairwise distinctness, SPD, and the exact uniform quadratic-form inequalities against all six ordered products at target $137/100$ (yielding the operator-norm ratio $> 1.37$ via unit-sphere attainment).\par}
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For (a), first set $C = A \in \Spp$.
+Then $W(A, B, A) = A^3 B A B$, while the six ordered products of $(A^2, B^2, C^2)$ collapse to $A^4 B^2$, $B^2 A^4 = (A^4 B^2)^{\mathsf T}$, and $A^2 B^2 A^2$.
+Since $\uin{B^2 A^4} = \uin{A^4 B^2}$ and the $3$-block case of Theorem~\ref{thm:uin} gives $\uin{A^2 B^2 A^2} \le \uin{A^4 B^2}$, we have $\max_{\pi \in S_3} \uin{A_{\pi(1)}^2 A_{\pi(2)}^2 A_{\pi(3)}^2} = \uin{A^4 B^2}$.
+Because $A^3 B A B$ violates~$(\mathrm{D})$ ($D_2 = 1/4 > 0$), Theorem~\ref{thm:uin} makes $\uin{A^3 B A B}/\uin{A^4 B^2}$ unbounded over $\Spp^2$.
+For any pair $(A, B)$ achieving a large ratio, replacing $C = A$ by a slight distinct perturbation $C \in \Spp$ yields the same unbounded supremum by continuity.
+Part (b) is certified directly by exact Sylvester--Rayleigh comparison against all six ordered products in \texttt{verify\_ext.py}, with the corresponding pairwise distinctness, SPD, and uniform quadratic-form inequalities kernel-verified in \texttt{Open100.Open075Ext}.
+\end{proof}
+
+The contrast with $m = 2$ is striking: for two matrices, $3$-block words, periodic words, and all $n = 2$ words succeed universally across all unitarily invariant norms (while general palindromes reduce combinatorially to their half-words, so e.g.\ $A^3BABABA^3$ already fails for $n \ge 3$), and the ordered trace $\tr(A^p B^q)$ is always positive.
+At $m = 3$, the periodic word $(ABC)^2$ and the palindrome $ABCCBA$ fail already at $n = 2$ against $A^2 B^2 C^2$, and Theorem~\ref{thm:m3-fail}(c) immediately yields a counterexample to the naive three-matrix Golden--Thompson inequality (cf.\ \cite{golden1965,thompson1965}): setting $H_1 = \log A$, $H_2 = \log B$, $H_3 = \log C$ (real symmetric matrices) gives $\tr(e^{H_1} e^{H_2} e^{H_3}) = \tr(ABC) = -309/500 < 0 < \tr(e^{H_1 + H_2 + H_3})$.
+(Note that in (d), $\|C^2 A^2 B^2\|_F^2 = 1{,}474{,}759{,}240$---verified in \texttt{verify\_ext.py}---is far larger than the three unordered words, whereas Corollary~\ref{cor:deg222} shows that best-ordering failure already occurs at degree $(2, 2, 2)$ for every $n \ge 3$; the case $n = 2$ remains open.)
+
+\section{Extension III: Exact \texorpdfstring{$2 \times 2$}{2 x 2} Extremal Ratios}\label{sec:ratios}
+
+In dimension $n = 2$, every word satisfies $\uin{w(A, B)} \le \uin{A^p B^q}$ for all $A, B \in \mathcal{H}_2^{++}(\C)$ and every unitarily invariant norm.
+How small can the ratio be as a function of the condition numbers $\kappa_1 = \kappa(A) \ge 1$ and $\kappa_2 = \kappa(B) \ge 1$?
+Remarkably, two canonical cases admit exact closed-form lower envelopes.
+
+Define, for $\kappa_1, \kappa_2 \ge 1$,
+\[
+  \Phi(\kappa_1, \kappa_2)
+  := \frac{2\Bigl((\kappa_1 + \kappa_2)(\kappa_1\kappa_2 + 1) + 2\kappa_1\kappa_2 + \sqrt{(\kappa_1^2 + \kappa_2^2)(\kappa_1^2\kappa_2^2 + 1)}\Bigr)}{(\kappa_1 + 1)^2(\kappa_2 + 1)^2}.
+\]
+
+\begin{theorem}[Exact $2 \times 2$ extremal ratios]\label{thm:ratios}
+For all $\kappa_1, \kappa_2 \ge 1$:
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{(Trace of $(AB)^2$ vs.\ $A^2 B^2$)}
+  \[
+    \min_{\substack{A, B \in \mathcal{H}_2^{++}(\C) \\ \kappa(A) = \kappa_1,\, \kappa(B) = \kappa_2}} \frac{\tr(ABAB)}{\tr(A^2 B^2)}
+    = \Phi(\kappa_1, \kappa_2),
+    \qquad
+    \max_{\substack{A, B \in \mathcal{H}_2^{++}(\C) \\ \kappa(A) = \kappa_1,\, \kappa(B) = \kappa_2}} \frac{\tr(ABAB)}{\tr(A^2 B^2)} = 1.
+  \]
+  More generally, for real exponents $p, q > 0$, $\tr(A^p B^q A^p B^q)/\tr(A^{2p} B^{2q}) \ge \Phi(\kappa_1^p, \kappa_2^q)$.
+  \item[\emph{(b)}] \emph{(Frobenius norm of $ABA$ vs.\ $A^2 B$)}
+  \[
+    \min_{\substack{A, B \in \mathcal{H}_2^{++}(\C) \\ \kappa(A) = \kappa_1,\, \kappa(B) = \kappa_2}} \frac{\|ABA\|_F}{\|A^2 B\|_F}
+    = \sqrt{\Phi(\kappa_1^2, \kappa_2)},
+    \qquad
+    \max_{\substack{A, B \in \mathcal{H}_2^{++}(\C) \\ \kappa(A) = \kappa_1,\, \kappa(B) = \kappa_2}} \frac{\|ABA\|_F}{\|A^2 B\|_F} = 1.
+  \]
+  \item[\emph{(c)}] \emph{(Global envelopes and asymptotics for $\kappa_1 = \kappa_2 = \kappa$)} For every $\kappa \ge 1$,
+  \[
+    \frac{(4 + 2\sqrt{2})\kappa^3}{(\kappa + 1)^4} \le \Phi(\kappa, \kappa) \le \frac{4 + 2\sqrt{2}}{\kappa}.
+  \]
+  Consequently, $\kappa\,\Phi(\kappa, \kappa) \to 4 + 2\sqrt{2} \approx 6.8284$ and $\sqrt{\kappa}\,\sqrt{\Phi(\kappa^2, \kappa)} \to 2$ as $\kappa \to \infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a).} By scaling homogeneity and simultaneous unitary diagonalization of $A$, we may assume $A = \diag(\kappa_1, 1)$ and $B = U \diag(\kappa_2, 1) U^*$ with $U \in U(2)$.
+Setting $x = |U_{12}|^2 \in [0, 1]$ gives
+\[
+  u := \tr(AB) = \kappa_1\kappa_2 + 1 - (\kappa_1 - 1)(\kappa_2 - 1)x, \qquad
+  v := \tr(A^2 B^2) = \kappa_1^2\kappa_2^2 + 1 - (\kappa_1^2 - 1)(\kappa_2^2 - 1)x,
+\]
+and $\det(AB) = \kappa_1\kappa_2$.
+By the $2 \times 2$ Cayley--Hamilton identity $\tr(M^2) = (\tr M)^2 - 2\det M$, we have $\tr(ABAB) = u^2 - 2\kappa_1\kappa_2$.
+Eliminating $x$ yields the exact linear relation $v = au - b$, where
+\[
+  a = (\kappa_1 + 1)(\kappa_2 + 1), \qquad
+  b = a(\kappa_1\kappa_2 + 1) - (\kappa_1^2\kappa_2^2 + 1) = (\kappa_1 + \kappa_2)(\kappa_1\kappa_2 + 1) + 2\kappa_1\kappa_2.
+\]
+Hence
+\[
+  \frac{\tr(ABAB)}{\tr(A^2 B^2)} = \frac{u^2 - 2\kappa_1\kappa_2}{au - b} = \frac{1}{a^2}\left(v + 2b + \frac{b^2 - 2\kappa_1\kappa_2 a^2}{v}\right).
+\]
+A direct algebraic expansion verifies the exact factorization
+\[
+  b^2 - 2\kappa_1\kappa_2 a^2 = (\kappa_1^2 + \kappa_2^2)(\kappa_1^2\kappa_2^2 + 1).
+\]
+Thus $v_* = \sqrt{b^2 - 2\kappa_1\kappa_2 a^2}$ is precisely the geometric mean of the two endpoints $v_{\min} = \kappa_1^2 + \kappa_2^2$ ($x = 1$) and $v_{\max} = \kappa_1^2\kappa_2^2 + 1$ ($x = 0$), so $v_* \in [v_{\min}, v_{\max}]$ always lies in the feasible interval!
+By AM--GM, the global minimum is attained at $v = v_*$ (by a real rotation $U \in SO(2)$) and equals $2(b + v_*)/a^2 = \Phi(\kappa_1, \kappa_2)$.
+The ratio equals $1$ at both commuting endpoints $x = 0, 1$, and convexity of $v \mapsto v + (b^2 - 2\kappa_1\kappa_2 a^2)/v$ on $(0, \infty)$ gives the upper bound $1$.
+The real-exponent version replaces $(\kappa_1, \kappa_2)$ by $(\kappa_1^p, \kappa_2^q)$.
+
+\emph{(b).} By cyclicity of the trace, $\|ABA\|_F^2 = \tr(ABA^2BA) = \tr((A^2 B)^2)$ and $\|A^2 B\|_F^2 = \tr(A^4 B^2) = \tr((A^2)^2 B^2)$.
+Applying (a) to the pair $(A^2, B)$ (whose condition numbers are $\kappa_1^2$ and $\kappa_2$) yields (b).
+
+\emph{(c).} Setting $\kappa_1 = \kappa_2 = \kappa$ gives $\Phi(\kappa, \kappa) = 2\kappa(2\kappa^2 + 2\kappa + 2 + \sqrt{2(\kappa^4 + 1)})/(\kappa + 1)^4$.
+Since $\kappa^2 \le \sqrt{\kappa^4 + 1} \le \kappa^2 + 1$, the lower bound drops the nonnegative term $2\kappa + 2$ inside the parentheses, while for the upper bound
+\begin{align*}
+  &(4 + 2\sqrt{2})(\kappa + 1)^4 - 2\kappa^2\bigl(2\kappa^2 + 2\kappa + 2 + \sqrt{2}(\kappa^2 + 1)\bigr) \\
+  &\qquad = (12 + 8\sqrt{2})\kappa^3 + (20 + 10\sqrt{2})\kappa^2 + (16 + 8\sqrt{2})\kappa + (4 + 2\sqrt{2}) > 0
+\end{align*}
+for all $\kappa \ge 1$.
+For $\Phi(\kappa^2, \kappa)$, the numerator grows as $4\kappa^5$ and the denominator as $\kappa^6$, giving $\sqrt{\Phi(\kappa^2, \kappa)} \sim 2/\sqrt{\kappa}$.
+\end{proof}
+
+Table~\ref{tab:ratios} reports exact rational verification over a finite rational Pythagorean rotation grid consisting of both orientations $(c, s)$ and $(s, c)$ for $(c, s) = ((m^2 - n^2)/(m^2 + n^2), 2mn/(m^2 + n^2))$ ($1 \le n < m < 60$, $\gcd(m, n) = 1$) in \texttt{verify\_ext.py}, matching both formulas with the exact rational inequality $\text{gap} < 5 \times 10^{-6}$ asserted before formatting (zero floats; at $\kappa = 20$, the best grid value for $\Phi(\kappa^2, \kappa)$ has exact gap $\approx 4.62 \times 10^{-6}$, displayed as ceiling $\le 0.000005$ at $6$ decimals).
+
+\begin{table}[t]
+\centering
+\caption{Exact rational tightness of Theorem~\ref{thm:ratios} on a finite Pythagorean rotation grid in $SO(2) \cap M_2(\Q)$ (both $(c, s)$ and $(s, c)$ orientations, $1 \le n < m < 60$, $\gcd(m, n) = 1$) verified in \texttt{verify\_ext.py} (zero floats). All entries are $6$-decimal truncated approximations; every certified upper gap is strictly $< 5 \times 10^{-6}$.}\label{tab:ratios}
+\smallskip
+\footnotesize
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}r c c c c@{}}
+\toprule
+$\kappa$ & $\Phi(\kappa, \kappa)$ & Best rational $\frac{\tr(ABAB)}{\tr(A^2 B^2)}$ & $\Phi(\kappa^2, \kappa)$ & Best rational $\frac{\|ABA\|_F^2}{\|A^2 B\|_F^2}$ \\
+\midrule
+$2$  & $0.979306$ & $0.979306$ & $0.942715$ & $0.942718$ \\
+$3$  & $0.909521$ & $0.909521$ & $0.807900$ & $0.807900$ \\
+$5$  & $0.751416$ & $0.751418$ & $0.593112$ & $0.593112$ \\
+$10$ & $0.496453$ & $0.496453$ & $0.344495$ & $0.344495$ \\
+$20$ & $0.289526$ & $0.289527$ & $0.185590$ & $0.185595$ \\
+$50$ & $0.127675$ & $0.127676$ & $0.077639$ & $0.077639$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification, Provenance, and Reproducibility}\label{sec:verify}
+
+The results in this paper are supported by five verification artifacts, mapped in Table~\ref{tab:vmap}:
+
+\begin{enumerate}
+  \item \textbf{Lean~4 formalization (\texttt{Open100.Open075}, Lean \texttt{v4.36.0} with Mathlib).}
+  The kernel-extracted manifest \texttt{Open075\_manifest.json} records $58$ declarations ($35$ public theorems, $1$ structure, $22$ definitions, $0$ axiom declarations), zero \texttt{sorry}, and only the three standard axioms \texttt{Classical.choice}, \texttt{Quot.sound}, and \texttt{propext}; direct inspection of \path{Open075.lean} confirms zero operative \texttt{admit} or \texttt{native\_decide} calls (and notes that the helper definition \texttt{projBlock} is unused by any Lean theorem).
+  Specifically, the formalization proves: the full combinatorial equivalence $(5) \Leftrightarrow (6)$ (\texttt{condD\_iff\_condIndep}); combinatorial preservation of positivity,~$(\mathrm{D})$, and the partial-sum identities under left peeling (\texttt{left\_peel\_lt}, \texttt{left\_peel\_eq}); the classic family criteria; Sylvester soundness and $13$ strict counterexample quadratic-form certificates whose standard operator-norm interpretation gives $\|w\|/\|A^p B^q\| > 1$ (without the decimal thresholds of Table~\ref{tab:certs13}); orthogonality and quadratic-form positivity of the witness family (\texttt{triple\_orth\_and\_norms}, \texttt{Aeps\_Beps\_posDef}); the scalar divergence inequality (\texttt{unbounded\_ratio\_divergence}); a conditional eigenvalue bound for real symmetric factors given a supplied quadratic bound and nonzero eigenvector with positive eigenvalue (\texttt{sqrt\_product\_norm\_le}); and the central binomial bound of Theorem~\ref{thm:asymp} (\texttt{central\_binomial\_le}).
+  Note that the prose header comments inside \path{Open075.lean} (lines~21--46, 756--757, 785--787, 1034--1036, and~1074--1076, kept unmodified so the file's SHA-256 stays locked to \texttt{Open075\_manifest.json}) describe the broader mathematical context rather than the narrower exported theorem types of \texttt{left\_peel\_lt}, \texttt{left\_peel\_eq}, \texttt{sqrt\_product\_norm\_le}, \texttt{Aeps\_Beps\_posDef}, and \texttt{unbounded\_ratio\_divergence}; the manifest, exported Lean type signatures, and Table~\ref{tab:vmap} are authoritative.
+  \item \textbf{Companion Lean~4 extension module (\texttt{Open100.Open075Ext}, $897$ lines).}
+  Imports \texttt{Open100.Open075} without modifying it (keeping \texttt{Open075\_manifest.json}'s SHA-256 locked).
+  The kernel-extracted manifest \texttt{Open075Ext\_manifest.json} records $53$ declarations ($37$ theorems: $36$ public including $2$ auto-generated congruence lemmas, $1$ private; $16$ definitions; $0$ axiom declarations), zero \texttt{sorry}, and only the three standard axioms \texttt{Classical.choice}, \texttt{Quot.sound}, and \texttt{propext}; direct inspection of \path{Open075Ext.lean} confirms zero operative \texttt{admit} or \texttt{native\_decide} calls.
+  {\raggedright It kernel-verifies: combinatorial palindrome reduction (\texttt{palindrome\_condD\_iff}); Drury's (2009) suffix correspondence (Proposition~\ref{prop:drury}: \texttt{drury\_suffix\_identities}, \texttt{condD\_iff\_condDrurySuffix}, \texttt{condD\_iff\_drury\_even}, \texttt{condD\_iff\_drury\_odd}); target-based Sylvester soundness (\texttt{certTargetValid\_sound}) and the exact target-dependent quadratic-form inequalities for all $13$ four-decimal thresholds of Table~\ref{tab:certs13} (\texttt{cert\_t\_A2BAB}--\texttt{cert\_t\_ABAB3A}); the exact SPD, determinant, trace, and squared Frobenius certificates underlying the real $m = 3$ counterexamples (\texttt{m3\_perm\_norm\_fail} with $2660861/36461 > 72$, \texttt{m3\_negative\_trace}, \texttt{m3\_deg222\_s2\_fail}) and the pairwise distinct degree-$(2, 2, 2)$ witness (\texttt{cor\_deg222\_distinct}) together with its uniform squared-Rayleigh comparison against all six ordered products at target $137/100$ (\texttt{cor\_deg222\_distinct\_sound}, on $\times 1000$-scaled matrices); and the algebraic core of Theorem~\ref{thm:ratios} (\texttt{trace2\_cayley\_identities}, \texttt{frobSq2\_sym\_identities}, \texttt{phi\_disc\_identity}, \texttt{phi\_amgm\_sharp}, \texttt{phi\_global\_envelope}).\par}
+  Complex HPD exterior-compound proofs (Theorem~\ref{thm:uin}), Gaussian-rational $m = 3$ witnesses, and the finite Pythagorean rotation grid sweep remain in prose and \path{verify_ext.py}.
+  (Similarly, prose docstrings inside \path{Open075Ext.lean} at lines~368, 735, and~798---kept unmodified so its SHA-256 stays locked to \texttt{Open075Ext\_manifest.json}---refer informally to operator-norm ratios and endpoint attainment, whereas the exported theorem types state exact Sylvester/squared-Rayleigh inequalities and $\le 1$ on $[v_{\min}, v_{\max}]$ with equality at $v_*$.)
+  \item \textbf{Core Python verifier (\texttt{verify.py}).}
+  Deterministic, stdlib-only (\texttt{python3 -I}, exit status $0$; indicative runtime $\approx 0.5$\,s).
+  Combines floating-point witness search (power iteration for candidate test vectors and floating-point evaluation of the Theorem~\ref{thm:asymp} upper bound and the $A^2BABA$ numerical sanity check) with exact \texttt{Fraction} checks: it verifies~$(\mathrm{D}) \Leftrightarrow (\mathrm{MIS} \le 1)$ on all canonical non-trivial words $L = 3$--$12$ and all $5{,}000$ deterministic random rational-exponent words (running positive left peeling on the $871$ valid random words), certifies strict violation $> 1$ for all $13$ false canonical words of $L \le 7$ via Sylvester minors and bisection, computes exact word counts for $L = 3$--$16$, and checks the central binomial bound exactly for $t = 0$--$200$.
+  \item \textbf{Extension verifier (\texttt{verify\_ext.py}).}
+  Deterministic, stdlib-only, \emph{strictly zero floating-point operations} (\texttt{python3 -I}, exit status $0$; indicative runtime $\approx 0.4$--$0.5$\,s), using \texttt{fractions.Fraction}, Gaussian rationals $\Q[i]$, and \texttt{math.isqrt} rational enclosures (confirmed by AST scan).
+  Directly certifies all $13$ printed $4$-decimal thresholds of Table~\ref{tab:certs13} via exact target-based Sylvester tests; checks the independent $3$-way Boolean equivalence~$(\mathrm{D}) \Leftrightarrow (\mathrm{MIS} \le 1) \Leftrightarrow \text{left\_peeling\_ok}$ on all $2{,}094$ non-trivial canonical words ($L = 3$--$12$, $m \ge 3$); verifies all exact witnesses of Sections~\ref{sec:uin}--\ref{sec:multi} (including the distinct degree-$(2, 2, 2)$ witness of Corollary~\ref{cor:deg222}, finite $\mathcal{H}_3^{++}(\Q[i])$ checks, $\wedge^2$ homomorphism on a real rational pair, fixed-pair norm separation, and naive Cordes witnesses for $k = 2, 3, 4$); and performs finite exact consistency checks and the Pythagorean-rotation grid tightness test ($< 5 \times 10^{-6}$ ceiling-bounded error) for Theorem~\ref{thm:ratios}.
+\end{enumerate}
+
+\paragraph{Provenance and availability.}
+This preprint belongs to an experimental batch on robust formal-to-prose (\texttt{lean2tex}) mathematical alignment, produced under the direction of the human author using AI-assisted proof exploration, exact rational computation, and Lean~4 formalization, and subsequently audited in adversarial read-only AI review rounds (Round~1: \texttt{REVISE}, $0$ blocker, $9$ major, $12$ minor; Round~2: \texttt{REVISE}, $0$ blocker, $2$ major, $8$ minor; plus a separate independent AI review in Round~2: \texttt{APPROVE}, $0$ blocker, $0$ major, $3$ minor).
+No human subject-matter specialist has refereed the prose proofs; the human author takes full responsibility for all mathematical statements, proofs, citations, and exposition.
+Kernel-verified claims in \texttt{Open100.Open075} and \texttt{Open100.Open075Ext} are strictly separated from prose proofs and Python verification scripts in Table~\ref{tab:vmap}.
+The LaTeX sources, Lean~4 modules, kernel-extracted manifests, and verification scripts are archived permanently on Zenodo at \href{https://doi.org/10.5281/zenodo.25475144}{doi:10.5281/zenodo.25475144} and mirrored in the minimal public repository \url{https://github.com/ALavault/open100}.
+
+\begin{table}[t]
+\centering
+\caption{Verification map for \texttt{Open100.Open075} ($58$ decls, $35$ pub.\ thms) and \texttt{Open100.Open075Ext} ($53$ decls, $37$ thms: $36$ pub.\ incl.\ $2$ auto-gen.\ congruence lemmas, $1$ priv.; Lean \texttt{v4.36.0}, zero \texttt{sorry}, standard axioms only), \texttt{verify.py}, and \texttt{verify\_ext.py}.}\label{tab:vmap}
+\smallskip
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{6.0cm} >{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+Result & Kernel-verified in Lean~4 (\texttt{Open075} / \texttt{Open075Ext}) & Prose proof / Python script \\
+\midrule
+Thm.~\ref{thm:class}: $(5) \Leftrightarrow (6)$ &
+\texttt{AltWeights}, \texttt{partialAlt}, \texttt{partialAlt\_zero}, \texttt{partialAlt\_full}, \texttt{partialAlt\_step}, \texttt{CondD}, \texttt{IsIndepPath}, \texttt{CondIndep}, \texttt{abel\_indep\_identity}, \texttt{condD\_iff\_condIndep} &
+Exhaustive check $L \le 12$ (\texttt{verify.py}, \texttt{verify\_ext.py}); $5{,}000$ random rational words (\texttt{verify.py}) \\
+\addlinespace[2.5pt]
+Thm.~\ref{thm:class}: peeling &
+Combinatorial preservation lemmas (\texttt{left\_peel\_lt}, \texttt{left\_peel\_eq}); conditional symmetric-factor eigenvalue bound (\texttt{sqrt\_product\_norm\_le}) &
+Lemmas~\ref{lem:hadamard}--\ref{lem:peel}, \texttt{AltWeights} re-bundling, algorithmic equivalence, density to $\Hp$ (prose); independent Boolean check $L \le 12$ (\texttt{verify\_ext.py}) \\
+\addlinespace[2.5pt]
+Thm.~\ref{thm:class}: divergence &
+Orthogonality/norms (\texttt{triple\_orth\_and\_norms}), quadratic-form positivity (\texttt{Aeps\_Beps\_posDef}), scalar inequality (\texttt{unbounded\_ratio\_divergence}) &
+Spectral formulas, matrix norm bounds, projection identity, PSD$\to$SPD limits, $n > 3$ padding (prose) \\
+\addlinespace[2.5pt]
+Classic families \& Prop.~\ref{prop:drury} &
+\texttt{three\_block\_condD}, \texttt{periodic\_condD}, \texttt{four\_block\_condD\_iff}, \texttt{steinerberger\_AABABA\_condD}; \texttt{Open075Ext}: \texttt{palindrome\_condD\_iff}, \texttt{drury\_suffix\_identities}, \texttt{condD\_iff\_condDrurySuffix}, \texttt{condD\_iff\_drury\_even}, \texttt{condD\_iff\_drury\_odd} &
+$A^2BABA$ check (\texttt{verify.py}) \\
+\addlinespace[2.5pt]
+Table~\ref{tab:certs13} ($13$ certs) &
+\texttt{sylvester\_3x3\_posDef}, \texttt{isSPD3Z\_implies\_posDef}, \texttt{certValid\_sound}, \texttt{cert\_A2BAB}--\texttt{cert\_ABAB3A}; \texttt{Open075Ext}: \texttt{certTargetValid\_sound}, \texttt{cert\_t\_A2BAB}--\texttt{cert\_t\_ABAB3A} (exact quadratic-form certs for all $13$ $4$-decimal targets) &
+Unit-sphere operator-norm bridge (prose); independent rational check of all $13$ thresholds (\texttt{verify\_ext.py}); weaker strict $> 1$ downward-truncated bisection check (\texttt{verify.py}) \\
+\addlinespace[2.5pt]
+Thm.~\ref{thm:asymp} \& Table~\ref{tab:counts} &
+\texttt{central\_binomial\_le} &
+Random-walk/Chebyshev proof (prose); exact counts $L = 3$--$16$ and binomial/constant checks (\texttt{verify.py}) \\
+\addlinespace[2.5pt]
+Thm.~\ref{thm:uin} (HPD / UIN) &
+None (not formalized in Lean) &
+Exterior compound $\wedge^k$ proof and $n = 2$ real-exponent/strictness bridge (prose); finite $\mathcal{H}_3^{++}(\Q[i])$, norm separation, Cordes ($k = 2, 3, 4$), real $\wedge^2$ check (\texttt{verify\_ext.py}) \\
+\addlinespace[2.5pt]
+Prop.~\ref{prop:m3-persist}, Thm.~\ref{thm:m3-fail}, Cor.~\ref{cor:deg222} &
+\texttt{Open075Ext}: \texttt{isSPD2Z\_implies\_posDef}, \texttt{m3\_perm\_norm\_fail} (SPD, traces, $F^2$, $2660861/36461 > 72$), \texttt{m3\_negative\_trace}, \texttt{m3\_deg222\_s2\_fail} (SPD, traces, $F^2$, equal dets), \texttt{cor\_deg222\_distinct}, \texttt{cor\_deg222\_distinct\_sound} (quadratic-form target $137/100$) &
+Hadamard/trace, equal-det UIN, and unit-sphere operator-norm proofs (prose); $> 72.97$ and $\infty$-norm in (a), $\mathcal{H}_2^{++}(\Q[i])$, and degree-$(3,2,2)$ witnesses (\texttt{verify\_ext.py}) \\
+\addlinespace[2.5pt]
+Thm.~\ref{thm:ratios} \& Table~\ref{tab:ratios} &
+\texttt{Open075Ext}: \texttt{trace2\_cayley\_identities}, \texttt{frobSq2\_sym\_identities}, \texttt{phi\_disc\_identity}, \texttt{phi\_amgm\_sharp}, \texttt{phi\_global\_envelope} &
+Condition-number realization/optimality bridge (prose); finite identity checks and finite Pythagorean rotation grid ($< 5 \times 10^{-6}$, \texttt{verify\_ext.py}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Remaining Open Questions}\label{sec:open}
+
+Three natural directions remain open:
+\begin{enumerate}
+  \item \textbf{Measure of counterexamples for a fixed invalid word.}
+  Steinerberger's secondary heuristic in \cite{steinerberger2025} asks whether, for a fixed invalid word $w$ (such as $A^2BAB$), the measure of violating pairs $(A, B) \in \Spp^2$ under a natural probability distribution (e.g., Wishart matrices) tends to $0$ as $n \to \infty$.
+  \item \textbf{Degree-$(2, 2, 2)$ best-ordering inequalities in dimension $n = 2$.}
+  Corollary~\ref{cor:deg222} settles the best-ordering question negatively for every $n \ge 3$ (even for pairwise distinct matrices, via $A^2CBCB$).
+  Since every two-matrix word succeeds in dimension $n = 2$, it remains open whether for $m = 3$ and $n = 2$ a word of equal degree $(d, d, d)$ ($d \ge 2$) can strictly exceed $\max_{\pi \in S_3} \uin{A_{\pi(1)}^d A_{\pi(2)}^d A_{\pi(3)}^d}$ over $\mathcal{S}_2^{++}(\R)$ or $\mathcal{H}_2^{++}(\C)$.
+  \item \textbf{Complete Lean~4 analytic formalization.}
+  While \texttt{Open100.Open075Ext} already supplies \texttt{CertTargetValid} and exact target-dependent quadratic-form certificates for all $13$ thresholds of Table~\ref{tab:certs13} (plus palindrome reduction, Drury's suffix correspondence, real $m = 3$ witnesses, and the $2 \times 2$ algebraic core of Theorem~\ref{thm:ratios}), closing the remaining gap relative to both \texttt{Open100.Open075} and \texttt{Open100.Open075Ext} requires formalizing: the analytic lemmas (Hadamard three-lines, L\"owner--Heinz, Cordes), the operator-norm peeling induction (including \texttt{AltWeights} re-bundling and the algorithmic termination equivalence), the operator-norm extraction bridge via unit-sphere attainment (from \texttt{sqrt\_product\_norm\_le}, \texttt{certTargetValid\_sound}, and \texttt{cor\_deg222\_distinct\_sound}), the functional-calculus identities, matrix norm bounds, projection identity, PSD$\to$SPD limits, and $n > 3$ padding for divergence, the exterior-compound lift of Theorem~\ref{thm:uin}, Proposition~\ref{prop:m3-persist}, the Gaussian-rational $m = 3$ witnesses, the $n = 2$ equal-determinant UIN bridge, and the condition-number realization and optimality bridge for Theorem~\ref{thm:ratios}.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,2116 @@
+{
+  "total_declarations": 83,
+  "num_theorems": 60,
+  "num_structures": 0,
+  "num_public_theorems": 59,
+  "num_private_theorems": 1,
+  "num_inductives": 0,
+  "num_defs": 23,
+  "num_axioms_decl": 0,
+  "nonstandard_axioms": [],
+  "module": "Open100.Open064",
+  "lean_version": "4.36.0",
+  "declarations": [
+    {
+      "value": "fun (t u v : ℝ) ↦ if min u v ≤ t ∧ t < max u v then 1 else 0",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "start_line": 59,
+      "short_name": "indGap",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.indGap",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 61,
+      "doc": "Fonction indicatrice `I_t(u, v) = 1_{min(u,v) ≤ t < max(u,v)}`.",
+      "decl_line": 60,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "indGap"
+      ],
+      "type": "∀ (t u v : ℝ), 0 ≤ Open100.Open064.indGap t u v",
+      "start_line": 63,
+      "short_name": "indGap_nonneg",
+      "proof_deps": [
+        "indGap"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.indGap_nonneg",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 64,
+      "decl_line": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "indGap"
+      ],
+      "type": "∀ (t u v : ℝ), Open100.Open064.indGap t u v ≤ 1",
+      "start_line": 66,
+      "short_name": "indGap_le_one",
+      "proof_deps": [
+        "indGap"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.indGap_le_one",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 67,
+      "decl_line": 66,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "indGap"
+      ],
+      "type": "∀ (t u v : ℝ), Open100.Open064.indGap t u v = Open100.Open064.indGap t v u",
+      "start_line": 69,
+      "short_name": "indGap_symm",
+      "proof_deps": [
+        "indGap"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.indGap_symm",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 70,
+      "decl_line": 69,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∫ (u : ℝ) (v : ℝ) in 0..1, |u - v| = 1 / 3",
+      "start_line": 72,
+      "short_name": "E_abs_diff",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.E_abs_diff",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 122,
+      "doc": "Espérance de `|U - V|` pour `U, V ~ Unif(0, 1)` : `E[|U - V|] = 1/3`.",
+      "decl_line": 73,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∫ (u : ℝ) (v : ℝ) in 0..1, (u - v) ^ 2 = 1 / 6",
+      "start_line": 124,
+      "short_name": "E_sq_diff",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.E_sq_diff",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 151,
+      "doc": "Espérance de `|U - V|²` pour `U, V ~ Unif(0, 1)` : `E[(U - V)²] = 1/6`.",
+      "decl_line": 125,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "1 / 6 - (1 / 3) ^ 2 = 1 / 18",
+      "start_line": 153,
+      "short_name": "Var_abs_diff",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.Var_abs_diff",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 154,
+      "doc": "Variance exacte de `|U - V|` : `Var(|U - V|) = 1/6 - (1/3)² = 1/18`.",
+      "decl_line": 154,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {v : ℝ}, 1 / 18 ≤ v → 2 / 9 ≤ 4 * v",
+      "start_line": 156,
+      "short_name": "Var_scale_two",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.Var_scale_two",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 157,
+      "doc": "Par homothétie, pour `|Ω| = |B_1| = 2`, `Var(Ω) ≥ 4 * (1/18) = 2/9`.",
+      "decl_line": 157,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "indGap"
+      ],
+      "type": "∀ (t : ℝ),\n  0 < t → t < 1 → ∫ (u : ℝ) (v : ℝ) in Set.Ioo 0 1, Open100.Open064.indGap t u v = 2 * t * (1 - t)",
+      "start_line": 159,
+      "short_name": "E_indGap",
+      "proof_deps": [
+        "indGap"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.E_indGap",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 217,
+      "doc": "**Moments exacts `E[I_t] = 2 t (1 - t)` et `E[|U - V| I_t] = t (1 - t)`** pour `t ∈ (0, 1)`.",
+      "decl_line": 160,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "indGap"
+      ],
+      "type": "∀ (t : ℝ),\n  0 < t →\n    t < 1 → ∫ (u : ℝ) (v : ℝ) in Set.Ioo 0 1, |u - v| * Open100.Open064.indGap t u v = t * (1 - t)",
+      "start_line": 219,
+      "short_name": "E_abs_diff_mul_indGap",
+      "proof_deps": [
+        "indGap"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.E_abs_diff_mul_indGap",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 321,
+      "decl_line": 219,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {ι : Type u_1} (s : Finset ι) (t g : ι → ℝ),\n  (∀ k ∈ s, 0 < t k ∧ t k < 1) →\n    (∀ k ∈ s, 0 ≤ g k) →\n      have eB := ∑ k ∈ s, 2 * g k * t k * (1 - t k);\n      have eAB := ∑ k ∈ s, g k * t k * (1 - t k);\n      have eB2 := ∑ j ∈ s, ∑ k ∈ s, 2 * g j * g k * min (t j) (t k) * (1 - max (t j) (t k));\n      have varB := eB2 - eB ^ 2;\n      have varTotal := 1 / 6 + 2 * eAB + eB2 - (1 / 3 + eB) ^ 2;\n      varTotal = 1 / 18 + 2 / 3 * ∑ k ∈ s, g k * t k * (1 - t k) + varB",
+      "start_line": 323,
+      "short_name": "theorem1_stability_identity",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.theorem1_stability_identity",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 338,
+      "doc": "**Identité exacte de stabilité en `d = 1`** pour toute famille finie de sauts\n`(t_k, g_k)` avec `t_k ∈ (0, 1)` et `g_k ≥ 0` (couvrant toute union finie disjointe\nd'intervalles de longueur totale `1`, i.e. toute fonction quantile en escalier `h`).",
+      "decl_line": 326,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {ι : Type u_1} (s : Finset ι) (t g : ι → ℝ),\n  (∀ k ∈ s, 0 < t k ∧ t k < 1) →\n    (∀ k ∈ s, 0 ≤ g k) →\n      0 ≤\n          ∑ j ∈ s, ∑ k ∈ s, 2 * g j * g k * min (t j) (t k) * (1 - max (t j) (t k)) -\n            (∑ k ∈ s, 2 * g k * t k * (1 - t k)) ^ 2 →\n        have varTotal :=\n          1 / 18 + 2 / 3 * ∑ k ∈ s, g k * t k * (1 - t k) +\n            (∑ j ∈ s, ∑ k ∈ s, 2 * g j * g k * min (t j) (t k) * (1 - max (t j) (t k)) -\n              (∑ k ∈ s, 2 * g k * t k * (1 - t k)) ^ 2);\n        1 / 18 ≤ varTotal ∧ (varTotal = 1 / 18 ↔ ∀ k ∈ s, g k = 0)",
+      "start_line": 340,
+      "short_name": "theorem1_var_ge_and_eq_iff",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.theorem1_var_ge_and_eq_iff",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 374,
+      "doc": "**Minimalité stricte** pour toute famille finie de sauts :\n`Var = 1/18 + (2/3) * ∑ g_k t_k (1 - t_k) + Var(B) ≥ 1/18`, avec égalité ssi tous `g_k = 0`.",
+      "decl_line": 342,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "have pairE1 := fun (x x_1 : ℚ × ℚ) ↦\n  match x with\n  | (a, b) =>\n    match x_1 with\n    | (c, d) =>\n      if a = c ∧ b = d then (b - a) ^ 3 / 3\n      else\n        if b ≤ c then (b - a) * (d - c) * ((c + d) / 2 - (a + b) / 2)\n        else (b - a) * (d - c) * ((a + b) / 2 - (c + d) / 2);\nhave m1 := fun (u v : ℚ) ↦ (v ^ 2 - u ^ 2) / 2;\nhave m2 := fun (u v : ℚ) ↦ (v ^ 3 - u ^ 3) / 3;\nhave pairE2 := fun (x x_1 : ℚ × ℚ) ↦\n  match x with\n  | (a, b) =>\n    match x_1 with\n    | (c, d) => (d - c) * m2 a b + (b - a) * m2 c d - 2 * m1 a b * m1 c d;\nhave ivs := [(0, 1 / 5), (7 / 10, 1), (2, 5 / 2)];\nhave e1 :=\n  (List.flatMap (fun (i1 : ℚ × ℚ) ↦ List.map (fun (i2 : ℚ × ℚ) ↦ pairE1 i1 i2) ivs) ivs).sum;\nhave e2 :=\n  (List.flatMap (fun (i1 : ℚ × ℚ) ↦ List.map (fun (i2 : ℚ × ℚ) ↦ pairE2 i1 i2) ivs) ivs).sum;\nhave cross := 2 / 3 * (1 / 2 * (1 / 5) * (4 / 5) + 1 * (1 / 2) * (1 / 2));\nhave eB := 2 * (1 / 2) * (1 / 5) * (4 / 5) + 2 * 1 * (1 / 2) * (1 / 2);\nhave eB2 :=\n  2 * (1 / 2) * (1 / 2) * (1 / 5) * (4 / 5) + 2 * (1 / 2) * 1 * (1 / 5) * (1 / 2) +\n      2 * 1 * (1 / 2) * (1 / 5) * (1 / 2) +\n    2 * 1 * 1 * (1 / 2) * (1 / 2);\nhave varB := eB2 - eB ^ 2;\ne2 - e1 ^ 2 = 1 / 18 + cross + varB ∧ 1 / 18 < e2 - e1 ^ 2",
+      "start_line": 376,
+      "short_name": "theorem1_witness_three_intervals",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.theorem1_witness_three_intervals",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 399,
+      "doc": "Témoin exact de `verify.py` (3 intervalles `[0, 1/5] ∪ [7/10, 1] ∪ [2, 5/2]`,\nsauts `(t₁ = 1/5, g₁ = 1/2)` et `(t₂ = 1/2, g₂ = 1)`).",
+      "decl_line": 378,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (d : ℕ) ↦\n  Real.Gamma ((↑d + 2) / 2) * Real.Gamma (↑d + 1) /\n    (Real.Gamma ((↑d + 3) / 2) * Real.Gamma (↑d + 1 / 2))",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℝ",
+      "start_line": 407,
+      "short_name": "g_d_1",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g_d_1",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 410,
+      "doc": "`g_d(1) = Γ((d+2)/2) * Γ(d+1) / (Γ((d+3)/2) * Γ(d+1/2))`.",
+      "decl_line": 408,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (d : ℕ) ↦ 2 * ↑d / (2 * ↑d + 1) * Open100.Open064.g_d_1 d",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℝ",
+      "start_line": 412,
+      "short_name": "E1_Bd",
+      "proof_deps": [
+        "g_d_1"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.E1_Bd",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 413,
+      "doc": "`E_1(B_d) = (2d / (2d+1)) * g_d(1)`.",
+      "decl_line": 413,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (d : ℕ) ↦\n  Real.Gamma (↑d / 2) * Real.Gamma ↑d / (Real.Gamma ((↑d + 1) / 2) * Real.Gamma (↑d - 1 / 2))",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℝ",
+      "start_line": 415,
+      "short_name": "M_d_11",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.M_d_11",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 418,
+      "doc": "`M_d(1, 1) = Γ(d/2) * Γ(d) / (Γ((d+1)/2) * Γ(d-1/2))` (pour `d ≥ 2`).",
+      "decl_line": 416,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (d : ℕ) ↦ (↑d + 1) / (2 * ↑d) * Open100.Open064.g_d_1 d",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℝ",
+      "start_line": 420,
+      "short_name": "g_d_prime_1",
+      "proof_deps": [
+        "g_d_1"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g_d_prime_1",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 421,
+      "doc": "`g_d'(1) = (d+1) / (2d) * g_d(1)`.",
+      "decl_line": 421,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (d : ℕ) ↦ 2 * ↑d / (↑d + 2)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℝ",
+      "start_line": 423,
+      "short_name": "E2_Bd",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.E2_Bd",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 424,
+      "doc": "`E_2(B_d) = 2d / (d + 2)`.",
+      "decl_line": 424,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (d : ℕ) ↦ (↑d + 1) / (2 * ↑d + 1) * Open100.Open064.g_d_1 d ^ 2",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℝ",
+      "start_line": 426,
+      "short_name": "u_d",
+      "proof_deps": [
+        "g_d_1"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.u_d",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 427,
+      "doc": "`u_d = ((d + 1) / (2d + 1)) * g_d(1)²`.",
+      "decl_line": 427,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (d : ℕ) ↦ 2 * (1 - Open100.Open064.u_d d)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℝ",
+      "start_line": 429,
+      "short_name": "Phi_d_prime_1",
+      "proof_deps": [
+        "u_d"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.Phi_d_prime_1",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 430,
+      "doc": "`Φ_d'(1) = 2 * (1 - u_d)`.",
+      "decl_line": 430,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (d : ℕ) ↦ 2 * Open100.Open064.E1_Bd d * (Open100.Open064.g_d_1 d - ↑d / (↑d + 1)) - 1",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℝ",
+      "start_line": 432,
+      "short_name": "delta_d",
+      "proof_deps": [
+        "E1_Bd",
+        "g_d_1"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.delta_d",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 433,
+      "doc": "`δ_d = Φ_d(0) - Φ_d(1) = 2 * E_1(B_d) * (g_d(1) - d / (d + 1)) - 1`.",
+      "decl_line": 433,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (x : ℝ) ↦ 16 * (x + 2) ^ 4 * (x + 1)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℝ → ℝ",
+      "start_line": 435,
+      "short_name": "polyN",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.polyN",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 436,
+      "doc": "Polynôme numérateur `N(x) = 16 (x+2)⁴ (x+1)`.",
+      "decl_line": 436,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (x : ℝ) ↦ (x + 3) * (2 * x + 5) * (2 * x + 3) ^ 2 * (2 * x + 1)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℝ → ℝ",
+      "start_line": 438,
+      "short_name": "polyD",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.polyD",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 439,
+      "doc": "Polynôme dénominateur `D(x) = (x+3)(2x+5)(2x+3)²(2x+1)`.",
+      "decl_line": 439,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "polyD",
+        "polyN"
+      ],
+      "type": "∀ (x : ℝ),\n  Open100.Open064.polyN x - Open100.Open064.polyD x = 24 * x ^ 3 + 128 * x ^ 2 + 219 * x + 121",
+      "start_line": 441,
+      "short_name": "polyN_sub_polyD",
+      "proof_deps": [
+        "polyD",
+        "polyN"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.polyN_sub_polyD",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 444,
+      "doc": "**Identité polynomiale exacte `N(x) - D(x)`**.",
+      "decl_line": 442,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "polyD",
+        "polyN"
+      ],
+      "type": "∀ {x : ℝ}, 0 ≤ x → Open100.Open064.polyD x < Open100.Open064.polyN x",
+      "start_line": 446,
+      "short_name": "polyN_gt_polyD",
+      "proof_deps": [
+        "polyD",
+        "polyN",
+        "polyN_sub_polyD"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.polyN_gt_polyD",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 447,
+      "decl_line": 446,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "polyD",
+        "polyN"
+      ],
+      "type": "∀ (x : ℝ),\n  Open100.Open064.polyD x * (x + 2) * (x + 1) - Open100.Open064.polyN x * x * (x + 3) =\n    8 * x ^ 5 + 88 * x ^ 4 + 373 * x ^ 3 + 758 * x ^ 2 + 735 * x + 270",
+      "start_line": 449,
+      "short_name": "poly_desc_identity",
+      "proof_deps": [
+        "polyD",
+        "polyN"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.poly_desc_identity",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 454,
+      "doc": "**Identité polynomiale descendante** :\n`D(x)(x+2)(x+1) - N(x)x(x+3) = 8x⁵ + 88x⁴ + 373x³ + 758x² + 735x + 270`.",
+      "decl_line": 451,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (k : ℝ),\n  (3 * (k + 9) ^ 2 - 2 * (k + 9) - 1) ^ 2 * (2 * (k + 9) + 1) - 16 * (k + 9) ^ 5 =\n    2 * k ^ 5 + 75 * k ^ 4 + 1064 * k ^ 3 + 6864 * k ^ 2 + 18096 * k + 8560",
+      "start_line": 456,
+      "short_name": "poly_transition_shift9",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.poly_transition_shift9",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 460,
+      "doc": "**Identité polynomiale de transition `d ≥ 9`** (décalée en `d = k + 9`).",
+      "decl_line": 457,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "g_d_1"
+      ],
+      "type": "∀ (d : ℕ), 1 ≤ d → 0 < Open100.Open064.g_d_1 d",
+      "start_line": 462,
+      "short_name": "g_d_1_pos",
+      "proof_deps": [
+        "g_d_1"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g_d_1_pos",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 466,
+      "decl_line": 462,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "u_d"
+      ],
+      "type": "∀ (d : ℕ), 1 ≤ d → 0 < Open100.Open064.u_d d",
+      "start_line": 468,
+      "short_name": "u_d_pos",
+      "proof_deps": [
+        "g_d_1",
+        "g_d_1_pos",
+        "u_d"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.u_d_pos",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 469,
+      "decl_line": 468,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "M_d_11",
+        "g_d_1"
+      ],
+      "type": "∀ (d : ℕ),\n  2 ≤ d →\n    Open100.Open064.g_d_1 d / Open100.Open064.M_d_11 d = 2 * ↑d ^ 2 / ((↑d + 1) * (2 * ↑d - 1))",
+      "start_line": 471,
+      "short_name": "g_div_M_eq",
+      "proof_deps": [
+        "M_d_11",
+        "g_d_1"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g_div_M_eq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 499,
+      "doc": "**Rapport exact (7)** : `g_d(1) / M_d(1, 1) = 2 d² / ((d + 1) * (2d - 1))` pour `d ≥ 2`.",
+      "decl_line": 472,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "M_d_11",
+        "g_d_1",
+        "g_d_prime_1"
+      ],
+      "type": "∀ (d : ℕ),\n  2 ≤ d →\n    (↑d + 1) * Open100.Open064.g_d_1 d - ↑d * Open100.Open064.M_d_11 d =\n      Open100.Open064.g_d_prime_1 d",
+      "start_line": 501,
+      "short_name": "g_d_prime_1_eq",
+      "proof_deps": [
+        "M_d_11",
+        "g_d_1",
+        "g_d_prime_1",
+        "g_div_M_eq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g_d_prime_1_eq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 517,
+      "doc": "Identité de dérivée : `(d + 1) g_d(1) - d M_d(1,1) = g_d'(1)`.",
+      "decl_line": 502,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "g_d_1"
+      ],
+      "type": "∀ (d : ℕ),\n  1 ≤ d →\n    Open100.Open064.g_d_1 (d + 2) / Open100.Open064.g_d_1 d =\n      4 * (↑d + 2) ^ 2 * (↑d + 1) / ((↑d + 3) * (2 * ↑d + 3) * (2 * ↑d + 1))",
+      "start_line": 519,
+      "short_name": "g_d_1_step2",
+      "proof_deps": [
+        "g_d_1"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g_d_1_step2",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 551,
+      "doc": "**Récurrence exacte à pas 2 sur `g_d(1)`**.",
+      "decl_line": 520,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "polyD",
+        "polyN",
+        "u_d"
+      ],
+      "type": "∀ (d : ℕ),\n  1 ≤ d →\n    Open100.Open064.u_d (d + 2) / Open100.Open064.u_d d =\n      Open100.Open064.polyN ↑d / Open100.Open064.polyD ↑d",
+      "start_line": 553,
+      "short_name": "u_d_step2",
+      "proof_deps": [
+        "g_d_1",
+        "g_d_1_pos",
+        "g_d_1_step2",
+        "polyD",
+        "polyN",
+        "u_d"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.u_d_step2",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 569,
+      "doc": "**Récurrence exacte à pas 2 sur `u_d`** : `u_{d+2} / u_d = N(d) / D(d)`.",
+      "decl_line": 554,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "u_d"
+      ],
+      "type": "∀ (d : ℕ), 1 ≤ d → Open100.Open064.u_d d < Open100.Open064.u_d (d + 2)",
+      "start_line": 571,
+      "short_name": "u_d_lt_step2",
+      "proof_deps": [
+        "polyD",
+        "polyN",
+        "polyN_gt_polyD",
+        "u_d",
+        "u_d_pos",
+        "u_d_step2"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.u_d_lt_step2",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 580,
+      "doc": "**Croissance stricte à pas 2** : `u_d < u_{d+2}` pour tout `d ≥ 1`.",
+      "decl_line": 572,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "u_d"
+      ],
+      "type": "∀ (d : ℕ),\n  1 ≤ d →\n    Open100.Open064.u_d (d + 2) / (↑(d + 2) / (↑(d + 2) + 1)) <\n      Open100.Open064.u_d d / (↑d / (↑d + 1))",
+      "start_line": 582,
+      "short_name": "u_d_div_L_gt_step2",
+      "proof_deps": [
+        "polyD",
+        "polyN",
+        "poly_desc_identity",
+        "u_d",
+        "u_d_pos",
+        "u_d_step2"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.u_d_div_L_gt_step2",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 598,
+      "doc": "**Décroissance stricte à pas 2 de `u_d / (d / (d+1))`** pour tout `d ≥ 1`.",
+      "decl_line": 583,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {x : ℝ},\n  0 < x →\n    √x ≤ Real.Gamma (x + 1) / Real.Gamma (x + 1 / 2) ∧\n      Real.Gamma (x + 1) / Real.Gamma (x + 1 / 2) ≤ √(x + 1 / 2)",
+      "start_line": 600,
+      "short_name": "gamma_ratio_bounds",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.gamma_ratio_bounds",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 679,
+      "doc": "**Encadrement élémentaire de Cauchy–Schwarz sur `Γ`** :\n`√x ≤ Γ(x + 1) / Γ(x + 1/2) ≤ √(x + 1/2)` pour tout `x > 0`.",
+      "decl_line": 602,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "u_d"
+      ],
+      "type": "∀ (d : ℕ),\n  1 ≤ d →\n    2 * ↑d * (↑d + 1) / ((↑d + 2) * (2 * ↑d + 1)) ≤ Open100.Open064.u_d d ∧\n      Open100.Open064.u_d d ≤ 1",
+      "start_line": 681,
+      "short_name": "u_d_bounds",
+      "proof_deps": [
+        "g_d_1",
+        "gamma_ratio_bounds",
+        "u_d"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.u_d_bounds",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 735,
+      "doc": "**Encadrement asymptotique de `u_d`** :\n`2d² / ((d+2)(2d+1)) ≤ u_d ≤ 1` pour tout `d ≥ 1`.",
+      "decl_line": 683,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "u_d"
+      ],
+      "type": "Filter.Tendsto Open100.Open064.u_d Filter.atTop (nhds 1)",
+      "start_line": 737,
+      "short_name": "tendsto_u_d_one",
+      "proof_deps": [
+        "u_d",
+        "u_d_bounds"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.tendsto_u_d_one",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 764,
+      "doc": "**Limite `u_d → 1`**.",
+      "decl_line": 738,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "u_d"
+      ],
+      "type": "∀ (d : ℕ), 1 ≤ d → Open100.Open064.u_d d < 1",
+      "start_line": 766,
+      "short_name": "u_d_lt_one",
+      "proof_deps": [
+        "u_d",
+        "u_d_bounds",
+        "u_d_lt_step2"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.u_d_lt_one",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 770,
+      "doc": "**Positivité universelle** : `u_d < 1` et `Φ_d'(1) > 0` pour **tout `d ≥ 1`**.",
+      "decl_line": 767,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "Phi_d_prime_1"
+      ],
+      "type": "∀ (d : ℕ), 1 ≤ d → 0 < Open100.Open064.Phi_d_prime_1 d",
+      "start_line": 772,
+      "short_name": "Phi_d_prime_1_pos",
+      "proof_deps": [
+        "Phi_d_prime_1",
+        "u_d",
+        "u_d_lt_one"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.Phi_d_prime_1_pos",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 773,
+      "decl_line": 772,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "u_d"
+      ],
+      "type": "∀ (d : ℕ), 1 ≤ d → ↑d / (↑d + 1) < Open100.Open064.u_d d",
+      "start_line": 775,
+      "short_name": "u_d_gt_L",
+      "proof_deps": [
+        "tendsto_u_d_one",
+        "u_d",
+        "u_d_div_L_gt_step2"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.u_d_gt_L",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 818,
+      "doc": "**Comparaison descendante exacte** : `d / (d + 1) < u_d` pour **tout `d ≥ 1`**.",
+      "decl_line": 776,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "Real.Gamma (1 / 2) = √Real.pi",
+      "start_line": 822,
+      "short_name": "gamma_half",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.gamma_half",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 822,
+      "decl_line": 822,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "g_d_1"
+      ],
+      "type": "Open100.Open064.g_d_1 1 = 1",
+      "start_line": 824,
+      "short_name": "g_d_1_eq_1",
+      "proof_deps": [
+        "g_d_1",
+        "gamma_half"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g_d_1_eq_1",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 830,
+      "decl_line": 824,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "g_d_1"
+      ],
+      "type": "Open100.Open064.g_d_1 2 = 32 / (9 * Real.pi)",
+      "start_line": 832,
+      "short_name": "g_d_1_eq_2",
+      "proof_deps": [
+        "g_d_1",
+        "gamma_half"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g_d_1_eq_2",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 846,
+      "decl_line": 832,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "g_d_1"
+      ],
+      "type": "Open100.Open064.g_d_1 3 = 6 / 5",
+      "start_line": 848,
+      "short_name": "g_d_1_eq_3",
+      "proof_deps": [
+        "g_d_1",
+        "g_d_1_eq_1",
+        "g_d_1_step2"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g_d_1_eq_3",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 850,
+      "decl_line": 848,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "g_d_1"
+      ],
+      "type": "Open100.Open064.g_d_1 4 = 2048 / (525 * Real.pi)",
+      "start_line": 852,
+      "short_name": "g_d_1_eq_4",
+      "proof_deps": [
+        "g_d_1",
+        "g_d_1_eq_2",
+        "g_d_1_step2"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g_d_1_eq_4",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 856,
+      "decl_line": 852,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "g_d_1"
+      ],
+      "type": "Open100.Open064.g_d_1 5 = 80 / 63",
+      "start_line": 858,
+      "short_name": "g_d_1_eq_5",
+      "proof_deps": [
+        "g_d_1",
+        "g_d_1_eq_3",
+        "g_d_1_step2"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g_d_1_eq_5",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 860,
+      "decl_line": 858,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "g_d_1"
+      ],
+      "type": "Open100.Open064.g_d_1 6 = 32768 / (8085 * Real.pi)",
+      "start_line": 862,
+      "short_name": "g_d_1_eq_6",
+      "proof_deps": [
+        "g_d_1",
+        "g_d_1_eq_4",
+        "g_d_1_step2"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g_d_1_eq_6",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 866,
+      "decl_line": 862,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "g_d_1"
+      ],
+      "type": "Open100.Open064.g_d_1 7 = 560 / 429",
+      "start_line": 868,
+      "short_name": "g_d_1_eq_7",
+      "proof_deps": [
+        "g_d_1",
+        "g_d_1_eq_5",
+        "g_d_1_step2"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g_d_1_eq_7",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 870,
+      "decl_line": 868,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "g_d_1"
+      ],
+      "type": "Open100.Open064.g_d_1 8 = 8388608 / (2027025 * Real.pi)",
+      "start_line": 872,
+      "short_name": "g_d_1_eq_8",
+      "proof_deps": [
+        "g_d_1",
+        "g_d_1_eq_6",
+        "g_d_1_step2"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g_d_1_eq_8",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 876,
+      "decl_line": 872,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "delta_d"
+      ],
+      "type": "Open100.Open064.delta_d 1 = -1 / 3 ∧\n  Open100.Open064.delta_d 3 = -13 / 175 ∧\n    Open100.Open064.delta_d 5 = 31 / 3969 ∧\n      31 / 3969 = 341 / 43659 ∧ Open100.Open064.delta_d 7 = 26861 / 552123",
+      "start_line": 878,
+      "short_name": "delta_odd_exact",
+      "proof_deps": [
+        "E1_Bd",
+        "delta_d",
+        "g_d_1",
+        "g_d_1_eq_1",
+        "g_d_1_eq_3",
+        "g_d_1_eq_5",
+        "g_d_1_eq_7"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.delta_odd_exact",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 887,
+      "doc": "Certificats rationnels exacts pour `d = 1, 3, 5, 7` (incluant `31/3969 = 341/43659`).",
+      "decl_line": 879,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "delta_d"
+      ],
+      "type": "Open100.Open064.delta_d 2 < 0 ∧\n  Open100.Open064.delta_d 4 < 0 ∧ 0 < Open100.Open064.delta_d 6 ∧ 0 < Open100.Open064.delta_d 8",
+      "start_line": 889,
+      "short_name": "delta_even_signs",
+      "proof_deps": [
+        "E1_Bd",
+        "delta_d",
+        "g_d_1",
+        "g_d_1_eq_2",
+        "g_d_1_eq_4",
+        "g_d_1_eq_6",
+        "g_d_1_eq_8"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.delta_even_signs",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 930,
+      "doc": "Certificats de signe pour `d = 2, 4, 6, 8` via `Real.pi_gt_d6` et `Real.pi_lt_d6`.",
+      "decl_line": 890,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "delta_d"
+      ],
+      "type": "∀ (d : ℕ), 5 ≤ d → 0 < Open100.Open064.delta_d d",
+      "start_line": 932,
+      "short_name": "delta_d_pos_of_ge_five",
+      "proof_deps": [
+        "E1_Bd",
+        "delta_d",
+        "delta_even_signs",
+        "delta_odd_exact",
+        "g_d_1",
+        "g_d_1_pos",
+        "poly_transition_shift9",
+        "u_d",
+        "u_d_gt_L"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.delta_d_pos_of_ge_five",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1044,
+      "doc": "**Transition de phase `d = 4 ↔ 5`** :\n`δ_d < 0` pour `d ∈ {1, 2, 3, 4}`, et `δ_d > 0` pour **tout `d ≥ 5`**.",
+      "decl_line": 934,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "delta_d"
+      ],
+      "type": "(∀ d ∈ {1, 2, 3, 4}, Open100.Open064.delta_d d < 0) ∧\n  ∀ (d : ℕ), 5 ≤ d → 0 < Open100.Open064.delta_d d",
+      "start_line": 1046,
+      "short_name": "phase_transition_4_5",
+      "proof_deps": [
+        "delta_d",
+        "delta_d_pos_of_ge_five",
+        "delta_even_signs",
+        "delta_odd_exact"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.phase_transition_4_5",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1056,
+      "decl_line": 1046,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (r : ℝ) ↦ 3 / 4 + r ^ 2 / 2 - r ^ 4 / 20",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℝ → ℝ",
+      "start_line": 1060,
+      "short_name": "g3_in",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g3_in",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 1060,
+      "decl_line": 1060,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (r : ℝ) ↦ r + 1 / (5 * r)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℝ → ℝ",
+      "start_line": 1061,
+      "short_name": "g3_out",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g3_out",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 1061,
+      "decl_line": 1061,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (r : ℝ) ↦ 5 / 6 + r ^ 2 / 2 - r ^ 4 / 14 + r ^ 6 / 126",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℝ → ℝ",
+      "start_line": 1062,
+      "short_name": "g5_in",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g5_in",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 1062,
+      "decl_line": 1062,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (r : ℝ) ↦ r + 2 / (7 * r) - 1 / (63 * r ^ 3)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℝ → ℝ",
+      "start_line": 1063,
+      "short_name": "g5_out",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g5_out",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 1063,
+      "decl_line": 1063,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (t : ℝ) ↦ 5 / 6 * t ^ 5 + 5 / 14 * t ^ 7 - 5 / 126 * t ^ 9 + 5 / 1386 * t ^ 11",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℝ → ℝ",
+      "start_line": 1064,
+      "short_name": "G5_in",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.G5_in",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 1064,
+      "decl_line": 1064,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E1_Bd",
+        "E2_Bd",
+        "G5_in",
+        "g3_in",
+        "g3_out",
+        "g5_in",
+        "g5_out"
+      ],
+      "type": "Open100.Open064.g3_in 1 = 6 / 5 ∧\n  Open100.Open064.g3_out 1 = 6 / 5 ∧\n    Open100.Open064.g5_in 1 = 80 / 63 ∧\n      Open100.Open064.g5_out 1 = 80 / 63 ∧\n        Open100.Open064.G5_in 1 = 800 / 693 ∧\n          Open100.Open064.E1_Bd 5 = 800 / 693 ∧ Open100.Open064.E2_Bd 5 = 10 / 7",
+      "start_line": 1066,
+      "short_name": "g3_g5_values_at_one",
+      "proof_deps": [
+        "E1_Bd",
+        "E2_Bd",
+        "G5_in",
+        "g3_in",
+        "g3_out",
+        "g5_in",
+        "g5_out",
+        "g_d_1",
+        "g_d_1_eq_5"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g3_g5_values_at_one",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1071,
+      "decl_line": 1066,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "G5_in",
+        "g5_in"
+      ],
+      "type": "∀ (t : ℝ), HasDerivAt Open100.Open064.G5_in (5 * t ^ 4 * Open100.Open064.g5_in t) t",
+      "start_line": 1073,
+      "short_name": "hasDerivAt_G5_in",
+      "proof_deps": [
+        "G5_in",
+        "g5_in"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.hasDerivAt_G5_in",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1081,
+      "decl_line": 1073,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "g5_in",
+        "g5_out"
+      ],
+      "type": "HasDerivAt Open100.Open064.g5_in (16 / 21) 1 ∧ HasDerivAt Open100.Open064.g5_out (16 / 21) 1",
+      "start_line": 1083,
+      "short_name": "g5_derivs_match_at_one",
+      "proof_deps": [
+        "g5_in",
+        "g5_out"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.g5_derivs_match_at_one",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1104,
+      "decl_line": 1083,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "G5_in"
+      ],
+      "type": "∃ (R : ℝ),\n  1 < R ∧\n    R ^ 5 = 1 + (1 / 4) ^ 5 ∧\n      have E1_B5 := 800 / 693;\n      have E2_B5 := 10 / 7;\n      have Var_B5 := E2_B5 - E1_B5 ^ 2;\n      have E1_A5 :=\n        R ^ 11 * E1_B5 - 2 * R ^ 11 * Open100.Open064.G5_in (1 / 4 / R) + (1 / 4) ^ 11 * E1_B5;\n      have E2_A5 := E2_B5 * (R ^ 7 - (1 / 4) ^ 7);\n      have Var_A5 := E2_A5 - E1_A5 ^ 2;\n      Var_A5 < Var_B5",
+      "start_line": 1106,
+      "short_name": "witness_A5_lt_B5",
+      "proof_deps": [
+        "G5_in",
+        "g5_in",
+        "hasDerivAt_G5_in"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.witness_A5_lt_B5",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1181,
+      "doc": "**Témoin certifié exact** en `d = 5`, `r = 1/4`, `R = (1 + 4^{-5})^{1/5}` :\n`Var(A_5(1/4, R)) < Var(B_5)` (réfutation constructive inconditionnelle).",
+      "decl_line": 1108,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E1_Bd",
+        "M_d_11",
+        "Phi_d_prime_1"
+      ],
+      "type": "∀ (d : ℕ),\n  2 ≤ d →\n    have κ1 := -Open100.Open064.M_d_11 d / (2 * ↑d - 1);\n    ↑d * Open100.Open064.Phi_d_prime_1 d - 2 * Open100.Open064.E1_Bd d * ↑d ^ 2 * κ1 = 2 * ↑d",
+      "start_line": 1189,
+      "short_name": "translation_mode_identity",
+      "proof_deps": [
+        "E1_Bd",
+        "M_d_11",
+        "Phi_d_prime_1",
+        "g_d_1",
+        "g_d_prime_1",
+        "g_d_prime_1_eq",
+        "g_div_M_eq",
+        "u_d"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.translation_mode_identity",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1214,
+      "doc": "**Identité exacte de translation (`ℓ = 1`)** pour tout `d ≥ 2` :\n`d * Φ_d'(1) - 2 * E_1(B_d) * d² * κ_1(d) = 2 * d`, où `κ_1(d) = -M_d(1, 1) / (2d - 1)`.",
+      "decl_line": 1191,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "E1_Bd",
+        "Phi_d_prime_1"
+      ],
+      "type": "have κ2 := -4 / (15 * Real.pi);\n(2 * Open100.Open064.Phi_d_prime_1 2 - 8 * Open100.Open064.E1_Bd 2 * κ2) * (1 / 2) =\n  2 - 3 / 2 * Open100.Open064.E1_Bd 2 ^ 2",
+      "start_line": 1216,
+      "short_name": "ellipse_hessian_d2",
+      "proof_deps": [
+        "E1_Bd",
+        "Phi_d_prime_1",
+        "g_d_1",
+        "g_d_1_eq_2",
+        "u_d"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.ellipse_hessian_d2",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1225,
+      "doc": "**Hessienne exacte de l'ellipse en `d = 2`, `ℓ = 2`** :\n`(2 * Φ_2'(1) - 8 * E_1(B_2) * κ_2(2)) * (1/2) = 2 - (3/2) * E_1(B_2)²`.",
+      "decl_line": 1218,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "have c1 := fun (a b : ℚ) ↦ (a * (a - 1) - b * (b - 1)) / 2;\nhave c2 := fun (a b : ℚ) ↦ -(a * (a - 1) * (2 * a - 1) - b * (b - 1) * (2 * b - 1)) / 12;\nhave g_c1 := 2 * c1 1 (3 / 2) + c1 1 (1 / 2);\nhave g_c2 := 4 * c2 1 (3 / 2) + c2 1 (1 / 2);\nhave A := -1 + 2 * g_c1;\nhave B := 1 / 4 + 2 * g_c2;\nhave e1sq_c2 := B + A ^ 2 / 2;\ng_c1 = -5 / 8 ∧\n  g_c2 = 1 / 2 ∧ A = -9 / 4 ∧ e1sq_c2 = 121 / 32 ∧ 2 * (-2 - A) = 1 / 2 ∧ 2 * (4 - e1sq_c2) = 7 / 16",
+      "start_line": 1233,
+      "short_name": "stirling_coeffs_exact",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.stirling_coeffs_exact",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1248,
+      "doc": "**Coefficients rationnels exacts de Stirling pour `B_d`** (Théorème 4.1) :\n`ln(g_d(1)/√2) = -5/(8d) + 1/(2d²) + O(d^{-3})`,\n`E_1(B_d)²/2 = 1 - 9/(4d) + 121/(32d²) + O(d^{-3})`,\n`Var(B_d) = 1/(2d) + 7/(16d²) + O(d^{-3})`.",
+      "decl_line": 1237,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (m V : ℝ),\n  have f1 := m - 1 / 8;\n  have f2 := m ^ 2 / 2 - m / 8 + 3 * V / 4 - 15 / 128;\n  2 * f1 = 2 * m - 1 / 4 ∧\n    2 * f2 + f1 ^ 2 = 2 * m ^ 2 - m / 2 + 3 * V / 2 - 7 / 32 ∧\n      2 * (2 * m - (2 * m - 1 / 4)) = 1 / 2 ∧\n        2 * (2 * (m ^ 2 + V) - (2 * f2 + f1 ^ 2)) = 7 / 16 + m + V",
+      "start_line": 1250,
+      "short_name": "radial_asymptotic_algebra",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.radial_asymptotic_algebra",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1260,
+      "doc": "**Identité algébrique du développement radial (23)-(24) → (20)** :\npour tous `m, V : ℝ`, `2 * ((2*m^2 + 2*V) - (2*m^2 - m/2 + 3*V/2 - 7/32)) = 7/16 + m + V`.",
+      "decl_line": 1252,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (L : ℝ) ↦\n  -Real.log (1 - Real.exp (-L)) + L * Real.exp (-L) / (1 - Real.exp (-L)) -\n    L ^ 2 * Real.exp (-L) / (1 - Real.exp (-L)) ^ 2",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℝ → ℝ",
+      "start_line": 1262,
+      "short_name": "Ψ",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.Ψ",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 1266,
+      "doc": "Fonctionnelle `Ψ(L) = F([0, L]) = -log(1 - e^{-L}) + L e^{-L}/(1-e^{-L}) - L² e^{-L}/(1-e^{-L})²`.",
+      "decl_line": 1263,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (L : ℝ) ↦ L - 3 * Real.tanh (L / 2)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℝ → ℝ",
+      "start_line": 1268,
+      "short_name": "γ",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.γ",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 1269,
+      "doc": "Fonction auxiliaire `γ(L) = L - 3 * tanh(L / 2)`.",
+      "decl_line": 1269,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (S : Set ℝ) ↦ ∫ (t : ℝ) in S, Real.exp (-t)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "Set ℝ → ℝ",
+      "start_line": 1271,
+      "short_name": "Zexp",
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.Zexp",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 1272,
+      "doc": "Mesure exponentielle `Z_S = ∫_S e^{-t} dt`.",
+      "decl_line": 1272,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (S : Set ℝ) ↦ (∫ (t : ℝ) in S, t * Real.exp (-t)) / Open100.Open064.Zexp S",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "Set ℝ → ℝ",
+      "start_line": 1274,
+      "short_name": "Eexp",
+      "proof_deps": [
+        "Zexp"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.Eexp",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 1275,
+      "doc": "Espérance `E[T_S] = (∫_S t e^{-t} dt) / Z_S`.",
+      "decl_line": 1275,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (S : Set ℝ) ↦\n  (∫ (t : ℝ) in S, (t - Open100.Open064.Eexp S) ^ 2 * Real.exp (-t)) / Open100.Open064.Zexp S",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "Set ℝ → ℝ",
+      "start_line": 1277,
+      "short_name": "Vexp",
+      "proof_deps": [
+        "Eexp",
+        "Zexp"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.Vexp",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 1278,
+      "doc": "Variance `Var(T_S) = (∫_S (t - E[T_S])² e^{-t} dt) / Z_S`.",
+      "decl_line": 1278,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (S : Set ℝ) ↦\n  -Real.log (Open100.Open064.Zexp S) - Open100.Open064.Eexp S + Open100.Open064.Vexp S",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "Set ℝ → ℝ",
+      "start_line": 1280,
+      "short_name": "Ffunc",
+      "proof_deps": [
+        "Eexp",
+        "Vexp",
+        "Zexp"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.Ffunc",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 1281,
+      "doc": "Fonctionnelle `F(S) = -log Z_S - E[T_S] + Var(T_S)`.",
+      "decl_line": 1281,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "Ffunc",
+        "Ψ"
+      ],
+      "type": "∀ {L : ℝ}, 0 < L → Open100.Open064.Ffunc (Set.Icc 0 L) = Open100.Open064.Ψ L",
+      "start_line": 1283,
+      "short_name": "Ffunc_Icc_eq_Ψ",
+      "proof_deps": [
+        "Eexp",
+        "Ffunc",
+        "Vexp",
+        "Zexp",
+        "Ψ"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.Ffunc_Icc_eq_Ψ",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1349,
+      "doc": "**Calcul exact de `F([0, L]) = Ψ(L)`** pour tout `L > 0`.",
+      "decl_line": 1284,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "Ffunc",
+        "Zexp"
+      ],
+      "type": "∀ (S : Set ℝ) (c : ℝ),\n  MeasurableSet S →\n    Open100.Open064.Zexp S ≠ 0 →\n      MeasureTheory.IntegrableOn (fun (t : ℝ) ↦ t * Real.exp (-t)) S MeasureTheory.volume →\n        Open100.Open064.Ffunc ((fun (t : ℝ) ↦ t + c) '' S) = Open100.Open064.Ffunc S",
+      "start_line": 1351,
+      "short_name": "Ffunc_translate",
+      "proof_deps": [
+        "Eexp",
+        "Ffunc",
+        "Vexp",
+        "Zexp"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.Ffunc_translate",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1394,
+      "doc": "**Invariance par translation de `Ffunc`** : `F(S + c) = F(S)`.",
+      "decl_line": 1352,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "Eexp",
+        "Ffunc",
+        "Zexp"
+      ],
+      "type": "∀ (S : Set ℝ),\n  MeasurableSet S →\n    0 < Open100.Open064.Zexp S →\n      MeasureTheory.IntegrableOn (fun (t : ℝ) ↦ Real.exp (-t)) S MeasureTheory.volume →\n        MeasureTheory.IntegrableOn (fun (t : ℝ) ↦ t * Real.exp (-t)) S MeasureTheory.volume →\n          MeasureTheory.IntegrableOn (fun (t : ℝ) ↦ t ^ 2 * Real.exp (-t)) S MeasureTheory.volume →\n            ∃ (a : ℝ) (b : ℝ),\n              a < b ∧\n                Open100.Open064.Zexp (Set.Icc a b) = Open100.Open064.Zexp S ∧\n                  (Open100.Open064.Eexp (Set.Icc a b) - Open100.Open064.Eexp S) ^ 2 ≤\n                    Open100.Open064.Ffunc S - Open100.Open064.Ffunc (Set.Icc a b)",
+      "start_line": 1396,
+      "short_name": "bathtub_inequality",
+      "proof_deps": [
+        "Eexp",
+        "Ffunc",
+        "Vexp",
+        "Zexp"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.bathtub_inequality",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1551,
+      "doc": "**Inégalité globale de bathtub** (Théorème 4.3, éq. (22)) :\npour tout ensemble mesurable `S ⊆ ℝ` avec `0 < Z_S < ∞` et `∫_S t² e^{-t} dt < ∞`,\nil existe un intervalle fermé borné `I = [a, b]` de même mesure `Z_I = Z_S` tel que\n`F(S) - F(I) ≥ (E[T_I] - E[T_S])² ≥ 0`.",
+      "decl_line": 1400,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "Ψ",
+        "γ"
+      ],
+      "type": "∀ {L : ℝ},\n  0 < L →\n    HasDerivAt Open100.Open064.Ψ\n      (L * Real.exp (-L) * (1 + Real.exp (-L)) / (1 - Real.exp (-L)) ^ 3 * Open100.Open064.γ L) L",
+      "start_line": 1553,
+      "short_name": "hasDerivAt_Ψ",
+      "proof_deps": [
+        "Ψ",
+        "γ"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.hasDerivAt_Ψ",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1604,
+      "doc": "**Dérivée exacte de `Ψ(L)`** pour tout `L > 0` :\n`Ψ'(L) = (L * e^{-L} * (1 + e^{-L}) / (1 - e^{-L})³) * (L - 3 * tanh(L / 2))`.",
+      "decl_line": 1555,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "γ"
+      ],
+      "type": "∀ (L : ℝ), HasDerivAt Open100.Open064.γ (1 - 3 / 2 / Real.cosh (L / 2) ^ 2) L",
+      "start_line": 1606,
+      "short_name": "hasDerivAt_γ",
+      "proof_deps": [
+        "γ"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.hasDerivAt_γ",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1636,
+      "doc": "Dérivée exacte de `γ(L) = L - 3 * tanh(L / 2)` : `γ'(L) = 1 - (3/2) / cosh(L/2)²`.",
+      "decl_line": 1607,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∃! L : ℝ, 0 < L ∧ L = 3 * Real.tanh (L / 2)",
+      "start_line": 1638,
+      "short_name": "exists_unique_L_star",
+      "proof_deps": [
+        "hasDerivAt_γ",
+        "γ"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.exists_unique_L_star",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1699,
+      "doc": "**Existence et unicité de `L*`** solution positive de `L* = 3 * tanh(L*/2)`\n(la preuve d'existence encadre `L*` entre `2` et `3`).",
+      "decl_line": 1640,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "Exists.choose Open100.Open064.exists_unique_L_star",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℝ",
+      "start_line": 1701,
+      "short_name": "L_star",
+      "proof_deps": [
+        "exists_unique_L_star"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.L_star",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 1702,
+      "doc": "L'unique racine positive `L*` de `L = 3 tanh(L / 2)`.",
+      "decl_line": 1702,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "L_star"
+      ],
+      "type": "0 < Open100.Open064.L_star ∧ Open100.Open064.L_star = 3 * Real.tanh (Open100.Open064.L_star / 2)",
+      "start_line": 1704,
+      "short_name": "L_star_spec",
+      "proof_deps": [
+        "exists_unique_L_star"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.L_star_spec",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1705,
+      "decl_line": 1704,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "L_star",
+        "Ψ"
+      ],
+      "type": "∀ {L : ℝ},\n  0 < L →\n    L ≠ Open100.Open064.L_star → Open100.Open064.Ψ Open100.Open064.L_star < Open100.Open064.Ψ L",
+      "start_line": 1707,
+      "short_name": "Ψ_strict_min_at_L_star",
+      "proof_deps": [
+        "L_star",
+        "L_star_spec",
+        "hasDerivAt_Ψ",
+        "hasDerivAt_γ",
+        "Ψ",
+        "γ"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.Ψ_strict_min_at_L_star",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1768,
+      "doc": "**Minimalité globale stricte de `L*`** : pour tout `L > 0` avec `L ≠ L*`, `Ψ(L*) < Ψ(L)`.",
+      "decl_line": 1708,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "real_log"
+      ],
+      "type_deps": [
+        "L_star",
+        "Ψ"
+      ],
+      "type": "Open100.Open064.Ψ Open100.Open064.L_star =\n  -Real.log (1 - Real.exp (-Open100.Open064.L_star)) +\n    (Open100.Open064.L_star ^ 2 - 2 * Open100.Open064.L_star - 3) / 4",
+      "start_line": 1770,
+      "short_name": "Ψ_at_L_star_simplified",
+      "proof_deps": [
+        "L_star",
+        "L_star_spec",
+        "Ψ"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open064.Ψ_at_L_star_simplified",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 1802,
+      "doc": "**Identité simplifiée exacte en `L*`** :\n`Ψ(L*) = -log(1 - e^{-L*}) + (L*² - 2L* - 3) / 4`.",
+      "decl_line": 1772,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "any_sorry": false,
+  "all_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_path": "lean/Open100/Open064.lean",
+  "source_sha256": "741cf9c3c5ab8c5f6c8334b29a74a373ae54999968947588b8d7cee20cad793f",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+}

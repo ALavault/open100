@@ -1,0 +1,6235 @@
+{
+  "total_declarations": 83,
+  "num_theorems": 60,
+  "num_structures": 0,
+  "num_public_theorems": 20,
+  "num_private_theorems": 40,
+  "num_inductives": 0,
+  "num_defs": 23,
+  "num_axioms_decl": 0,
+  "nonstandard_axioms": [],
+  "module": "Open100.Open012Ext",
+  "manifest_schema": 2,
+  "lean_version": "4.36.0",
+  "extractor_version": "lean2tex_extract-v2",
+  "declarations": [
+    {
+      "value": "fun (p : Polynomial ℤ) (d : ℕ) ↦\n  ∀ (k : ℕ),\n    1 ≤ k →\n      k ≤ d - 1 →\n        p.coeff k ^ 2 * ↑k * ↑(d - k) > p.coeff (k - 1) * p.coeff (k + 1) * ↑(k + 1) * ↑(d - k + 1)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "Polynomial ℤ → ℕ → Prop",
+      "start_line": 25,
+      "short_name": "StrictULC",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.StrictULC",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 29,
+      "doc": "Strict ultra-log-concavity of `p : Polynomial ℤ` viewed as a polynomial of degree `d`.",
+      "decl_line": 26,
+      "conclusion_head": "",
+      "conclusion_consts": [],
+      "conclusion": "Prop",
+      "binders": [
+        {
+          "type": "Polynomial ℤ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "d",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (a b c : ℕ) ↦\n  ∑ j ∈ Finset.range (b + c),\n    Polynomial.C\n        (↑((b + c).choose (j + 1) * (a + b).choose (j + 1)) -\n          ↑((b - 1).choose (j + 1) * (a + b + c + 1).choose (j + 1))) *\n      Polynomial.X ^ j",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℕ → ℕ → Polynomial ℤ",
+      "start_line": 30,
+      "short_name": "skew2RowQuot",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.skew2RowQuot",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 34,
+      "doc": "Reduced quotient `P` with `descentPoly (skew2Row a b c) = X * P`.",
+      "decl_line": 31,
+      "conclusion_head": "Polynomial",
+      "conclusion_consts": [
+        "Int",
+        "Int.instSemiring",
+        "Polynomial"
+      ],
+      "conclusion": "Polynomial ℤ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "skew2RowQuot"
+      ],
+      "type": "∀ (a b c : ℕ),\n  1 ≤ b →\n    Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c) =\n      Polynomial.X * Open100.Open012Ext.skew2RowQuot a b c",
+      "start_line": 35,
+      "short_name": "descentPoly_skew2Row_eq_X_mul_quot",
+      "prop_hypotheses": [
+        "1 ≤ b"
+      ],
+      "proof_deps": [
+        "skew2RowQuot"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.descentPoly_skew2Row_eq_X_mul_quot",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 40,
+      "decl_line": 35,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "AddMonoidAlgebra.instMul",
+        "Eq",
+        "HMul.hMul",
+        "Int",
+        "Int.instSemiring",
+        "Nat",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "Open100.Open012Ext.skew2RowQuot",
+        "Polynomial",
+        "Polynomial.X",
+        "instAddNat",
+        "instHMul"
+      ],
+      "conclusion": "Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c) =\n  Polynomial.X * Open100.Open012Ext.skew2RowQuot a b c",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ b",
+          "name": "hb",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "skew2RowQuot"
+      ],
+      "type": "∀ (a b c j : ℕ),\n  1 ≤ b →\n    (Open100.Open012Ext.skew2RowQuot a b c).coeff j =\n      (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c)).coeff (j + 1)",
+      "start_line": 41,
+      "short_name": "coeff_skew2RowQuot",
+      "prop_hypotheses": [
+        "1 ≤ b"
+      ],
+      "proof_deps": [
+        "descentPoly_skew2Row_eq_X_mul_quot",
+        "skew2RowQuot"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.coeff_skew2RowQuot",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 43,
+      "decl_line": 41,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "AddMonoidAlgebra.coeff",
+        "DFunLike.coe",
+        "Eq",
+        "Finsupp",
+        "Finsupp.instFunLike",
+        "HAdd.hAdd",
+        "Int",
+        "Int.instSemiring",
+        "MulZeroClass.toZero",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "Open100.Open012Ext.skew2RowQuot",
+        "instAddNat",
+        "instHAdd",
+        "instMulZeroClassOfSemiring",
+        "instOfNatNat"
+      ],
+      "conclusion": "(Open100.Open012Ext.skew2RowQuot a b c).coeff j =\n  (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c)).coeff (j + 1)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "j",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ b",
+          "name": "hb",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (r k : ℕ),\n  1 ≤ k →\n    k ≤ r - 1 →\n      ↑(r.choose k) ^ 2 * ↑k * ↑(r - k) =\n        ↑(r.choose (k - 1)) * ↑(r.choose (k + 1)) * ↑(k + 1) * ↑(r - k + 1)",
+      "start_line": 44,
+      "short_name": "choose_sq_mul_eq",
+      "prop_hypotheses": [
+        "1 ≤ k",
+        "k ≤ r - 1"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.choose_sq_mul_eq",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 62,
+      "decl_line": 44,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "Int",
+        "Int.instMonoid",
+        "Int.instMul",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.cast",
+        "Nat.choose",
+        "OfNat.ofNat",
+        "instAddNat",
+        "instHAdd",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instNatCastInt",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "↑(r.choose k) ^ 2 * ↑k * ↑(r - k) =\n  ↑(r.choose (k - 1)) * ↑(r.choose (k + 1)) * ↑(k + 1) * ↑(r - k + 1)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "r",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ k",
+          "name": "hk1",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "k ≤ r - 1",
+          "name": "hkr",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (q k : ℕ), 1 ≤ k → k ≤ q - 1 → ↑(q.choose k) ^ 2 > ↑(q.choose (k - 1)) * ↑(q.choose (k + 1))",
+      "start_line": 63,
+      "short_name": "choose_sq_gt",
+      "prop_hypotheses": [
+        "1 ≤ k",
+        "k ≤ q - 1"
+      ],
+      "proof_deps": [
+        "choose_sq_mul_eq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.choose_sq_gt",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 72,
+      "decl_line": 63,
+      "conclusion_head": "GT.gt",
+      "conclusion_consts": [
+        "GT.gt",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "Int",
+        "Int.instLTInt",
+        "Int.instMonoid",
+        "Int.instMul",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.cast",
+        "Nat.choose",
+        "OfNat.ofNat",
+        "instAddNat",
+        "instHAdd",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instNatCastInt",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "↑(q.choose k) ^ 2 > ↑(q.choose (k - 1)) * ↑(q.choose (k + 1))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ k",
+          "name": "hk1",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "k ≤ q - 1",
+          "name": "hkq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (p q k : ℕ),\n  1 ≤ k →\n    k ≤ p - 1 →\n      p ≤ q →\n        ↑(p.choose k * q.choose k) ^ 2 * ↑k * ↑(p - k) >\n          ↑(p.choose (k - 1) * q.choose (k - 1)) * ↑(p.choose (k + 1) * q.choose (k + 1)) *\n              ↑(k + 1) *\n            ↑(p - k + 1)",
+      "start_line": 73,
+      "short_name": "choose_sq_mul_strict",
+      "prop_hypotheses": [
+        "1 ≤ k",
+        "k ≤ p - 1",
+        "p ≤ q"
+      ],
+      "proof_deps": [
+        "choose_sq_gt",
+        "choose_sq_mul_eq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.choose_sq_mul_strict",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 94,
+      "decl_line": 73,
+      "conclusion_head": "GT.gt",
+      "conclusion_consts": [
+        "GT.gt",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "Int",
+        "Int.instLTInt",
+        "Int.instMonoid",
+        "Int.instMul",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.cast",
+        "Nat.choose",
+        "OfNat.ofNat",
+        "instAddNat",
+        "instHAdd",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instMulNat",
+        "instNatCastInt",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "↑(p.choose k * q.choose k) ^ 2 * ↑k * ↑(p - k) >\n  ↑(p.choose (k - 1) * q.choose (k - 1)) * ↑(p.choose (k + 1) * q.choose (k + 1)) * ↑(k + 1) *\n    ↑(p - k + 1)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ k",
+          "name": "hk1",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "k ≤ p - 1",
+          "name": "hkp",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "p ≤ q",
+          "name": "hpq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (p q j : ℕ),\n  1 ≤ j →\n    j ≤ p - 2 →\n      p ≤ q →\n        ↑(p.choose (j + 1) * q.choose (j + 1)) ^ 2 * ↑j * ↑(p - 1 - j) >\n          ↑(p.choose j * q.choose j) * ↑(p.choose (j + 2) * q.choose (j + 2)) * ↑(j + 1) *\n            ↑(p - 1 - j + 1)",
+      "start_line": 95,
+      "short_name": "choose_sq_mul_quot_strict",
+      "prop_hypotheses": [
+        "1 ≤ j",
+        "j ≤ p - 2",
+        "p ≤ q"
+      ],
+      "proof_deps": [
+        "choose_sq_mul_eq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.choose_sq_mul_quot_strict",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 145,
+      "decl_line": 95,
+      "conclusion_head": "GT.gt",
+      "conclusion_consts": [
+        "GT.gt",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "Int",
+        "Int.instLTInt",
+        "Int.instMonoid",
+        "Int.instMul",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.cast",
+        "Nat.choose",
+        "OfNat.ofNat",
+        "instAddNat",
+        "instHAdd",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instMulNat",
+        "instNatCastInt",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "↑(p.choose (j + 1) * q.choose (j + 1)) ^ 2 * ↑j * ↑(p - 1 - j) >\n  ↑(p.choose j * q.choose j) * ↑(p.choose (j + 2) * q.choose (j + 2)) * ↑(j + 1) * ↑(p - 1 - j + 1)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "j",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ j",
+          "name": "hj1",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "j ≤ p - 2",
+          "name": "hjp",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "p ≤ q",
+          "name": "hpq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (a b c k : ℕ),\n  b ∈ {1, 2} →\n    (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c)).coeff k =\n      if k = 0 then 0\n      else if b = 2 ∧ k = 1 then ↑(a + 1) * ↑(c + 1) else ↑((b + c).choose k * (a + b).choose k)",
+      "start_line": 146,
+      "short_name": "coeff_skew2Row_b12_eq",
+      "prop_hypotheses": [
+        "b ∈ {1, 2}"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.coeff_skew2Row_b12_eq",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 162,
+      "decl_line": 146,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "AddMonoidAlgebra.coeff",
+        "And",
+        "DFunLike.coe",
+        "Eq",
+        "Finsupp",
+        "Finsupp.instFunLike",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "Int",
+        "Int.instMul",
+        "Int.instSemiring",
+        "MulZeroClass.toZero",
+        "Nat",
+        "Nat.cast",
+        "Nat.choose",
+        "OfNat.ofNat",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "instAddNat",
+        "instDecidableAnd",
+        "instDecidableEqNat",
+        "instHAdd",
+        "instHMul",
+        "instMulNat",
+        "instMulZeroClassOfSemiring",
+        "instNatCastInt",
+        "instOfNat",
+        "instOfNatNat",
+        "ite"
+      ],
+      "conclusion": "(Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c)).coeff k =\n  if k = 0 then 0\n  else if b = 2 ∧ k = 1 then ↑(a + 1) * ↑(c + 1) else ↑((b + c).choose k * (a + b).choose k)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "b ∈ {1, 2}",
+          "name": "hb",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (a b c k : ℕ),\n  b ∈ {1, 2} →\n    1 ≤ k →\n      k ≤ min (a + b) (b + c) →\n        0 < (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c)).coeff k",
+      "start_line": 163,
+      "short_name": "coeff_skew2Row_b12_pos_le",
+      "prop_hypotheses": [
+        "b ∈ {1, 2}",
+        "1 ≤ k",
+        "k ≤ min (a + b) (b + c)"
+      ],
+      "proof_deps": [
+        "coeff_skew2Row_b12_eq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.coeff_skew2Row_b12_pos_le",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 170,
+      "decl_line": 163,
+      "conclusion_head": "LT.lt",
+      "conclusion_consts": [
+        "AddMonoidAlgebra.coeff",
+        "DFunLike.coe",
+        "Finsupp",
+        "Finsupp.instFunLike",
+        "Int",
+        "Int.instLTInt",
+        "Int.instSemiring",
+        "LT.lt",
+        "MulZeroClass.toZero",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "instMulZeroClassOfSemiring",
+        "instOfNat"
+      ],
+      "conclusion": "0 < (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c)).coeff k",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "b ∈ {1, 2}",
+          "name": "hb",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ k",
+          "name": "hk1",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "k ≤ min (a + b) (b + c)",
+          "name": "hkp",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (a b c k : ℕ),\n  b ∈ {1, 2} →\n    1 ≤ k →\n      (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c)).coeff k ≤\n        ↑((b + c).choose k * (a + b).choose k)",
+      "start_line": 171,
+      "short_name": "coeff_skew2Row_b12_le_choose",
+      "prop_hypotheses": [
+        "b ∈ {1, 2}",
+        "1 ≤ k"
+      ],
+      "proof_deps": [
+        "coeff_skew2Row_b12_eq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.coeff_skew2Row_b12_le_choose",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 179,
+      "decl_line": 171,
+      "conclusion_head": "LE.le",
+      "conclusion_consts": [
+        "AddMonoidAlgebra.coeff",
+        "DFunLike.coe",
+        "Finsupp",
+        "Finsupp.instFunLike",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "Int",
+        "Int.instLEInt",
+        "Int.instSemiring",
+        "LE.le",
+        "MulZeroClass.toZero",
+        "Nat",
+        "Nat.cast",
+        "Nat.choose",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "instAddNat",
+        "instHAdd",
+        "instHMul",
+        "instMulNat",
+        "instMulZeroClassOfSemiring",
+        "instNatCastInt"
+      ],
+      "conclusion": "(Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c)).coeff k ≤\n  ↑((b + c).choose k * (a + b).choose k)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "b ∈ {1, 2}",
+          "name": "hb",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ k",
+          "name": "hk1",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (a b c k : ℕ),\n  b ∈ {1, 2} →\n    2 ≤ k →\n      (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c)).coeff k =\n        ↑((b + c).choose k * (a + b).choose k)",
+      "start_line": 180,
+      "short_name": "coeff_skew2Row_b12_eq_choose_of_ge2",
+      "prop_hypotheses": [
+        "b ∈ {1, 2}",
+        "2 ≤ k"
+      ],
+      "proof_deps": [
+        "coeff_skew2Row_b12_eq"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.coeff_skew2Row_b12_eq_choose_of_ge2",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 184,
+      "decl_line": 180,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "AddMonoidAlgebra.coeff",
+        "DFunLike.coe",
+        "Eq",
+        "Finsupp",
+        "Finsupp.instFunLike",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "Int",
+        "Int.instSemiring",
+        "MulZeroClass.toZero",
+        "Nat",
+        "Nat.cast",
+        "Nat.choose",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "instAddNat",
+        "instHAdd",
+        "instHMul",
+        "instMulNat",
+        "instMulZeroClassOfSemiring",
+        "instNatCastInt"
+      ],
+      "conclusion": "(Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c)).coeff k =\n  ↑((b + c).choose k * (a + b).choose k)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "b ∈ {1, 2}",
+          "name": "hb",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "2 ≤ k",
+          "name": "hk2",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (a b c : ℕ),\n  1 ≤ b →\n    Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c) =\n      Open100.Open012.descentPoly (Open100.Open012.skew2Row c b a)",
+      "start_line": 185,
+      "short_name": "descentPoly_skew2Row_symm",
+      "prop_hypotheses": [
+        "1 ≤ b"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.descentPoly_skew2Row_symm",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 190,
+      "decl_line": 185,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "Int",
+        "Int.instSemiring",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "Polynomial"
+      ],
+      "conclusion": "Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c) =\n  Open100.Open012.descentPoly (Open100.Open012.skew2Row c b a)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ b",
+          "name": "hb",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "StrictULC"
+      ],
+      "type": "∀ {a b c : ℕ},\n  b ∈ {1, 2} →\n    a + b ≤ b + c →\n      Open100.Open012Ext.StrictULC (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c))\n        (a + b)",
+      "start_line": 191,
+      "short_name": "strictULC_b12_ordered",
+      "prop_hypotheses": [
+        "b ∈ {1, 2}",
+        "a + b ≤ b + c"
+      ],
+      "proof_deps": [
+        "choose_sq_mul_strict",
+        "coeff_skew2Row_b12_eq",
+        "coeff_skew2Row_b12_eq_choose_of_ge2",
+        "coeff_skew2Row_b12_le_choose",
+        "coeff_skew2Row_b12_pos_le"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.strictULC_b12_ordered",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 216,
+      "decl_line": 191,
+      "conclusion_head": "Open100.Open012Ext.StrictULC",
+      "conclusion_consts": [
+        "HAdd.hAdd",
+        "Nat",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "Open100.Open012Ext.StrictULC",
+        "instAddNat",
+        "instHAdd"
+      ],
+      "conclusion": "Open100.Open012Ext.StrictULC (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c)) (a + b)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "b ∈ {1, 2}",
+          "name": "hb",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "a + b ≤ b + c",
+          "name": "hle",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "StrictULC",
+        "skew2RowQuot"
+      ],
+      "type": "∀ {a b c : ℕ},\n  b ∈ {1, 2} →\n    a + b ≤ b + c → Open100.Open012Ext.StrictULC (Open100.Open012Ext.skew2RowQuot a b c) (a + b - 1)",
+      "start_line": 217,
+      "short_name": "strictULC_quot_b12_ordered",
+      "prop_hypotheses": [
+        "b ∈ {1, 2}",
+        "a + b ≤ b + c"
+      ],
+      "proof_deps": [
+        "choose_sq_mul_quot_strict",
+        "coeff_skew2RowQuot",
+        "coeff_skew2Row_b12_eq_choose_of_ge2",
+        "coeff_skew2Row_b12_le_choose",
+        "skew2RowQuot"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.strictULC_quot_b12_ordered",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 236,
+      "decl_line": 217,
+      "conclusion_head": "Open100.Open012Ext.StrictULC",
+      "conclusion_consts": [
+        "HAdd.hAdd",
+        "HSub.hSub",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open012Ext.StrictULC",
+        "Open100.Open012Ext.skew2RowQuot",
+        "instAddNat",
+        "instHAdd",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open012Ext.StrictULC (Open100.Open012Ext.skew2RowQuot a b c) (a + b - 1)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "b ∈ {1, 2}",
+          "name": "hb",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "a + b ≤ b + c",
+          "name": "hle",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "StrictULC"
+      ],
+      "type": "∀ (a b c : ℕ),\n  b ∈ {1, 2} →\n    Open100.Open012Ext.StrictULC (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c))\n      (min (a + b) (b + c))",
+      "start_line": 237,
+      "short_name": "strictULC_descentPoly_skew2Row_b12",
+      "prop_hypotheses": [
+        "b ∈ {1, 2}"
+      ],
+      "proof_deps": [
+        "StrictULC",
+        "descentPoly_skew2Row_symm",
+        "strictULC_b12_ordered"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.strictULC_descentPoly_skew2Row_b12",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 244,
+      "doc": "**Theorem (`thm:ulc`, part 1)**: `descentPoly (skew2Row a b c)` is strictly ULC for `b ∈ {1, 2}`.",
+      "decl_line": 238,
+      "conclusion_head": "Open100.Open012Ext.StrictULC",
+      "conclusion_consts": [
+        "HAdd.hAdd",
+        "Min.min",
+        "Nat",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "Open100.Open012Ext.StrictULC",
+        "instAddNat",
+        "instHAdd",
+        "instMinNat"
+      ],
+      "conclusion": "Open100.Open012Ext.StrictULC (Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c))\n  (min (a + b) (b + c))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "b ∈ {1, 2}",
+          "name": "hb",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "StrictULC"
+      ],
+      "type": "∀ (a b c : ℕ),\n  b ∈ {1, 2} →\n    ∀ (P : Polynomial ℤ),\n      Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c) = Polynomial.X * P →\n        Open100.Open012Ext.StrictULC P (min (a + b) (b + c) - 1)",
+      "start_line": 245,
+      "short_name": "strictULC_skew2RowQuot_b12",
+      "prop_hypotheses": [
+        "b ∈ {1, 2}",
+        "Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c) = Polynomial.X * P"
+      ],
+      "proof_deps": [
+        "StrictULC",
+        "descentPoly_skew2Row_eq_X_mul_quot",
+        "descentPoly_skew2Row_symm",
+        "skew2RowQuot",
+        "strictULC_quot_b12_ordered"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.strictULC_skew2RowQuot_b12",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 262,
+      "doc": "**Theorem (`thm:ulc`, part 2)**: any `P` with `descentPoly (skew2Row a b c) = X * P`\nis strictly ULC for `b ∈ {1, 2}`.",
+      "decl_line": 247,
+      "conclusion_head": "Open100.Open012Ext.StrictULC",
+      "conclusion_consts": [
+        "HAdd.hAdd",
+        "HSub.hSub",
+        "Min.min",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open012Ext.StrictULC",
+        "instAddNat",
+        "instHAdd",
+        "instHSub",
+        "instMinNat",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open012Ext.StrictULC P (min (a + b) (b + c) - 1)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "b ∈ {1, 2}",
+          "name": "hb",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Polynomial ℤ",
+          "name": "P",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open012.descentPoly (Open100.Open012.skew2Row a b c) = Polynomial.X * P",
+          "name": "hP",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (p q : ℕ) ↦\n  ∑ k ∈ Finset.range p, Polynomial.C ↑(p.choose (k + 1) * q.choose (k + 1)) * Polynomial.X ^ k",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℕ → Polynomial ℤ",
+      "start_line": 265,
+      "short_name": "P_ribbon_pq",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.P_ribbon_pq",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 267,
+      "doc": "The reduced factor `P_{p,q}(t) = ∑_{k=1}^p C(p, k) C(q, k) t^{k-1}`.",
+      "decl_line": 266,
+      "conclusion_head": "Polynomial",
+      "conclusion_consts": [
+        "Int",
+        "Int.instSemiring",
+        "Polynomial"
+      ],
+      "conclusion": "Polynomial ℤ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "P_ribbon_pq"
+      ],
+      "type": "∀ (p q : ℕ),\n  1 ≤ p →\n    1 ≤ q →\n      Open100.Open012.descentPoly (Open100.Open012.skew2Row (p - 1) 1 (q - 1)) =\n        Polynomial.X * Open100.Open012Ext.P_ribbon_pq p q",
+      "start_line": 268,
+      "short_name": "descentPoly_ribbon_pq",
+      "prop_hypotheses": [
+        "1 ≤ p",
+        "1 ≤ q"
+      ],
+      "proof_deps": [
+        "P_ribbon_pq",
+        "coeff_skew2RowQuot",
+        "coeff_skew2Row_b12_eq",
+        "descentPoly_skew2Row_eq_X_mul_quot",
+        "skew2RowQuot"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.descentPoly_ribbon_pq",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 283,
+      "decl_line": 268,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "AddMonoidAlgebra.instMul",
+        "Eq",
+        "HMul.hMul",
+        "HSub.hSub",
+        "Int",
+        "Int.instSemiring",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "Open100.Open012Ext.P_ribbon_pq",
+        "Polynomial",
+        "Polynomial.X",
+        "instAddNat",
+        "instHMul",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open012.descentPoly (Open100.Open012.skew2Row (p - 1) 1 (q - 1)) =\n  Polynomial.X * Open100.Open012Ext.P_ribbon_pq p q",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ p",
+          "name": "hp",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {P : Polynomial ℤ},\n  (Polynomial.map (Int.castRingHom ℝ) P).Splits → Open100.Open012.RealRooted (Polynomial.X * P)",
+      "start_line": 284,
+      "short_name": "realRooted_X_mul",
+      "prop_hypotheses": [
+        "(Polynomial.map (Int.castRingHom ℝ) P).Splits"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.realRooted_X_mul",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 286,
+      "decl_line": 284,
+      "conclusion_head": "Open100.Open012.RealRooted",
+      "conclusion_consts": [
+        "AddMonoidAlgebra.instMul",
+        "HMul.hMul",
+        "Int",
+        "Int.instSemiring",
+        "Nat",
+        "Open100.Open012.RealRooted",
+        "Polynomial",
+        "Polynomial.X",
+        "instAddNat",
+        "instHMul"
+      ],
+      "conclusion": "Open100.Open012.RealRooted (Polynomial.X * P)",
+      "binders": [
+        {
+          "type": "Polynomial ℤ",
+          "name": "P",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "(Polynomial.map (Int.castRingHom ℝ) P).Splits",
+          "name": "h",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {p : Polynomial ℝ},\n  p ≠ 0 → ∀ (S : Finset ℝ), (∀ x ∈ S, p.IsRoot x) → S.card = p.natDegree → p.Splits",
+      "start_line": 287,
+      "short_name": "splits_of_card_roots_eq_natDegree",
+      "prop_hypotheses": [
+        "p ≠ 0",
+        "∀ x ∈ S, p.IsRoot x",
+        "S.card = p.natDegree"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.splits_of_card_roots_eq_natDegree",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 294,
+      "decl_line": 287,
+      "conclusion_head": "Polynomial.Splits",
+      "conclusion_consts": [
+        "Polynomial.Splits",
+        "Real",
+        "Real.semiring"
+      ],
+      "conclusion": "p.Splits",
+      "binders": [
+        {
+          "type": "Polynomial ℝ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "p ≠ 0",
+          "name": "hp",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Finset ℝ",
+          "name": "S",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "∀ x ∈ S, p.IsRoot x",
+          "name": "hroots",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "S.card = p.natDegree",
+          "name": "hcard",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {p : Polynomial ℝ} {a b : ℝ},\n  a < b →\n    Polynomial.eval a p < 0 ∧ 0 < Polynomial.eval b p ∨\n        0 < Polynomial.eval a p ∧ Polynomial.eval b p < 0 →\n      ∃ r ∈ Set.Ioo a b, p.IsRoot r",
+      "start_line": 295,
+      "short_name": "exists_isRoot_Ioo",
+      "prop_hypotheses": [
+        "a < b",
+        "Polynomial.eval a p < 0 ∧ 0 < Polynomial.eval b p ∨\n  0 < Polynomial.eval a p ∧ Polynomial.eval b p < 0"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.exists_isRoot_Ioo",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 309,
+      "decl_line": 295,
+      "conclusion_head": "Exists",
+      "conclusion_consts": [
+        "And",
+        "Exists",
+        "Membership.mem",
+        "Polynomial.IsRoot",
+        "Real",
+        "Real.instPreorder",
+        "Real.semiring",
+        "Set",
+        "Set.Ioo",
+        "Set.instMembership"
+      ],
+      "conclusion": "∃ r ∈ Set.Ioo a b, p.IsRoot r",
+      "binders": [
+        {
+          "type": "Polynomial ℝ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℝ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℝ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "a < b",
+          "name": "hab",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Polynomial.eval a p < 0 ∧ 0 < Polynomial.eval b p ∨\n  0 < Polynomial.eval a p ∧ Polynomial.eval b p < 0",
+          "name": "hsign",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {p : Polynomial ℝ},\n  p.natDegree = 3 →\n    ∀ {x3 x2 x1 x0 : ℝ},\n      x3 < x2 →\n        x2 < x1 →\n          x1 < x0 →\n            Polynomial.eval x3 p < 0 →\n              0 < Polynomial.eval x2 p →\n                Polynomial.eval x1 p < 0 → 0 < Polynomial.eval x0 p → p.Splits",
+      "start_line": 310,
+      "short_name": "splits_of_3_sign_changes",
+      "prop_hypotheses": [
+        "p.natDegree = 3",
+        "x3 < x2",
+        "x2 < x1",
+        "x1 < x0",
+        "Polynomial.eval x3 p < 0",
+        "0 < Polynomial.eval x2 p",
+        "Polynomial.eval x1 p < 0",
+        "0 < Polynomial.eval x0 p"
+      ],
+      "proof_deps": [
+        "exists_isRoot_Ioo",
+        "splits_of_card_roots_eq_natDegree"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.splits_of_3_sign_changes",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 322,
+      "decl_line": 310,
+      "conclusion_head": "Polynomial.Splits",
+      "conclusion_consts": [
+        "Polynomial.Splits",
+        "Real",
+        "Real.semiring"
+      ],
+      "conclusion": "p.Splits",
+      "binders": [
+        {
+          "type": "Polynomial ℝ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "p.natDegree = 3",
+          "name": "hdeg",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℝ",
+          "name": "x3",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℝ",
+          "name": "x2",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℝ",
+          "name": "x1",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℝ",
+          "name": "x0",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "x3 < x2",
+          "name": "h32",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "x2 < x1",
+          "name": "h21",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "x1 < x0",
+          "name": "h10",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Polynomial.eval x3 p < 0",
+          "name": "e3",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 < Polynomial.eval x2 p",
+          "name": "e2",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Polynomial.eval x1 p < 0",
+          "name": "e1",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 < Polynomial.eval x0 p",
+          "name": "e0",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {p : Polynomial ℝ},\n  p.natDegree = 4 →\n    ∀ {x4 x3 x2 x1 x0 : ℝ},\n      x4 < x3 →\n        x3 < x2 →\n          x2 < x1 →\n            x1 < x0 →\n              0 < Polynomial.eval x4 p →\n                Polynomial.eval x3 p < 0 →\n                  0 < Polynomial.eval x2 p →\n                    Polynomial.eval x1 p < 0 → 0 < Polynomial.eval x0 p → p.Splits",
+      "start_line": 323,
+      "short_name": "splits_of_4_sign_changes",
+      "prop_hypotheses": [
+        "p.natDegree = 4",
+        "x4 < x3",
+        "x3 < x2",
+        "x2 < x1",
+        "x1 < x0",
+        "0 < Polynomial.eval x4 p",
+        "Polynomial.eval x3 p < 0",
+        "0 < Polynomial.eval x2 p",
+        "Polynomial.eval x1 p < 0",
+        "0 < Polynomial.eval x0 p"
+      ],
+      "proof_deps": [
+        "exists_isRoot_Ioo",
+        "splits_of_card_roots_eq_natDegree"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.splits_of_4_sign_changes",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 338,
+      "decl_line": 323,
+      "conclusion_head": "Polynomial.Splits",
+      "conclusion_consts": [
+        "Polynomial.Splits",
+        "Real",
+        "Real.semiring"
+      ],
+      "conclusion": "p.Splits",
+      "binders": [
+        {
+          "type": "Polynomial ℝ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "p.natDegree = 4",
+          "name": "hdeg",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℝ",
+          "name": "x4",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℝ",
+          "name": "x3",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℝ",
+          "name": "x2",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℝ",
+          "name": "x1",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℝ",
+          "name": "x0",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "x4 < x3",
+          "name": "h43",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "x3 < x2",
+          "name": "h32",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "x2 < x1",
+          "name": "h21",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "x1 < x0",
+          "name": "h10",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 < Polynomial.eval x4 p",
+          "name": "e4",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Polynomial.eval x3 p < 0",
+          "name": "e3",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 < Polynomial.eval x2 p",
+          "name": "e2",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Polynomial.eval x1 p < 0",
+          "name": "e1",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 < Polynomial.eval x0 p",
+          "name": "e0",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (n k : ℕ), ↑(n.descFactorial k) = ∏ i ∈ Finset.range k, (↑n - ↑i)",
+      "start_line": 339,
+      "short_name": "descFactorial_cast_int",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.descFactorial_cast_int",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 348,
+      "decl_line": 339,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "Finset.prod",
+        "Finset.range",
+        "HSub.hSub",
+        "Int",
+        "Int.instCommMonoid",
+        "Int.instSub",
+        "Nat",
+        "Nat.cast",
+        "Nat.descFactorial",
+        "instHSub",
+        "instNatCastInt"
+      ],
+      "conclusion": "↑(n.descFactorial k) = ∏ i ∈ Finset.range k, (↑n - ↑i)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (n k : ℕ), ↑(n.choose k * k.factorial) = ∏ i ∈ Finset.range k, (↑n - ↑i)",
+      "start_line": 349,
+      "short_name": "choose_factorial_eq_prod_int",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "descFactorial_cast_int"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.choose_factorial_eq_prod_int",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 353,
+      "decl_line": 349,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "Finset.prod",
+        "Finset.range",
+        "HMul.hMul",
+        "HSub.hSub",
+        "Int",
+        "Int.instCommMonoid",
+        "Int.instSub",
+        "Nat",
+        "Nat.cast",
+        "Nat.choose",
+        "Nat.factorial",
+        "instHMul",
+        "instHSub",
+        "instMulNat",
+        "instNatCastInt"
+      ],
+      "conclusion": "↑(n.choose k * k.factorial) = ∏ i ∈ Finset.range k, (↑n - ↑i)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (q k : ℕ), ↑(q.choose k) = (∏ i ∈ Finset.range k, (↑q - ↑i)) / ↑k.factorial",
+      "start_line": 354,
+      "short_name": "choose_cast_real",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "choose_factorial_eq_prod_int"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.choose_cast_real",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 358,
+      "decl_line": 354,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "DivInvMonoid.toDiv",
+        "Eq",
+        "Finset.prod",
+        "Finset.range",
+        "HDiv.hDiv",
+        "HSub.hSub",
+        "Nat",
+        "Nat.cast",
+        "Nat.choose",
+        "Nat.factorial",
+        "Real",
+        "Real.instCommMonoid",
+        "Real.instDivInvMonoid",
+        "Real.instNatCast",
+        "Real.instSub",
+        "instHDiv",
+        "instHSub"
+      ],
+      "conclusion": "↑(q.choose k) = (∏ i ∈ Finset.range k, (↑q - ↑i)) / ↑k.factorial",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ {d : ℕ} (c : ℕ → ℝ),\n  c d ≠ 0 → (∑ k ∈ Finset.range (d + 1), Polynomial.C (c k) * Polynomial.X ^ k).natDegree = d",
+      "start_line": 359,
+      "short_name": "natDegree_sum_eq_of_lead",
+      "prop_hypotheses": [
+        "c d ≠ 0"
+      ],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.natDegree_sum_eq_of_lead",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 374,
+      "decl_line": 359,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "AddMonoid.toAddZeroClass",
+        "AddMonoidAlgebra.instAddCommMonoid",
+        "AddMonoidAlgebra.instMul",
+        "AddMonoidAlgebra.nonAssocSemiring",
+        "AddMonoidAlgebra.semiring",
+        "DFunLike.coe",
+        "Eq",
+        "Finset.range",
+        "Finset.sum",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HPow.hPow",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.instAddMonoid",
+        "OfNat.ofNat",
+        "Polynomial",
+        "Polynomial.C",
+        "Polynomial.X",
+        "Polynomial.natDegree",
+        "Real",
+        "Real.semiring",
+        "RingHom",
+        "RingHom.instFunLike",
+        "Semiring.toMonoid",
+        "Semiring.toNonAssocSemiring",
+        "instAddNat",
+        "instHAdd",
+        "instHMul",
+        "instHPow",
+        "instOfNatNat"
+      ],
+      "conclusion": "(∑ k ∈ Finset.range (d + 1), Polynomial.C (c k) * Polynomial.X ^ k).natDegree = d",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "d",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ → ℝ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "c d ≠ 0",
+          "name": "hc",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (q : ℕ),\n  1 ≤ q →\n    Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 0 1 (q - 1)))",
+      "start_line": 375,
+      "short_name": "realRooted_ribbon_1",
+      "prop_hypotheses": [
+        "1 ≤ q"
+      ],
+      "proof_deps": [
+        "P_ribbon_pq",
+        "descentPoly_ribbon_pq",
+        "realRooted_X_mul"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.realRooted_ribbon_1",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 379,
+      "decl_line": 375,
+      "conclusion_head": "Open100.Open012.RealRooted",
+      "conclusion_consts": [
+        "HSub.hSub",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open012.RealRooted",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 0 1 (q - 1)))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (q : ℕ),\n  2 ≤ q →\n    Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 1 1 (q - 1)))",
+      "start_line": 380,
+      "short_name": "realRooted_ribbon_2",
+      "prop_hypotheses": [
+        "2 ≤ q"
+      ],
+      "proof_deps": [
+        "P_ribbon_pq",
+        "descentPoly_ribbon_pq",
+        "realRooted_X_mul"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.realRooted_ribbon_2",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 392,
+      "decl_line": 380,
+      "conclusion_head": "Open100.Open012.RealRooted",
+      "conclusion_consts": [
+        "HSub.hSub",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open012.RealRooted",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 1 1 (q - 1)))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "2 ≤ q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (q : ℕ),\n  3 ≤ q →\n    Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 2 1 (q - 1)))",
+      "start_line": 393,
+      "short_name": "realRooted_ribbon_3",
+      "prop_hypotheses": [
+        "3 ≤ q"
+      ],
+      "proof_deps": [
+        "P_ribbon_pq",
+        "choose_cast_real",
+        "descentPoly_ribbon_pq",
+        "realRooted_X_mul"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.realRooted_ribbon_3",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 426,
+      "decl_line": 393,
+      "conclusion_head": "Open100.Open012.RealRooted",
+      "conclusion_consts": [
+        "HSub.hSub",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open012.RealRooted",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 2 1 (q - 1)))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "3 ≤ q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (q : ℕ),\n  4 ≤ q →\n    Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 3 1 (q - 1)))",
+      "start_line": 427,
+      "short_name": "realRooted_ribbon_4",
+      "prop_hypotheses": [
+        "4 ≤ q"
+      ],
+      "proof_deps": [
+        "P_ribbon_pq",
+        "choose_cast_real",
+        "descentPoly_ribbon_pq",
+        "natDegree_sum_eq_of_lead",
+        "realRooted_X_mul",
+        "splits_of_3_sign_changes"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.realRooted_ribbon_4",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 483,
+      "decl_line": 427,
+      "conclusion_head": "Open100.Open012.RealRooted",
+      "conclusion_consts": [
+        "HSub.hSub",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open012.RealRooted",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 3 1 (q - 1)))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "4 ≤ q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (q : ℕ),\n  5 ≤ q →\n    Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 4 1 (q - 1)))",
+      "start_line": 484,
+      "short_name": "realRooted_ribbon_5",
+      "prop_hypotheses": [
+        "5 ≤ q"
+      ],
+      "proof_deps": [
+        "P_ribbon_pq",
+        "choose_cast_real",
+        "descentPoly_ribbon_pq",
+        "natDegree_sum_eq_of_lead",
+        "realRooted_X_mul",
+        "splits_of_4_sign_changes"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.realRooted_ribbon_5",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 560,
+      "decl_line": 484,
+      "conclusion_head": "Open100.Open012.RealRooted",
+      "conclusion_consts": [
+        "HSub.hSub",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open012.RealRooted",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 4 1 (q - 1)))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "5 ≤ q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (p q : ℕ),\n  1 ≤ p →\n    p ≤ 5 →\n      p ≤ q →\n        Open100.Open012.RealRooted\n          (Open100.Open012.descentPoly (Open100.Open012.skew2Row (p - 1) 1 (q - 1)))",
+      "start_line": 561,
+      "short_name": "realRooted_ribbon_le_5",
+      "prop_hypotheses": [
+        "1 ≤ p",
+        "p ≤ 5",
+        "p ≤ q"
+      ],
+      "proof_deps": [
+        "realRooted_ribbon_1",
+        "realRooted_ribbon_2",
+        "realRooted_ribbon_3",
+        "realRooted_ribbon_4",
+        "realRooted_ribbon_5"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.realRooted_ribbon_le_5",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 570,
+      "doc": "**Theorem (`thm:ribbon-dichotomy` part a)**: every 2-row ribbon with `1 ≤ p ≤ 5` and `q ≥ p`\nis real-rooted.",
+      "decl_line": 563,
+      "conclusion_head": "Open100.Open012.RealRooted",
+      "conclusion_consts": [
+        "HSub.hSub",
+        "Nat",
+        "OfNat.ofNat",
+        "Open100.Open012.RealRooted",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open012.RealRooted\n  (Open100.Open012.descentPoly (Open100.Open012.skew2Row (p - 1) 1 (q - 1)))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ p",
+          "name": "hp1",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "p ≤ 5",
+          "name": "hp5",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "p ≤ q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "∀ (n : ℕ) (c : ℕ → ℤ) (t : ℝ),\n  Polynomial.eval t\n      (Polynomial.map (Int.castRingHom ℝ)\n        (∑ k ∈ Finset.range n, Polynomial.C (c k) * Polynomial.X ^ k)) =\n    ∑ k ∈ Finset.range n, ↑(c k) * t ^ k",
+      "start_line": 572,
+      "short_name": "eval_sum_C_mul_X_pow",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.eval_sum_C_mul_X_pow",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 577,
+      "decl_line": 572,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "AddMonoid.toAddZeroClass",
+        "AddMonoidAlgebra.instAddCommMonoid",
+        "AddMonoidAlgebra.instMul",
+        "AddMonoidAlgebra.nonAssocSemiring",
+        "AddMonoidAlgebra.semiring",
+        "CommRing.toNonAssocCommRing",
+        "DFunLike.coe",
+        "Eq",
+        "Finset.range",
+        "Finset.sum",
+        "HMul.hMul",
+        "HPow.hPow",
+        "Int",
+        "Int.cast",
+        "Int.castRingHom",
+        "Int.instSemiring",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.instAddMonoid",
+        "NonAssocCommRing.toNonAssocRing",
+        "Polynomial",
+        "Polynomial.C",
+        "Polynomial.X",
+        "Polynomial.eval",
+        "Polynomial.map",
+        "Real",
+        "Real.commRing",
+        "Real.instAddCommMonoid",
+        "Real.instIntCast",
+        "Real.instMonoid",
+        "Real.instMul",
+        "Real.semiring",
+        "RingHom",
+        "RingHom.instFunLike",
+        "Semiring.toMonoid",
+        "Semiring.toNonAssocSemiring",
+        "instAddNat",
+        "instHMul",
+        "instHPow"
+      ],
+      "conclusion": "Polynomial.eval t\n    (Polynomial.map (Int.castRingHom ℝ)\n      (∑ k ∈ Finset.range n, Polynomial.C (c k) * Polynomial.X ^ k)) =\n  ∑ k ∈ Finset.range n, ↑(c k) * t ^ k",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ → ℤ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℝ",
+          "name": "t",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (n : ℕ) (c : ℕ → ℤ) (t : ℝ),\n  Polynomial.eval t\n      (Polynomial.derivative\n        (Polynomial.map (Int.castRingHom ℝ)\n          (∑ k ∈ Finset.range n, Polynomial.C (c k) * Polynomial.X ^ k))) =\n    ∑ k ∈ Finset.range n, ↑(c k) * (↑k * t ^ (k - 1))",
+      "start_line": 578,
+      "short_name": "eval_deriv_sum_C_mul_X_pow",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.eval_deriv_sum_C_mul_X_pow",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 584,
+      "decl_line": 578,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "AddMonoid.toAddZeroClass",
+        "AddMonoidAlgebra.instAddCommMonoid",
+        "AddMonoidAlgebra.instModule",
+        "AddMonoidAlgebra.instMul",
+        "AddMonoidAlgebra.nonAssocSemiring",
+        "AddMonoidAlgebra.semiring",
+        "CommRing.toNonAssocCommRing",
+        "DFunLike.coe",
+        "Eq",
+        "Finset.range",
+        "Finset.sum",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "Int",
+        "Int.cast",
+        "Int.castRingHom",
+        "Int.instSemiring",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.cast",
+        "Nat.instAddMonoid",
+        "NonAssocCommRing.toNonAssocRing",
+        "OfNat.ofNat",
+        "Polynomial",
+        "Polynomial.C",
+        "Polynomial.X",
+        "Polynomial.derivative",
+        "Polynomial.eval",
+        "Polynomial.map",
+        "Real",
+        "Real.commRing",
+        "Real.instAddCommMonoid",
+        "Real.instIntCast",
+        "Real.instMonoid",
+        "Real.instMul",
+        "Real.instNatCast",
+        "Real.semiring",
+        "RingHom",
+        "RingHom.id",
+        "RingHom.instFunLike",
+        "Semiring.toModule",
+        "Semiring.toMonoid",
+        "Semiring.toNonAssocSemiring",
+        "instAddNat",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Polynomial.eval t\n    (Polynomial.derivative\n      (Polynomial.map (Int.castRingHom ℝ)\n        (∑ k ∈ Finset.range n, Polynomial.C (c k) * Polynomial.X ^ k))) =\n  ∑ k ∈ Finset.range n, ↑(c k) * (↑k * t ^ (k - 1))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ → ℤ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℝ",
+          "name": "t",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (n : ℕ) (c : ℕ → ℤ) (t : ℝ),\n  Polynomial.eval t\n      (Polynomial.derivative\n        (Polynomial.derivative\n          (Polynomial.map (Int.castRingHom ℝ)\n            (∑ k ∈ Finset.range n, Polynomial.C (c k) * Polynomial.X ^ k)))) =\n    ∑ k ∈ Finset.range n, ↑(c k) * (↑k * ↑(k - 1) * t ^ (k - 2))",
+      "start_line": 585,
+      "short_name": "eval_deriv2_sum_C_mul_X_pow",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.eval_deriv2_sum_C_mul_X_pow",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 592,
+      "decl_line": 585,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "AddMonoid.toAddZeroClass",
+        "AddMonoidAlgebra.instAddCommMonoid",
+        "AddMonoidAlgebra.instModule",
+        "AddMonoidAlgebra.instMul",
+        "AddMonoidAlgebra.nonAssocSemiring",
+        "AddMonoidAlgebra.semiring",
+        "CommRing.toNonAssocCommRing",
+        "DFunLike.coe",
+        "Eq",
+        "Finset.range",
+        "Finset.sum",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "Int",
+        "Int.cast",
+        "Int.castRingHom",
+        "Int.instSemiring",
+        "LinearMap",
+        "LinearMap.instFunLike",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.cast",
+        "Nat.instAddMonoid",
+        "NonAssocCommRing.toNonAssocRing",
+        "OfNat.ofNat",
+        "Polynomial",
+        "Polynomial.C",
+        "Polynomial.X",
+        "Polynomial.derivative",
+        "Polynomial.eval",
+        "Polynomial.map",
+        "Real",
+        "Real.commRing",
+        "Real.instAddCommMonoid",
+        "Real.instIntCast",
+        "Real.instMonoid",
+        "Real.instMul",
+        "Real.instNatCast",
+        "Real.semiring",
+        "RingHom",
+        "RingHom.id",
+        "RingHom.instFunLike",
+        "Semiring.toModule",
+        "Semiring.toMonoid",
+        "Semiring.toNonAssocSemiring",
+        "instAddNat",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Polynomial.eval t\n    (Polynomial.derivative\n      (Polynomial.derivative\n        (Polynomial.map (Int.castRingHom ℝ)\n          (∑ k ∈ Finset.range n, Polynomial.C (c k) * Polynomial.X ^ k)))) =\n  ∑ k ∈ Finset.range n, ↑(c k) * (↑k * ↑(k - 1) * t ^ (k - 2))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ → ℤ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℝ",
+          "name": "t",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (x : ℤ) (x_1 : List ℤ) ↦ List.brecOn x_1 (Open100.Open012Ext.listEvalZ._f x)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℤ → List ℤ → ℤ",
+      "start_line": 593,
+      "short_name": "listEvalZ",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.listEvalZ",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 594,
+      "decl_line": 593,
+      "conclusion_head": "Int",
+      "conclusion_consts": [
+        "Int"
+      ],
+      "conclusion": "ℤ",
+      "binders": [
+        {
+          "type": "ℤ",
+          "name": "x",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "List ℤ",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": []
+    },
+    {
+      "value": "fun (a : ℤ) (x : List ℤ) ↦ List.brecOn x (Open100.Open012Ext.listScaleZ._f a)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℤ → List ℤ → List ℤ",
+      "start_line": 595,
+      "short_name": "listScaleZ",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.listScaleZ",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 596,
+      "decl_line": 595,
+      "conclusion_head": "List",
+      "conclusion_consts": [
+        "Int",
+        "List"
+      ],
+      "conclusion": "List ℤ",
+      "binders": [
+        {
+          "type": "ℤ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "List ℤ",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": []
+    },
+    {
+      "value": "fun (x x_1 : List ℤ) ↦\n  List.brecOn (motive := fun (x : List ℤ) ↦ List ℤ → List ℤ) x Open100.Open012Ext.listAddZ._f x_1",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "List ℤ → List ℤ → List ℤ",
+      "start_line": 597,
+      "short_name": "listAddZ",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.listAddZ",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 598,
+      "decl_line": 597,
+      "conclusion_head": "List",
+      "conclusion_consts": [
+        "Int",
+        "List"
+      ],
+      "conclusion": "List ℤ",
+      "binders": [
+        {
+          "type": "List ℤ",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "List ℤ",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": []
+    },
+    {
+      "value": "fun (p q : List ℤ) ↦ Open100.Open012Ext.listAddZ p (Open100.Open012Ext.listScaleZ (-1) q)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "List ℤ → List ℤ → List ℤ",
+      "start_line": 599,
+      "short_name": "listSubZ",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "listAddZ",
+        "listScaleZ"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.listSubZ",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 599,
+      "decl_line": 599,
+      "conclusion_head": "List",
+      "conclusion_consts": [
+        "Int",
+        "List"
+      ],
+      "conclusion": "List ℤ",
+      "binders": [
+        {
+          "type": "List ℤ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "List ℤ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": []
+    },
+    {
+      "value": "fun (x x_1 : List ℤ) ↦\n  List.brecOn (motive := fun (x : List ℤ) ↦ List ℤ → List ℤ) x Open100.Open012Ext.listMulZ._f x_1",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "List ℤ → List ℤ → List ℤ",
+      "start_line": 600,
+      "short_name": "listMulZ",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.listMulZ",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 601,
+      "decl_line": 600,
+      "conclusion_head": "List",
+      "conclusion_consts": [
+        "Int",
+        "List"
+      ],
+      "conclusion": "List ℤ",
+      "binders": [
+        {
+          "type": "List ℤ",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "List ℤ",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": []
+    },
+    {
+      "value": "fun (p : List ℤ) (x : ℕ) ↦ Nat.brecOn x (Open100.Open012Ext.listPowZ._f p)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "List ℤ → ℕ → List ℤ",
+      "start_line": 602,
+      "short_name": "listPowZ",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.listPowZ",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 603,
+      "decl_line": 602,
+      "conclusion_head": "List",
+      "conclusion_consts": [
+        "Int",
+        "List"
+      ],
+      "conclusion": "List ℤ",
+      "binders": [
+        {
+          "type": "List ℤ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": []
+    },
+    {
+      "value": "fun (a : ℤ) (x : ℕ) ↦ Nat.brecOn x (Open100.Open012Ext.listFallZ._f a)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℤ → ℕ → List ℤ",
+      "start_line": 604,
+      "short_name": "listFallZ",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.listFallZ",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 605,
+      "decl_line": 604,
+      "conclusion_head": "List",
+      "conclusion_consts": [
+        "Int",
+        "List"
+      ],
+      "conclusion": "List ℤ",
+      "binders": [
+        {
+          "type": "ℤ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": []
+    },
+    {
+      "value": "fun (x : List ℤ) ↦ List.brecOn x Open100.Open012Ext.listAllNeg._f",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "List ℤ → Bool",
+      "start_line": 606,
+      "short_name": "listAllNeg",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.listAllNeg",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 607,
+      "decl_line": 606,
+      "conclusion_head": "Bool",
+      "conclusion_consts": [
+        "Bool"
+      ],
+      "conclusion": "Bool",
+      "binders": [
+        {
+          "type": "List ℤ",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": []
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "listEvalZ",
+        "listScaleZ"
+      ],
+      "type": "∀ (a x : ℤ) (p : List ℤ),\n  Open100.Open012Ext.listEvalZ x (Open100.Open012Ext.listScaleZ a p) =\n    a * Open100.Open012Ext.listEvalZ x p",
+      "start_line": 608,
+      "short_name": "listEvalZ_scale",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "listEvalZ",
+        "listScaleZ"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.listEvalZ_scale",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 610,
+      "decl_line": 608,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "HMul.hMul",
+        "Int",
+        "Int.instMul",
+        "Open100.Open012Ext.listEvalZ",
+        "Open100.Open012Ext.listScaleZ",
+        "instHMul"
+      ],
+      "conclusion": "Open100.Open012Ext.listEvalZ x (Open100.Open012Ext.listScaleZ a p) =\n  a * Open100.Open012Ext.listEvalZ x p",
+      "binders": [
+        {
+          "type": "ℤ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "x",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "List ℤ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "listAddZ",
+        "listEvalZ"
+      ],
+      "type": "∀ (x : ℤ) (p q : List ℤ),\n  Open100.Open012Ext.listEvalZ x (Open100.Open012Ext.listAddZ p q) =\n    Open100.Open012Ext.listEvalZ x p + Open100.Open012Ext.listEvalZ x q",
+      "start_line": 611,
+      "short_name": "listEvalZ_add",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "listAddZ",
+        "listEvalZ"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.listEvalZ_add",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 615,
+      "decl_line": 611,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "HAdd.hAdd",
+        "Int",
+        "Int.instAdd",
+        "Open100.Open012Ext.listAddZ",
+        "Open100.Open012Ext.listEvalZ",
+        "instHAdd"
+      ],
+      "conclusion": "Open100.Open012Ext.listEvalZ x (Open100.Open012Ext.listAddZ p q) =\n  Open100.Open012Ext.listEvalZ x p + Open100.Open012Ext.listEvalZ x q",
+      "binders": [
+        {
+          "type": "ℤ",
+          "name": "x",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "List ℤ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "List ℤ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "listEvalZ",
+        "listSubZ"
+      ],
+      "type": "∀ (x : ℤ) (p q : List ℤ),\n  Open100.Open012Ext.listEvalZ x (Open100.Open012Ext.listSubZ p q) =\n    Open100.Open012Ext.listEvalZ x p - Open100.Open012Ext.listEvalZ x q",
+      "start_line": 616,
+      "short_name": "listEvalZ_sub",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "listAddZ",
+        "listEvalZ",
+        "listEvalZ_add",
+        "listEvalZ_scale",
+        "listScaleZ",
+        "listSubZ"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.listEvalZ_sub",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 618,
+      "decl_line": 616,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "HSub.hSub",
+        "Int",
+        "Int.instSub",
+        "Open100.Open012Ext.listEvalZ",
+        "Open100.Open012Ext.listSubZ",
+        "instHSub"
+      ],
+      "conclusion": "Open100.Open012Ext.listEvalZ x (Open100.Open012Ext.listSubZ p q) =\n  Open100.Open012Ext.listEvalZ x p - Open100.Open012Ext.listEvalZ x q",
+      "binders": [
+        {
+          "type": "ℤ",
+          "name": "x",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "List ℤ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "List ℤ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "listEvalZ",
+        "listMulZ"
+      ],
+      "type": "∀ (x : ℤ) (p q : List ℤ),\n  Open100.Open012Ext.listEvalZ x (Open100.Open012Ext.listMulZ p q) =\n    Open100.Open012Ext.listEvalZ x p * Open100.Open012Ext.listEvalZ x q",
+      "start_line": 619,
+      "short_name": "listEvalZ_mul",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "listAddZ",
+        "listEvalZ",
+        "listEvalZ_add",
+        "listEvalZ_scale",
+        "listMulZ",
+        "listScaleZ"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.listEvalZ_mul",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 621,
+      "decl_line": 619,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "HMul.hMul",
+        "Int",
+        "Int.instMul",
+        "Open100.Open012Ext.listEvalZ",
+        "Open100.Open012Ext.listMulZ",
+        "instHMul"
+      ],
+      "conclusion": "Open100.Open012Ext.listEvalZ x (Open100.Open012Ext.listMulZ p q) =\n  Open100.Open012Ext.listEvalZ x p * Open100.Open012Ext.listEvalZ x q",
+      "binders": [
+        {
+          "type": "ℤ",
+          "name": "x",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "List ℤ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "List ℤ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "listEvalZ",
+        "listPowZ"
+      ],
+      "type": "∀ (x : ℤ) (p : List ℤ) (n : ℕ),\n  Open100.Open012Ext.listEvalZ x (Open100.Open012Ext.listPowZ p n) =\n    Open100.Open012Ext.listEvalZ x p ^ n",
+      "start_line": 622,
+      "short_name": "listEvalZ_pow",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "listEvalZ",
+        "listEvalZ_mul",
+        "listMulZ",
+        "listPowZ"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.listEvalZ_pow",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 624,
+      "decl_line": 622,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "HPow.hPow",
+        "Int",
+        "Int.instMonoid",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Open100.Open012Ext.listEvalZ",
+        "Open100.Open012Ext.listPowZ",
+        "instHPow"
+      ],
+      "conclusion": "Open100.Open012Ext.listEvalZ x (Open100.Open012Ext.listPowZ p n) =\n  Open100.Open012Ext.listEvalZ x p ^ n",
+      "binders": [
+        {
+          "type": "ℤ",
+          "name": "x",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "List ℤ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "listEvalZ",
+        "listFallZ"
+      ],
+      "type": "∀ (a x : ℤ) (k : ℕ),\n  Open100.Open012Ext.listEvalZ x (Open100.Open012Ext.listFallZ a k) =\n    ∏ i ∈ Finset.range k, (a + x - ↑i)",
+      "start_line": 625,
+      "short_name": "listEvalZ_fall",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "listEvalZ",
+        "listEvalZ_mul",
+        "listFallZ",
+        "listMulZ"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.listEvalZ_fall",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 629,
+      "decl_line": 625,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "Finset.prod",
+        "Finset.range",
+        "HAdd.hAdd",
+        "HSub.hSub",
+        "Int",
+        "Int.instAdd",
+        "Int.instCommMonoid",
+        "Int.instSub",
+        "Nat",
+        "Nat.cast",
+        "Open100.Open012Ext.listEvalZ",
+        "Open100.Open012Ext.listFallZ",
+        "instHAdd",
+        "instHSub",
+        "instNatCastInt"
+      ],
+      "conclusion": "Open100.Open012Ext.listEvalZ x (Open100.Open012Ext.listFallZ a k) =\n  ∏ i ∈ Finset.range k, (a + x - ↑i)",
+      "binders": [
+        {
+          "type": "ℤ",
+          "name": "a",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "x",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "k",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "listAllNeg",
+        "listEvalZ"
+      ],
+      "type": "∀ (s : ℤ),\n  0 ≤ s →\n    ∀ (p : List ℤ),\n      p ≠ [] → Open100.Open012Ext.listAllNeg p = true → Open100.Open012Ext.listEvalZ s p < 0",
+      "start_line": 630,
+      "short_name": "listEvalZ_neg_of_allNeg",
+      "prop_hypotheses": [
+        "0 ≤ s",
+        "p ≠ []",
+        "Open100.Open012Ext.listAllNeg p = true"
+      ],
+      "proof_deps": [
+        "listAllNeg",
+        "listEvalZ"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.listEvalZ_neg_of_allNeg",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 639,
+      "decl_line": 630,
+      "conclusion_head": "LT.lt",
+      "conclusion_consts": [
+        "Int",
+        "Int.instLTInt",
+        "LT.lt",
+        "OfNat.ofNat",
+        "Open100.Open012Ext.listEvalZ",
+        "instOfNat"
+      ],
+      "conclusion": "Open100.Open012Ext.listEvalZ s p < 0",
+      "binders": [
+        {
+          "type": "ℤ",
+          "name": "s",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 ≤ s",
+          "name": "hs",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "List ℤ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "p ≠ []",
+          "name": "hne",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open012Ext.listAllNeg p = true",
+          "name": "hall",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (d : ℕ) (cs : ℕ → List ℤ) (u m q1 : ℤ) (x : ℕ) ↦\n  Nat.brecOn x (Open100.Open012Ext.shiftedV0._f d cs u m q1)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → (ℕ → List ℤ) → ℤ → ℤ → ℤ → ℕ → List ℤ",
+      "start_line": 640,
+      "short_name": "shiftedV0",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.shiftedV0",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 643,
+      "decl_line": 640,
+      "conclusion_head": "List",
+      "conclusion_consts": [
+        "Int",
+        "List"
+      ],
+      "conclusion": "List ℤ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "d",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ → List ℤ",
+          "name": "cs",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "u",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "q1",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (d : ℕ) (cs : ℕ → List ℤ) (u m q1 : ℤ) (x : ℕ) ↦\n  Nat.brecOn x (Open100.Open012Ext.shiftedV1._f d cs u m q1)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → (ℕ → List ℤ) → ℤ → ℤ → ℤ → ℕ → List ℤ",
+      "start_line": 644,
+      "short_name": "shiftedV1",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.shiftedV1",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 649,
+      "decl_line": 644,
+      "conclusion_head": "List",
+      "conclusion_consts": [
+        "Int",
+        "List"
+      ],
+      "conclusion": "List ℤ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "d",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ → List ℤ",
+          "name": "cs",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "u",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "q1",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (d : ℕ) (cs : ℕ → List ℤ) (u m q1 : ℤ) (x : ℕ) ↦\n  Nat.brecOn x (Open100.Open012Ext.shiftedV2._f d cs u m q1)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → (ℕ → List ℤ) → ℤ → ℤ → ℤ → ℕ → List ℤ",
+      "start_line": 650,
+      "short_name": "shiftedV2",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.shiftedV2",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 655,
+      "decl_line": 650,
+      "conclusion_head": "List",
+      "conclusion_consts": [
+        "Int",
+        "List"
+      ],
+      "conclusion": "List ℤ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "d",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ → List ℤ",
+          "name": "cs",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "u",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "q1",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (d : ℕ) (cs : ℕ → List ℤ) (u m q1 : ℤ) ↦\n  have v0 := Open100.Open012Ext.shiftedV0 d cs u m q1 (d + 1);\n  have v1 := Open100.Open012Ext.shiftedV1 d cs u m q1 (d + 1);\n  have v2 := Open100.Open012Ext.shiftedV2 d cs u m q1 (d + 1);\n  Open100.Open012Ext.listSubZ (Open100.Open012Ext.listMulZ v1 v1)\n    (Open100.Open012Ext.listMulZ v0 v2)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → (ℕ → List ℤ) → ℤ → ℤ → ℤ → List ℤ",
+      "start_line": 656,
+      "short_name": "shiftedTuranOfCoeffs",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "listMulZ",
+        "listSubZ",
+        "shiftedV0",
+        "shiftedV1",
+        "shiftedV2"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.shiftedTuranOfCoeffs",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 660,
+      "decl_line": 656,
+      "conclusion_head": "List",
+      "conclusion_consts": [
+        "Int",
+        "List"
+      ],
+      "conclusion": "List ℤ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "d",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ → List ℤ",
+          "name": "cs",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "u",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "q1",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "listEvalZ",
+        "shiftedV0"
+      ],
+      "type": "∀ (d : ℕ) (cs : ℕ → List ℤ) (u m q1 s : ℤ) (n : ℕ),\n  Open100.Open012Ext.listEvalZ s (Open100.Open012Ext.shiftedV0 d cs u m q1 n) =\n    ∑ j ∈ Finset.range n,\n      (-u) ^ j * m ^ (d - j) * Open100.Open012Ext.listEvalZ s (cs j) * (q1 + s) ^ (d - j)",
+      "start_line": 661,
+      "short_name": "eval_shiftedV0",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "listAddZ",
+        "listEvalZ",
+        "listEvalZ_add",
+        "listEvalZ_mul",
+        "listEvalZ_pow",
+        "listEvalZ_scale",
+        "listMulZ",
+        "listPowZ",
+        "listScaleZ",
+        "shiftedV0"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.eval_shiftedV0",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 668,
+      "decl_line": 661,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "Finset.range",
+        "Finset.sum",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "Int",
+        "Int.instAdd",
+        "Int.instAddCommMonoid",
+        "Int.instMonoid",
+        "Int.instMul",
+        "Int.instNegInt",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Neg.neg",
+        "Open100.Open012Ext.listEvalZ",
+        "Open100.Open012Ext.shiftedV0",
+        "instHAdd",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open012Ext.listEvalZ s (Open100.Open012Ext.shiftedV0 d cs u m q1 n) =\n  ∑ j ∈ Finset.range n,\n    (-u) ^ j * m ^ (d - j) * Open100.Open012Ext.listEvalZ s (cs j) * (q1 + s) ^ (d - j)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "d",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ → List ℤ",
+          "name": "cs",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "u",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "q1",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "s",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "listEvalZ",
+        "shiftedV1"
+      ],
+      "type": "∀ (d : ℕ) (cs : ℕ → List ℤ) (u m q1 s : ℤ) (n : ℕ),\n  Open100.Open012Ext.listEvalZ s (Open100.Open012Ext.shiftedV1 d cs u m q1 n) =\n    ∑ j ∈ Finset.range n,\n      ↑j * (-u) ^ (j - 1) * m ^ (d - j + 1) * Open100.Open012Ext.listEvalZ s (cs j) *\n        (q1 + s) ^ (d - j + 1)",
+      "start_line": 669,
+      "short_name": "eval_shiftedV1",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "listAddZ",
+        "listEvalZ",
+        "listEvalZ_add",
+        "listEvalZ_mul",
+        "listEvalZ_pow",
+        "listEvalZ_scale",
+        "listMulZ",
+        "listPowZ",
+        "listScaleZ",
+        "shiftedV1"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.eval_shiftedV1",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 678,
+      "decl_line": 669,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "Finset.range",
+        "Finset.sum",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "Int",
+        "Int.instAdd",
+        "Int.instAddCommMonoid",
+        "Int.instMonoid",
+        "Int.instMul",
+        "Int.instNegInt",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.cast",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Open100.Open012Ext.listEvalZ",
+        "Open100.Open012Ext.shiftedV1",
+        "instAddNat",
+        "instHAdd",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instNatCastInt",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open012Ext.listEvalZ s (Open100.Open012Ext.shiftedV1 d cs u m q1 n) =\n  ∑ j ∈ Finset.range n,\n    ↑j * (-u) ^ (j - 1) * m ^ (d - j + 1) * Open100.Open012Ext.listEvalZ s (cs j) *\n      (q1 + s) ^ (d - j + 1)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "d",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ → List ℤ",
+          "name": "cs",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "u",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "q1",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "s",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "listEvalZ",
+        "shiftedV2"
+      ],
+      "type": "∀ (d : ℕ) (cs : ℕ → List ℤ) (u m q1 s : ℤ) (n : ℕ),\n  Open100.Open012Ext.listEvalZ s (Open100.Open012Ext.shiftedV2 d cs u m q1 n) =\n    ∑ j ∈ Finset.range n,\n      ↑j * ↑(j - 1) * (-u) ^ (j - 2) * m ^ (d - j + 2) * Open100.Open012Ext.listEvalZ s (cs j) *\n        (q1 + s) ^ (d - j + 2)",
+      "start_line": 679,
+      "short_name": "eval_shiftedV2",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "listAddZ",
+        "listEvalZ",
+        "listEvalZ_add",
+        "listEvalZ_mul",
+        "listEvalZ_pow",
+        "listEvalZ_scale",
+        "listMulZ",
+        "listPowZ",
+        "listScaleZ",
+        "shiftedV2"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.eval_shiftedV2",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 692,
+      "decl_line": 679,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "Finset.range",
+        "Finset.sum",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HPow.hPow",
+        "HSub.hSub",
+        "Int",
+        "Int.instAdd",
+        "Int.instAddCommMonoid",
+        "Int.instMonoid",
+        "Int.instMul",
+        "Int.instNegInt",
+        "Monoid.toNPow",
+        "NPow.toPow",
+        "Nat",
+        "Nat.cast",
+        "Neg.neg",
+        "OfNat.ofNat",
+        "Open100.Open012Ext.listEvalZ",
+        "Open100.Open012Ext.shiftedV2",
+        "instAddNat",
+        "instHAdd",
+        "instHMul",
+        "instHPow",
+        "instHSub",
+        "instNatCastInt",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open012Ext.listEvalZ s (Open100.Open012Ext.shiftedV2 d cs u m q1 n) =\n  ∑ j ∈ Finset.range n,\n    ↑j * ↑(j - 1) * (-u) ^ (j - 2) * m ^ (d - j + 2) * Open100.Open012Ext.listEvalZ s (cs j) *\n      (q1 + s) ^ (d - j + 2)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "d",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ → List ℤ",
+          "name": "cs",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "u",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "q1",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "s",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "n",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "listAllNeg",
+        "listEvalZ",
+        "shiftedTuranOfCoeffs"
+      ],
+      "type": "∀ {d : ℕ} {c : ℕ → ℤ} {K : ℤ},\n  0 < K →\n    ∀ {cs : ℕ → List ℤ} {u m q1 s : ℕ},\n      0 < m →\n        1 ≤ q1 →\n          (∀ j ≤ d, Open100.Open012Ext.listEvalZ (↑s) (cs j) = K * c j) →\n            Open100.Open012Ext.shiftedTuranOfCoeffs d cs ↑u ↑m ↑q1 ≠ [] →\n              Open100.Open012Ext.listAllNeg\n                    (Open100.Open012Ext.shiftedTuranOfCoeffs d cs ↑u ↑m ↑q1) =\n                  true →\n                have P := ∑ j ∈ Finset.range (d + 1), Polynomial.C (c j) * Polynomial.X ^ j;\n                Open100.Open012.turan (Polynomial.map (Int.castRingHom ℝ) P)\n                    (-↑u / (↑m * ↑(q1 + s))) <\n                  0",
+      "start_line": 693,
+      "short_name": "turan_neg_of_shiftedTuran",
+      "prop_hypotheses": [
+        "0 < K",
+        "0 < m",
+        "1 ≤ q1",
+        "∀ j ≤ d, Open100.Open012Ext.listEvalZ (↑s) (cs j) = K * c j",
+        "Open100.Open012Ext.shiftedTuranOfCoeffs d cs ↑u ↑m ↑q1 ≠ []",
+        "Open100.Open012Ext.listAllNeg (Open100.Open012Ext.shiftedTuranOfCoeffs d cs ↑u ↑m ↑q1) = true"
+      ],
+      "proof_deps": [
+        "eval_deriv2_sum_C_mul_X_pow",
+        "eval_deriv_sum_C_mul_X_pow",
+        "eval_shiftedV0",
+        "eval_shiftedV1",
+        "eval_shiftedV2",
+        "eval_sum_C_mul_X_pow",
+        "listAllNeg",
+        "listEvalZ",
+        "listEvalZ_mul",
+        "listEvalZ_neg_of_allNeg",
+        "listEvalZ_sub",
+        "listMulZ",
+        "listSubZ",
+        "shiftedTuranOfCoeffs",
+        "shiftedV0",
+        "shiftedV1",
+        "shiftedV2"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.turan_neg_of_shiftedTuran",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 751,
+      "decl_line": 693,
+      "conclusion_head": "LT.lt",
+      "conclusion_consts": [
+        "CommRing.toNonAssocCommRing",
+        "DivInvMonoid.toDiv",
+        "HAdd.hAdd",
+        "HDiv.hDiv",
+        "HMul.hMul",
+        "Int",
+        "Int.castRingHom",
+        "Int.instSemiring",
+        "LT.lt",
+        "Nat",
+        "Nat.cast",
+        "Neg.neg",
+        "NonAssocCommRing.toNonAssocRing",
+        "OfNat.ofNat",
+        "Open100.Open012.turan",
+        "Polynomial.map",
+        "Real",
+        "Real.commRing",
+        "Real.instDivInvMonoid",
+        "Real.instLT",
+        "Real.instMul",
+        "Real.instNatCast",
+        "Real.instNeg",
+        "Real.instZero",
+        "Real.semiring",
+        "Zero.toOfNat0",
+        "instAddNat",
+        "instHAdd",
+        "instHDiv",
+        "instHMul"
+      ],
+      "conclusion": "Open100.Open012.turan (Polynomial.map (Int.castRingHom ℝ) P) (-↑u / (↑m * ↑(q1 + s))) < 0",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "d",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ → ℤ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℤ",
+          "name": "K",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "0 < K",
+          "name": "hK",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ → List ℤ",
+          "name": "cs",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ",
+          "name": "u",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ",
+          "name": "q1",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ",
+          "name": "s",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "0 < m",
+          "name": "hm",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ q1",
+          "name": "hq1",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "∀ j ≤ d, Open100.Open012Ext.listEvalZ (↑s) (cs j) = K * c j",
+          "name": "hcs",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open012Ext.shiftedTuranOfCoeffs d cs ↑u ↑m ↑q1 ≠ []",
+          "name": "hne",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open012Ext.listAllNeg (Open100.Open012Ext.shiftedTuranOfCoeffs d cs ↑u ↑m ↑q1) = true",
+          "name": "hall",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (d : ℕ) (c : ℕ → ℤ) (num den : ℤ) (x : ℕ) ↦\n  Nat.brecOn x (Open100.Open012Ext.turanV0._f d c num den)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → (ℕ → ℤ) → ℤ → ℤ → ℕ → ℤ",
+      "start_line": 752,
+      "short_name": "turanV0",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.turanV0",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 753,
+      "decl_line": 752,
+      "conclusion_head": "Int",
+      "conclusion_consts": [
+        "Int"
+      ],
+      "conclusion": "ℤ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "d",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ → ℤ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "num",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "den",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (d : ℕ) (c : ℕ → ℤ) (num den : ℤ) (x : ℕ) ↦\n  Nat.brecOn x (Open100.Open012Ext.turanV1._f d c num den)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → (ℕ → ℤ) → ℤ → ℤ → ℕ → ℤ",
+      "start_line": 754,
+      "short_name": "turanV1",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.turanV1",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 756,
+      "decl_line": 754,
+      "conclusion_head": "Int",
+      "conclusion_consts": [
+        "Int"
+      ],
+      "conclusion": "ℤ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "d",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ → ℤ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "num",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "den",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (d : ℕ) (c : ℕ → ℤ) (num den : ℤ) (x : ℕ) ↦\n  Nat.brecOn x (Open100.Open012Ext.turanV2._f d c num den)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → (ℕ → ℤ) → ℤ → ℤ → ℕ → ℤ",
+      "start_line": 757,
+      "short_name": "turanV2",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.turanV2",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 759,
+      "decl_line": 757,
+      "conclusion_head": "Int",
+      "conclusion_consts": [
+        "Int"
+      ],
+      "conclusion": "ℤ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "d",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ → ℤ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "num",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "den",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (d : ℕ) (c : ℕ → ℤ) (num den : ℤ) ↦\n  have v0 := Open100.Open012Ext.turanV0 d c num den (d + 1);\n  have v1 := Open100.Open012Ext.turanV1 d c num den (d + 1);\n  have v2 := Open100.Open012Ext.turanV2 d c num den (d + 1);\n  decide (v1 * v1 - v0 * v2 < 0)",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → (ℕ → ℤ) → ℤ → ℤ → Bool",
+      "start_line": 760,
+      "short_name": "turanNegAt",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "turanV0",
+        "turanV1",
+        "turanV2"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.turanNegAt",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 764,
+      "decl_line": 760,
+      "conclusion_head": "Bool",
+      "conclusion_consts": [
+        "Bool"
+      ],
+      "conclusion": "Bool",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "d",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ → ℤ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "num",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "den",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "turanNegAt"
+      ],
+      "type": "∀ {d : ℕ} {c : ℕ → ℤ} {num den : ℤ},\n  0 < den →\n    Open100.Open012Ext.turanNegAt d c num den = true →\n      have P := ∑ k ∈ Finset.range (d + 1), Polynomial.C (c k) * Polynomial.X ^ k;\n      Open100.Open012.turan (Polynomial.map (Int.castRingHom ℝ) P) (↑num / ↑den) < 0",
+      "start_line": 765,
+      "short_name": "turanNegAt_sound",
+      "prop_hypotheses": [
+        "0 < den",
+        "Open100.Open012Ext.turanNegAt d c num den = true"
+      ],
+      "proof_deps": [
+        "eval_deriv2_sum_C_mul_X_pow",
+        "eval_deriv_sum_C_mul_X_pow",
+        "eval_sum_C_mul_X_pow",
+        "turanNegAt",
+        "turanV0",
+        "turanV1",
+        "turanV2"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.turanNegAt_sound",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 828,
+      "decl_line": 765,
+      "conclusion_head": "LT.lt",
+      "conclusion_consts": [
+        "CommRing.toNonAssocCommRing",
+        "DivInvMonoid.toDiv",
+        "HDiv.hDiv",
+        "Int",
+        "Int.cast",
+        "Int.castRingHom",
+        "Int.instSemiring",
+        "LT.lt",
+        "NonAssocCommRing.toNonAssocRing",
+        "OfNat.ofNat",
+        "Open100.Open012.turan",
+        "Polynomial.map",
+        "Real",
+        "Real.commRing",
+        "Real.instDivInvMonoid",
+        "Real.instIntCast",
+        "Real.instLT",
+        "Real.instZero",
+        "Real.semiring",
+        "Zero.toOfNat0",
+        "instHDiv"
+      ],
+      "conclusion": "Open100.Open012.turan (Polynomial.map (Int.castRingHom ℝ) P) (↑num / ↑den) < 0",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "d",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℕ → ℤ",
+          "name": "c",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℤ",
+          "name": "num",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "ℤ",
+          "name": "den",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "implicit"
+        },
+        {
+          "type": "0 < den",
+          "name": "hden",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open012Ext.turanNegAt d c num den = true",
+          "name": "h",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (p q1 j : ℕ) ↦\n  Open100.Open012Ext.listScaleZ (↑(p.choose (j + 1) * (p.factorial / (j + 1).factorial)))\n    (Open100.Open012Ext.listFallZ (↑q1) (j + 1))",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℕ → ℕ → List ℤ",
+      "start_line": 830,
+      "short_name": "ribbonCoeffList",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "listFallZ",
+        "listScaleZ"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.ribbonCoeffList",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 832,
+      "decl_line": 830,
+      "conclusion_head": "List",
+      "conclusion_consts": [
+        "Int",
+        "List"
+      ],
+      "conclusion": "List ℤ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q1",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "j",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": []
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "listEvalZ",
+        "ribbonCoeffList"
+      ],
+      "type": "∀ (p q1 j s : ℕ),\n  j + 1 ≤ p →\n    Open100.Open012Ext.listEvalZ (↑s) (Open100.Open012Ext.ribbonCoeffList p q1 j) =\n      ↑p.factorial * ↑(p.choose (j + 1) * (q1 + s).choose (j + 1))",
+      "start_line": 833,
+      "short_name": "ribbonCoeffList_eval",
+      "prop_hypotheses": [
+        "j + 1 ≤ p"
+      ],
+      "proof_deps": [
+        "choose_factorial_eq_prod_int",
+        "listEvalZ",
+        "listEvalZ_fall",
+        "listEvalZ_scale",
+        "listFallZ",
+        "listScaleZ",
+        "ribbonCoeffList"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.ribbonCoeffList_eval",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 842,
+      "decl_line": 833,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "Int",
+        "Int.instMul",
+        "Nat",
+        "Nat.cast",
+        "Nat.choose",
+        "Nat.factorial",
+        "OfNat.ofNat",
+        "Open100.Open012Ext.listEvalZ",
+        "Open100.Open012Ext.ribbonCoeffList",
+        "instAddNat",
+        "instHAdd",
+        "instHMul",
+        "instMulNat",
+        "instNatCastInt",
+        "instOfNatNat"
+      ],
+      "conclusion": "Open100.Open012Ext.listEvalZ (↑s) (Open100.Open012Ext.ribbonCoeffList p q1 j) =\n  ↑p.factorial * ↑(p.choose (j + 1) * (q1 + s).choose (j + 1))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q1",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "j",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "s",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "j + 1 ≤ p",
+          "name": "hj",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "listAllNeg",
+        "ribbonCoeffList",
+        "shiftedTuranOfCoeffs"
+      ],
+      "type": "∀ (p u q1 : ℕ),\n  1 ≤ p →\n    1 ≤ q1 →\n      Open100.Open012Ext.shiftedTuranOfCoeffs (p - 1) (Open100.Open012Ext.ribbonCoeffList p q1) ↑u\n            ↑p ↑q1 ≠\n          [] →\n        Open100.Open012Ext.listAllNeg\n              (Open100.Open012Ext.shiftedTuranOfCoeffs (p - 1)\n                (Open100.Open012Ext.ribbonCoeffList p q1) ↑u ↑p ↑q1) =\n            true →\n          ∀ (q : ℕ),\n            q1 ≤ q →\n              ¬Open100.Open012.RealRooted\n                  (Open100.Open012.descentPoly (Open100.Open012.skew2Row (p - 1) 1 (q - 1)))",
+      "start_line": 843,
+      "short_name": "not_realRooted_ribbon_shifted",
+      "prop_hypotheses": [
+        "1 ≤ p",
+        "1 ≤ q1",
+        "Open100.Open012Ext.shiftedTuranOfCoeffs (p - 1) (Open100.Open012Ext.ribbonCoeffList p q1) ↑u ↑p\n    ↑q1 ≠\n  []",
+        "Open100.Open012Ext.listAllNeg\n    (Open100.Open012Ext.shiftedTuranOfCoeffs (p - 1) (Open100.Open012Ext.ribbonCoeffList p q1) ↑u ↑p\n      ↑q1) =\n  true",
+        "q1 ≤ q"
+      ],
+      "proof_deps": [
+        "P_ribbon_pq",
+        "descentPoly_ribbon_pq",
+        "listAllNeg",
+        "ribbonCoeffList",
+        "ribbonCoeffList_eval",
+        "shiftedTuranOfCoeffs",
+        "turan_neg_of_shiftedTuran"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.not_realRooted_ribbon_shifted",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 855,
+      "decl_line": 843,
+      "conclusion_head": "Not",
+      "conclusion_consts": [
+        "HSub.hSub",
+        "Nat",
+        "Not",
+        "OfNat.ofNat",
+        "Open100.Open012.RealRooted",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "¬Open100.Open012.RealRooted\n    (Open100.Open012.descentPoly (Open100.Open012.skew2Row (p - 1) 1 (q - 1)))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "u",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q1",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ p",
+          "name": "hp",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ q1",
+          "name": "hq1",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open012Ext.shiftedTuranOfCoeffs (p - 1) (Open100.Open012Ext.ribbonCoeffList p q1) ↑u ↑p\n    ↑q1 ≠\n  []",
+          "name": "hne",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open012Ext.listAllNeg\n    (Open100.Open012Ext.shiftedTuranOfCoeffs (p - 1) (Open100.Open012Ext.ribbonCoeffList p q1) ↑u ↑p\n      ↑q1) =\n  true",
+          "name": "hall",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "q1 ≤ q",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "turanNegAt"
+      ],
+      "type": "∀ (p q : ℕ),\n  1 ≤ p →\n    1 ≤ q →\n      ∀ (num den : ℤ),\n        0 < den →\n          Open100.Open012Ext.turanNegAt (p - 1)\n                (fun (k : ℕ) ↦ ↑(p.choose (k + 1) * q.choose (k + 1))) num den =\n              true →\n            ¬Open100.Open012.RealRooted\n                (Open100.Open012.descentPoly (Open100.Open012.skew2Row (p - 1) 1 (q - 1)))",
+      "start_line": 856,
+      "short_name": "not_realRooted_ribbon_pt",
+      "prop_hypotheses": [
+        "1 ≤ p",
+        "1 ≤ q",
+        "0 < den",
+        "Open100.Open012Ext.turanNegAt (p - 1) (fun (k : ℕ) ↦ ↑(p.choose (k + 1) * q.choose (k + 1))) num\n    den =\n  true"
+      ],
+      "proof_deps": [
+        "P_ribbon_pq",
+        "descentPoly_ribbon_pq",
+        "turanNegAt",
+        "turanNegAt_sound"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.not_realRooted_ribbon_pt",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 864,
+      "decl_line": 856,
+      "conclusion_head": "Not",
+      "conclusion_consts": [
+        "HSub.hSub",
+        "Nat",
+        "Not",
+        "OfNat.ofNat",
+        "Open100.Open012.RealRooted",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "¬Open100.Open012.RealRooted\n    (Open100.Open012.descentPoly (Open100.Open012.skew2Row (p - 1) 1 (q - 1)))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ p",
+          "name": "hp",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "num",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℤ",
+          "name": "den",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 < den",
+          "name": "hden",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open012Ext.turanNegAt (p - 1) (fun (k : ℕ) ↦ ↑(p.choose (k + 1) * q.choose (k + 1))) num\n    den =\n  true",
+          "name": "h",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (q : ℕ),\n  36 ≤ q →\n    ¬Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 5 1 (q - 1)))",
+      "start_line": 865,
+      "short_name": "not_realRooted_ribbon_6",
+      "prop_hypotheses": [
+        "36 ≤ q"
+      ],
+      "proof_deps": [
+        "listAllNeg",
+        "not_realRooted_ribbon_shifted",
+        "ribbonCoeffList",
+        "shiftedTuranOfCoeffs"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.not_realRooted_ribbon_6",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 867,
+      "decl_line": 865,
+      "conclusion_head": "Not",
+      "conclusion_consts": [
+        "HSub.hSub",
+        "Nat",
+        "Not",
+        "OfNat.ofNat",
+        "Open100.Open012.RealRooted",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "¬Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 5 1 (q - 1)))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "36 ≤ q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (q : ℕ),\n  20 ≤ q →\n    ¬Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 6 1 (q - 1)))",
+      "start_line": 868,
+      "short_name": "not_realRooted_ribbon_7",
+      "prop_hypotheses": [
+        "20 ≤ q"
+      ],
+      "proof_deps": [
+        "listAllNeg",
+        "not_realRooted_ribbon_pt",
+        "not_realRooted_ribbon_shifted",
+        "ribbonCoeffList",
+        "shiftedTuranOfCoeffs",
+        "turanNegAt"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.not_realRooted_ribbon_7",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 875,
+      "decl_line": 868,
+      "conclusion_head": "Not",
+      "conclusion_consts": [
+        "HSub.hSub",
+        "Nat",
+        "Not",
+        "OfNat.ofNat",
+        "Open100.Open012.RealRooted",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "¬Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 6 1 (q - 1)))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "20 ≤ q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (q : ℕ),\n  15 ≤ q →\n    ¬Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 7 1 (q - 1)))",
+      "start_line": 876,
+      "short_name": "not_realRooted_ribbon_8",
+      "prop_hypotheses": [
+        "15 ≤ q"
+      ],
+      "proof_deps": [
+        "listAllNeg",
+        "not_realRooted_ribbon_pt",
+        "not_realRooted_ribbon_shifted",
+        "ribbonCoeffList",
+        "shiftedTuranOfCoeffs",
+        "turanNegAt"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.not_realRooted_ribbon_8",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 882,
+      "decl_line": 876,
+      "conclusion_head": "Not",
+      "conclusion_consts": [
+        "HSub.hSub",
+        "Nat",
+        "Not",
+        "OfNat.ofNat",
+        "Open100.Open012.RealRooted",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "¬Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 7 1 (q - 1)))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "15 ≤ q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (q : ℕ),\n  12 ≤ q →\n    ¬Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 8 1 (q - 1)))",
+      "start_line": 883,
+      "short_name": "not_realRooted_ribbon_9",
+      "prop_hypotheses": [
+        "12 ≤ q"
+      ],
+      "proof_deps": [
+        "listAllNeg",
+        "not_realRooted_ribbon_pt",
+        "not_realRooted_ribbon_shifted",
+        "ribbonCoeffList",
+        "shiftedTuranOfCoeffs",
+        "turanNegAt"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.not_realRooted_ribbon_9",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 889,
+      "decl_line": 883,
+      "conclusion_head": "Not",
+      "conclusion_consts": [
+        "HSub.hSub",
+        "Nat",
+        "Not",
+        "OfNat.ofNat",
+        "Open100.Open012.RealRooted",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "¬Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 8 1 (q - 1)))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "12 ≤ q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [],
+      "type": "∀ (q : ℕ),\n  11 ≤ q →\n    ¬Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 9 1 (q - 1)))",
+      "start_line": 890,
+      "short_name": "not_realRooted_ribbon_10",
+      "prop_hypotheses": [
+        "11 ≤ q"
+      ],
+      "proof_deps": [
+        "listAllNeg",
+        "not_realRooted_ribbon_pt",
+        "not_realRooted_ribbon_shifted",
+        "ribbonCoeffList",
+        "shiftedTuranOfCoeffs",
+        "turanNegAt"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.not_realRooted_ribbon_10",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 896,
+      "decl_line": 890,
+      "conclusion_head": "Not",
+      "conclusion_consts": [
+        "HSub.hSub",
+        "Nat",
+        "Not",
+        "OfNat.ofNat",
+        "Open100.Open012.RealRooted",
+        "Open100.Open012.descentPoly",
+        "Open100.Open012.skew2Row",
+        "instHSub",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "¬Open100.Open012.RealRooted (Open100.Open012.descentPoly (Open100.Open012.skew2Row 9 1 (q - 1)))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "11 ≤ q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (p q b : ℕ) ↦\n  ∑ k ∈ Finset.Icc 1 (p + 1),\n    Polynomial.C\n        (↑(p * p.choose (k - 1) * (q + 1).choose k) -\n          ↑((p + q - b + 1) * (p + q - b + 1).choose (k - 1) * b.choose k)) *\n      Polynomial.X ^ k",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℕ → ℕ → Polynomial ℤ",
+      "start_line": 899,
+      "short_name": "W3Formula",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.W3Formula",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 904,
+      "doc": "Exact 2-term 3-row descent polynomial from `prop:3row-formula` for\n`(p + q - b, p + q - b, q) / (p + q - b - 1, q - b)`.",
+      "decl_line": 901,
+      "conclusion_head": "Polynomial",
+      "conclusion_consts": [
+        "Int",
+        "Int.instSemiring",
+        "Polynomial"
+      ],
+      "conclusion": "Polynomial ℤ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (p q b : ℕ) ↦\n  ∑ j ∈ Finset.range (p + 1),\n    Polynomial.C\n        (↑(p * p.choose j * (q + 1).choose (j + 1)) -\n          ↑((p + q - b + 1) * (p + q - b + 1).choose j * b.choose (j + 1))) *\n      Polynomial.X ^ j",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℕ → ℕ → Polynomial ℤ",
+      "start_line": 905,
+      "short_name": "W3FormulaQuot",
+      "prop_hypotheses": [],
+      "proof_deps": [],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.W3FormulaQuot",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 909,
+      "doc": "Reduced quotient `P` with `W3Formula p q b = X * P`.",
+      "decl_line": 906,
+      "conclusion_head": "Polynomial",
+      "conclusion_consts": [
+        "Int",
+        "Int.instSemiring",
+        "Polynomial"
+      ],
+      "conclusion": "Polynomial ℤ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "W3Formula",
+        "W3FormulaQuot"
+      ],
+      "type": "∀ (p q b : ℕ),\n  Open100.Open012Ext.W3Formula p q b = Polynomial.X * Open100.Open012Ext.W3FormulaQuot p q b",
+      "start_line": 910,
+      "short_name": "W3Formula_eq_X_mul_quot",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "W3Formula",
+        "W3FormulaQuot"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.W3Formula_eq_X_mul_quot",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 923,
+      "decl_line": 910,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "AddMonoidAlgebra.instMul",
+        "Eq",
+        "HMul.hMul",
+        "Int",
+        "Int.instSemiring",
+        "Nat",
+        "Open100.Open012Ext.W3Formula",
+        "Open100.Open012Ext.W3FormulaQuot",
+        "Polynomial",
+        "Polynomial.X",
+        "instAddNat",
+        "instHMul"
+      ],
+      "conclusion": "Open100.Open012Ext.W3Formula p q b = Polynomial.X * Open100.Open012Ext.W3FormulaQuot p q b",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "value": "fun (p b q1 j : ℕ) ↦\n  have t1 :=\n    Open100.Open012Ext.listScaleZ (↑(p * p.choose j * ((p + 1).factorial / (j + 1).factorial)))\n      (Open100.Open012Ext.listFallZ (↑(q1 + 1)) (j + 1));\n  have t2 :=\n    Open100.Open012Ext.listScaleZ (↑(b.choose (j + 1) * ((p + 1).factorial / j.factorial)))\n      (Open100.Open012Ext.listMulZ [↑(p + q1 - b + 1), 1]\n        (Open100.Open012Ext.listFallZ (↑(p + q1 - b + 1)) j));\n  Open100.Open012Ext.listSubZ t1 t2",
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [],
+      "type": "ℕ → ℕ → ℕ → ℕ → List ℤ",
+      "start_line": 924,
+      "short_name": "w3CoeffList",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "listFallZ",
+        "listMulZ",
+        "listScaleZ",
+        "listSubZ"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.w3CoeffList",
+      "kind": "def",
+      "is_private": false,
+      "end_line": 929,
+      "decl_line": 924,
+      "conclusion_head": "List",
+      "conclusion_consts": [
+        "Int",
+        "List"
+      ],
+      "conclusion": "List ℤ",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q1",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "j",
+          "is_prop": false,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": []
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [
+        "nat_sub"
+      ],
+      "type_deps": [
+        "listEvalZ",
+        "w3CoeffList"
+      ],
+      "type": "∀ (p b q1 j s : ℕ),\n  b ≤ p →\n    j ≤ p →\n      Open100.Open012Ext.listEvalZ (↑s) (Open100.Open012Ext.w3CoeffList p b q1 j) =\n        ↑(p + 1).factorial *\n          (↑(p * p.choose j * (q1 + s + 1).choose (j + 1)) -\n            ↑((p + (q1 + s) - b + 1) * (p + (q1 + s) - b + 1).choose j * b.choose (j + 1)))",
+      "start_line": 930,
+      "short_name": "w3CoeffList_eval",
+      "prop_hypotheses": [
+        "b ≤ p",
+        "j ≤ p"
+      ],
+      "proof_deps": [
+        "choose_factorial_eq_prod_int",
+        "listEvalZ",
+        "listEvalZ_fall",
+        "listEvalZ_mul",
+        "listEvalZ_scale",
+        "listEvalZ_sub",
+        "listFallZ",
+        "listMulZ",
+        "listScaleZ",
+        "listSubZ",
+        "w3CoeffList"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.w3CoeffList_eval",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 972,
+      "decl_line": 930,
+      "conclusion_head": "Eq",
+      "conclusion_consts": [
+        "Eq",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HSub.hSub",
+        "Int",
+        "Int.instMul",
+        "Int.instSub",
+        "Nat",
+        "Nat.cast",
+        "Nat.choose",
+        "Nat.factorial",
+        "OfNat.ofNat",
+        "Open100.Open012Ext.listEvalZ",
+        "Open100.Open012Ext.w3CoeffList",
+        "instAddNat",
+        "instHAdd",
+        "instHMul",
+        "instHSub",
+        "instMulNat",
+        "instNatCastInt",
+        "instOfNatNat",
+        "instSubNat"
+      ],
+      "conclusion": "Open100.Open012Ext.listEvalZ (↑s) (Open100.Open012Ext.w3CoeffList p b q1 j) =\n  ↑(p + 1).factorial *\n    (↑(p * p.choose j * (q1 + s + 1).choose (j + 1)) -\n      ↑((p + (q1 + s) - b + 1) * (p + (q1 + s) - b + 1).choose j * b.choose (j + 1)))",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q1",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "j",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "s",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "b ≤ p",
+          "name": "hb",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "j ≤ p",
+          "name": "hj",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "W3Formula",
+        "listAllNeg",
+        "shiftedTuranOfCoeffs",
+        "w3CoeffList"
+      ],
+      "type": "∀ (p b u m q1 : ℕ),\n  b ≤ p →\n    0 < m →\n      1 ≤ q1 →\n        Open100.Open012Ext.shiftedTuranOfCoeffs p (Open100.Open012Ext.w3CoeffList p b q1) ↑u ↑m\n              ↑q1 ≠\n            [] →\n          Open100.Open012Ext.listAllNeg\n                (Open100.Open012Ext.shiftedTuranOfCoeffs p (Open100.Open012Ext.w3CoeffList p b q1)\n                  ↑u ↑m ↑q1) =\n              true →\n            ∀ (q : ℕ), q1 ≤ q → ¬Open100.Open012.RealRooted (Open100.Open012Ext.W3Formula p q b)",
+      "start_line": 973,
+      "short_name": "not_realRooted_W3_shifted",
+      "prop_hypotheses": [
+        "b ≤ p",
+        "0 < m",
+        "1 ≤ q1",
+        "Open100.Open012Ext.shiftedTuranOfCoeffs p (Open100.Open012Ext.w3CoeffList p b q1) ↑u ↑m ↑q1 ≠ []",
+        "Open100.Open012Ext.listAllNeg\n    (Open100.Open012Ext.shiftedTuranOfCoeffs p (Open100.Open012Ext.w3CoeffList p b q1) ↑u ↑m ↑q1) =\n  true",
+        "q1 ≤ q"
+      ],
+      "proof_deps": [
+        "W3Formula",
+        "W3FormulaQuot",
+        "W3Formula_eq_X_mul_quot",
+        "listAllNeg",
+        "shiftedTuranOfCoeffs",
+        "turan_neg_of_shiftedTuran",
+        "w3CoeffList",
+        "w3CoeffList_eval"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.not_realRooted_W3_shifted",
+      "kind": "theorem",
+      "is_private": true,
+      "end_line": 983,
+      "decl_line": 973,
+      "conclusion_head": "Not",
+      "conclusion_consts": [
+        "Not",
+        "Open100.Open012.RealRooted",
+        "Open100.Open012Ext.W3Formula"
+      ],
+      "conclusion": "¬Open100.Open012.RealRooted (Open100.Open012Ext.W3Formula p q b)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "p",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "b",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "u",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "m",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q1",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "b ≤ p",
+          "name": "hb",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "0 < m",
+          "name": "hm",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "1 ≤ q1",
+          "name": "hq1",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open012Ext.shiftedTuranOfCoeffs p (Open100.Open012Ext.w3CoeffList p b q1) ↑u ↑m ↑q1 ≠ []",
+          "name": "hne",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "Open100.Open012Ext.listAllNeg\n    (Open100.Open012Ext.shiftedTuranOfCoeffs p (Open100.Open012Ext.w3CoeffList p b q1) ↑u ↑m ↑q1) =\n  true",
+          "name": "hall",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        },
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "q1 ≤ q",
+          "name": "a._@._internal._hyg.0",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "W3Formula"
+      ],
+      "type": "∀ (q : ℕ), 42 ≤ q → ¬Open100.Open012.RealRooted (Open100.Open012Ext.W3Formula 7 q 3)",
+      "start_line": 984,
+      "short_name": "not_realRooted_W3_7_3",
+      "prop_hypotheses": [
+        "42 ≤ q"
+      ],
+      "proof_deps": [
+        "listAllNeg",
+        "not_realRooted_W3_shifted",
+        "shiftedTuranOfCoeffs",
+        "w3CoeffList"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.not_realRooted_W3_7_3",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 986,
+      "doc": "**Theorem (`thm:3row`, `p = 7, b = 3` tail)**: `¬ RealRooted (W3Formula 7 q 3)` for all `q ≥ 42`.",
+      "decl_line": 985,
+      "conclusion_head": "Not",
+      "conclusion_consts": [
+        "Nat",
+        "Not",
+        "OfNat.ofNat",
+        "Open100.Open012.RealRooted",
+        "Open100.Open012Ext.W3Formula",
+        "instOfNatNat"
+      ],
+      "conclusion": "¬Open100.Open012.RealRooted (Open100.Open012Ext.W3Formula 7 q 3)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "42 ≤ q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "W3Formula"
+      ],
+      "type": "∀ (q : ℕ), 47 ≤ q → ¬Open100.Open012.RealRooted (Open100.Open012Ext.W3Formula 6 q 3)",
+      "start_line": 987,
+      "short_name": "not_realRooted_W3_6_3",
+      "prop_hypotheses": [
+        "47 ≤ q"
+      ],
+      "proof_deps": [
+        "listAllNeg",
+        "not_realRooted_W3_shifted",
+        "shiftedTuranOfCoeffs",
+        "w3CoeffList"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.not_realRooted_W3_6_3",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 989,
+      "doc": "**Theorem (`thm:3row`, `p = 6, b = 3` tail)**: `¬ RealRooted (W3Formula 6 q 3)` for all `q ≥ 47`.",
+      "decl_line": 988,
+      "conclusion_head": "Not",
+      "conclusion_consts": [
+        "Nat",
+        "Not",
+        "OfNat.ofNat",
+        "Open100.Open012.RealRooted",
+        "Open100.Open012Ext.W3Formula",
+        "instOfNatNat"
+      ],
+      "conclusion": "¬Open100.Open012.RealRooted (Open100.Open012Ext.W3Formula 6 q 3)",
+      "binders": [
+        {
+          "type": "ℕ",
+          "name": "q",
+          "is_prop": false,
+          "is_anonymous": false,
+          "binder_info": "default"
+        },
+        {
+          "type": "47 ≤ q",
+          "name": "hq",
+          "is_prop": true,
+          "is_anonymous": true,
+          "binder_info": "default"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "uses_sorry": false,
+      "type_lints": [],
+      "type_deps": [
+        "W3Formula"
+      ],
+      "type": "¬Open100.Open012.RealRooted (Open100.Open012Ext.W3Formula 9 11 3)",
+      "start_line": 990,
+      "short_name": "not_realRooted_W3_17_17_11",
+      "prop_hypotheses": [],
+      "proof_deps": [
+        "W3Formula",
+        "W3FormulaQuot",
+        "W3Formula_eq_X_mul_quot",
+        "turanNegAt",
+        "turanNegAt_sound"
+      ],
+      "nonstandard_axioms": [],
+      "name": "Open100.Open012Ext.not_realRooted_W3_17_17_11",
+      "kind": "theorem",
+      "is_private": false,
+      "end_line": 994,
+      "doc": "**Explicit `n = 21` 3-row counterexample** `(17, 17, 11) / (16, 8)` (`p = 9, q = 11, b = 3`).",
+      "decl_line": 991,
+      "conclusion_head": "Not",
+      "conclusion_consts": [
+        "Nat",
+        "Not",
+        "OfNat.ofNat",
+        "Open100.Open012.RealRooted",
+        "Open100.Open012Ext.W3Formula",
+        "instOfNatNat"
+      ],
+      "conclusion": "¬Open100.Open012.RealRooted (Open100.Open012Ext.W3Formula 9 11 3)",
+      "binders": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "any_sorry": false,
+  "all_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_path": "lean/Open100/Open012Ext.lean",
+  "source_sha256": "6835e3bb0575aab96691149218cad354a8561a682884d0e98f590d298175e4d6",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+}
